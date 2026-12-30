@@ -12,7 +12,7 @@ The interpretations and target annotations were authored in the same development
 - \`blind_sentences.json\`: 15 sentence-only records.
 - \`interpretations.json\`: developer-authored interpretation pass.
 - \`gold_annotations.json\`: developer-authored target annotations.
-- \`score_phase03b.py\` and \`evaluation.json\`: deterministic same-author comparison.
+- \`score_phase03b.py\` and \`output/evaluation.json\`: deterministic same-author comparison.
 - \`BLIND_INPUT_SHA256.txt\`: frozen input hash.
 - \`Phase 0.3B Execution Report.md\`: full methodology, results and limitations.
 
