@@ -27,6 +27,7 @@ Historical user-reported test results are labelled as such; they are not represe
 | 0.3S | Versioned canonical capsule schema, conservative migration of Phase 0 and 0.2, typed values, deterministic serialization, stable parser errors, reference/role/context/evidence checks. GitHub Actions run 33: 29/29 unittest tests passed; both migration vectors reproduced and validated; execution report committed. | **Complete for the defined Phase 0.3S scope; structural validity only** |
 | 0.3T | Versioned provenance sidecar; three snapshots for Phase 0 and four for Phase 0.2; exact UTF-8 excerpt bundles, internal byte locators, evidence spans, snapshot identity/content hashes and canonical-record hashes. GitHub Actions run 39: 19/19 tests passed; both manifests and all snapshot hashes verified; outputs committed. Full publisher-document bytes were unavailable and are not claimed. | **Complete for the available excerpt-bundle provenance scope** |
 | 0.3V-K | Deterministic structural pattern learner trained on 27 Phase 0 claims; 3 patterns found. Held out 13 new Phase 0.2 claims after excluding cumulative IDs; 0/13 reused a pattern. Exact reconstruction and hash equality passed. Full codec 15,015 B versus 11,076 B raw, 1,388 B XZ, 1,336 B Zstandard and 5,034 B Re-Pair. GitHub Actions run 43: 10/10 tests passed; generated report and encoded output committed. | **Complete negative reuse/compression result for this bounded corpus; no generalization claim** |
+| 0.3W | Independent Python decoder (no imports from 0.3S/T/V-K/O/P producer modules). GitHub Actions run 46: 26/26 tests passed. Both canonical capsules validated; 7 snapshots, 29 locators, 36 evidence spans and 274 canonical-record hashes verified; all 13 V-K held-out records reconstructed exactly; 28 O geometry primitives validated; P4 raster 2608×3214, stride 326 B and sidecar hashes verified. | **Complete for frozen cross-representation conformance; not cross-language or pixel-to-vector semantic decoding** |
 
 ## Phase 0.3S automated execution record
 
@@ -189,6 +190,7 @@ The visual-analysis branch is currently at Phase 0.3R. Phases 0.3Q and 0.3R are 
 | 0.3S | CI-observed (run 33) | Canonical structural validation and migration; not factual verification |
 | 0.3T | CI-observed (run 39) | Excerpt-bundle byte provenance; no full publisher-document snapshot |
 | 0.3V-K | CI-observed (run 43) | Exact held-out claim reconstruction; no pattern reuse or compression advantage on the bounded same-project corpus |
+| 0.3W | CI-observed (run 46) | Independent Python contract implementation; exact structural reconstruction and corruption rejection on frozen inputs; no second-language or pixel-to-vector semantic decoding |
 
 See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code and automation findings. Evidence grades must be updated from the run logs and reports, not inferred from folder presence.
 
@@ -204,3 +206,18 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 - The pattern codec was 35.5634% larger than raw, 981.7723% larger than XZ, 1,023.8772% larger than Zstandard and 198.2718% larger than Re-Pair. No compression advantage was demonstrated.
 - Generated report: `Phase_0_3V_K/output/phase03vk_report.json`; exact encoded held-out records: `Phase_0_3V_K/output/heldout_encoded.json`. Output commit: `9fe1b0509dcccf20469f8c3cd13ddecaa0db1f02`. Actions artifact: `Phase_0_3V_K-52759605427`, artifact ID `18243279728`, 5,597 bytes, ZIP SHA-256 `1870f9848678bc81e3a7a831f961ee6e8a6617974dbf145a53d98528719cc962`.
 - Scope limits: this is one small, single-topic incremental corpus sharing project/source history, not independent-domain validation. Patterns are structural templates, not semantic equivalence classes. Full model, payload, framing and container overhead are counted; shared schema and decoder runtime are excluded. No natural-image encoding or visual-usefulness measurement was performed.
+
+
+## Phase 0.3W automated execution record
+
+- GitHub Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52771849171 (run 46), conclusion success.
+- Tests: 26 passed, 0 failed; Python 3.12 standard-library unittest. The phase runner completed successfully.
+- Independence: `Phase_0_3W/independent_decoder.py` implements the 0.3S canonical capsule, 0.3T provenance, 0.3V-K pattern, 0.3O geometry and 0.3P PBM contracts without importing their producer/validator modules. It is a separate Python implementation, not a second-language implementation.
+- Canonical capsules: Phase 0 (27 claims; canonical SHA-256 `270b8815384aec77e8acf07eb0c729c4f22a0acf20ade8f9249bb4d5620bc6e4`) and Phase 0.2 (40 claims; canonical SHA-256 `2ca9b0848bdf882428901fd1602cbf7b3050574f669cfd53c58e0313693fe61a`) validated.
+- Provenance: 7 excerpt-bundle snapshots, 29 byte locators, 36 evidence spans and 274 canonical-record hashes verified. Full publisher-document hashes: 0; those bytes are not present in the inputs.
+- Pattern decoder: 13 held-out records reconstructed exactly; decoded and expected canonical SHA-256 both `9803e1f20ce162d286265ab1b6e64cb5f03245cc098f532eeba12804b59f5ecf`.
+- Geometry grammar: 6 locations, 3 directed relations, 6 measurements, 8 qualifiers, 1 incomplete relationship and 4 context references validated; exact visual-specification object reconstruction passed.
+- PBM P4: 2608×3214 pixels, 326-byte row stride, 1,047,764 raster bytes, no padding bits for this byte-aligned width, 28 primitive IDs; PBM and sidecar hashes verified. Separate tests cover non-byte-aligned row padding.
+- Corruption vectors include duplicate JSON keys, unsupported schema versions, unknown references, qualifier state/value corruption, unsafe snapshot paths, capsule/snapshot hash changes, unknown pattern IDs, malformed slots, unknown geometry endpoints, changed endpoint coordinates, and truncated/extra PBM raster data.
+- Generated report: `Phase_0_3W/output/phase03w_report.json`. Output commit: `3bef0865530cf21e6f86de28c80d2cdac9f93cd0`. Actions artifact: `Phase_0_3W-52771849171`, artifact ID `18250221291`, size 5,284 bytes, ZIP SHA-256 `101eb008a7b3533d83323a75ecc750cfe029864331fab25b50048b0b49d070fb`.
+- Scope limits: structural validity and hashes do not establish source truth or semantic accuracy; 0.3T contains excerpt bundles, not full publisher documents; the V-K storage result remains negative; O coordinates are abstract layout coordinates; the P raster is synthetic. The sidecar carries the exact vector specification, so semantic pixel-to-vector decoding is not implemented. No natural-image semantic decoding or compression advantage is claimed.
