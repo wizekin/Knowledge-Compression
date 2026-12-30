@@ -32,7 +32,7 @@ The package contains:
 - `interpretations.json`: a first structured interpretation pass;
 - `gold_annotations.json`: target annotations;
 - `score_phase03b.py`: a reproducible slot-comparison runner;
-- `evaluation.json`: per-sentence comparison output.
+- `output/output/evaluation.json`: per-sentence comparison output.
 
 The runner is executable and its output is reproducible. **However, the predictions and target annotations were authored in the same development exercise.** Therefore, any exact-match score is only an internal consistency check; it is not an independent accuracy estimate, and it must not be presented as proof that an automated system can interpret sentences.
 
