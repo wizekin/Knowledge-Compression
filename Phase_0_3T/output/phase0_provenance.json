@@ -671,7 +671,7 @@
       "end_byte_exclusive": 201,
       "evidence_id": "EV001",
       "excerpt_id": "S001_EX1",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001",
       "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
       "start_byte": 117,
@@ -681,7 +681,7 @@
       "end_byte_exclusive": 315,
       "evidence_id": "EV002",
       "excerpt_id": "S001_EX2",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001",
       "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
       "start_byte": 202,
@@ -691,7 +691,7 @@
       "end_byte_exclusive": 392,
       "evidence_id": "EV003",
       "excerpt_id": "S001_EX3",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001",
       "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
       "start_byte": 316,
@@ -701,7 +701,7 @@
       "end_byte_exclusive": 480,
       "evidence_id": "EV004",
       "excerpt_id": "S001_EX4",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001",
       "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
       "start_byte": 393,
@@ -711,7 +711,7 @@
       "end_byte_exclusive": 565,
       "evidence_id": "EV005",
       "excerpt_id": "S001_EX5",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001",
       "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
       "start_byte": 481,
@@ -721,7 +721,7 @@
       "end_byte_exclusive": 174,
       "evidence_id": "EV006",
       "excerpt_id": "S002_EX1",
-      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "snapshot_id": "SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
       "source_id": "S002",
       "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
       "start_byte": 68,
@@ -731,7 +731,7 @@
       "end_byte_exclusive": 257,
       "evidence_id": "EV007",
       "excerpt_id": "S002_EX2",
-      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "snapshot_id": "SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
       "source_id": "S002",
       "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
       "start_byte": 175,
@@ -741,7 +741,7 @@
       "end_byte_exclusive": 376,
       "evidence_id": "EV008",
       "excerpt_id": "S002_EX3",
-      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "snapshot_id": "SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
       "source_id": "S002",
       "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
       "start_byte": 258,
@@ -751,7 +751,7 @@
       "end_byte_exclusive": 503,
       "evidence_id": "EV009",
       "excerpt_id": "S002_EX4",
-      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "snapshot_id": "SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
       "source_id": "S002",
       "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
       "start_byte": 377,
@@ -761,7 +761,7 @@
       "end_byte_exclusive": 503,
       "evidence_id": "EV010",
       "excerpt_id": "S002_EX4",
-      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "snapshot_id": "SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
       "source_id": "S002",
       "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
       "start_byte": 377,
@@ -771,7 +771,7 @@
       "end_byte_exclusive": 186,
       "evidence_id": "EV011",
       "excerpt_id": "S003_EX1",
-      "snapshot_id": "SNAP-77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6",
+      "snapshot_id": "SNAP-1088664364620709d67a316edf78c3584fbd3aeb5083996e64abfa8cc47fa301",
       "source_id": "S003",
       "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
       "start_byte": 18,
@@ -788,7 +788,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": null,
       "publisher_locator_status": "not_supplied",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001",
       "start_byte": 0,
       "text_sha256": "ae3c84a9a9ce2444f4857063cebcd9625f3e72895b07246745e3c1ed2c4f496c"
@@ -801,7 +801,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": "lines 18-20",
       "publisher_locator_status": "not_resolved_against_local_snapshot",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001",
       "start_byte": 117,
       "text_sha256": "36f45407f54406dd118bc26c552b0ec2d29c7bc0d85910cefaa299dd5897a690"
@@ -814,7 +814,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": "line 21",
       "publisher_locator_status": "not_resolved_against_local_snapshot",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001",
       "start_byte": 202,
       "text_sha256": "ad62b8b0349eca3e63d7c38c35ce0a953cfb251b918e2cf050efc25b59c16153"
@@ -827,7 +827,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": "line 22",
       "publisher_locator_status": "not_resolved_against_local_snapshot",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001",
       "start_byte": 316,
       "text_sha256": "fb6beb7eb1d748ee39e883b938f372b8150d0d2675ef34f12b7de9e0610c2c99"
@@ -840,7 +840,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": "line 26",
       "publisher_locator_status": "not_resolved_against_local_snapshot",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001",
       "start_byte": 393,
       "text_sha256": "c92be43a2bc6e7fbf29fd1cebca8612b5dd32363f8f1e99775b4747d71fa82f6"
@@ -853,7 +853,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": "line 29",
       "publisher_locator_status": "not_resolved_against_local_snapshot",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001",
       "start_byte": 481,
       "text_sha256": "9ff481806a52328f0b9d4c07dca7116f326b863dd0e4ffbb0e2d8da3ea47f37d"
@@ -866,7 +866,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": null,
       "publisher_locator_status": "not_supplied",
-      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "snapshot_id": "SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
       "source_id": "S002",
       "start_byte": 0,
       "text_sha256": "15c23f7344ef27736be274c1013d96b99f9e56692171983bc7c4ec8c7a190ffc"
@@ -879,7 +879,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": "lines 57-60 and 67-68",
       "publisher_locator_status": "not_resolved_against_local_snapshot",
-      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "snapshot_id": "SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
       "source_id": "S002",
       "start_byte": 68,
       "text_sha256": "b6f85223ef411163e8d516ab79ad68968c7de8b5814233b78795606a7fd6741b"
@@ -892,7 +892,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": "lines 60-68",
       "publisher_locator_status": "not_resolved_against_local_snapshot",
-      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "snapshot_id": "SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
       "source_id": "S002",
       "start_byte": 175,
       "text_sha256": "e702cb2fb8d810bebfdc0456e95219cc52e70ad9986e6811f3f91e4aff6c7b0a"
@@ -905,7 +905,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": "lines 69-72",
       "publisher_locator_status": "not_resolved_against_local_snapshot",
-      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "snapshot_id": "SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
       "source_id": "S002",
       "start_byte": 258,
       "text_sha256": "4fbd162b2bab96904b8bb338e036a4f41a692084433aab7857461ca7dc38c0ca"
@@ -918,7 +918,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": "lines 73-75",
       "publisher_locator_status": "not_resolved_against_local_snapshot",
-      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "snapshot_id": "SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
       "source_id": "S002",
       "start_byte": 377,
       "text_sha256": "85145d9108451b2880d31a21f33e9092d8a226fa3f40d9316cc35aaea5295d3a"
@@ -931,7 +931,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": null,
       "publisher_locator_status": "not_supplied",
-      "snapshot_id": "SNAP-77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6",
+      "snapshot_id": "SNAP-1088664364620709d67a316edf78c3584fbd3aeb5083996e64abfa8cc47fa301",
       "source_id": "S003",
       "start_byte": 0,
       "text_sha256": "9e0be0f83708560b2bc452e86df28889f87b6f442173d3debfcbf6080b70adf6"
@@ -944,7 +944,7 @@
       "locator_type": "utf8_byte_range",
       "publisher_locator": "report page 12, Figure 7, RWE Lingen column, lines 400-409",
       "publisher_locator_status": "not_resolved_against_local_snapshot",
-      "snapshot_id": "SNAP-77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6",
+      "snapshot_id": "SNAP-1088664364620709d67a316edf78c3584fbd3aeb5083996e64abfa8cc47fa301",
       "source_id": "S003",
       "start_byte": 18,
       "text_sha256": "aeae4cb808b58d6950bf3f21adb7c435bcf2b109098a164e86bfdaca057b5031"
@@ -978,6 +978,7 @@
         "source_record_identity_fields": {
           "capture_note": "Only the short evidence excerpt and claim locators used in this prototype are captured; this is not a full-page archival snapshot. The matching OGE-hosted release is a mirror of the same joint announcement and is not counted as an independent source.",
           "capture_scope": "selected_evidence_excerpts_only",
+          "evidence_notes_sha256": "a4d361e6e3b78ae1795e976faaf8595efcd89f38e61b16e6472576c743db99b6",
           "id": "S001",
           "locator_scope": "web_page_line_ranges",
           "publication_date": "2026-08-04",
@@ -999,9 +1000,9 @@
         }
       },
       "identity_hash_scope": "canonical identity JSON bytes + NUL byte + exact snapshot content bytes",
-      "identity_sha256": "ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
-      "path": "snapshots/SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5.txt",
-      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "identity_sha256": "d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
+      "path": "snapshots/SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567.txt",
+      "snapshot_id": "SNAP-d2024922bf0ed84f243c45c7b0b3f466408e3b42ca6415a0f1209bff6c663567",
       "source_id": "S001"
     },
     {
@@ -1024,6 +1025,7 @@
         "source_record_identity_fields": {
           "capture_note": "Only the short evidence excerpt and claim locators used in this prototype are captured; this is not a full-page archival snapshot.",
           "capture_scope": "selected_evidence_excerpts_only",
+          "evidence_notes_sha256": "dc99d4a8073fa331e9e8adc29e68a4f73ad431a92362b27c7ff77de097d53ee5",
           "id": "S002",
           "locator_scope": "web_page_line_ranges",
           "publication_date": "2026-12-09",
@@ -1045,9 +1047,9 @@
         }
       },
       "identity_hash_scope": "canonical identity JSON bytes + NUL byte + exact snapshot content bytes",
-      "identity_sha256": "ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
-      "path": "snapshots/SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24.txt",
-      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "identity_sha256": "6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
+      "path": "snapshots/SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6.txt",
+      "snapshot_id": "SNAP-6837dd95530d98e7f0d6e7cfbacbecd7273c03bb4486d0b84fa55a5e29e4c3a6",
       "source_id": "S002"
     },
     {
@@ -1070,6 +1072,7 @@
         "source_record_identity_fields": {
           "capture_note": "Only the short evidence excerpt and the relevant table-row facts are captured; this is not a full PDF snapshot. The report describes project conditions at FID and must not be read as a statement of the project's later operating status.",
           "capture_scope": "selected_evidence_excerpts_only",
+          "evidence_notes_sha256": "ddbc830883fc46ec8e399271ddb3b129ac519b0086aa9b193918eb53d3aefac0",
           "id": "S003",
           "locator_scope": "report_page_and_table_row",
           "publication_date": "2026-11-13",
@@ -1091,9 +1094,9 @@
         }
       },
       "identity_hash_scope": "canonical identity JSON bytes + NUL byte + exact snapshot content bytes",
-      "identity_sha256": "77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6",
-      "path": "snapshots/SNAP-77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6.txt",
-      "snapshot_id": "SNAP-77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6",
+      "identity_sha256": "1088664364620709d67a316edf78c3584fbd3aeb5083996e64abfa8cc47fa301",
+      "path": "snapshots/SNAP-1088664364620709d67a316edf78c3584fbd3aeb5083996e64abfa8cc47fa301.txt",
+      "snapshot_id": "SNAP-1088664364620709d67a316edf78c3584fbd3aeb5083996e64abfa8cc47fa301",
       "source_id": "S003"
     }
   ],

@@ -12,7 +12,7 @@
     {
       "input": "Phase_0_3S/fixtures/phase0_migrated.json",
       "manifest": "output/phase0_provenance.json",
-      "manifest_bytes": 46192,
+      "manifest_bytes": 46501,
       "snapshot_bytes": 1254,
       "verification": {
         "canonical_records_verified": 110,
@@ -26,7 +26,7 @@
     {
       "input": "Phase_0_3S/fixtures/phase02_migrated.json",
       "manifest": "output/phase02_provenance.json",
-      "manifest_bytes": 69092,
+      "manifest_bytes": 69504,
       "snapshot_bytes": 2414,
       "verification": {
         "canonical_records_verified": 164,
