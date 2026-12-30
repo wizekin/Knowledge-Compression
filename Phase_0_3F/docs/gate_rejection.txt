@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/data/Phase_0_3F/scoring/score_phase03f.py", line 108, in <module>
+    x=ap.parse_args(); print(json.dumps(score(x.predictions,x.sentences,x.annotator_a,x.annotator_b,x.gold,x.out),indent=2))
+                                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/Phase_0_3F/scoring/score_phase03f.py", line 77, in score
+    a_rows=validate_annotation(a,sentences_path,'annotator A'); b_rows=validate_annotation(b,sentences_path,'annotator B')
+  File "/mnt/data/Phase_0_3F/scoring/score_phase03f.py", line 18, in validate_annotation
+    raise ValueError(f'{label}: annotation_status must be FROZEN_INDEPENDENT')
+ValueError: annotator A: annotation_status must be FROZEN_INDEPENDENT
+scorer_exit_code=1

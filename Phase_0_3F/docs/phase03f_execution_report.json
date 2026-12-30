@@ -1,0 +1,26 @@
+{
+  "phase": "0.3F",
+  "implementation_status": "completed",
+  "dataset_sentences": 24,
+  "source_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "phase03e_predictions_sha256": "fbb7e6fe6c3de192f1e9e39814793f0fc5dc30ea1101258b64dd8cba106937fb",
+  "phase03e_extractor_included": true,
+  "annotator_templates_created": 2,
+  "adjudication_template_created": true,
+  "scorer_created": true,
+  "scoring_metrics": [
+    "slot-level micro precision/recall/F1",
+    "per-role precision/recall/F1",
+    "exact proposition precision/recall/F1",
+    "inter-annotator exact-set F1"
+  ],
+  "automated_tests_passed": 7,
+  "automated_tests_failed": 0,
+  "tests_include": "synthetic end-to-end scorer fixture; not project evaluation data",
+  "gold_annotations_present": false,
+  "accuracy_scored": false,
+  "reason_no_score": "Independent annotators have not completed and frozen annotations. The templates intentionally remain blank.",
+  "blank_template_rejection_test": "passed",
+  "dataset_status": "development_only_not_heldout",
+  "natural_image_encoding_demonstrated": false
+}

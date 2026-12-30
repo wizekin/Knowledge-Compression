@@ -1,0 +1,80 @@
+{
+  "files": {
+    "README.md": {
+      "sha256": "892211533d497f034e4b1cbeff61ca3627a457a8ea27f338baf51cda3f964c1d",
+      "bytes": 5512
+    },
+    "annotations/adjudicated_gold_template.json": {
+      "sha256": "020cc9c6fb3309454eb27c20a3d03ac2ec40f3b670e1475cf5352c782322a592",
+      "bytes": 7911
+    },
+    "annotations/annotation_worksheet.csv": {
+      "sha256": "088da267e2db6eeacc54f78fc07ec660d6dc0e724484075cea7e65e1c4cd94e4",
+      "bytes": 4345
+    },
+    "annotations/annotator_A_blind_template.json": {
+      "sha256": "0578b80eb551e832734df9fbe885625f1a11906c149348084bbc57d892ddbc77",
+      "bytes": 7916
+    },
+    "annotations/annotator_B_blind_template.json": {
+      "sha256": "f4f5c088f4905488916ab3bdb7671125244cabff45dae10675aeda7a8258c1d0",
+      "bytes": 7916
+    },
+    "docs/gate_rejection.txt": {
+      "sha256": "57e337d069d8f64843335e6831403076589f593de3905c7e0546f486990a8995",
+      "bytes": 808
+    },
+    "docs/phase03f_execution_report.json": {
+      "sha256": "22615c1f139a3101e06d47c25af7590bd84f3a1e6acb7e5c878e29dab94cbd91",
+      "bytes": 1098
+    },
+    "docs/test_output.txt": {
+      "sha256": "a7873bfaf17c56124a50bf301bdd063360013a3295367ea9d5baa6a7cc722ad1",
+      "bytes": 867
+    },
+    "inputs/development_sentences.json": {
+      "sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+      "bytes": 3862
+    },
+    "inputs/phase03e_extractor.py": {
+      "sha256": "5deb309c58b84561813cdef7f30fc14f4dc0cda51a4b05f1b1cfe755b9131696",
+      "bytes": 8745
+    },
+    "inputs/phase03e_predictions.json": {
+      "sha256": "fbb7e6fe6c3de192f1e9e39814793f0fc5dc30ea1101258b64dd8cba106937fb",
+      "bytes": 21961
+    },
+    "inputs/phase03e_run_summary.json": {
+      "sha256": "e45bc21b0aaab0d26a8d48c64c9e333e0987158819022f12599180c1c15bd308",
+      "bytes": 1038
+    },
+    "scoring/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "scoring/__pycache__/__init__.cpython-313.pyc": {
+      "sha256": "b93586b38160a03057e80f32de3152adeffb552ef48a673c50c52d233136f1da",
+      "bytes": 137
+    },
+    "scoring/__pycache__/score_phase03f.cpython-313.pyc": {
+      "sha256": "48471ef325237e97d8617976d6ae8c84fc67697e9af28428230a9a44691f064e",
+      "bytes": 15940
+    },
+    "scoring/hash_frozen_annotations.py": {
+      "sha256": "5c4de059f33ec370729e3e5d5e16af284a019e575bb43e89833f3d90b2b10db2",
+      "bytes": 515
+    },
+    "scoring/score_phase03f.py": {
+      "sha256": "506b7aa26d1c40abeab17d05345252129ce100333a96627fdd167ce7e949375e",
+      "bytes": 8603
+    },
+    "tests/__pycache__/test_phase03f.cpython-313.pyc": {
+      "sha256": "917f52930b0ef48deae9b05c2909a6692edc2afa050ef0fde4fe1098f6177580",
+      "bytes": 8187
+    },
+    "tests/test_phase03f.py": {
+      "sha256": "ed851e6b25a23ad5f6d14cb5694cd5915bdb4472386c34e1a220932ce0eca12e",
+      "bytes": 4126
+    }
+  }
+}
