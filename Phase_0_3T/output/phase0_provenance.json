@@ -1,0 +1,1107 @@
+{
+  "canonical_record_hashes": [
+    {
+      "collection": "sources",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S001",
+      "sha256": "5eff3afe75af287e53a8b22c450a6327b46531d24d6b68bb161c09f41f067fee"
+    },
+    {
+      "collection": "sources",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S002",
+      "sha256": "7b482d7e9127ded4686ee3fd04479940294eceaa01b4ed6f75dc87ce5cbb6bd5"
+    },
+    {
+      "collection": "sources",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S003",
+      "sha256": "90752a1efb00ed58e457c692c8fbd92ccfcd1845232b1e660e64b4362f03d82c"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E001",
+      "sha256": "63e9186bb274a6af52eff8cc8ed5bb1274b584aa5ebbe88fd8b3d133b0f8be97"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E002",
+      "sha256": "907de67ed879b67ad70e5bd5b9a8388551008e62bb8ea152efee6aa9d4b581e3"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E003",
+      "sha256": "0d6f639495585094e7b7979d9fa7d090564fc5d4ede30aa763da1c00f5517635"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E004",
+      "sha256": "093ed0daa64935a3f2d64d0ff247213daeed483384872934172890fee53852cf"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E005",
+      "sha256": "2c8623ab5e839881c33960d19ad9b240964027c6f8441a9aaba845acc1512ff2"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E006",
+      "sha256": "c6c7dade00c5eca1de3d7c0b86d37ab48aac80b65893462db200e5984180e2da"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E007",
+      "sha256": "0c170f5a90ee8af08f18c4d3976668b48b3d3bb6e8efa026910b2a0a7637f380"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E008",
+      "sha256": "cde869af1e9e7a87948d3a2efc0d57e003d2c9e125201eb5fadccbaa72637ae9"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E009",
+      "sha256": "6d9e0a49f8f637b2b0129ef7de91a36e52ffab3d3cfade7c6f4c40c1f132bf93"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E010",
+      "sha256": "9ef149be1294cc107f71f9d53d67591b60858c1204e21b8155c4f5adea7439c4"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E011",
+      "sha256": "0d9d28cd2aab2dfdd49f87856d78a6018ccb26eef0235362fffa434374da6dea"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E012",
+      "sha256": "575a597e868352859de2fad480d16ea475504479e9b45d52b6ae0d57d72bd756"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E013",
+      "sha256": "c6234bee9790aee886d76501e45ac11a8ed292e6064ee0ecbc90f33147e571e9"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E014",
+      "sha256": "590c3c0091bd1c07fa13d16bc8ed03d15bff5d866106a68532d6f596a4eda7c0"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E015",
+      "sha256": "04d184e5a7169ca0320e714667732ef97d30e111aa1f3ceab1bee08d99c366ac"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E016",
+      "sha256": "565e6138db245f538e57d72aad10410cd21a43aab92b368dfdd1525ded6045da"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E017",
+      "sha256": "010666e4815cd877d34fbe2e228f238482dc7e731b53ffb1fc00b6f096b7d3f5"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E018",
+      "sha256": "ca91815ecab62fc5cdba21952013f53cb44e0920d3e7ef5d092a77bc7f5d3ac1"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E019",
+      "sha256": "d87f003a32efeb5a8712d1df414689943b16fded6b847020e9ffc1834f7a6cfb"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E021",
+      "sha256": "9a577c135814b4cdbab31302502a9dec0aac47eb9ca9903ecd7f9bf837c29373"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E022",
+      "sha256": "690e5385ff6ed14dc1531607530dac766da7f83b07a8c96f8ba8c6ab4c031aff"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E023",
+      "sha256": "229a783784344ef8efeaa0b04c1a3cb02abb34252f09d604f4221e22ed0b8ca6"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E024",
+      "sha256": "689454f5ce36e3ee334d837dbd78a507a70bca8ac8b0fa8dc94d52d388978128"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E025",
+      "sha256": "518f53baa82f4db2179d57a6f9e2fab6e6c7eecf2c5c25b71969537346255b02"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E026",
+      "sha256": "8764789f231e779d7134a2f87e0aed41c137adf16bac9fcf56e974d19203459b"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E027",
+      "sha256": "1de7c21d275dd8eb27e1003554dad95124d1f52452fa32aaef17b0af71a52223"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E028",
+      "sha256": "1838d015fdd39a554cbeff715ea729abcbfa8744d3f98e8caf2e8cd6d19c7964"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E029",
+      "sha256": "7652fb064c590ec7cad6184dcacc5afc7abe9b7b6bd354b7efca9d541355ac6b"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E030",
+      "sha256": "88f3283f403ddc3eb025dea91b7c2168cead51250538f7f890317d40d9547fc9"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E031",
+      "sha256": "db506e946918517cb28dc5c9d4dd60e940c9cf3e881e6ad55735a2da53232881"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E032",
+      "sha256": "db6211967254cb134d8ecdfe6a82d474e61e89037275eb4876e95140cb84cdf1"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E033",
+      "sha256": "92438f2045164c312ef02f3776f547a66c5881a2fdfbc4d50be0cf7797c98d34"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E034",
+      "sha256": "619b855712d006cacebdce12cc42def637f2bb3e8847c8bd0aff2d81a2d78951"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E035",
+      "sha256": "0447d17b9c96bf2d4d53e077b66a25acf73e97256931dbb1b29344355582f993"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E036",
+      "sha256": "206d9384272a71a21ac09cea0adeece428d76bee64f91d78951788d1983194ff"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E037",
+      "sha256": "5d84b1c8faf49ce1a1c43eb39c988e8203779f07f0144e892fbf19f34a231101"
+    },
+    {
+      "collection": "entities",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "E038",
+      "sha256": "bf4d5e9a8ebb16c8d25e1353680e4a38983a478e5537380c262f62594f76d21c"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P001",
+      "sha256": "9fc19fb479b137b4fb46cf624d33b1bc382a3a1aef414f4e787c1338546acda1"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P002",
+      "sha256": "78f7e3d966b895e4f0d37e49acda40fa2817f0d0a3d80b6d46beb8a5fa5de0f4"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P003",
+      "sha256": "f8b61a3a1b7a4f7b41b627f31262f73f51d7a830b9ff8a1555a53866e5239087"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P004",
+      "sha256": "14a5560102eb82f4669f614711d53f9b4d5321354cda84952aa18946e55acfb9"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P005",
+      "sha256": "9a252efd27f36427eb81a84f52483b7e3b9fc59e4db6de6777926c462b66b6b4"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P006",
+      "sha256": "71c782687d1fd9007cb2c29a04b0665334fb624ae58782356e4fa6669cff0bc9"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P007",
+      "sha256": "b5bae84e40084bda1651b6f0bd11e15e1c09b156e558f0786e9c25a6b4a95217"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P008",
+      "sha256": "658438e140a1f3a04dbfd5b6fe2eda273b44365cbd531f0a2f67c05b241a7f81"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P009",
+      "sha256": "4bef4d100e05d211d7ae2d6e121bc32ec74ad6fc8a7b32a3031fdf4c332edd50"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P010",
+      "sha256": "98abe54acf6afec553f186d99ab1542c19eb74363971a50284830ba63f7a44c1"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P011",
+      "sha256": "2f59faa9dfa8e525a2758504735bed7ba02ab9baab97b3e9b8eb453aee3bc83f"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P012",
+      "sha256": "c84b3ae626dd104b3cb74c80b2de5a389e6f46644569d6dc69b14565944f4853"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P013",
+      "sha256": "316ff48a007971bb0c64ab8bb1435c23b17ce920e60fc7304bc53be125057039"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P014",
+      "sha256": "c68dd268bece4791637b5410e1f0718f4ca1ab4c75179bba5eee4faca56aee6d"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P015",
+      "sha256": "3c30bf5d31660c067337c391b5327fc560f7b8d98da00efc02ee6b9a638401d7"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P016",
+      "sha256": "f60474f8fa323736953c2a5fba4b6ab5df73c93b08442fc06c84800cdfe491ce"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P017",
+      "sha256": "f173e98d971c81f158804a20579661dc68f5ee1310c4391a5a17911038ff7018"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P018",
+      "sha256": "9dd025d3005ecd37f691260880ce78b2390bc2acd16175d06f6434278a96a722"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P019",
+      "sha256": "5c4d9e2ca54c925733f71ca8f057d6265c5fcf2ee29593cf07fbc29213b114e0"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P020",
+      "sha256": "f4e727c2f088e926eff92ee8710258a74bf74bcb7f3411b5eb815932c6ad90a0"
+    },
+    {
+      "collection": "predicates",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "P021",
+      "sha256": "7897ce57f412d9571eb45a8cc029a3f3ff781def89c01c33741814e5ca273c77"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL001",
+      "sha256": "c557a080b9dd4370d0a02081db63677c1074c9ccc664870bbf1b7de25895e55d"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL002",
+      "sha256": "89267d5b2edede3eb4fe38cd18122253cb9778d3142fd39a94418a21ddd4ff4d"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL003",
+      "sha256": "ce717ecc658441cffabb2475b5f4a18d385577d0aa1711581a06eeaefe9380c8"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL004",
+      "sha256": "ab5330f37712c170080d14a6389216abb12dd5ffc4b26c19faf19ca2536a18d2"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL005",
+      "sha256": "11577e6ff5c3c227708c35f5f479825c9319107684849f493d9ba8c6c787ef65"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL006",
+      "sha256": "481023efd32815c269349b7956243592fb9a21bed6ea03bd041ca4e8d0118fa5"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL007",
+      "sha256": "d85249de62ae22ab2486f92fc1d69c88fbbe62d48ebf402ae9e969cdfb45d193"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL008",
+      "sha256": "6470337af21bc40680d6ed59172c9e3c3f09a3a9672169e655a509d592de870c"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL009",
+      "sha256": "71188a5e751e5e9162f4fc5a7975d5ed689573a9665e38828f853c6e55eda39b"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL010",
+      "sha256": "b24960428f7d1e87ccd2811d010da1310cbc1a5b1d140e5d7acfeb8eff7c18c5"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL011",
+      "sha256": "5f361e9691f5070a1f09ff72c96a2729bacdceeaf399a4a61e5970b7956588c1"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL012",
+      "sha256": "7d0328cdb4b81007434f316b43993f484007cb4d6f79a931d8a2bc2ab714ec42"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL013",
+      "sha256": "ba3a749ad7d02de34019a1df5365ecf74d59514bc0e77d1ab8789eb7ff9d2fd5"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL014",
+      "sha256": "17871c676ce0011f8063ed9969059f12bbfea2aa874a84f4212a2b499517dd3b"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL015",
+      "sha256": "6012df39f17dac30a3a93eb58dfd46a9ef1ea2d9434615948f2b2caf81e88899"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL016",
+      "sha256": "71b3aa195864e8f6b8941c807d91f192a712e7c893a356b97d9ede04a739f7a4"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL017",
+      "sha256": "5ceb1dba2efdd5d2f4864506f50f4ed215720a32609ffa5462492890c8ee9278"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL018",
+      "sha256": "c7b834ddf7fa3465a06513b813a7d7a0effb523312c47d98f0bbf89c0b09bc09"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL019",
+      "sha256": "c911f7077b63a804e15df6a86e632be9c216ca968523aca763914677149e5054"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL020",
+      "sha256": "3a5d7b51e3e3ca96dea13e8806075e560b3923d88408813e297577896aaafc6e"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL021",
+      "sha256": "c454f450952ed0342e0444bfd491fb0d9fb63a3d14dd2d6705dea80e9a254d49"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL022",
+      "sha256": "6fe1cb0e4abe34bb0b7a5cf70e1a8bc1bb55502c4da0ca7d8d2b0013e0070d60"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL023",
+      "sha256": "fac1c7cb4049adaf7c77e25fd78cb9768605edad343fc06a9084f50f136c349e"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL024",
+      "sha256": "ae711e7a949b13f6fc80320e137b502f43de6199d5066d4d7873c30dc860192a"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL025",
+      "sha256": "31a2946eecc04822ac87ee400566151f8cab7c3a4666799e707566a3073fd34d"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL026",
+      "sha256": "9774cb73de12c2879e4db4dc598222b3fc7e8551e8a4cfa68dd431b2a2bf1354"
+    },
+    {
+      "collection": "claims",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CL027",
+      "sha256": "ffbd20a19b37031e826bef36cb3ac801569bd7c60d6b0361b857e1158f9b5e69"
+    },
+    {
+      "collection": "evidence",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "EV001",
+      "sha256": "8e1fc802a29ee34bcb24c2694e15ed1d88c395d4db1be7a10a28e62d96c5a5a3"
+    },
+    {
+      "collection": "evidence",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "EV002",
+      "sha256": "84125896994a6dd12c7af211861fb216bbc1e8ad0a3d7f252dde4c1ea231c881"
+    },
+    {
+      "collection": "evidence",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "EV003",
+      "sha256": "e1800668086feaea671f6e74b840089758ae70039ca5fe312564fa568db93dd2"
+    },
+    {
+      "collection": "evidence",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "EV004",
+      "sha256": "0e55487da374300684c809272541e3f8c68860dfcd604085c39dc49625d1e52f"
+    },
+    {
+      "collection": "evidence",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "EV005",
+      "sha256": "55435a9d4ced56d6041b93494e96347e7fc55ee00c890a9943a4e63a7944c28a"
+    },
+    {
+      "collection": "evidence",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "EV006",
+      "sha256": "efce6b101da1b765989bc8a434f9f5ef1d4e5bf7338380a8021198791aeb5090"
+    },
+    {
+      "collection": "evidence",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "EV007",
+      "sha256": "0384c67c1d26c5c1f02ca3c6460faf84ca73005da2d95d25c039e910ff6c29c2"
+    },
+    {
+      "collection": "evidence",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "EV008",
+      "sha256": "6ac786a5e3ed0e26ae687ffb08ac01279625befa148ac83cc2a424e463c3db04"
+    },
+    {
+      "collection": "evidence",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "EV009",
+      "sha256": "97809e676b9fe0eada9d2e7c2027b863d697a16294c20b1c9d42c1076b894ec2"
+    },
+    {
+      "collection": "evidence",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "EV010",
+      "sha256": "a43d601648f72b6e16cab66743806f1230811b7e17f7b319d6e2fc1474169509"
+    },
+    {
+      "collection": "evidence",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "EV011",
+      "sha256": "2841a436321ca149190bc294c887f1dd391b11d4542ee29dd4f558d548c4735b"
+    },
+    {
+      "collection": "excerpts",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S001_EX1",
+      "sha256": "1177f26b0602c560b3ca63c1b7d9f55cc0b71828a2bd320ff7bf65931008a522"
+    },
+    {
+      "collection": "excerpts",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S001_EX2",
+      "sha256": "3192206b458f3f4cb9d1fd29f575be2b11eb8ffa839e8664eb800dcd44dba8f1"
+    },
+    {
+      "collection": "excerpts",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S001_EX3",
+      "sha256": "51a57565a3eafc2458acbef1719ddad9063783d2fdf0b5aa3e793594a7755913"
+    },
+    {
+      "collection": "excerpts",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S001_EX4",
+      "sha256": "c8413d24d04a13f9772c2499360db75e7d9049d20d2b62349625705ea580dca9"
+    },
+    {
+      "collection": "excerpts",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S001_EX5",
+      "sha256": "1b4a22cf66c5b134aa686e584fc111def9f1359a0b3850834f8ad86223012d0d"
+    },
+    {
+      "collection": "excerpts",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S002_EX1",
+      "sha256": "82c888adbda5dc6f07008c0fbcc98d27060da92ae21a04dbc5adf62f9c67bb69"
+    },
+    {
+      "collection": "excerpts",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S002_EX2",
+      "sha256": "8db88ebcad8b092f4518a3196f650be611dd57ef9a3748281d763b891c01c5fd"
+    },
+    {
+      "collection": "excerpts",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S002_EX3",
+      "sha256": "46715666675033cac17677bff77a9ba12176760cff8eda6047e7b1b7246fc820"
+    },
+    {
+      "collection": "excerpts",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S002_EX4",
+      "sha256": "3419eb82d99e31ad05fe4148315a248a59b97faf72cbba3fd41c581537d022bb"
+    },
+    {
+      "collection": "excerpts",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "S003_EX1",
+      "sha256": "ff15d2b819874c4a8cfd74be2c4450cdd47f4fb5b902db186fc719d9954bf4c1"
+    },
+    {
+      "collection": "contexts",
+      "hash_scope": "canonical JSON UTF-8 bytes of this one canonical record",
+      "record_id": "CTX001",
+      "sha256": "03bdea399661849e13904fe52694e722b574d122068a93b5bec0a4127f7cf00f"
+    }
+  ],
+  "capsule": {
+    "canonical_capsule_hash_scope": "canonical JSON UTF-8 bytes of the complete capsule object",
+    "canonical_capsule_sha256": "270b8815384aec77e8acf07eb0c729c4f22a0acf20ade8f9249bb4d5620bc6e4",
+    "schema_version": "0.3S.1"
+  },
+  "evidence_spans": [
+    {
+      "end_byte_exclusive": 201,
+      "evidence_id": "EV001",
+      "excerpt_id": "S001_EX1",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001",
+      "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
+      "start_byte": 117,
+      "text_sha256": "36f45407f54406dd118bc26c552b0ec2d29c7bc0d85910cefaa299dd5897a690"
+    },
+    {
+      "end_byte_exclusive": 315,
+      "evidence_id": "EV002",
+      "excerpt_id": "S001_EX2",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001",
+      "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
+      "start_byte": 202,
+      "text_sha256": "ad62b8b0349eca3e63d7c38c35ce0a953cfb251b918e2cf050efc25b59c16153"
+    },
+    {
+      "end_byte_exclusive": 392,
+      "evidence_id": "EV003",
+      "excerpt_id": "S001_EX3",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001",
+      "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
+      "start_byte": 316,
+      "text_sha256": "fb6beb7eb1d748ee39e883b938f372b8150d0d2675ef34f12b7de9e0610c2c99"
+    },
+    {
+      "end_byte_exclusive": 480,
+      "evidence_id": "EV004",
+      "excerpt_id": "S001_EX4",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001",
+      "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
+      "start_byte": 393,
+      "text_sha256": "c92be43a2bc6e7fbf29fd1cebca8612b5dd32363f8f1e99775b4747d71fa82f6"
+    },
+    {
+      "end_byte_exclusive": 565,
+      "evidence_id": "EV005",
+      "excerpt_id": "S001_EX5",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001",
+      "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
+      "start_byte": 481,
+      "text_sha256": "9ff481806a52328f0b9d4c07dca7116f326b863dd0e4ffbb0e2d8da3ea47f37d"
+    },
+    {
+      "end_byte_exclusive": 174,
+      "evidence_id": "EV006",
+      "excerpt_id": "S002_EX1",
+      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "source_id": "S002",
+      "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
+      "start_byte": 68,
+      "text_sha256": "b6f85223ef411163e8d516ab79ad68968c7de8b5814233b78795606a7fd6741b"
+    },
+    {
+      "end_byte_exclusive": 257,
+      "evidence_id": "EV007",
+      "excerpt_id": "S002_EX2",
+      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "source_id": "S002",
+      "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
+      "start_byte": 175,
+      "text_sha256": "e702cb2fb8d810bebfdc0456e95219cc52e70ad9986e6811f3f91e4aff6c7b0a"
+    },
+    {
+      "end_byte_exclusive": 376,
+      "evidence_id": "EV008",
+      "excerpt_id": "S002_EX3",
+      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "source_id": "S002",
+      "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
+      "start_byte": 258,
+      "text_sha256": "4fbd162b2bab96904b8bb338e036a4f41a692084433aab7857461ca7dc38c0ca"
+    },
+    {
+      "end_byte_exclusive": 503,
+      "evidence_id": "EV009",
+      "excerpt_id": "S002_EX4",
+      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "source_id": "S002",
+      "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
+      "start_byte": 377,
+      "text_sha256": "85145d9108451b2880d31a21f33e9092d8a226fa3f40d9316cc35aaea5295d3a"
+    },
+    {
+      "end_byte_exclusive": 503,
+      "evidence_id": "EV010",
+      "excerpt_id": "S002_EX4",
+      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "source_id": "S002",
+      "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
+      "start_byte": 377,
+      "text_sha256": "85145d9108451b2880d31a21f33e9092d8a226fa3f40d9316cc35aaea5295d3a"
+    },
+    {
+      "end_byte_exclusive": 186,
+      "evidence_id": "EV011",
+      "excerpt_id": "S003_EX1",
+      "snapshot_id": "SNAP-77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6",
+      "source_id": "S003",
+      "span_hash_scope": "exact UTF-8 bytes selected by the byte range in the snapshot",
+      "start_byte": 18,
+      "text_sha256": "aeae4cb808b58d6950bf3f21adb7c435bcf2b109098a164e86bfdaca057b5031"
+    }
+  ],
+  "format": "KC-SOURCE-PROVENANCE",
+  "locators": [
+    {
+      "end_byte_exclusive": 116,
+      "item_id": "CAPTURED-S001",
+      "kind": "captured_source_excerpt",
+      "locator_id": "LOC-S001-CAPTURED-S001",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": null,
+      "publisher_locator_status": "not_supplied",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001",
+      "start_byte": 0,
+      "text_sha256": "ae3c84a9a9ce2444f4857063cebcd9625f3e72895b07246745e3c1ed2c4f496c"
+    },
+    {
+      "end_byte_exclusive": 201,
+      "item_id": "S001_EX1",
+      "kind": "capsule_excerpt_text",
+      "locator_id": "LOC-S001-S001_EX1",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": "lines 18-20",
+      "publisher_locator_status": "not_resolved_against_local_snapshot",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001",
+      "start_byte": 117,
+      "text_sha256": "36f45407f54406dd118bc26c552b0ec2d29c7bc0d85910cefaa299dd5897a690"
+    },
+    {
+      "end_byte_exclusive": 315,
+      "item_id": "S001_EX2",
+      "kind": "capsule_excerpt_text",
+      "locator_id": "LOC-S001-S001_EX2",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": "line 21",
+      "publisher_locator_status": "not_resolved_against_local_snapshot",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001",
+      "start_byte": 202,
+      "text_sha256": "ad62b8b0349eca3e63d7c38c35ce0a953cfb251b918e2cf050efc25b59c16153"
+    },
+    {
+      "end_byte_exclusive": 392,
+      "item_id": "S001_EX3",
+      "kind": "capsule_excerpt_text",
+      "locator_id": "LOC-S001-S001_EX3",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": "line 22",
+      "publisher_locator_status": "not_resolved_against_local_snapshot",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001",
+      "start_byte": 316,
+      "text_sha256": "fb6beb7eb1d748ee39e883b938f372b8150d0d2675ef34f12b7de9e0610c2c99"
+    },
+    {
+      "end_byte_exclusive": 480,
+      "item_id": "S001_EX4",
+      "kind": "capsule_excerpt_text",
+      "locator_id": "LOC-S001-S001_EX4",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": "line 26",
+      "publisher_locator_status": "not_resolved_against_local_snapshot",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001",
+      "start_byte": 393,
+      "text_sha256": "c92be43a2bc6e7fbf29fd1cebca8612b5dd32363f8f1e99775b4747d71fa82f6"
+    },
+    {
+      "end_byte_exclusive": 565,
+      "item_id": "S001_EX5",
+      "kind": "capsule_excerpt_text",
+      "locator_id": "LOC-S001-S001_EX5",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": "line 29",
+      "publisher_locator_status": "not_resolved_against_local_snapshot",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001",
+      "start_byte": 481,
+      "text_sha256": "9ff481806a52328f0b9d4c07dca7116f326b863dd0e4ffbb0e2d8da3ea47f37d"
+    },
+    {
+      "end_byte_exclusive": 67,
+      "item_id": "CAPTURED-S002",
+      "kind": "captured_source_excerpt",
+      "locator_id": "LOC-S002-CAPTURED-S002",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": null,
+      "publisher_locator_status": "not_supplied",
+      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "source_id": "S002",
+      "start_byte": 0,
+      "text_sha256": "15c23f7344ef27736be274c1013d96b99f9e56692171983bc7c4ec8c7a190ffc"
+    },
+    {
+      "end_byte_exclusive": 174,
+      "item_id": "S002_EX1",
+      "kind": "capsule_excerpt_text",
+      "locator_id": "LOC-S002-S002_EX1",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": "lines 57-60 and 67-68",
+      "publisher_locator_status": "not_resolved_against_local_snapshot",
+      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "source_id": "S002",
+      "start_byte": 68,
+      "text_sha256": "b6f85223ef411163e8d516ab79ad68968c7de8b5814233b78795606a7fd6741b"
+    },
+    {
+      "end_byte_exclusive": 257,
+      "item_id": "S002_EX2",
+      "kind": "capsule_excerpt_text",
+      "locator_id": "LOC-S002-S002_EX2",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": "lines 60-68",
+      "publisher_locator_status": "not_resolved_against_local_snapshot",
+      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "source_id": "S002",
+      "start_byte": 175,
+      "text_sha256": "e702cb2fb8d810bebfdc0456e95219cc52e70ad9986e6811f3f91e4aff6c7b0a"
+    },
+    {
+      "end_byte_exclusive": 376,
+      "item_id": "S002_EX3",
+      "kind": "capsule_excerpt_text",
+      "locator_id": "LOC-S002-S002_EX3",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": "lines 69-72",
+      "publisher_locator_status": "not_resolved_against_local_snapshot",
+      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "source_id": "S002",
+      "start_byte": 258,
+      "text_sha256": "4fbd162b2bab96904b8bb338e036a4f41a692084433aab7857461ca7dc38c0ca"
+    },
+    {
+      "end_byte_exclusive": 503,
+      "item_id": "S002_EX4",
+      "kind": "capsule_excerpt_text",
+      "locator_id": "LOC-S002-S002_EX4",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": "lines 73-75",
+      "publisher_locator_status": "not_resolved_against_local_snapshot",
+      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "source_id": "S002",
+      "start_byte": 377,
+      "text_sha256": "85145d9108451b2880d31a21f33e9092d8a226fa3f40d9316cc35aaea5295d3a"
+    },
+    {
+      "end_byte_exclusive": 17,
+      "item_id": "CAPTURED-S003",
+      "kind": "captured_source_excerpt",
+      "locator_id": "LOC-S003-CAPTURED-S003",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": null,
+      "publisher_locator_status": "not_supplied",
+      "snapshot_id": "SNAP-77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6",
+      "source_id": "S003",
+      "start_byte": 0,
+      "text_sha256": "9e0be0f83708560b2bc452e86df28889f87b6f442173d3debfcbf6080b70adf6"
+    },
+    {
+      "end_byte_exclusive": 186,
+      "item_id": "S003_EX1",
+      "kind": "capsule_excerpt_text",
+      "locator_id": "LOC-S003-S003_EX1",
+      "locator_type": "utf8_byte_range",
+      "publisher_locator": "report page 12, Figure 7, RWE Lingen column, lines 400-409",
+      "publisher_locator_status": "not_resolved_against_local_snapshot",
+      "snapshot_id": "SNAP-77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6",
+      "source_id": "S003",
+      "start_byte": 18,
+      "text_sha256": "aeae4cb808b58d6950bf3f21adb7c435bcf2b109098a164e86bfdaca057b5031"
+    }
+  ],
+  "snapshot_policy": {
+    "description": "Stores only source-record captured_excerpt text and the capsule's associated excerpt text.",
+    "missing_source_version_remains_unknown": true,
+    "not_a_full_document_archive": true,
+    "paraphrases_are_labelled_separately_from_captured_source_excerpt": true,
+    "publisher_document_bytes_included": false
+  },
+  "snapshots": [
+    {
+      "content_hash_scope": "exact UTF-8 bytes in the referenced .txt file",
+      "content_sha256": "5adb8bc3f7a3e41ede0c8da8818401aa4319923370b0ef0e541b98e58b7f6509",
+      "content_size_bytes": 565,
+      "identity": {
+        "capture_completeness": "partial_excerpt_bundle",
+        "capture_scope": "selected_evidence_excerpts_only",
+        "edition": {
+          "publication_date": "2026-08-04",
+          "state": "declared"
+        },
+        "manifestation": {
+          "state": "declared_url_only",
+          "url": "https://www.rwe.com/en/press/rwe-generation/2026-08-04-get-h2-nukleus-gains-momentum/"
+        },
+        "publisher_document_bytes_included": false,
+        "source_id": "S001",
+        "source_record_identity_fields": {
+          "capture_note": "Only the short evidence excerpt and claim locators used in this prototype are captured; this is not a full-page archival snapshot. The matching OGE-hosted release is a mirror of the same joint announcement and is not counted as an independent source.",
+          "capture_scope": "selected_evidence_excerpts_only",
+          "id": "S001",
+          "locator_scope": "web_page_line_ranges",
+          "publication_date": "2026-08-04",
+          "publisher": "RWE Generation SE (joint project-partner announcement)",
+          "publisher_type": "project_operator_and_partner_announcement",
+          "relationship_to_project": "RWE is the producer/project participant; release is a joint partner announcement",
+          "source_role": "producer_and_project_status",
+          "title": "GET H2 Nukleus gains momentum: First hydrogen from Lingen reaches Marl",
+          "url": "https://www.rwe.com/en/press/rwe-generation/2026-08-04-get-h2-nukleus-gains-momentum/"
+        },
+        "version": {
+          "state": "unknown",
+          "value": null
+        },
+        "work": {
+          "identity_basis": "one source record; cross-publisher work equivalence is not inferred",
+          "title": "GET H2 Nukleus gains momentum: First hydrogen from Lingen reaches Marl",
+          "work_id": "WORK-S001"
+        }
+      },
+      "identity_hash_scope": "canonical identity JSON bytes + NUL byte + exact snapshot content bytes",
+      "identity_sha256": "ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "path": "snapshots/SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5.txt",
+      "snapshot_id": "SNAP-ff55c5a64251484031353d0aec8213a095eee6919a1ce309119f9eb1dced4ab5",
+      "source_id": "S001"
+    },
+    {
+      "content_hash_scope": "exact UTF-8 bytes in the referenced .txt file",
+      "content_sha256": "bfde1c96a9762e85ee751562d05b8ef134b45477f997dbb89f8fc2ec0f3b8735",
+      "content_size_bytes": 503,
+      "identity": {
+        "capture_completeness": "partial_excerpt_bundle",
+        "capture_scope": "selected_evidence_excerpts_only",
+        "edition": {
+          "publication_date": "2026-12-09",
+          "state": "declared"
+        },
+        "manifestation": {
+          "state": "declared_url_only",
+          "url": "https://c4-chemicals.evonik.com/en/hydrogen-from-renewable-sources-now-available-to-companies-at-marl-chemical-park-318385.html"
+        },
+        "publisher_document_bytes_included": false,
+        "source_id": "S002",
+        "source_record_identity_fields": {
+          "capture_note": "Only the short evidence excerpt and claim locators used in this prototype are captured; this is not a full-page archival snapshot.",
+          "capture_scope": "selected_evidence_excerpts_only",
+          "id": "S002",
+          "locator_scope": "web_page_line_ranges",
+          "publication_date": "2026-12-09",
+          "publisher": "Evonik / C4-Verbund",
+          "publisher_type": "industrial_customer_and_site_operator_announcement",
+          "relationship_to_project": "Evonik group/SYNEQT/Oxeno are project or site participants; this is a distinct downstream-use perspective, not a fully independent audit",
+          "source_role": "industrial_customer_and_downstream_use",
+          "title": "Hydrogen from Renewable Sources Now Available to Companies at Marl Chemical Park",
+          "url": "https://c4-chemicals.evonik.com/en/hydrogen-from-renewable-sources-now-available-to-companies-at-marl-chemical-park-318385.html"
+        },
+        "version": {
+          "state": "unknown",
+          "value": null
+        },
+        "work": {
+          "identity_basis": "one source record; cross-publisher work equivalence is not inferred",
+          "title": "Hydrogen from Renewable Sources Now Available to Companies at Marl Chemical Park",
+          "work_id": "WORK-S002"
+        }
+      },
+      "identity_hash_scope": "canonical identity JSON bytes + NUL byte + exact snapshot content bytes",
+      "identity_sha256": "ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "path": "snapshots/SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24.txt",
+      "snapshot_id": "SNAP-ff75fe3287944d035fa029e89766aa65c9dc96cdf50e76c980dda54d85cf8d24",
+      "source_id": "S002"
+    },
+    {
+      "content_hash_scope": "exact UTF-8 bytes in the referenced .txt file",
+      "content_sha256": "01867477aa572c0de982869816fb056447583fe018dca0c258011a3e7863c982",
+      "content_size_bytes": 186,
+      "identity": {
+        "capture_completeness": "partial_excerpt_bundle",
+        "capture_scope": "selected_evidence_excerpts_only",
+        "edition": {
+          "publication_date": "2026-11-13",
+          "state": "declared"
+        },
+        "manifestation": {
+          "state": "declared_url_only",
+          "url": "https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER-2026-Monitoring-Report-European-hydrogen-markets.pdf"
+        },
+        "publisher_document_bytes_included": false,
+        "source_id": "S003",
+        "source_record_identity_fields": {
+          "capture_note": "Only the short evidence excerpt and the relevant table-row facts are captured; this is not a full PDF snapshot. The report describes project conditions at FID and must not be read as a statement of the project's later operating status.",
+          "capture_scope": "selected_evidence_excerpts_only",
+          "id": "S003",
+          "locator_scope": "report_page_and_table_row",
+          "publication_date": "2026-11-13",
+          "publisher": "ACER — European Union Agency for the Cooperation of Energy Regulators",
+          "publisher_type": "independent_eu_regulatory_monitoring_report",
+          "relationship_to_project": "Independent EU regulatory monitoring publication",
+          "source_role": "independent_market_and_fid_context",
+          "title": "European hydrogen markets — 2026 Monitoring Report",
+          "url": "https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER-2026-Monitoring-Report-European-hydrogen-markets.pdf"
+        },
+        "version": {
+          "state": "unknown",
+          "value": null
+        },
+        "work": {
+          "identity_basis": "one source record; cross-publisher work equivalence is not inferred",
+          "title": "European hydrogen markets — 2026 Monitoring Report",
+          "work_id": "WORK-S003"
+        }
+      },
+      "identity_hash_scope": "canonical identity JSON bytes + NUL byte + exact snapshot content bytes",
+      "identity_sha256": "77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6",
+      "path": "snapshots/SNAP-77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6.txt",
+      "snapshot_id": "SNAP-77c6d07077c8ad3c779fa805e7ad8a1172ee6d569f62d57263f1edde656b5af6",
+      "source_id": "S003"
+    }
+  ],
+  "uncomputed_hashes": [
+    {
+      "reason": "publisher document bytes are not present in the source capsule",
+      "scope": "complete_publisher_document_bytes"
+    }
+  ],
+  "version": "0.3T.1"
+}

@@ -1,0 +1,42 @@
+{
+  "classification": "CAPTURED_EXCERPT_BUNDLE_PROVENANCE_ONLY",
+  "limits": [
+    "No complete publisher document bytes were available in the Phase 0/0.2 capsules.",
+    "Original publisher line/page locators are retained as external locator text and are not claimed to resolve against the local excerpt snapshots.",
+    "Captured source excerpts and capsule paraphrases are stored as separate segment kinds.",
+    "Publication dates are not treated as version identifiers; absent source versions remain unknown.",
+    "Hash equality establishes byte identity within the declared scope, not source truth or authenticity."
+  ],
+  "phase": "0.3T",
+  "results": [
+    {
+      "input": "Phase_0_3S/fixtures/phase0_migrated.json",
+      "manifest": "output/phase0_provenance.json",
+      "manifest_bytes": 46192,
+      "snapshot_bytes": 1254,
+      "verification": {
+        "canonical_records_verified": 110,
+        "evidence_spans_verified": 11,
+        "full_publisher_document_hashes": 0,
+        "locators_verified": 13,
+        "snapshots_verified": 3,
+        "status": "PASS"
+      }
+    },
+    {
+      "input": "Phase_0_3S/fixtures/phase02_migrated.json",
+      "manifest": "output/phase02_provenance.json",
+      "manifest_bytes": 69092,
+      "snapshot_bytes": 2414,
+      "verification": {
+        "canonical_records_verified": 164,
+        "evidence_spans_verified": 25,
+        "full_publisher_document_hashes": 0,
+        "locators_verified": 16,
+        "snapshots_verified": 4,
+        "status": "PASS"
+      }
+    }
+  ],
+  "status": "PASS"
+}
