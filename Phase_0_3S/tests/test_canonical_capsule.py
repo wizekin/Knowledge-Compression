@@ -33,7 +33,11 @@ class CanonicalCapsuleTests(unittest.TestCase):
         self.assertEqual(canonical_bytes(migrate(self.legacy0)),canonical_bytes(self.valid0))
         self.assertEqual(canonical_bytes(migrate(self.legacy2)),canonical_bytes(self.valid2))
 
-    def test_migration_preserves_all_legacy_metadata_including_lists(self):\n        self.assertEqual(self.valid0["metadata"]["design_notes"],self.legacy0["design_notes"])\n        self.assertEqual(self.valid0["metadata"]["not_a_goal"],self.legacy0["not_a_goal"])\n        self.assertEqual(self.valid2["metadata"]["design_notes"],self.legacy2["design_notes"])\n\n    def test_migration_preserves_claim_count_and_identity(self):
+    def test_migration_preserves_all_legacy_metadata_including_lists(self):
+        self.assertEqual(self.valid0["metadata"]["design_notes"],self.legacy0["design_notes"])
+        self.assertEqual(self.valid0["metadata"]["not_a_goal"],self.legacy0["not_a_goal"])
+        self.assertEqual(self.valid2["metadata"]["design_notes"],self.legacy2["design_notes"])
+    def test_migration_preserves_claim_count_and_identity(self):
         self.assertEqual([x["id"] for x in self.valid0["records"]["claims"]],
                          [f"CL{i:03d}" for i in range(1,28)])
         self.assertEqual([x["id"] for x in self.valid2["records"]["claims"]],
