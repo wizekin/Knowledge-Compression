@@ -1,4 +1,4 @@
-# Knowledge Compression — Active Roadmap and Implementation Record
+# Knowledge Compression — Historical Roadmap and Implementation Archive
 
 **Updated:** 28 December 2026  
 **Archive status:** Historical roadmap and implementation record. The active, sole roadmap is [documentation/ROADMAP.md](../documentation/ROADMAP.md); use [documentation/REVIEW-ALIGNMENT.md](../documentation/REVIEW-ALIGNMENT.md) for the current reconciliation. Older recommendations below remain for traceability and are not active instructions where they conflict. Phase 0 remains a partial pass. PBM correction: the primary `.pbm` file is a bitstream carrier, not a rendered graph diagram.  
