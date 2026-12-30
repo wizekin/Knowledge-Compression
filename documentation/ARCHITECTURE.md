@@ -27,7 +27,7 @@ A visual position, pixel pattern, integer identifier, or path is not a source of
 | PATTERN | Validated recurring structure with variable slots | Promotion requires fidelity and cost tests |
 | VISUAL_BINDING | Mapping from canonical object/pattern to symbol or path | Binding never replaces the canonical object |
 
-The Phase 0 capsule is an experimental subset, not yet the final versioned schema. Planned 0.3S formalizes this subset and its edge cases before the wider Phase 1 architecture work.
+The Phase 0 capsule is an experimental subset. Phase 0.3S now provides a versioned prototype contract, conservative migrations and an early validator; Phase 1 must generalise and review it before it becomes the full architecture schema.
 
 ## Canonical invariants
 
