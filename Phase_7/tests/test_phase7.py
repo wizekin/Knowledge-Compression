@@ -11,15 +11,7 @@ class Phase7Tests(unittest.TestCase):
     def test_field_delta_is_reversible(self):
         rows=[(5,36,9),(8,30,3),(2,38,10)]
         encoded=field_delta(rows)
-        # signed zigzag inverse after independent unsigned decode
-        signed=[(v//2 if v%2==0 else -(v//2)-1) for v in encoded]
-        cols=[signed[i*3:(i+1)*3] for i in range(3)]
-        restored=[] 
-        for col in cols:
-            prev=0; vals=[]
-            for d in col: prev+=d; vals.append(prev)
-            restored.append(vals)
-        self.assertEqual(list(zip(*restored)),rows)
+        self.assertEqual(decode(artifact(encoded,"gamma",transform=1,arity=3)),[v for row in rows for v in row])
     def test_mutations_fail_closed(self):
         good=bytearray(artifact([1,2,3],"gamma"))
         for bad in (bytes(good[:3]),bytes(good[:-1]),bytes(good[:4]+b"\xff"+good[5:])):
