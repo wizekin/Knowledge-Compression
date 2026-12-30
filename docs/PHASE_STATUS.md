@@ -260,3 +260,14 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 - Actions artifact: `Phase_2-52794141971`, artifact ID `18258374963`, 4,087 bytes, ZIP SHA-256 `75a765aff8d77b31c13487ec5c2f6c3b0cf189a61bdf64dfb93ac55352454683`.
 - Scope limits: synthetic fixture only; no external publisher document was captured. Field links verify declared source paths and value preservation, not semantic interpretation or source truth. No compression, natural-image encoding, or visual usefulness was measured.
 - **Next:** Main Phase 3 — Deterministic knowledge acquisition.
+
+## Main Phase 3 automated execution record
+
+GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/runs/52798854668) succeeded on Python 3.12: **29/29 tests passed**, and the Phase 3 runner completed. Two separate bounded acquisition tracks were exercised.
+
+- **Literal surface rules:** 5 source lines; 4 exact matches emitted 4 claims; 1 unmatched line preserved byte-for-byte as a residual; 0 ambiguous lines. Output: 1 source, 6 entities, 2 predicates, 4 claims, 4 evidence records, 4 excerpts, 1 context. The 163-byte UTF-8 snapshot and all 4 excerpt spans were verified, including multibyte UTF-8 and LF/CRLF/CR line-ending tests.
+- **Structured JSON import:** 3 entities, 1 predicate definition, 2 relation records, 2 claims, 2 evidence records and 2 excerpts. The 1,029-byte exact JSON snapshot and both relation JSON Pointer links were verified. False, zero and explicit null remain distinct; missing polarity/modality remain unknown.
+- Both outputs passed the Phase 1 KC-KNOWLEDGE-CAPSULE 1.0.0 structural validator. Mutation tests reject invalid snapshots, spans, role sets, alias collisions, unknown IDs/fields, duplicate JSON keys and unsupported floats.
+- Text fixture SHA-256: `2e6ea16f94fcddce7992d1c26b063bb6c2090882b0d4457c5661eeb1d1f55685`. Structured JSON fixture SHA-256: `465e47e350130fc01e90b33d6455c34a8c4d2aac0c5d9fa443c14fcfe3e98ff5`.
+- Generated report: `Phase_3/output/phase3_report.json`, GitHub file SHA `361b4095a79914488057cbb968877d829ade987a`. Output commit: `a989300`. Actions artifact `Phase_3-52798854668`, artifact ID `18259858862`, 10,453 bytes, ZIP SHA-256 `266bd89c43355ea9eb03371e37c8817365dcafc83f1edd492a02c54ed71ef74f`.
+- Scope limits: both fixtures are synthetic and small. The text adapter is exact-template matching, not general NLP; the structured adapter requires a normalized explicit JSON representation. These tests do not establish external-source fidelity, semantic correctness, source truth, compression advantage, natural-image encoding, or visual usefulness.
