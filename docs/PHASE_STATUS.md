@@ -232,3 +232,16 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 - Scorecards: knowledge-field fidelity **NOT ESTABLISHED** (manual curation; no complete independent source-field comparison); exact decoding **PASS, bounded** (independent Python, not cross-language); automatic reuse **NEGATIVE** (0/13 held-out pattern matches); storage **NEGATIVE** (15,015 B codec versus 11,076 B raw, 1,388 B XZ, 1,336 B Zstandard and 5,034 B Re-Pair); visual usefulness **UNMEASURED** (synthetic PBM; pixel-to-semantic-vector decoding not implemented).
 - Decision: proceed to Main Phase 1 only as knowledge-architecture specification with explicit source-field fidelity contracts. Do not claim compression or advance new visual-language/natural-image work. U-G is deferred unless a specific geometry question emerges; E001 remains optional.
 - Actions artifact: `Phase_0_3X-52774865468`, artifact ID `18249908376`, 7,109 bytes, ZIP SHA-256 `80e05aeaaa06dd422e3a41b8a85ec97a3c48f333c3184505cd38b37a772f7d82`.
+
+
+## Main Phase 1 automated execution record
+
+- GitHub Actions run 56: https://github.com/wizekin/Knowledge-Compression/actions/runs/52777539482 — **success**.
+- Tests: **19/19 passed**; Python 3.12 standard-library unittest. Phase runner completed successfully.
+- Canonical model: KC-KNOWLEDGE-CAPSULE 1.0.0 with nine collections: SOURCE, ENTITY, PREDICATE, CLAIM, EVIDENCE, EXCERPT, CONTEXT, PATTERN and VISUAL_BINDING.
+- Migration: both frozen 0.3S.1 capsules migrated. Phase 0 counts: 3 sources, 37 entities, 21 predicates, 27 claims, 11 evidence records, 10 excerpts and 1 context. Phase 0.2 counts: 4 sources, 54 entities, 28 predicates, 40 claims, 25 evidence records, 12 excerpts and 1 context. Existing seven collections and all record payloads/IDs were preserved; the two new optional collections are empty.
+- Source-field contract: **7/7 declared fields passed** in the synthetic machine-readable fixture. The test includes an explicit null, false, and one absent field represented as unknown; deliberate value mutation and false-versus-zero confusion are detected.
+- Report: `Phase_1/output/phase1_report.json`, report SHA-256 `df6d7ed71f5a7bf08c82e25d3e9e58214badfaef`.
+- Actions artifact: `Phase_1-52777539482`, artifact ID `18252002827`, 3,557 bytes, ZIP SHA-256 `9c70e5cebc88781f335abf55c72977dd3f724f00feea7d34f77d1a45d89992f9`.
+- Scope limits: the source-field fixture is synthetic and tests only seven declared mappings. It does not verify external source truth or field fidelity of the manually curated Phase 0/0.2 claims. No compression, open-domain prose extraction, visual encoding, or natural-image semantic decoding was attempted.
+- **Next:** Main Phase 2 — Source identity and provenance.
