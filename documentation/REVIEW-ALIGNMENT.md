@@ -198,4 +198,4 @@ Learning efficiency is instead measured by automatic pattern reuse: held-out res
 8. **0.3X:** next — integrated gate and track-specific decisions.
 9. **Main Phases 1–7:** proceed only as authorised by the X decision; Phase 6 remains conditional.
 
-This alignment does not change historical phase results. Phase 0.3W has now run and passed for its declared bounded scope; Phase 0.3X remains the next integrated decision.
+This alignment does not change historical phase results. Phase 0.3W passed its declared bounded scope and Phase 0.3X has now completed the integrated decision. The negative V-K reuse/storage result and unmeasured visual scorecard remain binding; the schema/decoder passes do not establish source-field fidelity.
