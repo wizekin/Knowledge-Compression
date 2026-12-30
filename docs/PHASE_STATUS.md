@@ -284,3 +284,17 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Proposed PATTERN records were added to separate capsule outputs; neither candidate was promoted to validated because the complete codec did not beat raw or XZ. Phase 0.3V-K remains a separate negative result (0/13 held-out reuse).
 - Generated report: `Phase_4/output/phase4_report.json`. Actions artifact: `Phase_4-52808640728`, ID `18263644427`, 8,158 bytes, ZIP SHA-256 `87169a660496d0c52751611ff00c3aa836360b58662b7d2371a8a74c7721ca6d`.
 - Scope limits: two small synthetic fixtures only; held-out records share their source/context with training and are not independent-domain validation. Structural recurrence is not semantic equivalence. No external-source fidelity, compression advantage, natural-image/PBM encoding, or visual usefulness was established.
+
+
+## Main Phase 5 automated execution record
+
+- GitHub Actions run 70: https://github.com/wizekin/Knowledge-Compression/actions/runs/52810383448 — **success**, Python 3.12, **10/10 tests passed**, runner completed.
+- Grammar: KC-VISUAL-LANGUAGE 1.0.0. Nine unique 8×8 monochrome glyphs identify the nine canonical capsule collections.
+- Carrier: PBM P4 width 8; one serialized stream byte per raster row; raster byte count is represented by PBM height. No external sidecar.
+- Independent decoder: separate module, does not import the encoder; both Phase 4 synthetic capsules reconstructed exactly and passed the Phase 1 validator.
+- Text fixture: PBM **7,849 B**; canonical JSON **6,688 B**; XZ **1,716 B**. PBM is larger than both baselines.
+- Structured fixture: PBM **4,702 B**; canonical JSON **3,663 B**; XZ **1,236 B**. PBM is larger than both baselines.
+- Zstandard unavailable in runner. Exact canonical hashes and full PBM digests are in Phase_5/output/phase5_report.json.
+- No VISUAL_BINDING records were added. The Phase 4 candidate pattern remains proposed, not validated. The glyphs identify record collections only; record bodies remain canonical JSON bytes carried in the PBM raster.
+- Visual usefulness and natural-image semantics are not measured. No natural photographs, object recognition, semantic image decoding or task comparison was performed. Main Phase 6 remains conditional and is not authorized without a named task and evidence of advantage over IDs/graphs/synthetic alternatives.
+- Actions artifact: Phase_5-52810383448, ID 18264788542, 8,150 bytes, SHA-256 35e5116f3643c486eec88daf15e366005499dfe08e6a2d419a6571a7d886e9d3.
