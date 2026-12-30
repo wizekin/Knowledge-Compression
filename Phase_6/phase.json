@@ -17,6 +17,7 @@
     "checked-in capsules are small synthetic fixtures",
     "natural-image arm is not run unless a natural photograph is supplied",
     "image patches provide non-semantic spatial addresses only",
+    "current spatial mapping is flat 2D; hierarchical Knowledge Forest navigation is not implemented",
     "queries are exact structured identifiers, not natural-language questions",
     "no compression, factual-truth, semantic-image-decoding, or generalization claim"
   ]
