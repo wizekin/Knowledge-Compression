@@ -1,15 +1,16 @@
 # Planned Phase 0 Closure Work
 
 **Current implemented stage:** Phase 0.3R.  
-**Next research task:** E001 pattern-induction preflight.  
+**Current packet:** Phase 0.3S implementation committed; automated verification pending.
+**Next implementation after S:** Phase 0.3T source snapshots and locator provenance.  
 **Status:** these pages specify work only; this update does not implement any planned phase.
 
 ## Sequence
 
 | Order | Work | Dependency | Reason |
 |---|---|---|---|
-| E001 | Automatic template-induction preflight (not a new Phase ID) | Frozen corpora and baseline manifest | Tests whether data-driven patterns reduce complete held-out cost |
-| 0.3S | Minimal canonical capsule schema + early parser/conformance vectors | Phase 0/0.2 records | Establishes the contract for knowledge patterns |
+| 0.3S | Minimal canonical capsule schema + early parser/conformance vectors | Phase 0/0.2 records | Establishes the versioned contract for knowledge patterns; implementation committed, CI pending |
+| E001 | Optional automatic template-induction preflight (not a new Phase ID) | Frozen corpora and baseline manifest | Independent text-only test; not a knowledge-schema dependency |
 | 0.3T | Source snapshots and locator provenance | 0.3S | Makes source/evidence byte scope reproducible |
 | 0.3V-K | Knowledge-pattern reuse benchmark | 0.3S, 0.3T | Tests claims/subgraphs/registries without geometry dependencies |
 | 0.3U-G | Optional geometry/path experiment | 0.3O/0.3P source-known geometry; 0.3R as hypotheses only | Tests mathematical geometry encoding only if justified |
@@ -20,8 +21,9 @@
 
 ```mermaid
 flowchart TD
-  E["E001: template induction"] --> S["0.3S: schema + early parser"]
+  S["0.3S: schema + early parser"]
   S --> T["0.3T: source snapshots"]
+  E["E001: optional text-pattern experiment"]
   S --> V["0.3V-K: knowledge pattern benchmark"]
   T --> V
   O["0.3O: source-known visual specification"] -. "optional" .-> U["0.3U-G: geometry/path experiment"]
@@ -36,7 +38,7 @@ flowchart TD
   X --> M["Main Phase 1 decision"]
 ```
 
-E001 is not a substitute for V-K. E001 tests exact text reconstruction from surface-pattern reuse; V-K tests canonical knowledge-record reuse. A positive result in one does not imply a positive result in the other.
+E001 is independent of the S/T/V-K critical path and is not a prerequisite. It tests exact text reconstruction from surface-pattern reuse; V-K tests canonical knowledge-record reuse. A positive result in one does not imply a positive result in the other.
 
 ## Activation policy
 
