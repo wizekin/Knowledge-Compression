@@ -298,3 +298,17 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - No VISUAL_BINDING records were added. The Phase 4 candidate pattern remains proposed, not validated. The glyphs identify record collections only; record bodies remain canonical JSON bytes carried in the PBM raster.
 - Visual usefulness and natural-image semantics are not measured. No natural photographs, object recognition, semantic image decoding or task comparison was performed. Main Phase 6 remains conditional and is not authorized without a named task and evidence of advantage over IDs/graphs/synthetic alternatives.
 - Actions artifact: Phase_5-52811023846, ID 18265981420, 8,172 bytes, SHA-256 9b0e43c4c664a6acbf4f378f1a88d89cd61a4ba06aa715d9e66376f68c325041.
+
+
+## Main Phase 6 implementation status
+
+- **Status: partial implementation; GitHub Actions run 10 passed 6/6 tests and the runner.** The named task is machine-only retrieval of a claim together with its linked evidence. No human participants, human annotation, ratings, or adjudication are part of the design.
+- Added a deterministic benchmark that compares numeric-ID lookup, knowledge-graph adjacency, synthetic-grid navigation, seeded-random address navigation, and an optional natural-image-derived patch address space.
+- Each supported two-entity claim creates one positive query and one hard-negative query. A positive result is correct only when both the exact claim ID and linked evidence IDs are returned. Queries are exact structured IDs, not natural-language questions.
+- The natural-image arm reads non-interlaced 8-bit PNG pixels and derives per-tile RGB/luminance/edge features. These features provide spatial addresses only; no semantic image recognition is implemented.
+- The checked-in Phase 3 inputs contain six synthetic claims. A natural photograph is not part of the repository inputs, so the default runner explicitly marks NOT_RUN_NO_NATURAL_IMAGE_INPUT and the phase report PARTIAL_NATURAL_IMAGE_INPUT_REQUIRED.
+- GitHub Actions run 10: https://github.com/wizekin/Knowledge-Compression/actions/runs/52816516069 — success, Python 3.12, 6/6 tests passed, runner completed, report artifact uploaded (artifact ID 18268206579; ZIP SHA-256 47b51c4b2bdb8fe9d7639d573c2d4058539bf0491e4c8a6db9c045591f43b023).
+- Actual corpus: 6 claims, 9 entities, 12 queries (6 positive and 6 negative). All four executed strategies returned the exact claim and evidence IDs for all 12 queries. This perfect result is expected on a tiny synthetic fixture with exact structured IDs and does not demonstrate open-domain retrieval accuracy.
+- Baseline measurements: numeric-ID lookup 1 operation/query and 787 serialized index bytes; graph adjacency 1 operation/query and 654 bytes; synthetic canvas 3.17 spatial cells/query and 876 bytes; seeded random address 3.17 cells/query and 876 bytes. Query timings and construction timings are recorded in the run artifact but are too small and machine-specific to support a performance conclusion. The common source capsules are excluded from each index-size figure.
+- The natural-image arm was not run: the runner reports NOT_RUN_NO_NATURAL_IMAGE_INPUT. The synthetic PNG in tests checks PNG parsing and address-map mechanics only; it is not counted as a natural photograph or natural-image result.
+- No human-usability, factual-truth, semantic-generalization, natural-language-understanding, compression-advantage, or semantic-photo-decoding result is claimed.

@@ -1,0 +1,35 @@
+name: Phase 6 — Automated Knowledge Retrieval
+
+on:
+  push:
+    paths:
+      - "Phase_6/**"
+      - "Phase_3/output/**"
+      - ".github/workflows/phase6.yml"
+  pull_request:
+    paths:
+      - "Phase_6/**"
+      - "Phase_3/output/**"
+      - ".github/workflows/phase6.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  phase6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Phase 6 tests
+        run: python -m unittest discover -s Phase_6/tests -v
+      - name: Run machine-only retrieval benchmark
+        run: python Phase_6/run_phase6.py --repeats 25
+      - name: Upload Phase 6 report
+        uses: actions/upload-artifact@v4
+        with:
+          name: Phase_6-report
+          path: Phase_6/output/phase6_report.json

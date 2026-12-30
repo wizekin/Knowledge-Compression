@@ -1,0 +1,23 @@
+{
+  "phase": "Phase_6",
+  "title": "Automated Knowledge Retrieval and Visual Navigation",
+  "revision": "0.1.0",
+  "evaluation_mode": "machine_only_deterministic_agent",
+  "tests_dir": "Phase_6/tests",
+  "run_command": ["python", "Phase_6/run_phase6.py"],
+  "optional_arguments": ["--natural-image path/to/photo.png", "--repeats 25"],
+  "inputs": [
+    "Phase_3/output/capsule.json",
+    "Phase_3/output/structured/capsule.json",
+    "optional external natural photograph in supported PNG format"
+  ],
+  "outputs": ["Phase_6/output/phase6_report.json"],
+  "limitations": [
+    "no human participants or human-usability evidence",
+    "checked-in capsules are small synthetic fixtures",
+    "natural-image arm is not run unless a natural photograph is supplied",
+    "image patches provide non-semantic spatial addresses only",
+    "queries are exact structured identifiers, not natural-language questions",
+    "no compression, factual-truth, semantic-image-decoding, or generalization claim"
+  ]
+}
