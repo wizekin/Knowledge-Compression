@@ -21,7 +21,7 @@ PATTERN_VERSION = "0.3V-K.1"
 VISUAL_VERSION = "0.3O-1"
 PBM_SIDECAR_VERSION = "0.3P-1"
 COLLECTIONS = ("sources", "entities", "predicates", "claims", "evidence", "excerpts", "contexts")
-NAMESPACES = {x.upper(): x for x in COLLECTIONS}
+NAMESPACES = {"SOURCE":"sources","ENTITY":"entities","PREDICATE":"predicates","CLAIM":"claims","EVIDENCE":"evidence","EXCERPT":"excerpts","CONTEXT":"contexts"}
 WHITESPACE = b" \t\r\n\v\f"
 
 
@@ -185,6 +185,7 @@ def _typed(value, indexes, path="$"):
 
 def validate_capsule(capsule: dict) -> dict:
     _object(capsule)
+    if set(capsule) - {"format", "schema_version", "metadata", "records", "migration"}: _fail("UNKNOWN_CAPSULE_FIELD")
     if capsule.get("format") != CAPSULE_FORMAT: _fail("UNSUPPORTED_FORMAT")
     if capsule.get("schema_version") != CAPSULE_VERSION: _fail("UNSUPPORTED_VERSION", str(capsule.get("schema_version")))
     _object(capsule.get("metadata"))
@@ -193,7 +194,7 @@ def validate_capsule(capsule: dict) -> dict:
     indexes = {}
     for collection in COLLECTIONS:
         _array(records[collection])
-        namespace = collection.upper()
+        namespace = next(ns for ns, name in NAMESPACES.items() if name == collection)
         index = {}
         for item in records[collection]:
             _object(item)
