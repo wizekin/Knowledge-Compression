@@ -170,8 +170,8 @@ class IndependentDecoderTests(unittest.TestCase):
         self.assertEqual(result["primitive_count"],28)
 
     def test_p4_comments_crlf_and_raster_hash_byte_are_parsed(self):
-        self.assertEqual(parse_p4(b"P4\\r\\n# header comment\\r\\n8 1\\r\\n#")["raster"], b"#")
-        self.assertEqual(parse_p4(b"P4\\n8 1\\n#")["rows"], [[0,0,1,0,0,0,1,1]])
+        self.assertEqual(parse_p4(b"P4\r\n# header comment\r\n8 1\r\n#")["raster"], b"#")
+        self.assertEqual(parse_p4(b"P4\n8 1\n#")["rows"], [[0,0,1,0,0,0,1,1]])
 
     def test_p4_non_byte_aligned_rows_use_independent_stride(self):
         # Width 9 => two bytes per row; the seven low bits of each row are padding.
