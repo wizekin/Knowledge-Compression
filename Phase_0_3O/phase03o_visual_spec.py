@@ -295,6 +295,7 @@ def build_visual_spec(model: dict) -> dict:
         "schema_version": SCHEMA, "source_corpus_sha256": model["source_corpus_sha256"],
         "input_spatial_model_sha256": model["model_sha256"],
         "input_decomposition_sha256": model["input_decomposition_sha256"],
+        "source_model_snapshot": model,
         "coordinate_space": layout["coordinate_space"], "layout": layout,
         "visual_grammar": {
             "LOCATION_NODE": "circle marker; verbatim source label retained",
