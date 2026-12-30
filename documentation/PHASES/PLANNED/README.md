@@ -12,7 +12,7 @@
 | 0.3S | Minimal canonical capsule schema + early parser/conformance vectors | Phase 0/0.2 records | Establishes the versioned contract for knowledge patterns; complete for bounded scope, 29/29 CI tests passed |
 | E001 | Optional automatic template-induction preflight (not a new Phase ID) | Frozen corpora and baseline manifest | Independent text-only test; not a knowledge-schema dependency |
 | 0.3T | Source snapshots and locator provenance | 0.3S | Complete for excerpt-bundle scope; 19/19 CI tests passed; publisher document bytes remain unavailable |
-| 0.3V-K | Knowledge-pattern reuse benchmark | 0.3S, 0.3T | Complete: 10/10 tests; exact recovery; 0/13 held-out reuse; full codec 15,015 B versus XZ 1,388 B and Zstandard 1,336 B |
+| 0.3V-K | Knowledge-pattern reuse benchmark | 0.3S, 0.3T | Complete claim-level probe: 10/10 tests; exact recovery; 0/13 held-out reuse; full codec 15,015 B versus raw 11,076 B, XZ 1,388 B, Zstandard 1,336 B and Re-Pair 5,034 B. Full subgraph/registry reuse remains untested. |
 | 0.3U-G | Optional geometry/path experiment | 0.3O/0.3P source-known geometry; 0.3R as hypotheses only | Tests mathematical geometry encoding only if justified |
 | 0.3W | Full independent decoder/conformance | 0.3S, 0.3T, 0.3V-K | Independent reconstruction and corruption rejection |
 | 0.3X | Integrated Phase 0 decision | S, T, V-K, W; U-G only if run | Separate go/no-go decisions by research track |
