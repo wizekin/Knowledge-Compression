@@ -55,7 +55,7 @@ Q and R are sibling analyses of P. R does not use Q's report; it reads the P PBM
 
 The active sequence is [0.3S–0.3X](PLANNED/README.md). E001 is an optional, independent text-pattern experiment, not a prerequisite.
 1. 0.3S: minimal canonical schema and early conformance parser (complete for bounded scope; 29/29 CI tests passed).
-2. 0.3T: source snapshots and locators.
+2. 0.3T: excerpt snapshots and locator provenance (complete for available excerpt bundles; 18/18 CI tests passed).
 3. 0.3V-K: knowledge-pattern reuse benchmark, independent of geometry.
 4. 0.3U-G: optional geometry/path experiment.
 5. 0.3W: full independent decoder and conformance.
