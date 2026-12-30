@@ -84,7 +84,10 @@ jobs:
               raise SystemExit("run_command must be a non-empty JSON array of strings")
           if not data["run_command"]:
               raise SystemExit("run_command cannot be empty")
-          print(f"Manifest valid for {phase}")
+          forbidden = {"pytest", "py.test"}
+          if any(pathlib.Path(token).name.lower() in forbidden for token in data["run_command"]):
+              raise SystemExit("pytest execution is disabled in this repository; use the phase unittest suite")
+          print(f"Manifest valid for {phase}; pytest is disabled")
           PY
 
       - name: Run selected phase tests
