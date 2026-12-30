@@ -127,7 +127,7 @@ Define record shapes and namespaces for SOURCE, CONCEPT/ENTITY, PREDICATE, CLAIM
 
 ### Phase 0.3T — Snapshot and locator provenance
 
-**Status:** complete for the defined excerpt-bundle provenance scope; 18/18 CI tests passed (run 38).
+**Status:** complete for the defined excerpt-bundle provenance scope; 19/19 CI tests passed (run 39).
 
 Separate source work, edition, version, manifestation, captured bytes, excerpt bundle, evidence span, and locator. Hash only the bytes actually included in the declared digest scope. Distinguish whole-document, snapshot, excerpt-bundle, evidence-span, and canonical-record hashes. The implementation adds a sidecar and preserves the 0.3S wire format. Available captured excerpts and capsule paraphrases are stored separately; publisher line/page locators remain explicitly external and unresolved against local excerpt snapshots.
 
