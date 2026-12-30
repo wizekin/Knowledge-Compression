@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
 **Revision:** aligned to the Library review and repository inspection, 30 December 2026.  
-**Current implementation stage:** Phase 0.3X complete; integrated Phase 0 decision recorded from reproduced 0.3S, 0.3T, 0.3V-K and 0.3W runs.  
+**Current implementation stage:** Main Phase 1 complete for canonical architecture specification, conservative migration and declared field-contract conformance.  
 **Current research status:** source-linked capsule and bit-carrier prototypes exist; no reproducible compression advantage or natural-image knowledge decoding has been demonstrated.  
-**Next action:** Main Phase 1 — Architecture and canonical knowledge model, limited to specification and explicit source-field fidelity contracts. Phase 0.3U-G and E001 remain optional; neither is a prerequisite.
+**Next action:** Main Phase 2 — Source identity and provenance. Phase 0.3U-G and E001 remain optional; neither is a prerequisite.
 
 ## 1. Authority and scope
 
@@ -177,13 +177,17 @@ A negative result is a valid conclusion and must remain visible.
 
 The seven main phases remain the high-level programme. The Phase 0 packets above are prototypes and gates, not duplicate full implementations.
 
-1. **Phase 1 — Architecture and canonical knowledge model.** Generalise the accepted 0.3S contract into the full versioned Knowledge Capsule specification, schemas, canonical model, and conformance fixtures.
-2. **Phase 2 — Source identity and provenance.** Generalise the accepted 0.3T snapshot, edition, manifestation, locator, and digest-scope model.
+1. **Phase 1 — Architecture and canonical knowledge model. COMPLETE for bounded scope.** KC-KNOWLEDGE-CAPSULE 1.0.0, JSON Schema, reference validator, deterministic canonical serialization, conservative 0.3S.1 migration and declared source-field contract are implemented. Run 56: 19/19 tests passed. The seven-field fidelity fixture is synthetic; external-source and Phase 0 claim fidelity remain unestablished.
+2. **Phase 2 — Source identity and provenance. NEXT.** Generalise the accepted 0.3T snapshot, edition, manifestation, locator, and digest-scope model; make field-level provenance links first-class without claiming full publisher bytes where unavailable.
 3. **Phase 3 — Deterministic knowledge acquisition.** Develop bounded structured imports and deterministic surface/relationship extraction. Preserve unknowns rather than inventing fields. Scope claims to the tested input families.
 4. **Phase 4 — Automatic pattern discovery and reusable knowledge structures.** Generalise only patterns that pass full-cost and fidelity tests. Measure structural novelty, model growth, residual rate, and amortized cost.
 5. **Phase 5 — Mathematical visual language and PBM representation.** Design symbols for accepted canonical types and learned patterns. Keep the visual grammar separate from the PBM bitstream carrier; require an independent decoder.
 6. **Phase 6 — Knowledge Forest and natural-image integration (conditional).** Compare natural photos against synthetic canvases, random address spaces, graph navigation, and numeric identifiers on a named task. Do not start without measured usefulness.
 7. **Phase 7 — Numerical/entropy codec and independent decoder.** Test injectivity, exact reconstruction, integer growth, field-aware coding, shared dictionaries, residuals, and full cost. A Unique Number Formula or bijection is not presumed compact; retain it only if measured against strong coding baselines.
+
+### Main Phase 1 completion record
+
+Phase 1 establishes a carrier-independent canonical model with nine collections: SOURCE, ENTITY, PREDICATE, CLAIM, EVIDENCE, EXCERPT, CONTEXT, PATTERN and VISUAL_BINDING. It migrates both frozen 0.3S.1 capsules without changing the existing seven record collections, payloads or IDs. A deterministic JSON Pointer contract compares seven declared fields in a synthetic machine-readable fixture; all seven passed. This validates the comparison mechanism, not source truth or fidelity of the manually curated Phase 0 capsules. PATTERN and VISUAL_BINDING remain optional interfaces, not evidence of pattern learning or a visual codec.
 
 ## 8. Frozen branch and component policy
 
