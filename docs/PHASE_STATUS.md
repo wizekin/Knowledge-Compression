@@ -7,7 +7,7 @@ Historical user-reported test results are labelled as such; they are not represe
 | 0.3L | Decomposition JSON and report inspected; user reported tests passed. | Historical baseline; not yet migrated into this repository |
 | 0.3M | Spatial model JSON and report inspected; user reported 12 tests passed. | Historical baseline; not yet migrated into this repository |
 | 0.3N | Corrected implementation and two approximation regression tests. GitHub Actions run 3: 14/14 unittest tests passed; implementation execution succeeded; regenerated output committed and digest independently recomputed. | **Complete for the defined Phase 0.3N scope** |
-| 0.3O | Deterministic visual-structure specification generated from the corrected Phase 0.3N model. GitHub Actions run 4: 17/17 unittest tests passed; implementation succeeded; generated JSON/report committed; run artifact uploaded. | **Complete for the defined Phase 0.3O scope** |
+| 0.3O | Deterministic visual-structure specification generated from the corrected Phase 0.3N model. GitHub Actions run 5: 18/18 unittest tests passed; implementation succeeded; generated JSON/report committed; run artifact uploaded. | **Complete for the defined Phase 0.3O scope** |
 
 ## Phase 0.3N outstanding issue
 
@@ -33,12 +33,13 @@ A phase becomes complete only after its phase-specific tests pass, its actual ex
 
 ## Phase 0.3O execution record
 
-- GitHub Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52681802295 (run number 4); conclusion: success.
-- Tests: 17 passed, 0 failed; Python standard-library unittest; no pytest.
+- GitHub Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52681997508 (run number 5); conclusion: success.
+- Tests: 18 passed, 0 failed; Python standard-library unittest; no pytest.
 - Implementation executed successfully against the committed Phase 0.3N refined model.
-- Generated output commit: 36725af (Update generated outputs for Phase_0_3O).
+- Generated output commit: 512d936 (Update generated outputs for Phase_0_3O).
 - Input Phase 0.3N model SHA-256: ba0f76fe481fd1b3ce105ee045240a0fd513323632be30846d16c390b29bbd72.
-- Visual specification SHA-256: 5823a5e21bf8a6c19d0e762ce81743180499597196faa8c201baa39b59e1e7aa.
+- Visual specification SHA-256: dd1dda5d457b9ee1cfca70e4ad630d41bb5b925d37b021b6c71fd6b00acca0ae.
 - Output summary: 6 location primitives, 3 directed relation arrows, 6 measurement annotations, 8 qualifier marks, 1 incomplete-path callout, 4 context-reference callouts, 10 context-only sentences retained outside the graph, 25 review items preserved, and 3 weakly connected components.
+- The complete Phase 0.3N input JSON is embedded unchanged as source_model_snapshot; its model digest matches input_spatial_model_sha256, allowing exact recovery of the full upstream input.
 - Coordinates are deterministic abstract canvas positions, not geographic coordinates. No natural-image pixels/features were processed; no image mapping, encoding, decoding, lossless recovery, compression ratio, or semantic accuracy was demonstrated.
-- Actions artifact: Phase_0_3O-52681802295, artifact ID 18212044239, SHA-256 0a9d3b47f9dc9f321d077225ab209859d352ae7abb2b17c678d3e1036b63f989.
+- Actions artifact: Phase_0_3O-52681997508, artifact ID 18211529655, SHA-256 3fceaa77a3207a3093dce72a8aa3789e32da41de9f934b9f3dd2cc1fd6ffdd39.
