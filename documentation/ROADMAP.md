@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
 **Revision:** aligned to the Library review and repository inspection, 30 December 2026.  
-**Current implementation stage:** Phase 0.3R.  
+**Current implementation stage:** Phase 0.3S implementation committed; automated verification pending.  
 **Current research status:** source-linked capsule and bit-carrier prototypes exist; no reproducible compression advantage or natural-image knowledge decoding has been demonstrated.  
-**Next action:** E001 pattern-induction preflight, followed by the revised Phase 0.3S–0.3X closure path.
+**Next action:** complete Phase 0.3S automated verification; then implement 0.3T. E001 remains a separate optional text-pattern experiment, not a prerequisite.
 
 ## 1. Authority and scope
 
@@ -11,7 +11,7 @@ This is the sole active roadmap. The opening seven-phase roadmap in [the histori
 
 Main Phases 0–7 define the programme. The lettered 0.3 stages are bounded implementation packets and experiments used to close the miniature Phase 0 foundation; they do not replace or renumber main Phases 1–7.
 
-The Library review has several competing recommendations. This roadmap retains S–X, adds E001 before S, moves knowledge-pattern measurement ahead of geometry, and makes U optional. This preserves the canonical model while testing the riskiest reuse assumption earlier.
+The Library review has several competing recommendations. This roadmap retains S–X, places the minimal canonical contract (S) before provenance (T) and knowledge-pattern measurement (V-K), keeps E001 as an optional independent text experiment, and makes U conditional. The order stabilises the knowledge representation before benchmarking its reuse.
 
 ## 2. Project objective
 
@@ -69,9 +69,9 @@ Phase 0.3O–0.3R are frozen as a synthetic visual-analysis branch. Q and R are 
 
 Visual usefulness remains a separate research outcome; it is not used to excuse a storage loss. The project may add an overall interpretation, but must not collapse these scorecards into one success number.
 
-## 5. Preflight E001 — automatic pattern-induction experiment
+## 5. Optional E001 — automatic text-pattern induction experiment
 
-**Position:** first experiment after this roadmap alignment.  
+**Position:** optional independent experiment; not on the critical path to S, T, or V-K.  
 **Status:** planned; the Library `templates.py` remains a baseline prototype, not an accepted compressor.  
 **Does not create a new Phase 0.3 letter or replace the Knowledge Capsule roadmap.**
 
@@ -111,9 +111,11 @@ A pass requires exact reconstruction of all supported held-out inputs and a repr
 
 If the method only improves logs, classify it as specialised log-pattern compression. If three materially different deterministic approaches fail to improve the intended prose corpus, preserve the negative result and stop describing that branch as a general natural-text compression route. This does not prove that structured knowledge reuse is impossible; that is tested separately in 0.3V-K.
 
-## 6. Revised Phase 0 closure sequence after E001
+## 6. Phase 0 closure sequence
 
 ### Phase 0.3S — Minimal canonical capsule schema and early conformance parser
+
+**Status:** implementation committed; automated tests and execution report are pending.
 
 **Purpose:** freeze the smallest versioned contract needed by the current Phase 0/0.2 capsules and later pattern experiments.
 
@@ -153,7 +155,7 @@ Implement an independent parser/decoder that uses the published contracts but no
 
 ### Phase 0.3X — Integrated Phase 0 decision
 
-Re-run the source/structured-record fixtures, schema validation, provenance, fixed queries, text/pattern experiment, independent decoding, and full cost accounting from frozen inputs.
+Re-run the source/structured-record fixtures, schema validation, provenance, fixed queries, selected pattern experiments (including E001 only if run), independent decoding, and full cost accounting from frozen inputs.
 
 Report separate evidence-backed statuses for knowledge-field fidelity, exact decoding, automatic reuse efficiency, storage efficiency, and visual usefulness. An unmeasured scorecard remains unmeasured.
 
