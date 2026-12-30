@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
+OUT=HERE/'output'
 
 def score():
     pred=json.loads((HERE/"interpretations.json").read_text(encoding="utf-8"))
@@ -36,9 +37,14 @@ def score():
         ]
     }
 
-def main():
+def write_report(output_dir=OUT):
     report=score()
-    (HERE/"evaluation.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    output_dir.mkdir(parents=True,exist_ok=True)
+    (output_dir/"evaluation.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    return report
+
+def main():
+    report=write_report()
     print(json.dumps(report,indent=2))
 
 if __name__=="__main__":
