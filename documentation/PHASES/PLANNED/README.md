@@ -1,10 +1,10 @@
 # Phase 0 Closure Archive and Next Main Phase
 
 **Latest completed visual-analysis stage:** Phase 0.3R.  
-**Last completed packet:** Main Phase 3 — Deterministic knowledge acquisition (GitHub Actions run 65 passed; 29/29 tests and both runners; two synthetic acquisition tracks).  
+**Last completed packet:** Main Phase 5 — Mathematical visual language and PBM representation (GitHub Actions run 70 passed; 10/10 tests; exact independent decoding of two synthetic capsules).  
 **Previous packet:** Main Phase 2 — Source identity and field-level provenance (run 57 passed; 14/14 tests; one synthetic snapshot and six field links).  
-**Next implementation:** Main Phase 4 — Automatic pattern discovery and reusable knowledge structures. 0.3U-G and E001 remain optional.  
-**Status:** Phase 0.3S, 0.3T, 0.3V-K, 0.3W and 0.3X are complete for their bounded scopes. Main Phases 1–3 are complete for their declared architecture, provenance and bounded acquisition conformance scopes. Phase 3 uses two synthetic fixtures; it does not establish external source truth, semantic correctness or general prose understanding. Pattern reuse/storage remain negative on the tested corpus, and visual usefulness remains unmeasured.
+**Next implementation:** Main Phase 6 is conditional, not authorized: a named task must demonstrate that natural-image/Knowledge Forest navigation adds value over simpler alternatives. 0.3U-G and E001 remain optional.  
+**Status:** Phase 0.3S, 0.3T, 0.3V-K, 0.3W and 0.3X are complete for their bounded scopes. Main Phases 1–5 are complete for their declared bounded scopes. Phase 4 found only one within-fixture held-out recurrence and no storage win. Phase 5 established reversible PBM transport for canonical records, but PBM was larger than JSON and XZ; visual usefulness and natural-image semantics remain unmeasured.
 
 ## Archived Phase 0 sequence
 
@@ -39,7 +39,9 @@ flowchart TD
   X --> M["Main Phase 1: canonical model"]
   M --> M2["Main Phase 2: source identity + provenance — complete"]
   M2 --> M3["Main Phase 3: deterministic acquisition — complete"]
-  M3 --> M4["Main Phase 4: automatic pattern discovery"]
+  M3 --> M4["Main Phase 4: automatic pattern discovery — complete"]
+  M4 --> M5["Main Phase 5: visual language + PBM carrier — complete"]
+  M5 -. "conditional; requires a named task and measured usefulness" .-> M6["Main Phase 6: Knowledge Forest / natural images"]
 ```
 
 E001 is independent of the S/T/V-K critical path and is not a prerequisite. It tests exact text reconstruction from surface-pattern reuse; V-K tests canonical knowledge-record reuse. A positive result in one does not imply a positive result in the other.
