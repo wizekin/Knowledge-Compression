@@ -53,7 +53,7 @@ class Phase3Tests(unittest.TestCase):
         excerpt = next(x for x in capsule["records"]["excerpts"] if x["id"] == row["excerpt_id"])
         raw_slice = SOURCE_BYTES[row["byte_start"]:row["byte_end"]]
         self.assertEqual(raw_slice.decode("utf-8"), excerpt["text"])
-        self.assertGreater(row["byte_start"], len(SOURCE_BYTES[:row["byte_start"]].decode("utf-8")))
+        self.assertGreater(row["byte_end"] - row["byte_start"], len(excerpt["text"]))
 
     def test_ambiguous_surface_rule_is_residual_not_a_claim(self):
         spec = copy.deepcopy(SPEC)
