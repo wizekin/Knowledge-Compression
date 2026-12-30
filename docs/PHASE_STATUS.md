@@ -221,3 +221,14 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 - Corruption vectors include duplicate JSON keys, unsupported schema versions, unknown references, qualifier state/value corruption, unsafe snapshot paths, capsule/snapshot hash changes, unknown pattern IDs, malformed slots, unknown geometry endpoints, changed endpoint coordinates, and truncated/extra PBM raster data.
 - Generated report: `Phase_0_3W/output/phase03w_report.json`. Output commit: `3bef0865530cf21e6f86de28c80d2cdac9f93cd0`. Actions artifact: `Phase_0_3W-52771849171`, artifact ID `18250221291`, size 5,284 bytes, ZIP SHA-256 `101eb008a7b3533d83323a75ecc750cfe029864331fab25b50048b0b49d070fb`.
 - Scope limits: structural validity and hashes do not establish source truth or semantic accuracy; 0.3T contains excerpt bundles, not full publisher documents; the V-K storage result remains negative; O coordinates are abstract layout coordinates; the P raster is synthetic. The sidecar carries the exact vector specification, so semantic pixel-to-vector decoding is not implemented. No natural-image semantic decoding or compression advantage is claimed.
+
+
+## Phase 0.3X integrated decision record
+
+- GitHub Actions run 49: https://github.com/wizekin/Knowledge-Compression/actions/runs/52774039208 — **success**.
+- Phase 0.3X tests: **11/11 passed**. The runner also re-executed all upstream suites: 0.3S 29/29, 0.3T 19/19, 0.3V-K 10/10 and 0.3W 26/26 (**84/84 upstream tests**); all four upstream phase runners completed successfully.
+- Integrated report: `Phase_0_3X/output/phase03x_decision.json`. It fingerprints both legacy source capsules, both canonical fixtures, the O geometry specification, the P PBM/sidecar, and the four upstream reports.
+- Structural gates: schema/migration PASS; available excerpt provenance PASS; independent decoder conformance PASS. Provenance totals: 7 snapshots, 29 locators, 36 evidence spans; 0 full publisher-document hashes.
+- Scorecards: knowledge-field fidelity **NOT ESTABLISHED** (manual curation; no complete independent source-field comparison); exact decoding **PASS, bounded** (independent Python, not cross-language); automatic reuse **NEGATIVE** (0/13 held-out pattern matches); storage **NEGATIVE** (15,015 B codec versus 11,076 B raw, 1,388 B XZ, 1,336 B Zstandard and 5,034 B Re-Pair); visual usefulness **UNMEASURED** (synthetic PBM; pixel-to-semantic-vector decoding not implemented).
+- Decision: proceed to Main Phase 1 only as knowledge-architecture specification with explicit source-field fidelity contracts. Do not claim compression or advance new visual-language/natural-image work. U-G is deferred unless a specific geometry question emerges; E001 remains optional.
+- Actions artifact: `Phase_0_3X-52774039208`, artifact ID `18249074915`, 6,798 bytes, ZIP SHA-256 `6223bee76203dbab8667e53633a43b8f93de44438411db9e0def915726efb4f4`.
