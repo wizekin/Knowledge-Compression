@@ -10,10 +10,10 @@ class Phase03BTests(unittest.TestCase):
     def test_same_author_consistency_counts(self):
         result=score()
         self.assertEqual(result["sentence_count"],15)
-        self.assertEqual(result["exact_sentence_interpretations"],15)
+        self.assertEqual(result["exact_sentence_agreements"],15)
         self.assertEqual(result["slot_matches"],114)
         self.assertEqual(result["slot_total"],114)
-        self.assertEqual(result["slot_accuracy"],1.0)
+        self.assertEqual(result["slot_agreement"],1.0)
 
     def test_report_never_labels_consistency_as_independent_accuracy(self):
         result=score()
