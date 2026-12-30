@@ -75,5 +75,5 @@ Measure extraction accuracy separately from duplicate matching. Include paraphra
 ## Files
 
 - `run_phase03.py` — reproducible test runner.
-- `phase03_test_cases.json` — paired cases and per-case decisions.
-- `phase03_report.json` — machine-readable results and limitations.
+- `output/phase03_test_cases.json` — paired cases and per-case decisions.
+- `output/phase03_report.json` — machine-readable results and limitations.
