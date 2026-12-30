@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
-**Revision:** updated for Main Phase 2 implementation, 30 December 2026.  
-**Current implementation stage:** Main Phase 2 implemented locally; selected-phase GitHub Actions validation pending. Main Phase 1 remains complete for its bounded scope.  
-**Current research status:** source identity and field-level provenance are now represented by a separate versioned sidecar; no reproducible compression advantage or natural-image knowledge decoding has been demonstrated.  
-**Next action:** complete Phase 2 CI verification and record its actual result. Phase 0.3U-G and E001 remain optional; neither is a prerequisite.
+**Revision:** updated after Main Phase 2 CI, 30 December 2026.  
+**Current implementation stage:** Main Phase 2 complete for its declared source-identity and field-provenance conformance scope; GitHub Actions run 57 passed 14/14 tests and the runner.  
+**Current research status:** source identity and field-level provenance are represented by a separate versioned sidecar; no reproducible compression advantage or natural-image knowledge decoding has been demonstrated.  
+**Next action:** Main Phase 3 — Deterministic knowledge acquisition. Phase 0.3U-G and E001 remain optional; neither is a prerequisite.
 
 ## 1. Authority and scope
 
@@ -178,12 +178,18 @@ A negative result is a valid conclusion and must remain visible.
 The seven main phases remain the high-level programme. The Phase 0 packets above are prototypes and gates, not duplicate full implementations.
 
 1. **Phase 1 — Architecture and canonical knowledge model. COMPLETE for bounded scope.** KC-KNOWLEDGE-CAPSULE 1.0.0, JSON Schema, reference validator, deterministic canonical serialization, conservative 0.3S.1 migration and declared source-field contract are implemented. Run 56: 19/19 tests passed. The seven-field fidelity fixture is synthetic; external-source and Phase 0 claim fidelity remain unestablished.
-2. **Phase 2 — Source identity and provenance. IMPLEMENTED; CI PENDING.** Generalises the accepted 0.3T identity and exact-snapshot approach in a new `KC-SOURCE-PROVENANCE` 1.0.0 sidecar. Work, edition, version, manifestation and capture completeness remain distinct; JSON Pointer field links carry scoped value hashes and explicit missing states. The Phase 1 capsule wire format and historical 0.3T.1 format are unchanged.
+2. **Phase 2 — Source identity and provenance. COMPLETE FOR BOUNDED SCOPE.** `KC-SOURCE-PROVENANCE` 1.0.0 sidecar; GitHub Actions run 57 passed 14/14 tests and the runner. Work, edition, version, manifestation and capture completeness remain distinct; JSON Pointer field links carry scoped value hashes and explicit missing states. One synthetic structured-record snapshot and six field links verified. The Phase 1 capsule wire format and historical 0.3T.1 format are unchanged. External publisher fidelity is not established.
 3. **Phase 3 — Deterministic knowledge acquisition.** Develop bounded structured imports and deterministic surface/relationship extraction. Preserve unknowns rather than inventing fields. Scope claims to the tested input families.
 4. **Phase 4 — Automatic pattern discovery and reusable knowledge structures.** Generalise only patterns that pass full-cost and fidelity tests. Measure structural novelty, model growth, residual rate, and amortized cost.
 5. **Phase 5 — Mathematical visual language and PBM representation.** Design symbols for accepted canonical types and learned patterns. Keep the visual grammar separate from the PBM bitstream carrier; require an independent decoder.
 6. **Phase 6 — Knowledge Forest and natural-image integration (conditional).** Compare natural photos against synthetic canvases, random address spaces, graph navigation, and numeric identifiers on a named task. Do not start without measured usefulness.
 7. **Phase 7 — Numerical/entropy codec and independent decoder.** Test injectivity, exact reconstruction, integer growth, field-aware coding, shared dictionaries, residuals, and full cost. A Unique Number Formula or bijection is not presumed compact; retain it only if measured against strong coding baselines.
+
+### Main Phase 2 completion record
+
+GitHub Actions run 57 ([run log](https://github.com/wizekin/Knowledge-Compression/actions/runs/52794141971)) passed 14/14 tests and the Phase 2 runner on Python 3.12. The runner verified one synthetic structured-record snapshot and six field links: five present values (including false, zero and explicit null) plus one absent field explicitly represented as unknown. Snapshot content SHA-256: `f11368148677fcaef34da07c02d4f88cb51a90120d123e23d79e8e27c85fade7`; snapshot identity SHA-256: `150b4f53f70599b8454ad91bd16dd4b0c0744ea37f5ac054649311cc55ba8130`. Actions artifact `Phase_2-52794141971`, ID `18258374963`, 4,087 bytes, ZIP SHA-256 `75a765aff8d77b31c13487ec5c2f6c3b0cf189a61bdf64dfb93ac55352454683`.
+
+Scope limits: one synthetic structured JSON record only; no external publisher source or complete document was captured. The six links validate explicit paths and typed values, not the semantic correctness of the mappings. No compression or visual encoding was measured.
 
 ### Main Phase 2 implementation record
 
