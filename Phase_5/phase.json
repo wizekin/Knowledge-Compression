@@ -1,0 +1,24 @@
+{
+  "phase": "Phase_5",
+  "title": "Mathematical Visual Language and PBM Representation",
+  "revision": "1.0.0",
+  "tests_dir": "Phase_5/tests",
+  "run_command": [
+    "python",
+    "Phase_5/run_phase5.py"
+  ],
+  "inputs": [
+    "Phase_4/output/pattern_registry/literal_surface_rules_capsule.json",
+    "Phase_4/output/pattern_registry/structured_json_capsule.json"
+  ],
+  "outputs": [
+    "Phase_5/output/phase5_report.json",
+    "Phase_5/output/literal_surface_rules.pbm",
+    "Phase_5/output/structured_json.pbm"
+  ],
+  "limitations": [
+    "synthetic Phase 4 capsules only",
+    "visual usefulness and natural-image semantic decoding are not measured",
+    "Phase 4 patterns remain proposed and are not visually bound"
+  ]
+}
