@@ -54,6 +54,18 @@ def parse_json(data: str | bytes) -> dict:
 
 def canonical_bytes(obj: dict) -> bytes:
     # Decimal quantities are strings in the schema, never binary floats.
+    def reject_float(value, path="$"):
+        if isinstance(value, float):
+            _fail("FLOAT_NOT_CANONICAL", path, "encode decimal values as typed base-10 strings")
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if not isinstance(key, str):
+                    _fail("NONSTRING_OBJECT_KEY", path, "object keys must be strings")
+                reject_float(item, path + "." + key)
+        elif isinstance(value, list):
+            for i, item in enumerate(value):
+                reject_float(item, f"{path}[{i}]")
+    reject_float(obj)
     try:
         return json.dumps(obj, ensure_ascii=False, sort_keys=True,
                           separators=(",", ":"), allow_nan=False).encode("utf-8")
