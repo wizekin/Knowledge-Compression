@@ -1,0 +1,54 @@
+# Main Phase 6 — Automated Knowledge Retrieval and Visual Navigation
+
+## Research question
+Can an address space derived from natural-image structure improve deterministic machine retrieval of linked knowledge claims and their supporting evidence compared with simpler representations?
+
+## Evaluation mode
+Machine-only. No human participants, annotations, ratings, or manual adjudication are used. The retrieval agent is a deterministic program so the run is reproducible. This is not human-usability evidence and is not an LLM benchmark.
+
+## Compared strategies
+1. Numeric-ID lookup.
+2. Knowledge-graph adjacency traversal.
+3. Synthetic row-major canvas.
+4. Seeded random spatial address space.
+5. Natural-image-derived patch address space (only when a natural photograph is supplied).
+
+Each supported two-entity claim produces one positive exact-structure query and one negative query with an incorrect target entity. The query is \`(source_entity_id, predicate_id, target_entity_id)\`. A positive result counts as correct only if the exact claim and its linked evidence IDs are both returned. Evidence excerpts remain linked to their source claim; this phase does not judge factual truth.
+
+The natural-image strategy extracts deterministic per-tile RGB/luminance/edge statistics from a non-interlaced 8-bit PNG. Entity IDs are assigned to patch locations by feature ordering. Image pixels are used as spatial addresses only; no semantic image recognition or text-in-image decoding is claimed.
+
+## Run
+
+From the repository root:
+
+\`\`\`bash
+python -m unittest discover -s Phase_6/tests -v
+python Phase_6/run_phase6.py
+\`\`\`
+
+To include a natural photograph:
+
+\`\`\`bash
+python Phase_6/run_phase6.py --natural-image path/to/photo.png --repeats 25
+\`\`\`
+
+Supported image input: non-interlaced 8-bit PNG, RGB, RGBA, grayscale, or grayscale+alpha. At least one 16×16 tile per entity is required. The image file and address map are included in the reported natural-image storage cost. The benchmark uses only the Python standard library.
+
+## Measurements
+- Exact positive-query recall and negative-query specificity.
+- Overall exact retrieval accuracy.
+- Navigation operations (candidate edges or spatial cells visited).
+- Mean per-query elapsed time over the declared repeats.
+- Serialized index/address-map bytes; the natural-image file bytes are added to its cost.
+
+Timing is descriptive and can vary by machine. Operation counts and correctness are deterministic. The checked-in Phase 3 fixtures are small synthetic inputs, not a representative corpus.
+
+## Interpretation and limits
+- With no \`--natural-image\`, the natural-image arm is explicitly \`NOT_RUN_NO_NATURAL_IMAGE_INPUT\`; the report is partial.
+- A supplied photograph enables an image-derived address-space comparison, not semantic image understanding.
+- Queries are already structured IDs; no natural-language parsing, open-domain search, or semantic inference is evaluated.
+- Exact retrieval does not establish source truth, semantic fidelity, compression advantage, or human usability.
+- This phase tests whether natural-image spatial structure is useful as a machine navigation/address layer for linked knowledge, not whether a photograph itself losslessly carries text.
+
+## Connection to the main objective
+The experiment tests one necessary component of the project's visual-carrier direction: whether natural-image spatial patterns can serve as a useful address/navigation layer for source-linked knowledge structures. If the image-derived address space does not outperform simpler controls after full image/index cost, that negative result should stop further investment in this navigation route unless a different measurable task is proposed.
