@@ -49,3 +49,8 @@ python -m unittest discover -s "phases/<Phase_ID>/tests" -v
 ```
 
 The workflow validates the phase manifest and rejects a declared implementation command that invokes `pytest` or `py.test`. Do not add pytest workflows, pytest dependencies, pytest configuration, or pytest-based test commands. This policy applies to automated repository execution; it cannot prevent a person with repository access from manually running arbitrary commands on their own machine.
+
+
+## Existing root-level phase folders
+
+The workflow supports both `phases/<Phase_ID>/` and existing root-level folders such as `Phase_0_3N/`. A root-level phase folder must contain `phase.json`; its manifest declares the exact `tests_dir` and `run_command`. Commit the manifest last so its push triggers the run only after the implementation and tests are present. The workflow runs only the selected phase's standard-library `unittest` suite.
