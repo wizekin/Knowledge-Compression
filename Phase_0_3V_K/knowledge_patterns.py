@@ -131,4 +131,9 @@ def compression_baselines(raw):
     return out
 
 def encode_cost(e):
-    model=len(canonical_bytes(e["patterns"])); payload=len(canonical_bytes(e["records"])); framing=len(canonical_bytes({"format":FORMAT,"version":VERSION})); total=len(canonical_bytes(e))\n    return {"model_bytes":model,"payload_bytes":payload,"framing_bytes":framing,"container_overhead_bytes":total-model-payload-framing,"total_bytes":total}
+    model=len(canonical_bytes(e["patterns"]))
+    payload=len(canonical_bytes(e["records"]))
+    framing=len(canonical_bytes({"format":FORMAT,"version":VERSION}))
+    total=len(canonical_bytes(e))
+    return {"model_bytes":model,"payload_bytes":payload,"framing_bytes":framing,
+            "container_overhead_bytes":total-model-payload-framing,"total_bytes":total}
