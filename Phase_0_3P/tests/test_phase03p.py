@@ -46,6 +46,11 @@ class Phase03PTests(unittest.TestCase):
     def test_fixture_is_valid(self):
         self.assertEqual(validate(fixture()),[])
 
+    def test_all_font_glyphs_have_seven_rows(self):
+        from phase03p_render_pbm import FONT
+        self.assertTrue(FONT)
+        self.assertTrue(all(len(rows)==14 for rows in FONT.values()))
+
     def test_wrong_phase_rejected(self):
         spec=fixture(); spec["phase"]="0.3N"
         spec["specification_sha256"]=objhash({k:v for k,v in spec.items() if k!="specification_sha256"})
