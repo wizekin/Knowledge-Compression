@@ -20,8 +20,8 @@ def _typed_shape(v):
 
 def claim_signature(c,label,roles):
     shape={"predicate_label":label,"ordered_roles":roles,
-      "argument_shapes":[{"role":a.get("role"),"ordinal":a.get("ordinal),"value_shape":_typed_shape(a.get("value"))} for a in c.get("arguments",[])],
-      "qualifiers":[{"key":q.get("key"),"state":q.get("state"),"origin":q.get("origin),"value_shape":_typed_shape(q.get("value")) if "value" in q else None} for q in c.get("qualifiers",[])],
+      "argument_shapes":[{"role":a.get("role"),"ordinal":a.get("ordinal"),"value_shape":_typed_shape(a.get("value"))} for a in c.get("arguments",[])],
+      "qualifiers":[{"key":q.get("key"),"state":q.get("state"),"origin":q.get("origin"),"value_shape":_typed_shape(q.get("value")) if "value" in q else None} for q in c.get("qualifiers",[])],
       "polarity":c.get("polarity"),"modality":c.get("modality"),"uncertainty":c.get("uncertainty")}
     return canonical_bytes(shape).decode()
 
@@ -61,7 +61,7 @@ def build_model(capsule):
 def encode_claims(claims,predicates,patterns):
     bysig={p["signature"]:p for p in patterns};rows=[]
     for c in claims:
-        p=predicates.get(c.get("predicate_ref),{})
+        p=predicates.get(c.get("predicate_ref"),{})
         sig=claim_signature(c,p.get("label",""),p.get("ordered_roles",[]))
         pat=bysig.get(sig)
         if pat is None: rows.append({"mode":"raw","record":c})
@@ -77,7 +77,7 @@ def decode_claims(encoded):
     for row in encoded.get("records",[]):
         if row.get("mode")=="raw": rec=row.get("record")
         elif row.get("mode")=="pattern":
-            p=patterns.get(row.get("pattern_id))
+            p=patterns.get(row.get("pattern_id"))
             if p is None: raise ValueError("unknown pattern ID")
             slots=row.get("slots")
             if not isinstance(slots,list) or len(slots)!=p["slot_count"]: raise ValueError("invalid slot count")
