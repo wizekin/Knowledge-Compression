@@ -3,7 +3,7 @@
 ## Bounded experiment
 Nine distinct 8×8 monochrome glyphs identify the nine canonical capsule record collections. Each record is represented by its collection glyph, a 4-byte record length, and exact canonical JSON record bytes. The envelope and self-describing symbol table are included in the raster stream.
 
-The stream is represented as PBM P4 with width 8. Each stream byte becomes one 8-pixel raster row; the PBM height determines the exact raster byte count. No external sidecar is needed. The decoder is a separate implementation and does not import encoder code.
+The stream is represented as PBM P4 with width 8. Each stream byte becomes one 8-pixel raster row; the PBM height determines the exact raster byte count. No external sidecar is needed. The decoder is a separate implementation and does not import encoder code. It rejects altered or noncanonical symbol tables and carrier layouts rather than silently reinterpreting glyphs.
 
 ## Gate discipline
 Phase 4's candidate pattern remains proposed because it did not beat storage baselines. Phase 5 therefore visualises canonical record types only. It does not create a VISUAL_BINDING for an unvalidated pattern and does not claim learned-pattern visualisation.
