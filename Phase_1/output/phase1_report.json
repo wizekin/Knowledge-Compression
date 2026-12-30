@@ -1,0 +1,116 @@
+{
+  "classification": "ARCHITECTURE_AND_CANONICAL_MODEL_CONFORMANCE",
+  "migrations": [
+    {
+      "canonical_sha256": "4519c1f0a5f903c15e6171135ab2de292eeaa56bc199cc0f69affdf41248dd8e",
+      "counts": {
+        "claims": 27,
+        "contexts": 1,
+        "entities": 37,
+        "evidence": 11,
+        "excerpts": 10,
+        "patterns": 0,
+        "predicates": 21,
+        "sources": 3,
+        "visual_bindings": 0
+      },
+      "label": "phase0",
+      "preserved_existing_records": true,
+      "schema_version": "1.0.0",
+      "status": "PASS"
+    },
+    {
+      "canonical_sha256": "a8583f4c2abd690225b7b0c3e9e04f4acedeb98aeb673e67de40dd7037b07600",
+      "counts": {
+        "claims": 40,
+        "contexts": 1,
+        "entities": 54,
+        "evidence": 25,
+        "excerpts": 12,
+        "patterns": 0,
+        "predicates": 28,
+        "sources": 4,
+        "visual_bindings": 0
+      },
+      "label": "phase02",
+      "preserved_existing_records": true,
+      "schema_version": "1.0.0",
+      "status": "PASS"
+    }
+  ],
+  "phase": "Phase_1",
+  "schema_version": "1.0.0",
+  "scope": {
+    "compression": "not measured and not claimed",
+    "fidelity_claim": "only the seven declared fields in this fixture were compared",
+    "source_fixture": "synthetic machine-readable conformance fixture; not real-world evidence",
+    "structural_validation": "does not establish source truth or open-domain prose understanding",
+    "visual_carrier": "PATTERN and VISUAL_BINDING are optional model records; no image encoding or decoding is implemented"
+  },
+  "source_field_contract": {
+    "all_passed": true,
+    "classification": "DECLARED_FIELD_PRESERVATION_ONLY",
+    "contract_version": "1.0.0",
+    "passed": 7,
+    "results": [
+      {
+        "canonical_pointer": "/project/name",
+        "detail": "exact typed-value comparison",
+        "passed": true,
+        "source_field_id": "project_name",
+        "source_pointer": "/project/name",
+        "transform": "typed_value"
+      },
+      {
+        "canonical_pointer": "/project/capacity",
+        "detail": "exact typed-value comparison",
+        "passed": true,
+        "source_field_id": "capacity_mw",
+        "source_pointer": "/project/capacity_mw",
+        "transform": "typed_value"
+      },
+      {
+        "canonical_pointer": "/project/operational",
+        "detail": "exact present-state and typed-value comparison",
+        "passed": true,
+        "source_field_id": "operational",
+        "source_pointer": "/project/operational",
+        "transform": "stateful_typed_value"
+      },
+      {
+        "canonical_pointer": "/project/target_year",
+        "detail": "exact typed-value comparison",
+        "passed": true,
+        "source_field_id": "target_year",
+        "source_pointer": "/project/target_year",
+        "transform": "typed_value"
+      },
+      {
+        "canonical_pointer": "/project/missing_commissioning_date",
+        "detail": "missing source field represented as unknown",
+        "passed": true,
+        "source_field_id": "commissioning_date",
+        "source_pointer": "/project/commissioning_date",
+        "transform": "explicit_missing_state"
+      },
+      {
+        "canonical_pointer": "/registry/publisher",
+        "detail": "exact JSON value comparison",
+        "passed": true,
+        "source_field_id": "publisher",
+        "source_pointer": "/registry/publisher",
+        "transform": "identity"
+      },
+      {
+        "canonical_pointer": "/registry/record_id",
+        "detail": "exact typed-value comparison",
+        "passed": true,
+        "source_field_id": "registry_record_id",
+        "source_pointer": "/registry/record_id",
+        "transform": "typed_value"
+      }
+    ],
+    "total": 7
+  },
+  "status": "PASS"
+}
