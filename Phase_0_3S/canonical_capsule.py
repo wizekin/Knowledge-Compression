@@ -123,11 +123,21 @@ def _validate_value(value, path, indexes):
         v=value.get("value")
         if not isinstance(v,str) or len(v) not in (4,7,10):
             _fail("INVALID_DATE", path + ".value", "date must use YYYY, YYYY-MM, or YYYY-MM-DD")
-        import re
+        import re, datetime
         if not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?",v):
             _fail("INVALID_DATE", path + ".value", "invalid date precision syntax")
-        if value.get("precision", {4:"year",7:"month",10:"day"}[len(v)]) not in ("year","month","day"):
-            _fail("INVALID_DATE", path + ".precision", "invalid precision")
+        expected={4:"year",7:"month",10:"day"}[len(v)]
+        if value.get("precision", expected) != expected:
+            _fail("INVALID_DATE", path + ".precision", "precision must match date string")
+        try:
+            if len(v)==7:
+                year,month=map(int,v.split("-"))
+                if not 1 <= month <= 12 or year < 1: raise ValueError
+            elif len(v)==10:
+                datetime.date.fromisoformat(v)
+            elif int(v) < 1: raise ValueError
+        except ValueError:
+            _fail("INVALID_DATE", path + ".value", "date is not a valid calendar date")
     elif kind == "date_range":
         _validate_value({"type":"date","value":value.get("start")},path+".start",indexes)
         _validate_value({"type":"date","value":value.get("end")},path+".end",indexes)
@@ -226,6 +236,9 @@ def validate_capsule(obj: dict) -> dict:
         if e.get("excerpt_ref") not in indexes["EXCERPT"]: _fail("UNRESOLVED_REFERENCE",p+".excerpt_ref","excerpt does not resolve")
         if e.get("stance") not in ("supports","contradicts","mentions","neutral","unknown"):
             _fail("INVALID_EVIDENCE_STANCE",p+".stance","unsupported evidence stance")
+        excerpt=indexes["EXCERPT"][e["excerpt_ref"]]
+        if excerpt.get("source_id") != e["source_id"]:
+            _fail("EVIDENCE_SOURCE_MISMATCH",p,"evidence and excerpt must identify the same source")
     for xid,x in indexes["EXCERPT"].items():
         if x.get("source_id") not in indexes["SOURCE"]: _fail("UNRESOLVED_REFERENCE",f"$.records.excerpts[{xid}].source_id","source does not resolve")
     for cid,c in indexes["CONTEXT"].items():
@@ -235,6 +248,16 @@ def validate_capsule(obj: dict) -> dict:
             if len(refs)!=len(set(refs)): _fail("DUPLICATE_REFERENCE",p+"."+field,"duplicate context reference")
             for i,rid in enumerate(refs):
                 if rid not in indexes[ns]: _fail("UNRESOLVED_REFERENCE",f"{p}.{field}[{i}]",f"{ns} reference {rid!r} does not resolve")
+        if cid in indexes["CONTEXT"]:
+            pass
+    for claim_id, claim in indexes["CLAIM"].items():
+        context_id=claim["context_ref"]
+        if claim_id not in indexes["CONTEXT"][context_id]["claim_refs"]:
+            _fail("CONTEXT_MEMBERSHIP_MISMATCH",f"$.records.claims[{claim_id}].context_ref","claim is not listed in its context")
+    for context_id, context in indexes["CONTEXT"].items():
+        for claim_id in context["claim_refs"]:
+            if indexes["CLAIM"][claim_id]["context_ref"] != context_id:
+                _fail("CONTEXT_MEMBERSHIP_MISMATCH",f"$.records.contexts[{context_id}].claim_refs","claim points to a different context")
     # Preserve claim identity: no canonical-key deduplication or contradiction merging.
     return {"valid":True,"classification":"STRUCTURAL_VALIDITY_ONLY","counts":{k:len(records[k]) for k in RECORD_COLLECTIONS}}
 
