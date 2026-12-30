@@ -125,3 +125,14 @@ A text template that reconstructs a sentence exactly does not establish that it 
 ## Shared implementation package
 
 No shared `kc/` package currently exists. The next phase that needs common primitives should extract only stable, reusable code: canonical JSON, hashing, typed-value validation, P4 parsing, deterministic errors, and input/output manifest handling. Phase scripts remain experiment runners; schema and codec logic must not be copied or imported from unrelated phase folders. Do not build an empty package layer before a real consumer exists.
+
+
+## Mathematical visual language and PBM carrier — Main Phase 5
+
+Main Phase 5 defines KC-VISUAL-LANGUAGE 1.0.0 as a bounded carrier experiment. Nine distinct 8×8 monochrome glyphs identify the nine canonical capsule collections. A record is represented by its collection glyph, a 4-byte length and its exact canonical JSON bytes. An in-band grammar descriptor and envelope precede the records.
+
+The resulting byte stream is represented as PBM P4 with width 8 and one stream byte per raster row. The PBM height therefore provides the exact raster byte count; no sidecar is needed. A separate decoder implementation (no import from the encoder) reconstructs and validates the capsule.
+
+Run 70 passed 10/10 tests. Both Phase 4 synthetic capsules decoded exactly. Text fixture: PBM 7,849 B vs canonical JSON 6,688 B and XZ 1,716 B. Structured fixture: PBM 4,702 B vs 3,663 B and 1,236 B. This is a reversible raster carrier, not a compression improvement. Glyphs identify record collections, not concept semantics; record bodies remain canonical JSON payload bytes. No natural-image semantic decoding or visual usefulness task was measured.
+
+The Phase 4 candidate pattern remains proposed. Phase 5 adds no VISUAL_BINDING records and does not visually bind an unvalidated pattern. Natural-image integration remains conditional on a separately defined task and evidence of advantage over simpler alternatives.
