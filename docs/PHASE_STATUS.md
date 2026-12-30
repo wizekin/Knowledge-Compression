@@ -225,10 +225,10 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 
 ## Phase 0.3X integrated decision record
 
-- GitHub Actions run 49: https://github.com/wizekin/Knowledge-Compression/actions/runs/52774039208 — **success**.
-- Phase 0.3X tests: **11/11 passed**. The runner also re-executed all upstream suites: 0.3S 29/29, 0.3T 19/19, 0.3V-K 10/10 and 0.3W 26/26 (**84/84 upstream tests**); all four upstream phase runners completed successfully.
+- GitHub Actions run 52: https://github.com/wizekin/Knowledge-Compression/actions/runs/52774865468 — **success**.
+- Phase 0.3X tests: **12/12 passed**. The runner re-ran the ten deterministic fixed queries on both Phase 0 and Phase 0.2 capsules (**20/20 passed**), then re-executed all upstream suites: 0.3S 29/29, 0.3T 19/19, 0.3V-K 10/10 and 0.3W 26/26 (**84/84 upstream tests**); all four upstream phase runners completed successfully.
 - Integrated report: `Phase_0_3X/output/phase03x_decision.json`. It fingerprints both legacy source capsules, both canonical fixtures, the O geometry specification, the P PBM/sidecar, and the four upstream reports.
 - Structural gates: schema/migration PASS; available excerpt provenance PASS; independent decoder conformance PASS. Provenance totals: 7 snapshots, 29 locators, 36 evidence spans; 0 full publisher-document hashes.
 - Scorecards: knowledge-field fidelity **NOT ESTABLISHED** (manual curation; no complete independent source-field comparison); exact decoding **PASS, bounded** (independent Python, not cross-language); automatic reuse **NEGATIVE** (0/13 held-out pattern matches); storage **NEGATIVE** (15,015 B codec versus 11,076 B raw, 1,388 B XZ, 1,336 B Zstandard and 5,034 B Re-Pair); visual usefulness **UNMEASURED** (synthetic PBM; pixel-to-semantic-vector decoding not implemented).
 - Decision: proceed to Main Phase 1 only as knowledge-architecture specification with explicit source-field fidelity contracts. Do not claim compression or advance new visual-language/natural-image work. U-G is deferred unless a specific geometry question emerges; E001 remains optional.
-- Actions artifact: `Phase_0_3X-52774039208`, artifact ID `18249074915`, 6,798 bytes, ZIP SHA-256 `6223bee76203dbab8667e53633a43b8f93de44438411db9e0def915726efb4f4`.
+- Actions artifact: `Phase_0_3X-52774865468`, artifact ID `18249908376`, 7,109 bytes, ZIP SHA-256 `80e05aeaaa06dd422e3a41b8a85ec97a3c48f333c3184505cd38b37a772f7d82`.
