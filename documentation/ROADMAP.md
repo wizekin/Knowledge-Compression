@@ -262,3 +262,12 @@ Phase 7.1 adds an external Wikidata held-out experiment. It fetches and freezes 
 The comparison includes canonical JSON, zlib-9, bzip2-9 and XZ-9. The complete codec size includes wrapper magic/version, metadata length, namespace prefixes, field order/schema, inner codec header, payload and padding. The exact fetched SPARQL response and held-out binary candidates are retained in the Actions artifact for replay.
 
 This is a fresh capture from the same query family, not a claim that the snapshot is byte-identical to Phase 6's earlier 1,057-claim response. Only the three identifier fields are encoded; evidence, excerpts, labels, qualifiers and provenance are excluded. No dictionary or residual model is trained in this step. Results are pending CI and must not be treated as compression evidence until the external run and all tests succeed. See `Phase_7/README_7_1.md`.
+
+
+### Phase 7.1 result — 30 December 2026
+
+Phase 7.1 completed in GitHub Actions run 52839352407 (all 9 tests passed; external benchmark completed). A fresh frozen Wikidata Query Service response contained 1,057 result rows and 1,057 unique `(QID, PID, QID)` triples (227,869 bytes; SHA-256 `67815dfffb0cb615f7411e519447cef923bedf29f4d38450e8ddef6e5994781b`). A deterministic SHA-256 modulo-5 split yielded 839 training-diagnostic triples and 218 held-out triples. No learned model/dictionary was trained; this is a held-out codec test, not learned generalization.
+
+On held-out triples, the best field-aware numerical codec (delta + zigzag + Elias delta) used 1,148 bytes including all namespace/schema and codec framing. This was 7 bytes smaller than zlib-9 (1,155 B), but 118 bytes larger than bzip2-9 (1,030 B) and larger than XZ-9 (1,176 B) by? The exact table in `Phase_7/RESULTS_7_1.md` is authoritative; the codec did not beat the strongest tested baseline. Training diagnostics showed the same outcome: 3,497 B for the best numeric codec versus 3,209 B bzip2-9 and 3,388 B XZ-9. All tested streams reconstructed the exact full QID/PID/QID triples.
+
+**Decision:** retain the exact numerical codec as a candidate but do not promote it as a compression method. This result covers only three identifier fields, not evidence, excerpts, labels, qualifiers, provenance or a complete capsule. No dictionary/residual model or PBM end-to-end carrier test was performed. See `Phase_7/RESULTS_7_1.md`.
