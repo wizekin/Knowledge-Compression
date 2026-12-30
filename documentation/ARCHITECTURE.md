@@ -133,6 +133,6 @@ Main Phase 5 defines KC-VISUAL-LANGUAGE 1.0.0 as a bounded carrier experiment. N
 
 The resulting byte stream is represented as PBM P4 with width 8 and one stream byte per raster row. The PBM height therefore provides the exact raster byte count; no sidecar is needed. A separate decoder implementation (no import from the encoder) reconstructs and validates the capsule.
 
-Run 70 passed 10/10 tests. Both Phase 4 synthetic capsules decoded exactly. Text fixture: PBM 7,849 B vs canonical JSON 6,688 B and XZ 1,716 B. Structured fixture: PBM 4,702 B vs 3,663 B and 1,236 B. This is a reversible raster carrier, not a compression improvement. Glyphs identify record collections, not concept semantics; record bodies remain canonical JSON payload bytes. No natural-image semantic decoding or visual usefulness task was measured.
+Run 71 passed 11/11 tests. Both Phase 4 synthetic capsules decoded exactly. Text fixture: PBM 7,849 B vs canonical JSON 6,688 B and XZ 1,716 B. Structured fixture: PBM 4,702 B vs 3,663 B and 1,236 B. This is a reversible raster carrier, not a compression improvement. Glyphs identify record collections, not concept semantics; record bodies remain canonical JSON payload bytes. No natural-image semantic decoding or visual usefulness task was measured.
 
 The Phase 4 candidate pattern remains proposed. Phase 5 adds no VISUAL_BINDING records and does not visually bind an unvalidated pattern. Natural-image integration remains conditional on a separately defined task and evidence of advantage over simpler alternatives.
