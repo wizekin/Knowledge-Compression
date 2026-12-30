@@ -125,6 +125,15 @@ class Phase3Tests(unittest.TestCase):
             with self.assertRaisesRegex(AcquisitionError, "INVALID_BYTE_RANGE"):
                 verify_text_provenance(manifest, out, capsule)
 
+    def test_multi_line_excerpt_locator_rejected(self):
+        capsule, manifest, residuals, _ = self.build()
+        manifest["excerpt_locators"][0]["byte_end"] = manifest["excerpt_locators"][1]["byte_end"]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            write_outputs(capsule, manifest, residuals, {}, SOURCE_BYTES, out)
+            with self.assertRaisesRegex(AcquisitionError, "LOCATOR_CROSSES_LINE"):
+                verify_text_provenance(manifest, out, capsule)
+
     def test_tampered_line_number_rejected(self):
         capsule, manifest, residuals, _ = self.build()
         manifest["excerpt_locators"][0]["line_number"] = 99
@@ -147,6 +156,16 @@ class Phase3Tests(unittest.TestCase):
         raw = b"Lingen is located in Germany.\r\nNot mapped.\r\n"
         capsule, manifest, residuals, _ = self.build(raw=raw)
         self.assertEqual(residuals[0]["raw_text"], "Not mapped.\r\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            write_outputs(capsule, manifest, residuals, {}, raw, out)
+            result = verify_text_provenance(manifest, out, capsule)
+        self.assertEqual(result["excerpt_spans_verified"], 1)
+
+    def test_cr_only_line_endings_are_supported(self):
+        raw = b"Lingen is located in Germany.\\rNot mapped.\\r"
+        capsule, manifest, residuals, _ = self.build(raw=raw)
+        self.assertEqual(residuals[0]["raw_text"], "Not mapped.\\r")
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
             write_outputs(capsule, manifest, residuals, {}, raw, out)
