@@ -1,9 +1,9 @@
 # Planned Phase 0 Closure Work
 
 **Latest completed visual-analysis stage:** Phase 0.3R.  
-**Last completed packet:** Phase 0.3V-K (10/10 CI tests passed; exact held-out reconstruction, but 0/13 pattern reuse and no compression advantage).
-**Next implementation:** Phase 0.3W independent decoder/conformance. 0.3U-G remains optional and conditional.
-**Status:** Phase 0.3S, 0.3T and 0.3V-K are complete for their bounded scopes; 0.3V-K produced a negative reuse/compression result on its limited corpus.
+**Last completed packet:** Phase 0.3W (26/26 CI tests passed; independent Python decoder verified the frozen capsule, provenance, pattern, geometry and PBM contracts).
+**Next implementation:** Phase 0.3X integrated Phase 0 decision. 0.3U-G remains optional and conditional.
+**Status:** Phase 0.3S, 0.3T, 0.3V-K and 0.3W are complete for their bounded scopes. 0.3V-K remains a negative reuse/compression result; 0.3W passed independent Python conformance but does not establish cross-language interoperability or pixel-to-vector semantic decoding.
 
 ## Sequence
 
@@ -14,7 +14,7 @@
 | 0.3T | Source snapshots and locator provenance | 0.3S | Complete for excerpt-bundle scope; 19/19 CI tests passed; publisher document bytes remain unavailable |
 | 0.3V-K | Knowledge-pattern reuse benchmark | 0.3S, 0.3T | Complete claim-level probe: 10/10 tests; exact recovery; 0/13 held-out reuse; full codec 15,015 B versus raw 11,076 B, XZ 1,388 B, Zstandard 1,336 B and Re-Pair 5,034 B. Full subgraph/registry reuse remains untested. |
 | 0.3U-G | Optional geometry/path experiment | 0.3O/0.3P source-known geometry; 0.3R as hypotheses only | Tests mathematical geometry encoding only if justified |
-| 0.3W | Full independent decoder/conformance | 0.3S, 0.3T, 0.3V-K | Independent reconstruction and corruption rejection |
+| 0.3W | Independent decoder and cross-representation conformance | 0.3S, 0.3T, 0.3V-K, frozen 0.3O/0.3P vectors | Complete: 26/26 tests; canonical capsules, provenance, 13 pattern records, 28 geometry primitives and PBM P4/sidecar verified; Python-only independent implementation |
 | 0.3X | Integrated Phase 0 decision | S, T, V-K, W; U-G only if run | Separate go/no-go decisions by research track |
 
 ## Dependency graph
