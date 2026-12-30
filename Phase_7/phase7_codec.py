@@ -89,7 +89,7 @@ def run(corpus=None):
         for codec in CODECS:
             blob=artifact(seq,codec,transform=1,arity=3) if label=="fieldwise_delta_zigzag" else artifact(seq,codec)
             # Complete envelope includes magic, codec, count and exact bit length.
-            results.append({"representation":label,"codec":codec,"bytes":len(blob),"payload_bits":struct.unpack(">I",blob[9:13])[0]})
+            results.append({"representation":label,"codec":codec,"bytes":len(blob),"payload_bits":struct.unpack(">I",blob[12:16])[0]})
     baselines={"canonical_json":raw,"zlib_9":zlib.compress(raw,9),"bz2_9":bz2.compress(raw,compresslevel=9),"xz_9":lzma.compress(raw,preset=9)}
     baseline_rows=[{"representation":"baseline","codec":k,"bytes":len(v)} for k,v in baselines.items()]
     return {"phase":"Phase_7","dataset":dataset,"triple_count":len(triples),"integer_count":len(flat),"results":results,"baselines":baseline_rows,
