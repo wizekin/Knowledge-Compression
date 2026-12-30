@@ -1,0 +1,271 @@
+"""Main Phase 2 source identity, snapshot and field-level provenance.
+
+Standard-library only. Hashes identify declared bytes/values; they do not prove
+publisher authenticity, source truth, or completeness.
+"""
+from __future__ import annotations
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+FORMAT = "KC-SOURCE-PROVENANCE"
+VERSION = "1.0.0"
+DIGEST = "sha256"
+ALLOWED_COMPLETENESS = {"complete_document", "partial_excerpt_bundle", "structured_record", "unknown"}
+ALLOWED_STATES = {"present", "explicit_empty", "unknown", "unresolved", "unsupported"}
+
+
+class ProvenanceError(ValueError):
+    def __init__(self, code: str, message: str):
+        self.code = code
+        super().__init__(f"{code}: {message}")
+
+
+def canonical_json_bytes(value: Any) -> bytes:
+    def check(v: Any, path: str = "$") -> None:
+        if isinstance(v, float):
+            raise ProvenanceError("FLOAT_NOT_CANONICAL", path)
+        if isinstance(v, dict):
+            for k, child in v.items():
+                if not isinstance(k, str):
+                    raise ProvenanceError("NONSTRING_KEY", path)
+                check(child, path + "." + k)
+        elif isinstance(v, list):
+            for i, child in enumerate(v):
+                check(child, f"{path}[{i}]")
+    check(value)
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _need(condition: bool, code: str, message: str) -> None:
+    if not condition:
+        raise ProvenanceError(code, message)
+
+
+def pointer_get(document: Any, pointer: str) -> Any:
+    if pointer == "":
+        return document
+    _need(isinstance(pointer, str) and pointer.startswith("/"), "INVALID_JSON_POINTER", repr(pointer))
+    current = document
+    for raw in pointer[1:].split("/"):
+        token = raw.replace("~1", "/").replace("~0", "~")
+        try:
+            if isinstance(current, dict):
+                current = current[token]
+            elif isinstance(current, list) and token.isdigit() and (token == "0" or not token.startswith("0")):
+                current = current[int(token)]
+            else:
+                raise KeyError(token)
+        except (KeyError, IndexError, TypeError) as exc:
+            raise ProvenanceError("SOURCE_FIELD_NOT_FOUND", pointer) from exc
+    return current
+
+
+def _stateful(value: Any) -> dict:
+    if value is None:
+        return {"state": "present", "value": {"type": "null"}}
+    if isinstance(value, bool):
+        return {"state": "present", "value": {"type": "boolean", "value": value}}
+    if isinstance(value, int):
+        return {"state": "present", "value": {"type": "integer", "value": value}}
+    if isinstance(value, str):
+        return {"state": "present", "value": {"type": "string", "value": value}}
+    if isinstance(value, list):
+        return {"state": "present", "value": {"type": "array", "items": [_stateful(x)["value"] for x in value]}}
+    if isinstance(value, dict):
+        return {"state": "present", "value": {"type": "object", "entries": [{"key": k, "value": _stateful(value[k])["value"]} for k in sorted(value)]}}
+    raise ProvenanceError("UNSUPPORTED_SOURCE_VALUE", type(value).__name__)
+
+
+def _identity_digest(identity: dict, content: bytes) -> str:
+    return sha256(canonical_json_bytes(identity) + b"\x00" + content)
+
+
+def build_provenance(source_records: list[dict], source_documents: dict[str, bytes], field_mappings: list[dict]) -> tuple[dict, dict[str, bytes]]:
+    """Build snapshots and explicit source-field-to-capsule mappings."""
+    _need(isinstance(source_records, list), "INVALID_SOURCES", "source_records must be an array")
+    _need(isinstance(source_documents, dict), "INVALID_DOCUMENTS", "source_documents must be a mapping")
+    _need(isinstance(field_mappings, list), "INVALID_MAPPINGS", "field_mappings must be an array")
+    source_by_id = {}
+    snapshots: dict[str, bytes] = {}
+    snapshot_rows = []
+    for source in source_records:
+        sid = source.get("id")
+        _need(isinstance(sid, str) and sid and sid not in source_by_id, "DUPLICATE_OR_INVALID_SOURCE", repr(sid))
+        source_by_id[sid] = source
+        _need(sid in source_documents, "SOURCE_BYTES_MISSING", sid)
+        raw = source_documents[sid]
+        _need(isinstance(raw, bytes), "SOURCE_BYTES_NOT_BYTES", sid)
+        completeness = source.get("capture_completeness", "unknown")
+        _need(completeness in ALLOWED_COMPLETENESS, "INVALID_CAPTURE_COMPLETENESS", sid)
+        identity = {
+            "source_id": sid,
+            "work": source.get("work", {"state": "unknown"}),
+            "edition": source.get("edition", {"state": "unknown"}),
+            "version": source.get("version", {"state": "unknown"}),
+            "manifestation": source.get("manifestation", {"state": "unknown"}),
+            "capture_completeness": completeness,
+            "capture_scope": source.get("capture_scope", "unspecified"),
+        }
+        content_hash = sha256(raw)
+        identity_hash = _identity_digest(identity, raw)
+        snapshot_id = "SNAP-" + identity_hash
+        path = f"snapshots/{snapshot_id}.bin"
+        snapshots[path] = raw
+        snapshot_rows.append({
+            "snapshot_id": snapshot_id, "source_id": sid, "path": path,
+            "content_size_bytes": len(raw), "content_sha256": content_hash,
+            "content_hash_scope": "exact bytes stored at path",
+            "identity_sha256": identity_hash,
+            "identity_hash_scope": "canonical identity JSON UTF-8 bytes + NUL + exact snapshot bytes",
+            "identity": identity, "capture_completeness": completeness,
+            "publisher_document_bytes_included": completeness == "complete_document",
+        })
+    _need(set(source_documents) == set(source_by_id), "UNDECLARED_SOURCE_BYTES", "source document keys must match source IDs exactly")
+
+    mapping_ids, field_rows = [], []
+    for i, mapping in enumerate(field_mappings):
+        mid = mapping.get("mapping_id")
+        _need(isinstance(mid, str) and mid, "INVALID_MAPPING_ID", str(i))
+        mapping_ids.append(mid)
+        sid = mapping.get("source_id")
+        _need(sid in source_by_id, "UNKNOWN_MAPPING_SOURCE", mid)
+        snapshot = next(row for row in snapshot_rows if row["source_id"] == sid)
+        try:
+            source_obj = json.loads(snapshots[snapshot["path"]].decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ProvenanceError("FIELD_SOURCE_NOT_JSON", mid) from exc
+        source_pointer = mapping.get("source_pointer")
+        canonical_pointer = mapping.get("canonical_pointer")
+        _need(isinstance(canonical_pointer, str) and (canonical_pointer == "" or canonical_pointer.startswith("/")), "INVALID_CANONICAL_POINTER", mid)
+        try:
+            source_value = pointer_get(source_obj, source_pointer)
+            present = True
+        except ProvenanceError as exc:
+            if exc.code != "SOURCE_FIELD_NOT_FOUND":
+                raise
+            source_value, present = None, False
+        target_state = mapping.get("target_state", "present")
+        _need(target_state in ALLOWED_STATES, "INVALID_TARGET_STATE", mid)
+        if present:
+            _need(target_state == "present", "PRESENT_SOURCE_NONPRESENT_TARGET", mid)
+            expected = _stateful(source_value)
+            source_locator = {"kind": "json_pointer", "pointer": source_pointer, "resolution": "present",
+                              "value_sha256": sha256(canonical_json_bytes(source_value)),
+                              "value_hash_scope": "canonical JSON UTF-8 bytes of selected source field"}
+        else:
+            missing_state = mapping.get("source_missing_state")
+            _need(missing_state in {"unknown", "unresolved", "unsupported", "explicit_empty"}, "MISSING_SOURCE_STATE_REQUIRED", mid)
+            _need(target_state == missing_state, "MISSING_SOURCE_TARGET_STATE_MISMATCH", mid)
+            expected = {"state": missing_state}
+            source_locator = {"kind": "json_pointer", "pointer": source_pointer, "resolution": "missing",
+                              "missing_state": missing_state}
+        field_rows.append({
+            "mapping_id": mid, "source_id": sid, "snapshot_id": snapshot["snapshot_id"],
+            "source_locator": source_locator,
+            "canonical_target": {"pointer": canonical_pointer, "state": target_state, "expected_stateful_value": expected},
+            "link_status": "declared_mapping_not_semantic_validation",
+        })
+    _need(len(mapping_ids) == len(set(mapping_ids)), "DUPLICATE_MAPPING_ID", "mapping IDs must be unique")
+    source_keys = [(r["source_id"], r["source_locator"]["pointer"]) for r in field_rows]
+    target_keys = [(r["source_id"], r["canonical_target"]["pointer"]) for r in field_rows]
+    _need(len(source_keys) == len(set(source_keys)), "DUPLICATE_SOURCE_FIELD_MAPPING", "each source field may be mapped once per source")
+    _need(len(target_keys) == len(set(target_keys)), "DUPLICATE_CANONICAL_TARGET", "each canonical target may be mapped once per source")
+    manifest = {
+        "format": FORMAT, "version": VERSION, "digest_algorithm": DIGEST,
+        "identity_policy": "work_edition_version_manifestation_are_separate_declared_dimensions",
+        "snapshot_policy": "hash_only_exact_captured_bytes; never infer complete-document capture",
+        "snapshots": snapshot_rows, "field_provenance": field_rows,
+        "uncomputed_hashes": [{"scope": "complete_publisher_document", "reason": "not captured unless explicitly supplied as complete_document bytes"}],
+    }
+    return manifest, snapshots
+
+
+def verify_provenance(manifest: dict, snapshot_root: Path, source_documents_expected: dict[str, bytes] | None = None,
+                      canonical_projection: dict | None = None) -> dict:
+    _need(manifest.get("format") == FORMAT and manifest.get("version") == VERSION, "UNSUPPORTED_PROVENANCE_VERSION", "format/version mismatch")
+    _need(manifest.get("digest_algorithm") == DIGEST, "UNSUPPORTED_DIGEST", "only sha256 is supported")
+    snapshot_rows = manifest.get("snapshots")
+    _need(isinstance(snapshot_rows, list), "INVALID_SNAPSHOTS", "snapshots must be an array")
+    by_id = {row.get("snapshot_id"): row for row in snapshot_rows}
+    _need(None not in by_id and len(by_id) == len(snapshot_rows), "DUPLICATE_SNAPSHOT_ID", "snapshot IDs must be unique")
+    loaded = {}
+    for sid, row in by_id.items():
+        rel = PurePosixPath(row.get("path", ""))
+        _need(not rel.is_absolute() and ".." not in rel.parts, "UNSAFE_SNAPSHOT_PATH", str(rel))
+        root = snapshot_root.resolve()
+        path = (root / Path(*rel.parts)).resolve()
+        _need(path.is_relative_to(root), "UNSAFE_SNAPSHOT_PATH", str(rel))
+        try:
+            data = path.read_bytes()
+        except OSError as exc:
+            raise ProvenanceError("SNAPSHOT_MISSING", sid) from exc
+        _need(len(data) == row.get("content_size_bytes") and sha256(data) == row.get("content_sha256"), "SNAPSHOT_CONTENT_MISMATCH", sid)
+        _need(_identity_digest(row.get("identity"), data) == row.get("identity_sha256"), "SNAPSHOT_IDENTITY_MISMATCH", sid)
+        _need(sid == "SNAP-" + row["identity_sha256"], "SNAPSHOT_ID_MISMATCH", sid)
+        _need(row.get("capture_completeness") == row.get("identity", {}).get("capture_completeness"), "CAPTURE_SCOPE_MISMATCH", sid)
+        _need(row.get("publisher_document_bytes_included") is (row.get("capture_completeness") == "complete_document"), "COMPLETENESS_FLAG_MISMATCH", sid)
+        loaded[sid] = data
+    verified_fields = 0
+    field_rows = manifest.get("field_provenance", [])
+    _need(isinstance(field_rows, list), "INVALID_FIELD_PROVENANCE", "field_provenance must be an array")
+    mapping_ids = [r.get("mapping_id") for r in field_rows]
+    _need(None not in mapping_ids and len(mapping_ids) == len(set(mapping_ids)), "DUPLICATE_MAPPING_ID", "mapping IDs must be unique")
+    source_keys = [(r.get("source_id"), r.get("source_locator", {}).get("pointer")) for r in field_rows]
+    target_keys = [(r.get("source_id"), r.get("canonical_target", {}).get("pointer")) for r in field_rows]
+    _need(len(source_keys) == len(set(source_keys)), "DUPLICATE_SOURCE_FIELD_MAPPING", "source field mapped more than once")
+    _need(len(target_keys) == len(set(target_keys)), "DUPLICATE_CANONICAL_TARGET", "canonical target mapped more than once")
+    for row in field_rows:
+        sid = row.get("snapshot_id")
+        _need(sid in loaded, "FIELD_SNAPSHOT_MISSING", row.get("mapping_id", "?"))
+        snapshot_row = by_id[sid]
+        _need(row.get("source_id") == snapshot_row.get("source_id"), "FIELD_SOURCE_SNAPSHOT_MISMATCH", row.get("mapping_id", "?"))
+        data = loaded[sid]
+        if source_documents_expected is not None:
+            _need(source_documents_expected.get(row.get("source_id")) == data, "SOURCE_BYTES_DIFFER", sid)
+        try:
+            source_obj = json.loads(data.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ProvenanceError("FIELD_SOURCE_NOT_JSON", row.get("mapping_id", "?")) from exc
+        loc, target = row.get("source_locator", {}), row.get("canonical_target", {})
+        if loc.get("resolution") == "present":
+            value = pointer_get(source_obj, loc.get("pointer"))
+            _need(sha256(canonical_json_bytes(value)) == loc.get("value_sha256"), "FIELD_VALUE_HASH_MISMATCH", row.get("mapping_id", "?"))
+            expected = _stateful(value)
+            _need(target.get("state") == "present" and target.get("expected_stateful_value") == expected, "FIELD_EXPECTED_VALUE_MISMATCH", row.get("mapping_id", "?"))
+        elif loc.get("resolution") == "missing":
+            try:
+                pointer_get(source_obj, loc.get("pointer"))
+            except ProvenanceError as exc:
+                if exc.code != "SOURCE_FIELD_NOT_FOUND":
+                    raise
+            else:
+                raise ProvenanceError("MISSING_FIELD_NOW_PRESENT", row.get("mapping_id", "?"))
+            state = loc.get("missing_state")
+            _need(state in {"unknown", "unresolved", "unsupported", "explicit_empty"} and target.get("state") == state, "FIELD_MISSING_STATE_MISMATCH", row.get("mapping_id", "?"))
+            expected = {"state": state}
+            _need(target.get("expected_stateful_value") == expected, "FIELD_EXPECTED_VALUE_MISMATCH", row.get("mapping_id", "?"))
+        else:
+            raise ProvenanceError("INVALID_FIELD_RESOLUTION", row.get("mapping_id", "?"))
+        if canonical_projection is not None:
+            actual = pointer_get(canonical_projection, target.get("pointer"))
+            _need(actual == expected, "CANONICAL_FIELD_MISMATCH", row.get("mapping_id", "?"))
+        verified_fields += 1
+    return {"valid": True, "classification": "BYTE_AND_DECLARED_FIELD_PROVENANCE_VERIFIED",
+            "snapshots_verified": len(loaded), "field_links_verified": verified_fields,
+            "complete_document_snapshots": sum(r.get("capture_completeness") == "complete_document" for r in snapshot_rows),
+            "partial_or_other_snapshots": sum(r.get("capture_completeness") != "complete_document" for r in snapshot_rows)}
+
+
+def write_bundle(manifest: dict, snapshots: dict[str, bytes], output_dir: Path) -> None:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for rel, data in snapshots.items():
+        path = output_dir / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    (output_dir / "provenance_manifest.json").write_bytes(canonical_json_bytes(manifest) + b"\n")
