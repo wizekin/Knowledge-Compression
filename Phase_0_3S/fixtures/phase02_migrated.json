@@ -1,0 +1,3548 @@
+{
+  "format": "KC-CANONICAL-CAPSULE",
+  "schema_version": "0.3S.1",
+  "metadata": {
+    "capsule_id": "KC-PHASE0-GETH2-001",
+    "created_date": "2026-12-28",
+    "format": "Knowledge-Capsule/0.1-demo",
+    "representation_goal": "semantic_claims_with_provenance",
+    "source_capture_policy": "selected excerpts and cited locators only; not full source snapshots",
+    "subject": "GET H2 Nukleus: renewable hydrogen from Lingen to industrial use in Marl"
+  },
+  "records": {
+    "sources": [
+      {
+        "capture_note": "Only the short evidence excerpt and claim locators used in this prototype are captured; this is not a full-page archival snapshot. The matching OGE-hosted release is a mirror of the same joint announcement and is not counted as an independent source.",
+        "capture_scope": "selected_evidence_excerpts_only",
+        "captured_excerpt": "The first hydrogen produced in the electrolysis in Lingen, Lower Saxony, has reached Marl in the northern Ruhr area.",
+        "evidence_notes_sha256": "a4d361e6e3b78ae1795e976faaf8595efcd89f38e61b16e6472576c743db99b6",
+        "id": "S001",
+        "locator_scope": "web_page_line_ranges",
+        "publication_date": "2026-08-04",
+        "publisher": "RWE Generation SE (joint project-partner announcement)",
+        "publisher_type": "project_operator_and_partner_announcement",
+        "relationship_to_project": "RWE is the producer/project participant; release is a joint partner announcement",
+        "source_role": "producer_and_project_status",
+        "title": "GET H2 Nukleus gains momentum: First hydrogen from Lingen reaches Marl",
+        "url": "https://www.rwe.com/en/press/rwe-generation/2026-08-04-get-h2-nukleus-gains-momentum/",
+        "record_type": "SOURCE"
+      },
+      {
+        "capture_note": "Only the short evidence excerpt and claim locators used in this prototype are captured; this is not a full-page archival snapshot.",
+        "capture_scope": "selected_evidence_excerpts_only",
+        "captured_excerpt": "Green hydrogen is now available to companies at Marl Chemical Park.",
+        "evidence_notes_sha256": "dc99d4a8073fa331e9e8adc29e68a4f73ad431a92362b27c7ff77de097d53ee5",
+        "id": "S002",
+        "locator_scope": "web_page_line_ranges",
+        "publication_date": "2026-12-09",
+        "publisher": "Evonik / C4-Verbund",
+        "publisher_type": "industrial_customer_and_site_operator_announcement",
+        "relationship_to_project": "Evonik group/SYNEQT/Oxeno are project or site participants; this is a distinct downstream-use perspective, not a fully independent audit",
+        "source_role": "industrial_customer_and_downstream_use",
+        "title": "Hydrogen from Renewable Sources Now Available to Companies at Marl Chemical Park",
+        "url": "https://c4-chemicals.evonik.com/en/hydrogen-from-renewable-sources-now-available-to-companies-at-marl-chemical-park-318385.html",
+        "record_type": "SOURCE"
+      },
+      {
+        "capture_note": "Only the short evidence excerpt and the relevant table-row facts are captured; this is not a full PDF snapshot. The report describes project conditions at FID and must not be read as a statement of the project's later operating status.",
+        "capture_scope": "selected_evidence_excerpts_only",
+        "captured_excerpt": "RWE Lingen 300 MW",
+        "evidence_notes_sha256": "ddbc830883fc46ec8e399271ddb3b129ac519b0086aa9b193918eb53d3aefac0",
+        "id": "S003",
+        "locator_scope": "report_page_and_table_row",
+        "publication_date": "2026-11-13",
+        "publisher": "ACER — European Union Agency for the Cooperation of Energy Regulators",
+        "publisher_type": "independent_eu_regulatory_monitoring_report",
+        "relationship_to_project": "Independent EU regulatory monitoring publication",
+        "source_role": "independent_market_and_fid_context",
+        "title": "European hydrogen markets — 2026 Monitoring Report",
+        "url": "https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER-2026-Monitoring-Report-European-hydrogen-markets.pdf",
+        "record_type": "SOURCE"
+      },
+      {
+        "accessed_date": "2026-12-28",
+        "capture_note": "The page does not expose a publication date; ©2021 footer is not treated as a publication date. Its planned milestones are preserved as plans, not asserted as completed. The page may be maintained; access date is recorded.",
+        "capture_scope": "selected_evidence_excerpt_and_claim_locators_only",
+        "captured_excerpt": "FNB Gas describes GET H2 as a joint project of bp, Evonik, Nowega, OGE, Thyssengas and RWE. It describes a 300 MW electrolysis plant connected to industrial customers over an approximately 130 km network from Lingen to Gelsenkirchen, with a cavern storage facility at Gronau-Epe. It also describes planned network extensions: Dorsten-Marl, Dorsten-Hamborn for Duisburg steelworks, conversion of a Thyssengas pipeline to Vlieghuis and the Dutch HYNETWORK, and a later connection to Salzgitter. The page states that the overall project has potential to reduce CO2 emissions by up to 16 million tonnes by 2030.",
+        "evidence_notes_sha256": "ba0a28803c34a5719581ca124327b7639669b0380b204bb384724230a810bdb2",
+        "id": "S004",
+        "locator_scope": "web_page_line_ranges",
+        "publication_date": null,
+        "publisher": "FNB Gas e.V.",
+        "publisher_type": "industry_association_for_german_gas_transmission_system_operators",
+        "relationship_to_project": "Sector association describing a project built by transmission-system operators and project partners; a distinct publisher, but not an independent regulator or audit.",
+        "source_role": "transmission_network_and_project_infrastructure_overview",
+        "title": "GET H2 Nukleus — Integrated hydrogen project in Lower Saxony and NRW",
+        "url": "https://fnb-gas.de/en/h2-projects/get-h2-nucleus/",
+        "record_type": "SOURCE"
+      }
+    ],
+    "entities": [
+      {
+        "id": "E001",
+        "kind": "project",
+        "label": "GET H2 Nukleus",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E002",
+        "kind": "organisation",
+        "label": "RWE Generation SE",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E003",
+        "kind": "location",
+        "label": "Lingen",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E004",
+        "kind": "location",
+        "label": "Marl",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E005",
+        "kind": "substance",
+        "label": "Hydrogen",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E006",
+        "kind": "substance_type",
+        "label": "Renewable hydrogen",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E007",
+        "kind": "facility_type",
+        "label": "Electrolysis plant",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E008",
+        "kind": "infrastructure",
+        "label": "Hydrogen pipeline network",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E009",
+        "kind": "organisation",
+        "label": "Nowega",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E010",
+        "kind": "organisation",
+        "label": "OGE",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E011",
+        "kind": "organisation",
+        "label": "SYNEQT",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E012",
+        "kind": "organisation",
+        "label": "Evonik",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E013",
+        "kind": "facility",
+        "label": "Marl Chemical Park",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E014",
+        "kind": "process",
+        "label": "Industrial production processes",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E015",
+        "kind": "government",
+        "label": "German federal government",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E016",
+        "kind": "state",
+        "label": "Lower Saxony",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E017",
+        "kind": "state",
+        "label": "North Rhine-Westphalia",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E018",
+        "kind": "funding_programme",
+        "label": "IPCEI Hy2Infra",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E019",
+        "kind": "standard",
+        "label": "EU RFNBO requirements",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E021",
+        "kind": "organisation",
+        "label": "Oxeno",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E022",
+        "kind": "infrastructure",
+        "label": "Marl site's existing hydrogen supply system",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E023",
+        "kind": "use_case",
+        "label": "Energy carrier",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E024",
+        "kind": "use_case",
+        "label": "Chemical feedstock for industrial processes",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E025",
+        "kind": "organisation",
+        "label": "ACER",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E026",
+        "kind": "event_type",
+        "label": "Final investment decision (FID)",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E027",
+        "kind": "status",
+        "label": "Offtake not publicly secured at FID",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E028",
+        "kind": "status",
+        "label": "Hydrogen network committed / future at FID",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E029",
+        "kind": "status",
+        "label": "Anchor offtake secured after FID",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E030",
+        "kind": "quantity",
+        "label": "100 MW",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E031",
+        "kind": "quantity",
+        "label": "200 MW",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E032",
+        "kind": "quantity",
+        "label": "300 MW",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E033",
+        "kind": "quantity",
+        "label": "approximately 120 km",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E034",
+        "kind": "date",
+        "label": "2024-09",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E035",
+        "kind": "date",
+        "label": "2026-08-04",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E036",
+        "kind": "date",
+        "label": "2026-12-09",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E037",
+        "kind": "date",
+        "label": "2026-12-31",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E038",
+        "kind": "date",
+        "label": "2027",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E039",
+        "kind": "organisation",
+        "label": "bp",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E040",
+        "kind": "organisation",
+        "label": "Thyssengas",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E041",
+        "kind": "location",
+        "label": "Gelsenkirchen",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E042",
+        "kind": "infrastructure",
+        "label": "Hydrogen cavern storage facility",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E043",
+        "kind": "location",
+        "label": "Gronau-Epe",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E044",
+        "kind": "location",
+        "label": "Dorsten",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E045",
+        "kind": "location",
+        "label": "Hamborn",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E046",
+        "kind": "industrial_facility",
+        "label": "Duisburg steelworks",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E047",
+        "kind": "import_point",
+        "label": "Vlieghuis",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E048",
+        "kind": "hydrogen_network",
+        "label": "HYNETWORK (Dutch hydrogen network)",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E049",
+        "kind": "organisation",
+        "label": "Salzgitter AG",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E050",
+        "kind": "quantity",
+        "label": "up to 16 million tonnes CO2",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E051",
+        "kind": "date",
+        "label": "2030",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E052",
+        "kind": "distance",
+        "label": "approximately 130 km",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E053",
+        "kind": "connection_method",
+        "label": "conversion of existing gas pipelines",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E054",
+        "kind": "organisation_group",
+        "label": "OGE and Nowega (joint operators)",
+        "record_type": "ENTITY"
+      },
+      {
+        "id": "E055",
+        "kind": "organisation_group",
+        "label": "OGE and Thyssengas (joint operators)",
+        "record_type": "ENTITY"
+      }
+    ],
+    "predicates": [
+      {
+        "id": "P001",
+        "label": "PROJECT_LOCATED_AT",
+        "ordered_roles": [
+          "project",
+          "location"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P002",
+        "label": "PRODUCES",
+        "ordered_roles": [
+          "producer",
+          "product",
+          "location"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P003",
+        "label": "FIRST_DELIVERY_REACHED",
+        "ordered_roles": [
+          "product",
+          "origin",
+          "destination"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P004",
+        "label": "HAS_ELECTROLYSER_CONFIGURATION",
+        "ordered_roles": [
+          "project",
+          "plant_type",
+          "unit_capacity",
+          "unit_count"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P005",
+        "label": "TRANSPORTED_VIA",
+        "ordered_roles": [
+          "product",
+          "network",
+          "origin",
+          "destination"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P006",
+        "label": "NETWORK_OPERATED_BY",
+        "ordered_roles": [
+          "network",
+          "operator"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P007",
+        "label": "AVAILABLE_FOR_USE_AT",
+        "ordered_roles": [
+          "product",
+          "site",
+          "use"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P008",
+        "label": "RECEIVES_FUNDING_FROM",
+        "ordered_roles": [
+          "project",
+          "funder"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P009",
+        "label": "FUNDED_UNDER_PROGRAMME",
+        "ordered_roles": [
+          "project",
+          "programme"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P010",
+        "label": "PLANNED_CAPACITY_BY",
+        "ordered_roles": [
+          "project",
+          "capacity",
+          "date"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P011",
+        "label": "COMPLIES_WITH",
+        "ordered_roles": [
+          "product",
+          "standard"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P012",
+        "label": "CONNECTED_TO_SYSTEM",
+        "ordered_roles": [
+          "organisation_1",
+          "organisation_2",
+          "system"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P013",
+        "label": "SYSTEM_DISTRIBUTES",
+        "ordered_roles": [
+          "system",
+          "product"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P014",
+        "label": "SYSTEM_COMPRESSES",
+        "ordered_roles": [
+          "system",
+          "product"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P015",
+        "label": "PREPARES_PRODUCT_FOR_USE",
+        "ordered_roles": [
+          "organisation",
+          "product",
+          "use"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P016",
+        "label": "HAS_TOTAL_PROJECT_CAPACITY",
+        "ordered_roles": [
+          "project",
+          "capacity"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P017",
+        "label": "FID_OCCURRED",
+        "ordered_roles": [
+          "project",
+          "date"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P018",
+        "label": "OFFTAKE_STATUS_AT_FID",
+        "ordered_roles": [
+          "project",
+          "status"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P019",
+        "label": "NETWORK_STATUS_AT_FID",
+        "ordered_roles": [
+          "project",
+          "status"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P020",
+        "label": "ANCHOR_OFFTAKE_STATUS_AFTER_FID",
+        "ordered_roles": [
+          "project",
+          "status"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P021",
+        "label": "INTEGRATED_VALUE_CHAIN_INCLUDES",
+        "ordered_roles": [
+          "project",
+          "stage",
+          "location"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P022",
+        "label": "PROJECT_PARTNER",
+        "ordered_roles": [
+          "project",
+          "partner"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P023",
+        "label": "NETWORK_SPANS",
+        "ordered_roles": [
+          "network",
+          "origin",
+          "destination",
+          "distance"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P024",
+        "label": "PROJECT_INCLUDES_STORAGE",
+        "ordered_roles": [
+          "project",
+          "facility",
+          "location"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P025",
+        "label": "PLANS_PIPELINE_CONNECTION",
+        "ordered_roles": [
+          "operator",
+          "origin",
+          "destination",
+          "deadline"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P026",
+        "label": "PIPELINE_CONNECTS_TO_IMPORT_NETWORK",
+        "ordered_roles": [
+          "operator",
+          "import_point",
+          "foreign_network"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P027",
+        "label": "PLANNED_NETWORK_CONNECTION_FOR",
+        "ordered_roles": [
+          "company",
+          "network",
+          "connection_mode"
+        ],
+        "record_type": "PREDICATE"
+      },
+      {
+        "id": "P028",
+        "label": "HAS_EMISSIONS_REDUCTION_POTENTIAL",
+        "ordered_roles": [
+          "project",
+          "amount",
+          "deadline"
+        ],
+        "record_type": "PREDICATE"
+      }
+    ],
+    "claims": [
+      {
+        "id": "CL001",
+        "record_type": "CLAIM",
+        "predicate_ref": "P001",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "location",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E003"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "status",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "project_site"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV001",
+          "EV009"
+        ],
+        "human_gloss": "GET H2 Nukleus is located at Lingen."
+      },
+      {
+        "id": "CL002",
+        "record_type": "CLAIM",
+        "predicate_ref": "P002",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "producer",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E002"
+            }
+          },
+          {
+            "role": "product",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E006"
+            }
+          },
+          {
+            "role": "location",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E003"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "time_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "reported by 2026-08-04"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV002",
+          "EV009"
+        ],
+        "human_gloss": "RWE produces renewable hydrogen at Lingen."
+      },
+      {
+        "id": "CL003",
+        "record_type": "CLAIM",
+        "predicate_ref": "P003",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "product",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E006"
+            }
+          },
+          {
+            "role": "origin",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E003"
+            }
+          },
+          {
+            "role": "destination",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E004"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "event_date",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-08-04"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "event_status",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "first reported arrival"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV001"
+        ],
+        "human_gloss": "The first hydrogen from electrolysis in Lingen had reached Marl by 4 August 2026."
+      },
+      {
+        "id": "CL004",
+        "record_type": "CLAIM",
+        "predicate_ref": "P004",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "plant_type",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E007"
+            }
+          },
+          {
+            "role": "unit_capacity",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E030"
+            }
+          },
+          {
+            "role": "unit_count",
+            "ordinal": 3,
+            "value": {
+              "type": "integer",
+              "value": 2
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "as_of",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-08-04"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "status",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "under_commissioning"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV002"
+        ],
+        "human_gloss": "Two 100 MW electrolysis plants were being commissioned in Lingen."
+      },
+      {
+        "id": "CL005",
+        "record_type": "CLAIM",
+        "predicate_ref": "P010",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "capacity",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E031"
+            }
+          },
+          {
+            "role": "date",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E037"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "as_of",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-08-04"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "modality",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "planned"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV004"
+        ],
+        "human_gloss": "RWE planned to commission 200 MW of electrolysis capacity in Lingen by the end of 2026."
+      },
+      {
+        "id": "CL006",
+        "record_type": "CLAIM",
+        "predicate_ref": "P016",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "capacity",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E032"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "effective_by",
+            "state": "present",
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E038"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "modality",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "planned"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV004"
+        ],
+        "human_gloss": "The GET H2 / RWE Lingen project is described as a 300 MW project, with full capacity scheduled for 2027."
+      },
+      {
+        "id": "CL007",
+        "record_type": "CLAIM",
+        "predicate_ref": "P005",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "product",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E006"
+            }
+          },
+          {
+            "role": "network",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E008"
+            }
+          },
+          {
+            "role": "origin",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E003"
+            }
+          },
+          {
+            "role": "destination",
+            "ordinal": 3,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E004"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "as_of",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-08-04"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "route_length",
+            "state": "present",
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E033"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV002"
+        ],
+        "human_gloss": "Renewable hydrogen is transported from Lingen to Marl through a pipeline network of about 120 kilometres."
+      },
+      {
+        "id": "CL008",
+        "record_type": "CLAIM",
+        "predicate_ref": "P006",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "network",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E008"
+            }
+          },
+          {
+            "role": "operator",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E009"
+            }
+          }
+        ],
+        "qualifiers": [],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV002",
+          "EV009"
+        ],
+        "human_gloss": "Nowega operates part of the pipeline network."
+      },
+      {
+        "id": "CL009",
+        "record_type": "CLAIM",
+        "predicate_ref": "P006",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "network",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E008"
+            }
+          },
+          {
+            "role": "operator",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E010"
+            }
+          }
+        ],
+        "qualifiers": [],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV002",
+          "EV009"
+        ],
+        "human_gloss": "OGE operates part of the pipeline network."
+      },
+      {
+        "id": "CL010",
+        "record_type": "CLAIM",
+        "predicate_ref": "P006",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "network",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E008"
+            }
+          },
+          {
+            "role": "operator",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E011"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "role_note",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "SYNEQT is named alongside the transmission system operators"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV002"
+        ],
+        "human_gloss": "SYNEQT is also named as an operator in the transport chain."
+      },
+      {
+        "id": "CL011",
+        "record_type": "CLAIM",
+        "predicate_ref": "P007",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "product",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E006"
+            }
+          },
+          {
+            "role": "site",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E013"
+            }
+          },
+          {
+            "role": "use",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E014"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "as_of",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-08-04"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "availability_wording",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "available for industrial production processes"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV002"
+        ],
+        "human_gloss": "The hydrogen had reached Marl Chemical Park and was available for industrial production processes."
+      },
+      {
+        "id": "CL012",
+        "record_type": "CLAIM",
+        "predicate_ref": "P007",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "product",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E006"
+            }
+          },
+          {
+            "role": "site",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E013"
+            }
+          },
+          {
+            "role": "use",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E023"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "as_of",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-12-09"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV006"
+        ],
+        "human_gloss": "By 9 December 2026, renewable hydrogen was available to companies at Marl as an energy carrier."
+      },
+      {
+        "id": "CL013",
+        "record_type": "CLAIM",
+        "predicate_ref": "P007",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "product",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E006"
+            }
+          },
+          {
+            "role": "site",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E013"
+            }
+          },
+          {
+            "role": "use",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E024"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "as_of",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-12-09"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV006"
+        ],
+        "human_gloss": "By 9 December 2026, renewable hydrogen was available at Marl as a chemical feedstock for industrial processes."
+      },
+      {
+        "id": "CL014",
+        "record_type": "CLAIM",
+        "predicate_ref": "P012",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "organisation_1",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E011"
+            }
+          },
+          {
+            "role": "organisation_2",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E021"
+            }
+          },
+          {
+            "role": "system",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E022"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "as_of",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-12-09"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV007"
+        ],
+        "human_gloss": "SYNEQT and Oxeno connected the new hydrogen infrastructure to Marl's existing supply system."
+      },
+      {
+        "id": "CL015",
+        "record_type": "CLAIM",
+        "predicate_ref": "P013",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "system",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E022"
+            }
+          },
+          {
+            "role": "product",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E006"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "as_of",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-12-09"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV008"
+        ],
+        "human_gloss": "The existing site infrastructure distributes delivered renewable hydrogen."
+      },
+      {
+        "id": "CL016",
+        "record_type": "CLAIM",
+        "predicate_ref": "P014",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "system",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E022"
+            }
+          },
+          {
+            "role": "product",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E006"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "as_of",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-12-09"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV008"
+        ],
+        "human_gloss": "The existing site infrastructure compresses delivered hydrogen."
+      },
+      {
+        "id": "CL017",
+        "record_type": "CLAIM",
+        "predicate_ref": "P015",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "organisation",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E021"
+            }
+          },
+          {
+            "role": "product",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E006"
+            }
+          },
+          {
+            "role": "use",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E024"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "as_of",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-12-09"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV008"
+        ],
+        "human_gloss": "Oxeno prepares the supplied hydrogen for connected operations and customer applications."
+      },
+      {
+        "id": "CL018",
+        "record_type": "CLAIM",
+        "predicate_ref": "P008",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "funder",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E015"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "funding_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "parts of the project"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "programme",
+            "state": "present",
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E018"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV003",
+          "EV010"
+        ],
+        "human_gloss": "Parts of GET H2 Nukleus receive funding from the German federal government."
+      },
+      {
+        "id": "CL019",
+        "record_type": "CLAIM",
+        "predicate_ref": "P008",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "funder",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E016"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "funding_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "parts of the project"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "programme",
+            "state": "present",
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E018"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV003",
+          "EV010"
+        ],
+        "human_gloss": "Parts of GET H2 Nukleus receive funding from the state of Lower Saxony."
+      },
+      {
+        "id": "CL020",
+        "record_type": "CLAIM",
+        "predicate_ref": "P008",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "funder",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E017"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "funding_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "parts of the project"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "programme",
+            "state": "present",
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E018"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV003",
+          "EV010"
+        ],
+        "human_gloss": "Parts of GET H2 Nukleus receive funding from North Rhine-Westphalia."
+      },
+      {
+        "id": "CL021",
+        "record_type": "CLAIM",
+        "predicate_ref": "P009",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "programme",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E018"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "funding_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "parts of the project"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV003"
+        ],
+        "human_gloss": "The project is supported under the IPCEI Hy2Infra programme."
+      },
+      {
+        "id": "CL022",
+        "record_type": "CLAIM",
+        "predicate_ref": "P011",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "product",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E006"
+            }
+          },
+          {
+            "role": "standard",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E019"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "as_of",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "2026-08-04"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "source_wording",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "complies with EU requirements for RFNBO"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV004"
+        ],
+        "human_gloss": "RWE stated that the produced hydrogen complies with EU RFNBO requirements."
+      },
+      {
+        "id": "CL023",
+        "record_type": "CLAIM",
+        "predicate_ref": "P016",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "capacity",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E032"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "capacity_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "total planned plant capacity"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "project_label",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "RWE Lingen"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "source_contexts",
+            "state": "present",
+            "value": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "string",
+                  "value": "ACER FID comparison"
+                },
+                {
+                  "type": "string",
+                  "value": "RWE project update"
+                }
+              ]
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV004",
+          "EV011",
+          "EV012"
+        ],
+        "human_gloss": "Both RWE and ACER identify the Lingen project at 300 MW; RWE gives 2027 as the planned date for full capacity."
+      },
+      {
+        "id": "CL024",
+        "record_type": "CLAIM",
+        "predicate_ref": "P017",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "date",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E034"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "date_precision",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "month"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "source_context",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "FID table"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV011"
+        ],
+        "human_gloss": "ACER records the RWE Lingen project's FID as September 2024."
+      },
+      {
+        "id": "CL025",
+        "record_type": "CLAIM",
+        "predicate_ref": "P018",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "status",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E027"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "epistemic_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "not publicly secured at FID"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "temporal_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "at FID in 2024"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV011"
+        ],
+        "human_gloss": "ACER reports that public evidence did not show secured demand/offtake at the project's FID."
+      },
+      {
+        "id": "CL026",
+        "record_type": "CLAIM",
+        "predicate_ref": "P019",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "status",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E028"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "temporal_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "at FID in 2024"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV011"
+        ],
+        "human_gloss": "ACER describes the hydrogen network as committed/future at the project's FID."
+      },
+      {
+        "id": "CL027",
+        "record_type": "CLAIM",
+        "predicate_ref": "P020",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "status",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E029"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "source_context",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "ACER FID interpretation"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "temporal_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "after FID"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV011"
+        ],
+        "human_gloss": "ACER's interpretation states that anchor offtake was secured after FID."
+      },
+      {
+        "id": "CL028",
+        "record_type": "CLAIM",
+        "predicate_ref": "P022",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "partner",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E039"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "source_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "FNB Gas project overview"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV013"
+        ],
+        "human_gloss": "bp is named as a GET H2 project partner."
+      },
+      {
+        "id": "CL029",
+        "record_type": "CLAIM",
+        "predicate_ref": "P022",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "partner",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E012"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "source_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "FNB Gas project overview"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV014"
+        ],
+        "human_gloss": "Evonik is named as a GET H2 project partner."
+      },
+      {
+        "id": "CL030",
+        "record_type": "CLAIM",
+        "predicate_ref": "P022",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "partner",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E009"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "source_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "FNB Gas project overview"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV015"
+        ],
+        "human_gloss": "Nowega is named as a GET H2 project partner."
+      },
+      {
+        "id": "CL031",
+        "record_type": "CLAIM",
+        "predicate_ref": "P022",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "partner",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E010"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "source_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "FNB Gas project overview"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV016"
+        ],
+        "human_gloss": "OGE is named as a GET H2 project partner."
+      },
+      {
+        "id": "CL032",
+        "record_type": "CLAIM",
+        "predicate_ref": "P022",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "partner",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E040"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "source_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "FNB Gas project overview"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV017"
+        ],
+        "human_gloss": "Thyssengas is named as a GET H2 project partner."
+      },
+      {
+        "id": "CL033",
+        "record_type": "CLAIM",
+        "predicate_ref": "P022",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "partner",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E002"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "source_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "FNB Gas project overview"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV018"
+        ],
+        "human_gloss": "RWE Generation SE is named as a GET H2 project partner."
+      },
+      {
+        "id": "CL034",
+        "record_type": "CLAIM",
+        "predicate_ref": "P023",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "network",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E008"
+            }
+          },
+          {
+            "role": "origin",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E003"
+            }
+          },
+          {
+            "role": "destination",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E041"
+            }
+          },
+          {
+            "role": "distance",
+            "ordinal": 3,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E052"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "distance_is_approximate",
+            "state": "present",
+            "value": {
+              "type": "boolean",
+              "value": true
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "route_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "Lingen to Gelsenkirchen"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "source_scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "FNB Gas project overview"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV019"
+        ],
+        "human_gloss": "FNB Gas describes an approximately 130 km hydrogen network from Lingen to Gelsenkirchen."
+      },
+      {
+        "id": "CL035",
+        "record_type": "CLAIM",
+        "predicate_ref": "P024",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "facility",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E042"
+            }
+          },
+          {
+            "role": "location",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E043"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "site_basis",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "existing storage field"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "status",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "planned / being built at the time described by the page"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV020"
+        ],
+        "human_gloss": "The GET H2 infrastructure plan includes a cavern storage facility at Gronau-Epe."
+      },
+      {
+        "id": "CL036",
+        "record_type": "CLAIM",
+        "predicate_ref": "P025",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "operator",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E054"
+            }
+          },
+          {
+            "role": "origin",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E044"
+            }
+          },
+          {
+            "role": "destination",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E004"
+            }
+          },
+          {
+            "role": "deadline",
+            "ordinal": 3,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E038"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "deadline",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "by 2027"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "status",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "planned in source wording"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV021"
+        ],
+        "human_gloss": "OGE and Nowega are named jointly as the operators planning a new pipeline connection from Dorsten to Marl by 2027."
+      },
+      {
+        "id": "CL037",
+        "record_type": "CLAIM",
+        "predicate_ref": "P025",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "operator",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E055"
+            }
+          },
+          {
+            "role": "origin",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E044"
+            }
+          },
+          {
+            "role": "destination",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E045"
+            }
+          },
+          {
+            "role": "deadline",
+            "ordinal": 3,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E038"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "deadline",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "by 2027"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "purpose",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "connect Duisburg steelworks"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "purpose_concept",
+            "state": "present",
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E046"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "status",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "planned in source wording"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV022"
+        ],
+        "human_gloss": "OGE and Thyssengas are named jointly as the operators planning a pipeline from Dorsten to Hamborn to connect the Duisburg steelworks."
+      },
+      {
+        "id": "CL038",
+        "record_type": "CLAIM",
+        "predicate_ref": "P026",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "operator",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E040"
+            }
+          },
+          {
+            "role": "import_point",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E047"
+            }
+          },
+          {
+            "role": "foreign_network",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E048"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "method",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "conversion of an existing natural-gas pipeline"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "status",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "planned / future connection in source wording"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV023"
+        ],
+        "human_gloss": "A Thyssengas pipeline conversion is described as connecting the project infrastructure to the Vlieghuis import point and the Dutch HYNETWORK."
+      },
+      {
+        "id": "CL039",
+        "record_type": "CLAIM",
+        "predicate_ref": "P027",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "company",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E049"
+            }
+          },
+          {
+            "role": "network",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E008"
+            }
+          },
+          {
+            "role": "connection_mode",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E053"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "status",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "planned future step"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV024"
+        ],
+        "human_gloss": "A later project step is described as connecting Salzgitter AG using existing gas pipelines converted for hydrogen transport."
+      },
+      {
+        "id": "CL040",
+        "record_type": "CLAIM",
+        "predicate_ref": "P028",
+        "context_ref": "CTX001",
+        "arguments": [
+          {
+            "role": "project",
+            "ordinal": 0,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E001"
+            }
+          },
+          {
+            "role": "amount",
+            "ordinal": 1,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E050"
+            }
+          },
+          {
+            "role": "deadline",
+            "ordinal": 2,
+            "value": {
+              "type": "reference",
+              "target_namespace": "ENTITY",
+              "target_id": "E051"
+            }
+          }
+        ],
+        "qualifiers": [
+          {
+            "key": "epistemic_status",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "potential, not measured outcome"
+            },
+            "origin": "legacy_untyped"
+          },
+          {
+            "key": "scope",
+            "state": "present",
+            "value": {
+              "type": "string",
+              "value": "overall GET H2 project, not solely the Lingen-to-Marl segment"
+            },
+            "origin": "legacy_untyped"
+          }
+        ],
+        "polarity": {
+          "state": "unknown"
+        },
+        "modality": {
+          "state": "unknown"
+        },
+        "uncertainty": {
+          "state": "unknown"
+        },
+        "evidence_refs": [
+          "EV025"
+        ],
+        "human_gloss": "FNB Gas states that the overall GET H2 project has potential to reduce CO2 emissions by up to 16 million tonnes by 2030."
+      }
+    ],
+    "evidence": [
+      {
+        "excerpt_id": "S001_EX1",
+        "id": "EV001",
+        "locator": "lines 18-20",
+        "source_id": "S001",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S001_EX1"
+      },
+      {
+        "excerpt_id": "S001_EX2",
+        "id": "EV002",
+        "locator": "line 21",
+        "source_id": "S001",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S001_EX2"
+      },
+      {
+        "excerpt_id": "S001_EX3",
+        "id": "EV003",
+        "locator": "line 22",
+        "source_id": "S001",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S001_EX3"
+      },
+      {
+        "excerpt_id": "S001_EX4",
+        "id": "EV004",
+        "locator": "line 26",
+        "source_id": "S001",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S001_EX4"
+      },
+      {
+        "excerpt_id": "S001_EX5",
+        "id": "EV005",
+        "locator": "line 29",
+        "source_id": "S001",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S001_EX5"
+      },
+      {
+        "excerpt_id": "S002_EX1",
+        "id": "EV006",
+        "locator": "lines 57-60 and 67-68",
+        "source_id": "S002",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S002_EX1"
+      },
+      {
+        "excerpt_id": "S002_EX2",
+        "id": "EV007",
+        "locator": "lines 60-68",
+        "source_id": "S002",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S002_EX2"
+      },
+      {
+        "excerpt_id": "S002_EX3",
+        "id": "EV008",
+        "locator": "lines 69-72",
+        "source_id": "S002",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S002_EX3"
+      },
+      {
+        "excerpt_id": "S002_EX4",
+        "id": "EV009",
+        "locator": "lines 73-75",
+        "source_id": "S002",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S002_EX4"
+      },
+      {
+        "excerpt_id": "S002_EX4",
+        "id": "EV010",
+        "locator": "line 74",
+        "source_id": "S002",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S002_EX4"
+      },
+      {
+        "excerpt_id": "S003_EX1",
+        "id": "EV011",
+        "locator": "report page 12, Figure 7 table, RWE Lingen row; lines 400-409",
+        "source_id": "S003",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S003_EX1"
+      },
+      {
+        "excerpt_id": "S004_EX1",
+        "id": "EV012",
+        "locator": "lines 17-19",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX1"
+      },
+      {
+        "excerpt_id": "S004_EX1",
+        "id": "EV013",
+        "locator": "lines 17-19",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX1"
+      },
+      {
+        "excerpt_id": "S004_EX1",
+        "id": "EV014",
+        "locator": "lines 17-19",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX1"
+      },
+      {
+        "excerpt_id": "S004_EX1",
+        "id": "EV015",
+        "locator": "lines 17-19",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX1"
+      },
+      {
+        "excerpt_id": "S004_EX1",
+        "id": "EV016",
+        "locator": "lines 17-19",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX1"
+      },
+      {
+        "excerpt_id": "S004_EX1",
+        "id": "EV017",
+        "locator": "lines 17-19",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX1"
+      },
+      {
+        "excerpt_id": "S004_EX1",
+        "id": "EV018",
+        "locator": "lines 17-19",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX1"
+      },
+      {
+        "excerpt_id": "S004_EX1",
+        "id": "EV019",
+        "locator": "lines 17-19",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX1"
+      },
+      {
+        "excerpt_id": "S004_EX1",
+        "id": "EV020",
+        "locator": "lines 17-19",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX1"
+      },
+      {
+        "excerpt_id": "S004_EX2",
+        "id": "EV021",
+        "locator": "lines 20-21",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX2"
+      },
+      {
+        "excerpt_id": "S004_EX2",
+        "id": "EV022",
+        "locator": "lines 20-21",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX2"
+      },
+      {
+        "excerpt_id": "S004_EX2",
+        "id": "EV023",
+        "locator": "lines 20-21",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX2"
+      },
+      {
+        "excerpt_id": "S004_EX2",
+        "id": "EV024",
+        "locator": "lines 20-21",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX2"
+      },
+      {
+        "excerpt_id": "S004_EX2",
+        "id": "EV025",
+        "locator": "lines 20-21",
+        "source_id": "S004",
+        "stance": "supports",
+        "record_type": "EVIDENCE",
+        "excerpt_ref": "S004_EX2"
+      }
+    ],
+    "excerpts": [
+      {
+        "id": "S001_EX1",
+        "kind": "paraphrase",
+        "locator": "lines 18-20",
+        "source_id": "S001",
+        "text": "RWE reports that the first hydrogen made by electrolysis in Lingen had reached Marl.",
+        "record_type": "EXCERPT"
+      },
+      {
+        "id": "S001_EX2",
+        "kind": "paraphrase",
+        "locator": "line 21",
+        "source_id": "S001",
+        "text": "Two 100 MW electrolysis plants were under commissioning; Nowega, OGE and SYNEQT are named in the transport chain.",
+        "record_type": "EXCERPT"
+      },
+      {
+        "id": "S001_EX3",
+        "kind": "paraphrase",
+        "locator": "line 22",
+        "source_id": "S001",
+        "text": "Parts of the project receive federal and state funding under IPCEI Hy2Infra.",
+        "record_type": "EXCERPT"
+      },
+      {
+        "id": "S001_EX4",
+        "kind": "paraphrase",
+        "locator": "line 26",
+        "source_id": "S001",
+        "text": "RWE planned 200 MW by the end of 2026 and 300 MW from 2027; it states RFNBO compliance.",
+        "record_type": "EXCERPT"
+      },
+      {
+        "id": "S001_EX5",
+        "kind": "paraphrase",
+        "locator": "line 29",
+        "source_id": "S001",
+        "text": "The announcement says hydrogen reaching Marl is available for direct industrial use.",
+        "record_type": "EXCERPT"
+      },
+      {
+        "id": "S002_EX1",
+        "kind": "paraphrase",
+        "locator": "lines 57-60 and 67-68",
+        "source_id": "S002",
+        "text": "Evonik reports renewable hydrogen availability at Marl as both an energy carrier and a chemical feedstock.",
+        "record_type": "EXCERPT"
+      },
+      {
+        "id": "S002_EX2",
+        "kind": "paraphrase",
+        "locator": "lines 60-68",
+        "source_id": "S002",
+        "text": "The new hydrogen infrastructure is connected to the site's existing supply system.",
+        "record_type": "EXCERPT"
+      },
+      {
+        "id": "S002_EX3",
+        "kind": "paraphrase",
+        "locator": "lines 69-72",
+        "source_id": "S002",
+        "text": "The existing site system distributes and compresses delivered hydrogen, which Oxeno prepares for connected operations.",
+        "record_type": "EXCERPT"
+      },
+      {
+        "id": "S002_EX4",
+        "kind": "paraphrase",
+        "locator": "lines 73-75",
+        "source_id": "S002",
+        "text": "Evonik describes RWE production at Lingen, transport through the Nowega/OGE pipeline to Marl, and federal/state IPCEI funding.",
+        "record_type": "EXCERPT"
+      },
+      {
+        "id": "S003_EX1",
+        "kind": "paraphrase",
+        "locator": "report page 12, Figure 7, RWE Lingen column, lines 400-409",
+        "source_id": "S003",
+        "text": "ACER's FID table lists RWE Lingen at 300 MW, FID in September 2024, no publicly secured offtake at FID, a committed/future network, and anchor offtake secured post-FID.",
+        "record_type": "EXCERPT"
+      },
+      {
+        "id": "S004_EX1",
+        "kind": "paraphrase",
+        "locator": "lines 17-19",
+        "source_id": "S004",
+        "text": "FNB Gas identifies the GET H2 partners and describes the connection of production from a 300 MW electrolysis plant with industrial customers; the approximately 130 km network runs from Lingen to Gelsenkirchen. It also states that a cavern storage facility at Gronau-Epe will be connected.",
+        "record_type": "EXCERPT"
+      },
+      {
+        "id": "S004_EX2",
+        "kind": "paraphrase",
+        "locator": "lines 20-21",
+        "source_id": "S004",
+        "text": "FNB Gas describes planned pipeline connections from Dorsten to Marl and Hamborn, conversion of an existing Thyssengas pipeline to Vlieghuis and the Dutch HYNETWORK, a later connection to Salzgitter, and potential CO2 reductions of up to 16 million tonnes by 2030.",
+        "record_type": "EXCERPT"
+      }
+    ],
+    "contexts": [
+      {
+        "claim_ids": [
+          "CL001",
+          "CL002",
+          "CL003",
+          "CL004",
+          "CL005",
+          "CL006",
+          "CL007",
+          "CL008",
+          "CL009",
+          "CL010",
+          "CL011",
+          "CL012",
+          "CL013",
+          "CL014",
+          "CL015",
+          "CL016",
+          "CL017",
+          "CL018",
+          "CL019",
+          "CL020",
+          "CL021",
+          "CL022",
+          "CL023",
+          "CL024",
+          "CL025",
+          "CL026",
+          "CL027",
+          "CL028",
+          "CL029",
+          "CL030",
+          "CL031",
+          "CL032",
+          "CL033",
+          "CL034",
+          "CL035",
+          "CL036",
+          "CL037",
+          "CL038",
+          "CL039",
+          "CL040"
+        ],
+        "id": "CTX001",
+        "kind": "project_value_chain_context",
+        "label": "GET H2 Nukleus: renewable hydrogen from Lingen production to industrial use at Marl",
+        "purpose": "Keep production, transport, industrial application and historical FID conditions within one navigable context without treating every statement as timeless.",
+        "source_ids": [
+          "S001",
+          "S002",
+          "S003",
+          "S004"
+        ],
+        "temporal_scope": "FID in September 2024 through source updates published August-December 2026; FNB Gas page accessed 2026-12-28 (publication date not stated; future milestones retained as plans)",
+        "record_type": "CONTEXT",
+        "source_refs": [
+          "S001",
+          "S002",
+          "S003",
+          "S004"
+        ],
+        "claim_refs": [
+          "CL001",
+          "CL002",
+          "CL003",
+          "CL004",
+          "CL005",
+          "CL006",
+          "CL007",
+          "CL008",
+          "CL009",
+          "CL010",
+          "CL011",
+          "CL012",
+          "CL013",
+          "CL014",
+          "CL015",
+          "CL016",
+          "CL017",
+          "CL018",
+          "CL019",
+          "CL020",
+          "CL021",
+          "CL022",
+          "CL023",
+          "CL024",
+          "CL025",
+          "CL026",
+          "CL027",
+          "CL028",
+          "CL029",
+          "CL030",
+          "CL031",
+          "CL032",
+          "CL033",
+          "CL034",
+          "CL035",
+          "CL036",
+          "CL037",
+          "CL038",
+          "CL039",
+          "CL040"
+        ]
+      }
+    ]
+  },
+  "migration": {
+    "source_format": "Knowledge-Capsule/0.1-demo",
+    "source_capsule_id": "KC-PHASE0-GETH2-001",
+    "policy": "Conservative structural migration. Legacy strings that resolve to concept IDs become typed ENTITY references; other JSON values are preserved as typed JSON literals. Legacy qualifiers are retained with origin=legacy_untyped. No polarity, modality, uncertainty, quantity, unit, date, or scope meaning is inferred.",
+    "preserved_legacy_top_level_fields": [
+      "capsule_id",
+      "created_date",
+      "format",
+      "representation_goal",
+      "source_capture_policy",
+      "subject"
+    ],
+    "unresolved_semantic_inference": [
+      "Legacy qualifier keys and values are preserved without semantic reinterpretation.",
+      "Concept labels such as '100 MW' and 'approximately 120 km' remain ENTITY labels unless a source fixture explicitly supplies a typed quantity.",
+      "Polarity, modality, and uncertainty are marked unknown where the legacy format did not encode those dimensions."
+    ]
+  }
+}
