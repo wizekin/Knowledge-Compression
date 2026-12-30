@@ -9,13 +9,16 @@ Machine-only. No human participants, annotations, ratings, or manual adjudicatio
 ## Compared strategies
 1. Numeric-ID lookup.
 2. Knowledge-graph adjacency traversal.
-3. Synthetic row-major canvas.
-4. Seeded random spatial address space.
-5. Natural-image-derived patch address space (only when a natural photograph is supplied).
+3. Flat synthetic row-major canvas.
+4. Flat seeded-random spatial address space.
+5. Hierarchical quadtree forest over the synthetic canvas.
+6. Hierarchical quadtree forest over the seeded-random layout.
+7. Flat natural-image-derived patch address space (only when a natural photograph is supplied).
+8. Hierarchical quadtree forest over natural-image-derived patch addresses (only when a natural photograph is supplied).
 
 Each supported two-entity claim produces one positive exact-structure query and one negative query with an incorrect target entity. The query is \`(source_entity_id, predicate_id, target_entity_id)\`. A positive result counts as correct only if the exact claim and its linked evidence IDs are both returned. Evidence excerpts remain linked to their source claim; this phase does not judge factual truth.
 
-The natural-image strategy extracts deterministic per-tile RGB/luminance/edge statistics from a non-interlaced 8-bit PNG. Entity IDs are assigned to patch locations by feature ordering. Image pixels are used as spatial addresses only; no semantic image recognition or text-in-image decoding is claimed.
+The natural-image strategy extracts deterministic per-tile RGB/luminance/edge statistics from a non-interlaced 8-bit PNG. Entity IDs are assigned to patch locations by feature ordering. Image pixels are used as spatial addresses only; no semantic image recognition or text-in-image decoding is claimed. The hierarchical variants build a deterministic quadtree over the occupied coordinates. Each entity address is represented by a quadrant path from the root to a leaf; query navigation visits the source and target paths before checking the exact claim index. Synthetic and random forests are controls for the same hierarchy, so any natural-image comparison does not confuse image input with tree structure.
 
 ## Run
 
@@ -37,7 +40,8 @@ Supported image input: non-interlaced 8-bit PNG, RGB, RGBA, grayscale, or graysc
 ## Measurements
 - Exact positive-query recall and negative-query specificity.
 - Overall exact retrieval accuracy.
-- Navigation operations (candidate edges or spatial cells visited).
+- Navigation operations (candidate edges, flat spatial cells, or quadtree nodes visited).
+- Forest depth, node count, and complete serialized forest/index size.
 - Mean per-query elapsed time over the declared repeats.
 - Per-strategy index construction time and spatial-layout construction time.
 - Serialized index/address-map bytes; the natural-image file bytes are added to its cost. Common source-capsule bytes are excluded from every strategy.
@@ -47,10 +51,10 @@ Timing is descriptive and can vary by machine. Operation counts and correctness 
 ## Interpretation and limits
 - With no \`--natural-image\`, the natural-image arm is explicitly \`NOT_RUN_NO_NATURAL_IMAGE_INPUT\`; the report is partial.
 - A supplied photograph enables an image-derived address-space comparison, not semantic image understanding.
-- The current implementation is a flat 2D patch-address prototype, not yet a hierarchical Knowledge Forest. No tree-learning or forest-navigation result is claimed.
+- The forest is a deterministic spatial quadtree, not a learned semantic hierarchy. Entity-to-coordinate assignment is supplied by the layout policy; the tree does not discover concepts or interpret image content.
 - Queries are already structured IDs; no natural-language parsing, open-domain search, or semantic inference is evaluated.
 - Exact retrieval does not establish source truth, semantic fidelity, compression advantage, or human usability.
 - This phase tests whether natural-image spatial structure is useful as a machine navigation/address layer for linked knowledge, not whether a photograph itself losslessly carries text.
 
 ## Connection to the main objective
-The experiment tests one necessary component of the project's visual-carrier direction: whether natural-image spatial patterns can serve as a useful address/navigation layer for source-linked knowledge structures. If the image-derived address space does not outperform simpler controls after full image/index cost, that negative result should stop further investment in this navigation route unless a different measurable task is proposed.
+The experiment tests whether natural-image patch addresses combined with hierarchical navigation help machine retrieval of source-linked knowledge. It separately measures whether hierarchy itself helps by comparing forest variants with flat layouts. If the natural-image forest does not outperform the synthetic and random forest controls after full image/index cost, that negative result should stop further investment in this navigation route unless a different measurable task is proposed.
