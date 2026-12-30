@@ -70,6 +70,8 @@ class Phase6Tests(unittest.TestCase):
             self.assertEqual(result["positive_recall"], 1.0)
             self.assertEqual(result["negative_specificity"], 1.0)
             self.assertEqual(len(result["returned_evidence_ids"]), 12)
+            self.assertGreaterEqual(result["index_construction_time_ns"], 0)
+            self.assertGreaterEqual(result["layout_construction_time_ns"], 0)
 
     def test_image_arm_runs_on_synthetic_test_fixture_only(self):
         image_path = ROOT / "tests" / "_temporary_test_image.png"
