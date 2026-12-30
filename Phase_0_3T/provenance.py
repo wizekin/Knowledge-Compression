@@ -85,7 +85,7 @@ def _snapshot_payload(source: dict, excerpts: list[dict]) -> tuple[bytes, list[d
         })
 
     source_identity = {k: v for k, v in source.items()
-                       if k not in ("captured_excerpt", "evidence_notes_sha256", "record_type")}
+                       if k not in ("captured_excerpt", "record_type")}
     publication_date = source.get("publication_date")
     identity = {
         "source_id": source["id"],
@@ -238,6 +238,9 @@ def verify_provenance(capsule: dict, manifest: dict, snapshot_root: Path) -> dic
             raise ProvenanceError("SNAPSHOT_IDENTITY_MISMATCH", snapshot_id)
         loaded[snapshot_id] = data
 
+    capsule_sources = {_record_id(x): x for x in capsule.get("records", {}).get("sources", [])}
+    capsule_excerpts = {_record_id(x): x for x in capsule.get("records", {}).get("excerpts", [])}
+    capsule_evidence = {_record_id(x): x for x in capsule.get("records", {}).get("evidence", [])}
     locator_by_item = {}
     for locator in manifest.get("locators", []):
         snapshot_id = locator.get("snapshot_id")
@@ -251,16 +254,30 @@ def verify_provenance(capsule: dict, manifest: dict, snapshot_root: Path) -> dic
         if sha256(selected) != locator.get("text_sha256"):
             raise ProvenanceError("LOCATOR_TEXT_HASH_MISMATCH", locator.get("locator_id", "?"))
         try:
-            selected.decode("utf-8")
+            selected_text = selected.decode("utf-8")
         except UnicodeDecodeError as exc:
             raise ProvenanceError("LOCATOR_NOT_UTF8_BOUNDARY", locator.get("locator_id", "?")) from exc
         if locator.get("kind") == "capsule_excerpt_text":
+            excerpt = capsule_excerpts.get(locator.get("item_id"))
+            if excerpt is None or excerpt.get("source_id") != locator.get("source_id") or excerpt.get("text") != selected_text:
+                raise ProvenanceError("LOCATOR_CAPSULE_TEXT_MISMATCH", locator.get("locator_id", "?"))
+            if excerpt.get("locator") != locator.get("publisher_locator"):
+                raise ProvenanceError("PUBLISHER_LOCATOR_MISMATCH", locator.get("locator_id", "?"))
             locator_by_item[locator["item_id"]] = locator
+        elif locator.get("kind") == "captured_source_excerpt":
+            source = capsule_sources.get(locator.get("source_id"))
+            if source is None or source.get("captured_excerpt") != selected_text:
+                raise ProvenanceError("CAPTURED_SOURCE_TEXT_MISMATCH", locator.get("locator_id", "?"))
+        else:
+            raise ProvenanceError("UNKNOWN_LOCATOR_KIND", str(locator.get("kind")))
 
     for span in manifest.get("evidence_spans", []):
         locator = locator_by_item.get(span.get("excerpt_id"))
-        if locator is None:
+        evidence = capsule_evidence.get(span.get("evidence_id"))
+        if locator is None or evidence is None:
             raise ProvenanceError("EVIDENCE_SPAN_LOCATOR_MISSING", span.get("evidence_id", "?"))
+        if evidence.get("source_id") != span.get("source_id") or evidence.get("excerpt_ref") != span.get("excerpt_id"):
+            raise ProvenanceError("EVIDENCE_RECORD_LINK_MISMATCH", span.get("evidence_id", "?"))
         for field in ("snapshot_id", "start_byte", "end_byte_exclusive", "text_sha256"):
             if span.get(field) != locator.get(field):
                 raise ProvenanceError("EVIDENCE_SPAN_MISMATCH", span.get("evidence_id", "?"))
