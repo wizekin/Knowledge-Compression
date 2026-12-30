@@ -1,0 +1,38 @@
+{
+  "phase": "Phase_0_3W",
+  "title": "Independent decoder and cross-representation conformance",
+  "tests_dir": "Phase_0_3W/tests",
+  "run_command": [
+    "python",
+    "Phase_0_3W/run_phase03w.py"
+  ],
+  "inputs": [
+    "Phase_0_3S/fixtures/phase0_migrated.json",
+    "Phase_0_3S/fixtures/phase02_migrated.json",
+    "Phase_0_3T/output/phase0_provenance.json",
+    "Phase_0_3T/output/phase02_provenance.json",
+    "Phase_0_3T/output/snapshots/",
+    "Phase_0_3V_K/output/heldout_encoded.json",
+    "Phase_0_3O/output/phase03o_visual_spec.json",
+    "Phase_0_3P/output/phase03p_reference.pbm",
+    "Phase_0_3P/output/phase03p_sidecar.json"
+  ],
+  "outputs": [
+    "Phase_0_3W/output/phase03w_report.json"
+  ],
+  "python_version": "3.12",
+  "dependencies": [],
+  "acceptance": [
+    "Implement independent canonical capsule parsing and validation without importing 0.3S producer/parser code.",
+    "Verify 0.3T manifests, exact snapshot bytes, UTF-8 locators, evidence links, canonical record hashes and path safety independently.",
+    "Independently decode 0.3V-K pattern streams including raw fallback and validated pattern slots.",
+    "Validate 0.3O geometry primitive grammar, references, coordinate consistency, qualifier bindings, incomplete relationships and registries.",
+    "Parse PBM P4 independently with exact dimensions, ceil(width/8) row stride, padding semantics and raster-length checks.",
+    "Verify 0.3P sidecar hashes and exact vector-spec snapshot linkage to the PBM raster.",
+    "Corruption vectors must fail closed with stable error codes; valid frozen inputs must reconstruct exactly.",
+    "Deterministic outputs and explicit scope limits; no source-truth or compression advantage claims.",
+    "No human annotation, manual correction, LLM, embedding or neural model."
+  ],
+  "schema_version": "0.3W.1",
+  "validation_revision": 1
+}
