@@ -1,0 +1,1030 @@
+{
+  "phase": "0.3O",
+  "implementation": "deterministic_provenance_preserving_visual_structure_specification",
+  "schema_version": "0.3O-1",
+  "source_corpus_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "input_spatial_model_sha256": "ba0f76fe481fd1b3ce105ee045240a0fd513323632be30846d16c390b29bbd72",
+  "input_decomposition_sha256": "48acc5c05c032ca2f82e8e30b489baf7fe97f0e04b43a41cdd872d9f47c07291",
+  "coordinate_space": "ABSTRACT_CANVAS_PIXELS_NOT_GEOGRAPHIC_COORDINATES",
+  "layout": {
+    "coordinate_space": "ABSTRACT_CANVAS_PIXELS_NOT_GEOGRAPHIC_COORDINATES",
+    "algorithm": "WEAK_COMPONENTS_WITH_DETERMINISTIC_TOPOLOGICAL_LAYERS",
+    "component_count": 3,
+    "components": [
+      {
+        "component_index": 0,
+        "location_ids": [
+          "location:0000"
+        ]
+      },
+      {
+        "component_index": 1,
+        "location_ids": [
+          "location:0001",
+          "location:0002",
+          "location:0005"
+        ]
+      },
+      {
+        "component_index": 2,
+        "location_ids": [
+          "location:0003",
+          "location:0004"
+        ]
+      }
+    ],
+    "component_layout_methods": [
+      "DETERMINISTIC_TOPOLOGICAL_LAYERS",
+      "DETERMINISTIC_TOPOLOGICAL_LAYERS",
+      "DETERMINISTIC_TOPOLOGICAL_LAYERS"
+    ],
+    "graph_panel": {
+      "width": 620,
+      "height": 590
+    }
+  },
+  "visual_grammar": {
+    "LOCATION_NODE": "circle marker; verbatim source label retained",
+    "DIRECTED_RELATION": "directed arrow; source predicate and evidence retained",
+    "MEASUREMENT_ANNOTATION": "numeric callout; role-sensitive prefix and explicit unit ambiguity",
+    "QUALIFIER_CONSTRAINT": "operator glyph; unresolved bindings use dashed review callout",
+    "INCOMPLETE_RELATIONSHIP": "open endpoint callout; no edge is created",
+    "CONTEXT_REFERENCE_CALLOUT": "dashed callout preserving resolution status"
+  },
+  "location_primitives": [
+    {
+      "primitive_id": "visual:location:location:0000",
+      "kind": "LOCATION_NODE",
+      "shape": "CIRCLE",
+      "x": 120,
+      "y": 110,
+      "component_index": 0,
+      "layer": 0,
+      "rank_within_layer": 0,
+      "display_label": "Evonik’s Marl Chemical Park",
+      "source_label_verbatim": "Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes",
+      "descriptive_context_verbatim": "where the hydrogen is available for industrial production processes",
+      "source_location_id": "location:0000",
+      "identity_status": "NOT_CROSS_MERGED",
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "evidence_span_ids": []
+    },
+    {
+      "primitive_id": "visual:location:location:0001",
+      "kind": "LOCATION_NODE",
+      "shape": "CIRCLE",
+      "x": 120,
+      "y": 300,
+      "component_index": 1,
+      "layer": 0,
+      "rank_within_layer": 0,
+      "display_label": "Legden",
+      "source_label_verbatim": "Legden",
+      "descriptive_context_verbatim": null,
+      "source_location_id": "location:0001",
+      "identity_status": "NOT_CROSS_MERGED",
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "evidence_span_ids": []
+    },
+    {
+      "primitive_id": "visual:location:location:0002",
+      "kind": "LOCATION_NODE",
+      "shape": "CIRCLE",
+      "x": 310,
+      "y": 300,
+      "component_index": 1,
+      "layer": 1,
+      "rank_within_layer": 0,
+      "display_label": "Dorsten",
+      "source_label_verbatim": "Dorsten",
+      "descriptive_context_verbatim": null,
+      "source_location_id": "location:0002",
+      "identity_status": "NOT_CROSS_MERGED",
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "evidence_span_ids": []
+    },
+    {
+      "primitive_id": "visual:location:location:0003",
+      "kind": "LOCATION_NODE",
+      "shape": "CIRCLE",
+      "x": 120,
+      "y": 490,
+      "component_index": 2,
+      "layer": 0,
+      "rank_within_layer": 0,
+      "display_label": "SYNEQT’s Marl Chemical Park",
+      "source_label_verbatim": "SYNEQT’s Marl Chemical Park",
+      "descriptive_context_verbatim": null,
+      "source_location_id": "location:0003",
+      "identity_status": "NOT_CROSS_MERGED",
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "evidence_span_ids": []
+    },
+    {
+      "primitive_id": "visual:location:location:0004",
+      "kind": "LOCATION_NODE",
+      "shape": "CIRCLE",
+      "x": 310,
+      "y": 490,
+      "component_index": 2,
+      "layer": 1,
+      "rank_within_layer": 0,
+      "display_label": "the refinery in Gelsenkirchen-Scholven",
+      "source_label_verbatim": "the refinery in Gelsenkirchen-Scholven",
+      "descriptive_context_verbatim": null,
+      "source_location_id": "location:0004",
+      "identity_status": "NOT_CROSS_MERGED",
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "evidence_span_ids": []
+    },
+    {
+      "primitive_id": "visual:location:location:0005",
+      "kind": "LOCATION_NODE",
+      "shape": "CIRCLE",
+      "x": 500,
+      "y": 300,
+      "component_index": 1,
+      "layer": 2,
+      "rank_within_layer": 0,
+      "display_label": "Hamborn",
+      "source_label_verbatim": "Hamborn",
+      "descriptive_context_verbatim": null,
+      "source_location_id": "location:0005",
+      "identity_status": "NOT_CROSS_MERGED",
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "evidence_span_ids": []
+    }
+  ],
+  "edge_primitives": [
+    {
+      "primitive_id": "visual:edge:spatial_edge:D09",
+      "kind": "DIRECTED_RELATION",
+      "shape": "ARROW",
+      "from_location_id": "location:0001",
+      "to_location_id": "location:0002",
+      "from_xy": {
+        "x": 120,
+        "y": 300
+      },
+      "to_xy": {
+        "x": 310,
+        "y": 300
+      },
+      "relation_label_verbatim": "CONVERTING_PIPELINE",
+      "sentence_id": "D09",
+      "proposition_node_id": "proposition:D09",
+      "evidence_span_ids": [
+        "evidence:D09:base:0",
+        "evidence:D09:base:1",
+        "evidence:D09:base:2",
+        "evidence:D09:base:3",
+        "evidence:D09:base:4",
+        "evidence:D09:ref:0:0",
+        "evidence:D09:ref:0:1",
+        "evidence:D09:ref:0:2"
+      ],
+      "epistemic_status": "CANDIDATE_SPATIAL_EDGE_NOT_FACT_VERIFIED",
+      "arrow_direction": "FROM_TO"
+    },
+    {
+      "primitive_id": "visual:edge:spatial_edge:D10",
+      "kind": "DIRECTED_RELATION",
+      "shape": "ARROW",
+      "from_location_id": "location:0003",
+      "to_location_id": "location:0004",
+      "from_xy": {
+        "x": 120,
+        "y": 490
+      },
+      "to_xy": {
+        "x": 310,
+        "y": 490
+      },
+      "relation_label_verbatim": "PIPELINE_COMPLETED",
+      "sentence_id": "D10",
+      "proposition_node_id": "proposition:D10",
+      "evidence_span_ids": [
+        "evidence:D10:base:0",
+        "evidence:D10:base:1"
+      ],
+      "epistemic_status": "CANDIDATE_SPATIAL_EDGE_NOT_FACT_VERIFIED",
+      "arrow_direction": "FROM_TO"
+    },
+    {
+      "primitive_id": "visual:edge:spatial_edge:D16",
+      "kind": "DIRECTED_RELATION",
+      "shape": "ARROW",
+      "from_location_id": "location:0002",
+      "to_location_id": "location:0005",
+      "from_xy": {
+        "x": 310,
+        "y": 300
+      },
+      "to_xy": {
+        "x": 500,
+        "y": 300
+      },
+      "relation_label_verbatim": "WILL_BUILD_PIPELINE",
+      "sentence_id": "D16",
+      "proposition_node_id": "proposition:D16",
+      "evidence_span_ids": [
+        "evidence:D16:base:0",
+        "evidence:D16:base:1",
+        "evidence:D16:base:2",
+        "evidence:D16:base:3",
+        "evidence:D16:ref:0:0",
+        "evidence:D16:ref:0:1",
+        "evidence:D16:ref:0:2",
+        "evidence:D16:ref:0:3"
+      ],
+      "epistemic_status": "CANDIDATE_SPATIAL_EDGE_NOT_FACT_VERIFIED",
+      "arrow_direction": "FROM_TO"
+    }
+  ],
+  "measurement_primitives": [
+    {
+      "primitive_id": "visual:measurement:measurement:D01:distance",
+      "kind": "MEASUREMENT_ANNOTATION",
+      "shape": "TEXT_CALLOUT",
+      "x": 720,
+      "y": 110,
+      "glyph": "APPROXIMATE_VALUE",
+      "display_value": "~120 km",
+      "source_value": 120,
+      "source_field": "distance",
+      "sentence_id": "D01",
+      "measurement_id": "measurement:D01:distance",
+      "numeric_role": "APPROXIMATE_SOURCE_VALUE",
+      "exact_value_asserted": false,
+      "unit_binding_status": "BOUND_SINGLE_EXPLICIT_UNIT_CANDIDATE",
+      "qualifier_ids": [
+        "qualifier:D01:1:1"
+      ],
+      "evidence_span_ids": [
+        "evidence:D01:base:0",
+        "evidence:D01:base:1",
+        "evidence:D01:base:2",
+        "evidence:D01:base:3",
+        "evidence:D01:base:4",
+        "evidence:D01:ref:0:0",
+        "evidence:D01:ref:0:1",
+        "evidence:D01:ref:0:2",
+        "evidence:D01:ref:0:3",
+        "evidence:D01:ref:0:4",
+        "evidence:D01:ref:1:0"
+      ],
+      "epistemic_status": "SOURCE_VALUE_DISPLAY_ONLY_NOT_FACT_VERIFIED"
+    },
+    {
+      "primitive_id": "visual:measurement:measurement:D21:converted_distance",
+      "kind": "MEASUREMENT_ANNOTATION",
+      "shape": "TEXT_CALLOUT",
+      "x": 720,
+      "y": 176,
+      "glyph": "SOURCE_NUMERIC_VALUE",
+      "display_value": "41 [unit association ambiguous]",
+      "source_value": 41,
+      "source_field": "converted_distance",
+      "sentence_id": "D21",
+      "measurement_id": "measurement:D21:converted_distance",
+      "numeric_role": "SOURCE_NUMERIC_VALUE",
+      "exact_value_asserted": true,
+      "unit_binding_status": "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION",
+      "qualifier_ids": [],
+      "evidence_span_ids": [
+        "evidence:D21:base:0",
+        "evidence:D21:base:1",
+        "evidence:D21:base:2",
+        "evidence:D21:base:3",
+        "evidence:D21:base:4",
+        "evidence:D21:base:5",
+        "evidence:D21:ref:0:0",
+        "evidence:D21:ref:1:0",
+        "evidence:D21:ref:1:1"
+      ],
+      "epistemic_status": "SOURCE_VALUE_DISPLAY_ONLY_NOT_FACT_VERIFIED"
+    },
+    {
+      "primitive_id": "visual:measurement:measurement:D21:newly_constructed_distance",
+      "kind": "MEASUREMENT_ANNOTATION",
+      "shape": "TEXT_CALLOUT",
+      "x": 720,
+      "y": 242,
+      "glyph": "SOURCE_NUMERIC_VALUE",
+      "display_value": "13 [unit association ambiguous]",
+      "source_value": 13,
+      "source_field": "newly_constructed_distance",
+      "sentence_id": "D21",
+      "measurement_id": "measurement:D21:newly_constructed_distance",
+      "numeric_role": "SOURCE_NUMERIC_VALUE",
+      "exact_value_asserted": true,
+      "unit_binding_status": "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION",
+      "qualifier_ids": [],
+      "evidence_span_ids": [
+        "evidence:D21:base:0",
+        "evidence:D21:base:1",
+        "evidence:D21:base:2",
+        "evidence:D21:base:3",
+        "evidence:D21:base:4",
+        "evidence:D21:base:5",
+        "evidence:D21:ref:0:0",
+        "evidence:D21:ref:1:0",
+        "evidence:D21:ref:1:1"
+      ],
+      "epistemic_status": "SOURCE_VALUE_DISPLAY_ONLY_NOT_FACT_VERIFIED"
+    },
+    {
+      "primitive_id": "visual:measurement:measurement:D21:total_route_distance",
+      "kind": "MEASUREMENT_ANNOTATION",
+      "shape": "TEXT_CALLOUT",
+      "x": 720,
+      "y": 308,
+      "glyph": "LOWER_BOUND_THRESHOLD",
+      "display_value": ">50 [unit association ambiguous]",
+      "source_value": 50,
+      "source_field": "total_route_distance",
+      "sentence_id": "D21",
+      "measurement_id": "measurement:D21:total_route_distance",
+      "numeric_role": "LOWER_BOUND_THRESHOLD_REFERENCE",
+      "exact_value_asserted": false,
+      "unit_binding_status": "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION",
+      "qualifier_ids": [
+        "qualifier:D21:0:6"
+      ],
+      "evidence_span_ids": [
+        "evidence:D21:base:0",
+        "evidence:D21:base:1",
+        "evidence:D21:base:2",
+        "evidence:D21:base:3",
+        "evidence:D21:base:4",
+        "evidence:D21:base:5",
+        "evidence:D21:ref:0:0",
+        "evidence:D21:ref:1:0",
+        "evidence:D21:ref:1:1"
+      ],
+      "epistemic_status": "SOURCE_VALUE_DISPLAY_ONLY_NOT_FACT_VERIFIED"
+    },
+    {
+      "primitive_id": "visual:measurement:measurement:D24:existing_pipeline_distance",
+      "kind": "MEASUREMENT_ANNOTATION",
+      "shape": "TEXT_CALLOUT",
+      "x": 720,
+      "y": 374,
+      "glyph": "SOURCE_NUMERIC_VALUE",
+      "display_value": "115 [unit association ambiguous]",
+      "source_value": 115,
+      "source_field": "existing_pipeline_distance",
+      "sentence_id": "D24",
+      "measurement_id": "measurement:D24:existing_pipeline_distance",
+      "numeric_role": "SOURCE_NUMERIC_VALUE",
+      "exact_value_asserted": true,
+      "unit_binding_status": "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION",
+      "qualifier_ids": [],
+      "evidence_span_ids": [
+        "evidence:D24:base:0",
+        "evidence:D24:base:1",
+        "evidence:D24:base:2",
+        "evidence:D24:base:3",
+        "evidence:D24:ref:0:0"
+      ],
+      "epistemic_status": "SOURCE_VALUE_DISPLAY_ONLY_NOT_FACT_VERIFIED"
+    },
+    {
+      "primitive_id": "visual:measurement:measurement:D24:route_distance",
+      "kind": "MEASUREMENT_ANNOTATION",
+      "shape": "TEXT_CALLOUT",
+      "x": 720,
+      "y": 440,
+      "glyph": "APPROXIMATE_VALUE",
+      "display_value": "~130 [unit association ambiguous]",
+      "source_value": 130,
+      "source_field": "route_distance",
+      "sentence_id": "D24",
+      "measurement_id": "measurement:D24:route_distance",
+      "numeric_role": "APPROXIMATE_SOURCE_VALUE",
+      "exact_value_asserted": false,
+      "unit_binding_status": "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION",
+      "qualifier_ids": [
+        "qualifier:D24:0:8"
+      ],
+      "evidence_span_ids": [
+        "evidence:D24:base:0",
+        "evidence:D24:base:1",
+        "evidence:D24:base:2",
+        "evidence:D24:base:3",
+        "evidence:D24:ref:0:0"
+      ],
+      "epistemic_status": "SOURCE_VALUE_DISPLAY_ONLY_NOT_FACT_VERIFIED"
+    }
+  ],
+  "qualifier_primitives": [
+    {
+      "primitive_id": "visual:qualifier:qualifier:D01:1:1",
+      "kind": "QUALIFIER_CONSTRAINT",
+      "shape": "SOLID_MARK",
+      "x": 720,
+      "y": 551,
+      "glyph": "~",
+      "operator": "APPROX",
+      "source_phrase_verbatim": "around 120 kilometres",
+      "qualifier_id": "qualifier:D01:1:1",
+      "measurement_ids": [
+        "measurement:D01:distance"
+      ],
+      "binding_status": "BOUND_EXACT_PATH",
+      "visual_binding": "ATTACHED_TO_UNIQUE_MEASUREMENT",
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+    },
+    {
+      "primitive_id": "visual:qualifier:qualifier:D04:0:2",
+      "kind": "QUALIFIER_CONSTRAINT",
+      "shape": "DASHED_REVIEW_CALLOUT",
+      "x": 720,
+      "y": 609,
+      "glyph": "FROM",
+      "operator": "STARTING_FROM",
+      "source_phrase_verbatim": "From 2027",
+      "qualifier_id": "qualifier:D04:0:2",
+      "measurement_ids": [],
+      "binding_status": "UNRESOLVED_NO_UNIQUE_MEASUREMENT",
+      "visual_binding": "UNRESOLVED_OR_NON_UNIQUE",
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+    },
+    {
+      "primitive_id": "visual:qualifier:qualifier:D07:0:3",
+      "kind": "QUALIFIER_CONSTRAINT",
+      "shape": "DASHED_REVIEW_CALLOUT",
+      "x": 720,
+      "y": 667,
+      "glyph": "YEAR_END",
+      "operator": "END_OF_YEAR",
+      "source_phrase_verbatim": "At the end of 2026",
+      "qualifier_id": "qualifier:D07:0:3",
+      "measurement_ids": [],
+      "binding_status": "UNRESOLVED_NO_UNIQUE_MEASUREMENT",
+      "visual_binding": "UNRESOLVED_OR_NON_UNIQUE",
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+    },
+    {
+      "primitive_id": "visual:qualifier:qualifier:D08:0:4",
+      "kind": "QUALIFIER_CONSTRAINT",
+      "shape": "DASHED_REVIEW_CALLOUT",
+      "x": 720,
+      "y": 725,
+      "glyph": "MID_YEAR",
+      "operator": "MID_YEAR",
+      "source_phrase_verbatim": "mid-2027",
+      "qualifier_id": "qualifier:D08:0:4",
+      "measurement_ids": [],
+      "binding_status": "UNRESOLVED_NO_UNIQUE_MEASUREMENT",
+      "visual_binding": "UNRESOLVED_OR_NON_UNIQUE",
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+    },
+    {
+      "primitive_id": "visual:qualifier:qualifier:D20:0:5",
+      "kind": "QUALIFIER_CONSTRAINT",
+      "shape": "DASHED_REVIEW_CALLOUT",
+      "x": 720,
+      "y": 783,
+      "glyph": "IF",
+      "operator": "CONDITION",
+      "source_phrase_verbatim": "At full capacity",
+      "qualifier_id": "qualifier:D20:0:5",
+      "measurement_ids": [],
+      "binding_status": "UNRESOLVED_NO_UNIQUE_MEASUREMENT",
+      "visual_binding": "UNRESOLVED_OR_NON_UNIQUE",
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+    },
+    {
+      "primitive_id": "visual:qualifier:qualifier:D21:0:6",
+      "kind": "QUALIFIER_CONSTRAINT",
+      "shape": "SOLID_MARK",
+      "x": 720,
+      "y": 841,
+      "glyph": ">",
+      "operator": "GT",
+      "source_phrase_verbatim": "more than 50 kilometers",
+      "qualifier_id": "qualifier:D21:0:6",
+      "measurement_ids": [
+        "measurement:D21:total_route_distance"
+      ],
+      "binding_status": "BOUND_EXACT_PATH",
+      "visual_binding": "ATTACHED_TO_UNIQUE_MEASUREMENT",
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+    },
+    {
+      "primitive_id": "visual:qualifier:qualifier:D22:0:7",
+      "kind": "QUALIFIER_CONSTRAINT",
+      "shape": "DASHED_REVIEW_CALLOUT",
+      "x": 720,
+      "y": 899,
+      "glyph": "≤",
+      "operator": "LTE",
+      "source_phrase_verbatim": "up to 50,000 tons of hydrogen per year",
+      "qualifier_id": "qualifier:D22:0:7",
+      "measurement_ids": [],
+      "binding_status": "UNRESOLVED_NO_UNIQUE_MEASUREMENT",
+      "visual_binding": "UNRESOLVED_OR_NON_UNIQUE",
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+    },
+    {
+      "primitive_id": "visual:qualifier:qualifier:D24:0:8",
+      "kind": "QUALIFIER_CONSTRAINT",
+      "shape": "SOLID_MARK",
+      "x": 720,
+      "y": 957,
+      "glyph": "~",
+      "operator": "APPROX",
+      "source_phrase_verbatim": "approximately 130-kilometre",
+      "qualifier_id": "qualifier:D24:0:8",
+      "measurement_ids": [
+        "measurement:D24:route_distance"
+      ],
+      "binding_status": "BOUND_EXACT_PATH",
+      "visual_binding": "ATTACHED_TO_UNIQUE_MEASUREMENT",
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+    }
+  ],
+  "incomplete_relationship_primitives": [
+    {
+      "primitive_id": "visual:incomplete:D01",
+      "kind": "INCOMPLETE_RELATIONSHIP",
+      "shape": "OPEN_ENDPOINT_CALLOUT",
+      "sentence_id": "D01",
+      "missing_endpoint": "origin",
+      "known_origin_values": [],
+      "known_destination_values": [
+        "Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes"
+      ],
+      "no_edge_created": true,
+      "evidence_span_ids": [
+        "evidence:D01:base:0",
+        "evidence:D01:base:1",
+        "evidence:D01:base:2",
+        "evidence:D01:base:3",
+        "evidence:D01:base:4",
+        "evidence:D01:ref:0:0",
+        "evidence:D01:ref:0:1",
+        "evidence:D01:ref:0:2",
+        "evidence:D01:ref:0:3",
+        "evidence:D01:ref:0:4",
+        "evidence:D01:ref:1:0"
+      ],
+      "epistemic_status": "INCOMPLETE_SOURCE_RELATION_NOT_COMPLETED_BY_LAYOUT"
+    }
+  ],
+  "context_reference_primitives": [
+    {
+      "primitive_id": "visual:context:context:D01:0",
+      "kind": "CONTEXT_REFERENCE_CALLOUT",
+      "shape": "DASHED_CALLOUT",
+      "context_reference_id": "context:D01:0",
+      "sentence_id": "D01",
+      "reference_text_verbatim": "They",
+      "status": "UNRESOLVED_MISSING_PRIOR_CONTEXT",
+      "candidate_antecedent_text_verbatim": null,
+      "candidate_antecedents_verbatim": null,
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    },
+    {
+      "primitive_id": "visual:context:context:D08:0",
+      "kind": "CONTEXT_REFERENCE_CALLOUT",
+      "shape": "DASHED_CALLOUT",
+      "context_reference_id": "context:D08:0",
+      "sentence_id": "D08",
+      "reference_text_verbatim": "The facility",
+      "status": "RESOLVED_CONTEXTUAL_CANDIDATE",
+      "candidate_antecedent_text_verbatim": "first commercial cavern storage facility for hydrogen in Europe",
+      "candidate_antecedents_verbatim": null,
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    },
+    {
+      "primitive_id": "visual:context:context:D17:0",
+      "kind": "CONTEXT_REFERENCE_CALLOUT",
+      "shape": "DASHED_CALLOUT",
+      "context_reference_id": "context:D17:0",
+      "sentence_id": "D17",
+      "reference_text_verbatim": "This",
+      "status": "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW",
+      "candidate_antecedent_text_verbatim": "build a new pipeline from Dorsten to Hamborn",
+      "candidate_antecedents_verbatim": null,
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    },
+    {
+      "primitive_id": "visual:context:context:D18:0",
+      "kind": "CONTEXT_REFERENCE_CALLOUT",
+      "shape": "DASHED_CALLOUT",
+      "context_reference_id": "context:D18:0",
+      "sentence_id": "D18",
+      "reference_text_verbatim": "which",
+      "status": "UNRESOLVED_ATTACHMENT",
+      "candidate_antecedent_text_verbatim": null,
+      "candidate_antecedents_verbatim": [
+        "Nowega",
+        "existing gas pipelines"
+      ],
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    }
+  ],
+  "provenance_ledger": {
+    "context_only_sentence_ids": [
+      "D02",
+      "D03",
+      "D05",
+      "D06",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D17"
+    ],
+    "context_only_sentences_preserved": [
+      {
+        "sentence_id": "D02",
+        "source_sentence": "The pipelines are among the first sections of the hydrogen core network that is being developed across Germany.",
+        "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+        "promoted_to_proposition": false
+      },
+      {
+        "sentence_id": "D03",
+        "source_sentence": "The fact that certified renewable hydrogen from Lingen has reached Marl via pipelines shows that electrolysis, transport infrastructure and industrial offtake can work together.",
+        "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+        "promoted_to_proposition": false
+      },
+      {
+        "sentence_id": "D05",
+        "source_sentence": "The hydrogen produced in RWE’s electrolysis plants complies with the EU requirements for renewable fuels of non-biological origin (RFNBO).",
+        "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+        "promoted_to_proposition": false
+      },
+      {
+        "sentence_id": "D06",
+        "source_sentence": "Customers will receive proof of sustainability, enabling them to include the hydrogen in their decarbonisation accounting.",
+        "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+        "promoted_to_proposition": false
+      },
+      {
+        "sentence_id": "D11",
+        "source_sentence": "The GET H2 partners bp, Evonik, Nowega, OGE, Thyssengas and RWE are jointly building one of the first integrated hydrogen projects.",
+        "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+        "promoted_to_proposition": false
+      },
+      {
+        "sentence_id": "D12",
+        "source_sentence": "A high-performance infrastructure is continuously being created along the entire value chain, enabling connections for all sectors and links to other hydrogen networks.",
+        "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+        "promoted_to_proposition": false
+      },
+      {
+        "sentence_id": "D13",
+        "source_sentence": "In the first step, the GET H2 partners will jointly connect the production of green hydrogen from a 300 MW electrolysis plant with industrial customers in Lower Saxony and North Rhine-Westphalia over the course of 2025.",
+        "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+        "promoted_to_proposition": false
+      },
+      {
+        "sentence_id": "D14",
+        "source_sentence": "A cavern storage facility in Gronau-Epe, which is being built on an existing storage field, will also be connected.",
+        "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+        "promoted_to_proposition": false
+      },
+      {
+        "sentence_id": "D15",
+        "source_sentence": "In the following years up to 2027, OGE and Nowega will create a further connection for Evonik’s chemical park in Marl by building a new pipeline between Dorsten and Marl.",
+        "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+        "promoted_to_proposition": false
+      },
+      {
+        "sentence_id": "D17",
+        "source_sentence": "This will create the connection to the Dutch hydrogen network HYNETWORK.",
+        "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+        "promoted_to_proposition": false
+      }
+    ],
+    "review_items_preserved": [
+      {
+        "code": "CONTEXT_REFERENCE_HAS_NO_TARGET",
+        "sentence_id": "D01",
+        "context_reference_id": "context:D01:0",
+        "message": "No antecedent target was invented."
+      },
+      {
+        "code": "CONTEXT_REQUIRES_REVIEW",
+        "sentence_id": "D01",
+        "context_reference_id": "context:D01:0",
+        "status": "UNRESOLVED_MISSING_PRIOR_CONTEXT"
+      },
+      {
+        "code": "UNSUPPORTED_SENTENCE_RETAINED",
+        "sentence_id": "D02",
+        "message": "Source sentence retained without creating a proposition."
+      },
+      {
+        "code": "UNSUPPORTED_SENTENCE_RETAINED",
+        "sentence_id": "D03",
+        "message": "Source sentence retained without creating a proposition."
+      },
+      {
+        "code": "UNSUPPORTED_SENTENCE_RETAINED",
+        "sentence_id": "D05",
+        "message": "Source sentence retained without creating a proposition."
+      },
+      {
+        "code": "UNSUPPORTED_SENTENCE_RETAINED",
+        "sentence_id": "D06",
+        "message": "Source sentence retained without creating a proposition."
+      },
+      {
+        "code": "UNSUPPORTED_SENTENCE_RETAINED",
+        "sentence_id": "D11",
+        "message": "Source sentence retained without creating a proposition."
+      },
+      {
+        "code": "UNSUPPORTED_SENTENCE_RETAINED",
+        "sentence_id": "D12",
+        "message": "Source sentence retained without creating a proposition."
+      },
+      {
+        "code": "UNSUPPORTED_SENTENCE_RETAINED",
+        "sentence_id": "D13",
+        "message": "Source sentence retained without creating a proposition."
+      },
+      {
+        "code": "UNSUPPORTED_SENTENCE_RETAINED",
+        "sentence_id": "D14",
+        "message": "Source sentence retained without creating a proposition."
+      },
+      {
+        "code": "UNSUPPORTED_SENTENCE_RETAINED",
+        "sentence_id": "D15",
+        "message": "Source sentence retained without creating a proposition."
+      },
+      {
+        "code": "UNSUPPORTED_SENTENCE_RETAINED",
+        "sentence_id": "D17",
+        "message": "Source sentence retained without creating a proposition."
+      },
+      {
+        "code": "CONTEXT_REQUIRES_REVIEW",
+        "sentence_id": "D17",
+        "context_reference_id": "context:D17:0",
+        "status": "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW"
+      },
+      {
+        "code": "CONTEXT_REFERENCE_HAS_NO_TARGET",
+        "sentence_id": "D18",
+        "context_reference_id": "context:D18:0",
+        "message": "No antecedent target was invented."
+      },
+      {
+        "code": "CONTEXT_REQUIRES_REVIEW",
+        "sentence_id": "D18",
+        "context_reference_id": "context:D18:0",
+        "status": "UNRESOLVED_ATTACHMENT"
+      },
+      {
+        "code": "CONTEXT_UNRESOLVED",
+        "sentence_id": "D01",
+        "severity": "WARNING",
+        "message": "Context reference is explicitly unresolved; no antecedent is invented.",
+        "details": {
+          "reference": "They",
+          "status": "UNRESOLVED_MISSING_PRIOR_CONTEXT"
+        },
+        "origin": "PHASE_0_3I_AUDIT"
+      },
+      {
+        "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+        "sentence_id": "D01",
+        "severity": "INFO",
+        "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+        "details": {
+          "code": "CLAUSE_BOUNDARY_REVIEW"
+        },
+        "origin": "PHASE_0_3I_AUDIT"
+      },
+      {
+        "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+        "sentence_id": "D09",
+        "severity": "INFO",
+        "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+        "details": {
+          "code": "CLAUSE_BOUNDARY_REVIEW"
+        },
+        "origin": "PHASE_0_3I_AUDIT"
+      },
+      {
+        "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+        "sentence_id": "D16",
+        "severity": "INFO",
+        "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+        "details": {
+          "code": "CLAUSE_BOUNDARY_REVIEW"
+        },
+        "origin": "PHASE_0_3I_AUDIT"
+      },
+      {
+        "code": "CONTEXT_EVENT_UNCERTAINTY",
+        "sentence_id": "D17",
+        "severity": "WARNING",
+        "message": "Event-deictic antecedent remains a candidate requiring review, not a resolved fact.",
+        "details": {
+          "antecedent_id": "D16"
+        },
+        "origin": "PHASE_0_3I_AUDIT"
+      },
+      {
+        "code": "CONTEXT_UNRESOLVED",
+        "sentence_id": "D18",
+        "severity": "WARNING",
+        "message": "Context reference is explicitly unresolved; no antecedent is invented.",
+        "details": {
+          "reference": "which",
+          "status": "UNRESOLVED_ATTACHMENT"
+        },
+        "origin": "PHASE_0_3I_AUDIT"
+      },
+      {
+        "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+        "sentence_id": "D18",
+        "severity": "INFO",
+        "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+        "details": {
+          "code": "CLAUSE_BOUNDARY_REVIEW"
+        },
+        "origin": "PHASE_0_3I_AUDIT"
+      },
+      {
+        "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+        "sentence_id": "D21",
+        "severity": "INFO",
+        "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+        "details": {
+          "code": "CLAUSE_BOUNDARY_REVIEW"
+        },
+        "origin": "PHASE_0_3I_AUDIT"
+      },
+      {
+        "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+        "sentence_id": "D22",
+        "severity": "INFO",
+        "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+        "details": {
+          "code": "CLAUSE_BOUNDARY_REVIEW"
+        },
+        "origin": "PHASE_0_3I_AUDIT"
+      },
+      {
+        "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+        "sentence_id": "D24",
+        "severity": "INFO",
+        "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+        "details": {
+          "code": "CLAUSE_BOUNDARY_REVIEW"
+        },
+        "origin": "PHASE_0_3I_AUDIT"
+      }
+    ],
+    "derived_checks_preserved": [
+      {
+        "id": "derived_check:D21:1",
+        "type": "derived_consistency_check",
+        "sentence_id": "D21",
+        "fields": {
+          "converted_component_km": 41,
+          "newly_constructed_component_km": 13,
+          "component_sum_km": 54,
+          "reported_total_operator": "GT",
+          "reported_total_threshold_km": 50,
+          "arithmetic_status": "54 km is consistent with a statement that the route is more than 50 km; equality is not asserted."
+        },
+        "epistemic_status": "DERIVED_CHECK_NOT_SOURCE_ASSERTION",
+        "measurement_bindings": [
+          {
+            "derived_field": "converted_component_km",
+            "measurement_ids": [
+              "measurement:D21:converted_distance"
+            ],
+            "status": "BOUND_BY_SENTENCE_FIELD_AND_VALUE"
+          },
+          {
+            "derived_field": "newly_constructed_component_km",
+            "measurement_ids": [
+              "measurement:D21:newly_constructed_distance"
+            ],
+            "status": "BOUND_BY_SENTENCE_FIELD_AND_VALUE"
+          },
+          {
+            "derived_field": "reported_total_threshold_km",
+            "measurement_ids": [
+              "measurement:D21:total_route_distance"
+            ],
+            "status": "BOUND_BY_SENTENCE_FIELD_AND_VALUE"
+          }
+        ],
+        "binding_scope": "DERIVED_CHECK_LINKS_NOT_SOURCE_ASSERTIONS"
+      }
+    ],
+    "incomplete_relationships_preserved": [
+      {
+        "sentence_id": "D01",
+        "proposition_node_id": "proposition:D01",
+        "status": "INCOMPLETE_PATH",
+        "origin_values": [],
+        "destination_values": [
+          "Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes"
+        ],
+        "missing_endpoint": "origin",
+        "no_edge_created": true,
+        "evidence_span_ids": [
+          "evidence:D01:base:0",
+          "evidence:D01:base:1",
+          "evidence:D01:base:2",
+          "evidence:D01:base:3",
+          "evidence:D01:base:4",
+          "evidence:D01:ref:0:0",
+          "evidence:D01:ref:0:1",
+          "evidence:D01:ref:0:2",
+          "evidence:D01:ref:0:3",
+          "evidence:D01:ref:0:4",
+          "evidence:D01:ref:1:0"
+        ]
+      }
+    ]
+  },
+  "round_trip_registry": {
+    "location_ids": [
+      "location:0000",
+      "location:0001",
+      "location:0002",
+      "location:0003",
+      "location:0004",
+      "location:0005"
+    ],
+    "edge_ids": [
+      "spatial_edge:D09",
+      "spatial_edge:D10",
+      "spatial_edge:D16"
+    ],
+    "measurement_ids": [
+      "measurement:D01:distance",
+      "measurement:D21:total_route_distance",
+      "measurement:D21:converted_distance",
+      "measurement:D21:newly_constructed_distance",
+      "measurement:D24:route_distance",
+      "measurement:D24:existing_pipeline_distance"
+    ],
+    "qualifier_ids": [
+      "qualifier:D01:1:1",
+      "qualifier:D04:0:2",
+      "qualifier:D07:0:3",
+      "qualifier:D08:0:4",
+      "qualifier:D20:0:5",
+      "qualifier:D21:0:6",
+      "qualifier:D22:0:7",
+      "qualifier:D24:0:8"
+    ],
+    "context_reference_ids": [
+      "context:D01:0",
+      "context:D08:0",
+      "context:D17:0",
+      "context:D18:0"
+    ],
+    "context_only_sentence_ids": [
+      "D02",
+      "D03",
+      "D05",
+      "D06",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D17"
+    ]
+  },
+  "summary": {
+    "locations": 6,
+    "directed_relations": 3,
+    "measurements": 6,
+    "qualifier_constraints": 8,
+    "incomplete_relationships": 1,
+    "context_references": 4,
+    "context_only_sentences_not_promoted": 10,
+    "review_items_preserved": 25,
+    "weak_components": 3
+  },
+  "interpretation_limits": [
+    "Canvas coordinates are abstract layout coordinates, not geographic coordinates.",
+    "Node placement is topology-driven and does not assert real-world distance, bearing, or scale.",
+    "Arrow direction and relation labels preserve source structure; they do not verify infrastructure facts.",
+    "Measurements are annotations and are not attached to routes without explicit source binding.",
+    "Ambiguous units remain ambiguous; no assignment is inferred from order or common wording.",
+    "Approximate values and lower-bound thresholds retain distinct marks.",
+    "Incomplete relationships remain incomplete; context-only sentences are not promoted to graph facts.",
+    "This is a structured scene specification, not an image, raster, photograph, or compressed bitstream.",
+    "No natural-image feature detection, image correspondence, decoding, lossless recovery, compression ratio, or semantic accuracy is demonstrated."
+  ],
+  "natural_image_connection": "Phase 0.3O defines a deterministic abstract visual grammar for the refined spatial structures. This traceable reference representation can support a later experiment rendering it and comparing its patterns with natural-image content. This phase itself performs no image mapping or encoding.",
+  "specification_sha256": "5823a5e21bf8a6c19d0e762ce81743180499597196faa8c201baa39b59e1e7aa"
+}
