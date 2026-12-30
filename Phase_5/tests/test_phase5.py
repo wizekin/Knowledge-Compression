@@ -27,6 +27,15 @@ class Phase5Tests(unittest.TestCase):
   elen=int.from_bytes(p[pos:pos+4],"big"); pos+=4+elen+4
   p[pos:pos+8]=b"\x00"*8
   with self.assertRaisesRegex(VisualDecodeError,"UNKNOWN_OR_CORRUPT_GLYPH"): decode_pbm(bytes(p))
+ def test_noncanonical_symbol_table_rejected(self):
+  import re
+  p=bytearray(encode_capsule(self.capsules[0])); m=re.match(rb"P4\n8 ([0-9]+)\n",p)
+  raster=bytearray(p[m.end():]); pos=8
+  glen=int.from_bytes(raster[pos:pos+4],"big"); pos+=4
+  g=json.loads(raster[pos:pos+glen]); g["symbols"][0]["code"]=2
+  changed=json.dumps(g,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+  self.assertEqual(len(changed),glen); raster[pos:pos+glen]=changed
+  with self.assertRaisesRegex(VisualDecodeError,"NONCANONICAL_SYMBOL_TABLE"): decode_pbm(bytes(p[:m.end()]+raster))
  def test_patterns_remain_proposed(self):
   for c in self.capsules: self.assertTrue(all(x["status"]=="proposed" for x in c["records"]["patterns"]))
  def test_no_visual_bindings_fabricated(self):
