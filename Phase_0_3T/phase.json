@@ -1,0 +1,33 @@
+{
+  "phase": "Phase_0_3T",
+  "title": "Source snapshots and locator provenance",
+  "tests_dir": "Phase_0_3T/tests",
+  "run_command": [
+    "python",
+    "Phase_0_3T/run_phase03t.py"
+  ],
+  "inputs": [
+    "Phase_0_3S/fixtures/phase0_migrated.json",
+    "Phase_0_3S/fixtures/phase02_migrated.json"
+  ],
+  "outputs": [
+    "Phase_0_3T/output/phase03t_report.json",
+    "Phase_0_3T/output/phase0_provenance.json",
+    "Phase_0_3T/output/phase02_provenance.json",
+    "Phase_0_3T/output/snapshots/"
+  ],
+  "python_version": "3.12",
+  "dependencies": [],
+  "acceptance": [
+    "Exact available source-excerpt and capsule-excerpt bytes are written to local snapshot files.",
+    "Each snapshot has distinct content and identity hashes with declared scopes.",
+    "Internal byte-range locators resolve and reproduce exact UTF-8 excerpt bytes.",
+    "Publisher line/page locators are preserved but never claimed to resolve against excerpt-only snapshots.",
+    "Evidence spans resolve to the declared source snapshot and excerpt bytes.",
+    "Canonical record hashes and canonical capsule hash verify.",
+    "Publication date is not treated as a version; changed declared versions create new snapshot identities.",
+    "Complete publisher-document hashes remain explicitly uncomputed when source bytes are unavailable.",
+    "No human annotation, LLM, embedding, or neural extractor is used."
+  ],
+  "schema_version": "0.3T.1"
+}
