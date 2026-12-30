@@ -272,9 +272,9 @@ def verify_text_provenance(manifest: dict, snapshot_root: Path, capsule: dict) -
     for row in locator_rows:
         start, end = row.get("byte_start"), row.get("byte_end")
         _need(isinstance(start, int) and not isinstance(start, bool) and isinstance(end, int) and not isinstance(end, bool) and 0 <= start < end <= len(raw), "INVALID_BYTE_RANGE", str(row.get("excerpt_id")))
-        _need(start == 0 or raw[start - 1:start] == b"\\n", "LOCATOR_NOT_AT_LINE_START", str(row.get("excerpt_id")))
-        _need(end == len(raw) or raw[end:end + 1] in (b"\\n", b"\\r"), "LOCATOR_NOT_AT_LINE_END", str(row.get("excerpt_id")))
-        _need(raw[:start].count(b"\\n") + 1 == row.get("line_number"), "LOCATOR_LINE_NUMBER_MISMATCH", str(row.get("excerpt_id")))
+        _need(start == 0 or raw[start - 1:start] == b"\n", "LOCATOR_NOT_AT_LINE_START", str(row.get("excerpt_id")))
+        _need(end == len(raw) or raw[end:end + 1] in (b"\n", b"\r"), "LOCATOR_NOT_AT_LINE_END", str(row.get("excerpt_id")))
+        _need(raw[:start].count(b"\n") + 1 == row.get("line_number"), "LOCATOR_LINE_NUMBER_MISMATCH", str(row.get("excerpt_id")))
         excerpt_id = row.get("excerpt_id")
         _need(excerpt_id in excerpt_index, "UNKNOWN_EXCERPT", str(excerpt_id))
         excerpt = excerpt_index[excerpt_id]
