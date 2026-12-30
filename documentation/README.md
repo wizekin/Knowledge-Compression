@@ -8,15 +8,15 @@
 
 1. [Main repository README](../README.md) — project purpose, current status, and research boundaries.
 2. [Project overview](PROJECT-OVERVIEW.md) — objectives, non-goals, reconstruction targets, and success dimensions.
-3. [Review alignment](REVIEW-ALIGNMENT.md) — the complete Library review reconciled against actual code, evidence, and roadmap.
-4. [Authoritative roadmap](ROADMAP.md) — the revised seven-phase programme, E001, and the aligned 0.3S–0.3X closure sequence.
-5. [Architecture and data flow](ARCHITECTURE.md) — canonical knowledge objects, pattern learning, provenance, PBM carrier, and decoder boundaries.
-6. [Phase index](PHASES/README.md) — implemented and historical phases, evidence grades, and source links.
-7. [Planned phase branch](PHASES/PLANNED/README.md) — detailed specifications for E001 and 0.3S–0.3X. These are plans, not implementations.
-8. [Research gates](RESEARCH-GATES.md) — acceptance rules and limits on claims.
-9. [Development workflow](DEVELOPMENT-WORKFLOW.md) — phase folders, tests, manifests, outputs, and GitHub Actions.
-10. [Evidence and results](EVIDENCE-AND-RESULTS.md) — actual measurements and their limitations.
-11. [Phase status ledger](../docs/PHASE_STATUS.md) · [Automation runbook](../docs/AUTOMATION.md).
+3. [Comparative recommendation assessment](RECOMMENDATION-ASSESSMENT.md) — optional proposals weighed against actual code and roadmap.\n4. [Preliminary review alignment](REVIEW-ALIGNMENT.md) — earlier reconciliation; where it conflicts, the comparative assessment takes precedence.
+5. [Authoritative roadmap](ROADMAP.md) — the revised seven-phase programme, E001, and the aligned 0.3S–0.3X closure sequence.
+6. [Architecture and data flow](ARCHITECTURE.md) — canonical knowledge objects, pattern learning, provenance, PBM carrier, and decoder boundaries.
+7. [Phase index](PHASES/README.md) — implemented and historical phases, evidence grades, and source links.
+8. [Planned phase branch](PHASES/PLANNED/README.md) — detailed specifications for E001 and 0.3S–0.3X. These are plans, not implementations.
+9. [Research gates](RESEARCH-GATES.md) — acceptance rules and limits on claims.
+10. [Development workflow](DEVELOPMENT-WORKFLOW.md) — phase folders, tests, manifests, outputs, and GitHub Actions.
+11. [Evidence and results](EVIDENCE-AND-RESULTS.md) — actual measurements and their limitations.
+12. [Phase status ledger](../docs/PHASE_STATUS.md) · [Automation runbook](../docs/AUTOMATION.md).
 
 ## Navigation
 
