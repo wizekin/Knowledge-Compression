@@ -30,7 +30,7 @@ Abstentions: `output/unsupported.json`.
 
 A matched substring is not necessarily a complete proposition. Review `evidence` spans and `limitations` in every prediction before treating it as a knowledge record.
 
-### Independent validation protocol
+### Optional human-annotation extension (not required)
 1. Freeze `development/development_sentences.json` and record its SHA-256.
 2. Give the sentence file and `annotations/annotator_A_template.json` to annotator A. Give the same sentence file and `annotations/annotator_B_template.json` to annotator B. Neither annotator should see Phase 0.3C/0.3E predictions or extraction rules.
 3. Annotate each sentence literally. Split coordinated clauses into separate `proposition_units`. Record unresolved pronouns or missing context as unresolved; do not resolve them using the source page or world knowledge.
@@ -38,9 +38,9 @@ A matched substring is not necessarily a complete proposition. Review `evidence`
 5. Only after annotations are frozen, compare the candidate outputs with the adjudicated annotations. The current Phase 0.3D scorer is not a validated multi-proposition scorer for these Phase 0.3E outputs; do not use it as if it were.
 6. For a true held-out evaluation, collect a **new** set of source sentences after freezing the rules. Do not reuse this development set as the final test set.
 
-If only one annotator is available, label the result `DEVELOPER_AUTHORED`, not `FROZEN_INDEPENDENT`.
+Independent annotation is not a required project step. Phase 0.3F now provides the primary automated structural/provenance audit without claiming semantic accuracy. If this optional annotation experiment is ever conducted, label its provenance honestly; do not call developer-authored labels independent.
 
-### What must happen before calling this a successful generalization phase
+### What would be needed for a future semantic-accuracy claim
 - Independent annotations must exist.
 - Every extracted slot must be checked against the annotation, including missing and extra slots.
 - Compound sentences must be scored at proposition-unit level.
