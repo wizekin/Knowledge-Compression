@@ -18,6 +18,8 @@ Main Phase 1 defines KC-KNOWLEDGE-CAPSULE 1.0.0; run 56 passed 19/19 tests. Main
 
 Natural images and the Knowledge Forest remain conditional research directions. Phases 0.3P–R use a synthetic PBM image and do not demonstrate natural-image semantic decoding.
 
+**Current priority is lexical-semantic capability, not text compression.** LS-0 audits the existing Phase 3 language-to-knowledge path. The current text adapter recognizes exact configured surface patterns; it does not provide general morphology, POS tagging, synonym handling, word-sense disambiguation, coreference, compositional negation/modality, or paraphrase understanding. The canonical capsule can represent semantic distinctions, but that does not mean the acquisition system can infer them. Phase 7.2 dictionary/compression work is paused pending lexical-semantic research.
+
 The active technical path is deterministic and inspectable. Human annotation, manual adjudication/correction, LLMs, embeddings, and neural extractors are not part of the active plan. Machine-readable structured sources can support deterministic field-level checks; they do not establish general understanding of arbitrary prose.
 
 ## Documentation Hub

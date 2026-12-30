@@ -44,6 +44,23 @@ Main Phase 3 implements two separate bounded acquisition paths, both emitting KC
 
 Both paths create SOURCE, ENTITY, PREDICATE, CLAIM, EVIDENCE, EXCERPT and CONTEXT records. Evidence stance is `mentions`, not proof of truth. Phase 3 initially leaves PATTERN and VISUAL_BINDING empty. The checked-in fixtures are synthetic; tests establish deterministic mapping and structural/provenance conformance, not semantic correctness or external-source fidelity. GitHub Actions run 65 passed 29/29 tests. No compression or visual encoding was measured.
 
+## Lexical-semantic capability boundary and LS track
+
+The current Main Phase 3 text acquisition path is a deliberately bounded exact surface-rule adapter. It matches full lines against explicitly configured literal prefixes, connectors, suffixes and entity aliases; it emits a claim only when exactly one rule matches. The structured JSON importer maps explicitly declared source fields and relationships. Neither path performs general lexical or semantic interpretation.
+
+The canonical capsule has representational capacity for typed entities, predicates, ordered roles, claims, qualifiers, polarity, modality, evidence and provenance. That schema capacity must not be confused with the ability to infer those structures from arbitrary language.
+
+The new LS track prioritizes language-to-knowledge capability before further carrier optimization:
+- **LS-0:** characterize the existing lexical-semantic boundary with deterministic, machine-only probes and a capability inventory.
+- **LS-1:** establish lexical resources and normalization only after LS-0 identifies the exact requirements and dependencies.
+- Subsequent stages may address word senses, compositional meaning, semantic relations, coreference and generalization, each with explicit held-out evaluation and provenance.
+
+LS-0's synthetic probes are diagnostics of current exact-rule coverage, not semantic gold labels or a general benchmark. Residual status is not evidence that a sentence is semantically unrelated. No human annotation, human adjudication, LLM, embedding or neural extractor is required for LS-0.
+
+### Connection to the visual-carrier objective
+
+The carrier remains downstream of knowledge acquisition. A visual grammar can only preserve distinctions that the upstream representation has correctly identified. Better lexical-semantic processing should therefore precede claims that a natural-image structure carries or communicates meaning. LS-0 changes no PBM or image code.
+
 ## Automatic structural pattern discovery — Main Phase 4
 
 Main Phase 4 learns deterministic canonical claim skeletons separately for the two Phase 3 acquisition tracks. Claim/entity IDs and evidence/context/source-relation references are slots; predicate identity, ordered roles, qualifier structure and values, polarity and modality remain invariant. A skeleton must occur at least twice in training before it is learned. Unseen structures remain explicit residuals. The split is predeclared by claim ID, and held-out claims do not contribute to model construction.

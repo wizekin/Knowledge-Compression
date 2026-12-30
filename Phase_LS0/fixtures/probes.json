@@ -1,0 +1,19 @@
+{
+  "format": "KC-LS0-DIAGNOSTIC-PROBES",
+  "version": "1.0.0",
+  "source_note": "Synthetic diagnostic probes authored for deterministic characterization; not an externally sourced semantic gold dataset.",
+  "probes": [
+    {"id": "P01", "category": "exact_surface_control", "text": "Lingen is located in Germany.", "purpose": "Exact configured positive control."},
+    {"id": "P02", "category": "exact_surface_control", "text": "RWE operates the hydrogen facility.", "purpose": "Second exact configured positive control."},
+    {"id": "P03", "category": "synonym_or_paraphrase", "text": "Lingen is situated in Germany.", "purpose": "Connector synonym; no equivalent rule is declared."},
+    {"id": "P04", "category": "morphological_or_tense_variation", "text": "Lingen was located in Germany.", "purpose": "Verb tense variation."},
+    {"id": "P05", "category": "syntactic_voice_variation", "text": "Germany is where Lingen is located.", "purpose": "Different syntactic construction."},
+    {"id": "P06", "category": "argument_order_variation", "text": "Germany contains Lingen.", "purpose": "Different predicate and argument order."},
+    {"id": "P07", "category": "negation_composition", "text": "Lingen is not located in Germany.", "purpose": "Negation expressed in the sentence rather than a rule declaration."},
+    {"id": "P08", "category": "modality_composition", "text": "Lingen may be located in Germany.", "purpose": "Possibility expressed in the sentence."},
+    {"id": "P09", "category": "coreference", "text": "It is located in Germany.", "purpose": "Pronoun requiring contextual resolution."},
+    {"id": "P10", "category": "case_variation", "text": "lingen is located in Germany.", "purpose": "Case variation of a declared alias."},
+    {"id": "P11", "category": "unregistered_lexical_alias", "text": "Lingen is located in Deutschland.", "purpose": "Unregistered German country name."},
+    {"id": "P12", "category": "word_sense_context", "text": "The bank approved the loan. They sat on the bank of the river.", "purpose": "Two contexts for the polysemous word bank; current adapter accepts one statement per line and has no word-sense model."}
+  ]
+}

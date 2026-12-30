@@ -1,0 +1,33 @@
+name: LS-0 — Lexical-Semantic Baseline
+
+on:
+  push:
+    paths:
+      - "Phase_LS0/**"
+      - ".github/workflows/ls0.yml"
+  pull_request:
+    paths:
+      - "Phase_LS0/**"
+      - ".github/workflows/ls0.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run LS-0 tests
+        run: python -m unittest discover -s Phase_LS0/tests -v
+      - name: Generate baseline report
+        run: python Phase_LS0/run_ls0.py
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: LS-0-baseline-report
+          path: Phase_LS0/output/ls0_report.json
