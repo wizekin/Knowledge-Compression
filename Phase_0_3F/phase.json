@@ -1,0 +1,19 @@
+{
+  "phase": "0.3F",
+  "tests_dir": "Phase_0_3F/tests",
+  "run_command": [
+    "python",
+    "Phase_0_3F/audit_phase03f.py",
+    "--sentences",
+    "Phase_0_3F/inputs/development_sentences.json",
+    "--predictions",
+    "Phase_0_3F/inputs/phase03e_predictions.json",
+    "--extractor",
+    "Phase_0_3F/inputs/phase03e_extractor.py",
+    "--run-summary",
+    "Phase_0_3F/inputs/phase03e_run_summary.json",
+    "--output-dir",
+    "Phase_0_3F/output"
+  ],
+  "revision": "automated-structural-provenance-audit-1"
+}
