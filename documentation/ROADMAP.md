@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
 **Revision:** aligned to the Library review and repository inspection, 30 December 2026.  
-**Current implementation stage:** Phase 0.3W complete for independent Python decoding/conformance of the frozen 0.3S, 0.3T, 0.3V-K, 0.3O and 0.3P representations.  
+**Current implementation stage:** Phase 0.3X complete; integrated Phase 0 decision recorded from reproduced 0.3S, 0.3T, 0.3V-K and 0.3W runs.  
 **Current research status:** source-linked capsule and bit-carrier prototypes exist; no reproducible compression advantage or natural-image knowledge decoding has been demonstrated.  
-**Next action:** implement Phase 0.3X integrated Phase 0 decision. Phase 0.3U-G remains optional and conditional; E001 remains a separate optional text-pattern experiment, not a prerequisite.
+**Next action:** Main Phase 1 — Architecture and canonical knowledge model, limited to specification and explicit source-field fidelity contracts. Phase 0.3U-G and E001 remain optional; neither is a prerequisite.
 
 ## 1. Authority and scope
 
