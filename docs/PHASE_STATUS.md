@@ -313,3 +313,25 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - The natural-image arm was not run: the runner reports NOT_RUN_NO_NATURAL_IMAGE_INPUT. The synthetic PNG in tests checks PNG parsing and address-map mechanics only; it is not counted as a natural photograph or natural-image result.
 - The implemented spatial representation is a flat 2D patch-address prototype, not yet a hierarchical Knowledge Forest; no forest/tree-learning result is claimed.
 - No human-usability, factual-truth, semantic-generalization, natural-language-understanding, compression-advantage, or semantic-photo-decoding result is claimed.
+
+
+### Phase 6 hierarchical Knowledge Forest extension (CI pending)
+
+- Added a deterministic quadtree forest over occupied entity coordinates. Each entity has a root-to-leaf quadrant path; retrieval visits the source and target paths and then checks the exact claim index.
+- Added synthetic-canvas and seeded-random forest controls, plus an optional natural-image forest arm. This separates the effect of hierarchical navigation from the choice of spatial layout.
+- The flat canvas, random, and optional natural-image strategies remain as controls. The forest records depth, node count, construction cost and serialized forest/index size.
+- This is a spatial quadtree, not a learned semantic/concept hierarchy. No semantic image interpretation is added.
+- Tests were extended for path lookup, hierarchy metadata, and exact claim/evidence retrieval. The extension's CI status and measurements will be recorded only after the workflow completes.
+
+
+### Phase 6 hierarchical Knowledge Forest extension — verified result
+
+- GitHub Actions run 21: https://github.com/wizekin/Knowledge-Compression/actions/runs/52819810436 — success; 7/7 tests passed; benchmark runner completed and uploaded its report artifact.
+- Corpus remains six synthetic claims, nine entities, 12 exact structured queries (six positive, six negative). All strategies returned exact claim/evidence results for all 12 queries.
+- Flat synthetic canvas: 3.17 mean spatial operations/query; 900 serialized index/address-map bytes.
+- Flat seeded-random layout: 3.17 mean spatial operations/query; 900 bytes.
+- Synthetic quadtree forest: depth 2, 14 nodes, 6 mean node visits/query; 1,464 bytes; index/forest construction 25,157 ns in this run.
+- Random quadtree forest: depth 2, 14 nodes, 6 mean node visits/query; 1,464 bytes; index/forest construction 17,437 ns in this run.
+- On this tiny fixture, the quadtree is worse than flat spatial layouts in both navigation operations and serialized storage. These timings are machine-specific; operation counts and byte counts are deterministic for this fixture.
+- The natural-image and natural-image-forest arms were not run because no natural photograph was supplied. The synthetic PNG test is only a parser/mechanics fixture.
+- Conclusion: retain the quadtree as a negative experimental result, not as an adopted improvement. This does not establish that every possible hierarchy is ineffective.

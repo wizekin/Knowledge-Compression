@@ -1,7 +1,7 @@
 {
   "phase": "Phase_6",
   "title": "Automated Knowledge Retrieval and Visual Navigation",
-  "revision": "0.1.0",
+  "revision": "0.2.0",
   "evaluation_mode": "machine_only_deterministic_agent",
   "tests_dir": "Phase_6/tests",
   "run_command": ["python", "Phase_6/run_phase6.py"],
@@ -17,7 +17,8 @@
     "checked-in capsules are small synthetic fixtures",
     "natural-image arm is not run unless a natural photograph is supplied",
     "image patches provide non-semantic spatial addresses only",
-    "current spatial mapping is flat 2D; hierarchical Knowledge Forest navigation is not implemented",
+    "hierarchical representation is a deterministic spatial quadtree, not a learned semantic forest",
+    "natural-image forest arm requires an actual photograph and is not run by default",
     "queries are exact structured identifiers, not natural-language questions",
     "no compression, factual-truth, semantic-image-decoding, or generalization claim"
   ]
