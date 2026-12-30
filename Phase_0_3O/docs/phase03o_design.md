@@ -9,7 +9,7 @@ Outputs:
 - output/phase03o_visual_spec.json
 - output/phase03o_report.md
 
-The JSON defines location markers, directed relation arrows, measurement callouts, qualifier glyphs, incomplete-path callouts, context-reference callouts, and a separate provenance ledger.
+The JSON defines location markers, directed relation arrows, measurement callouts, qualifier glyphs, incomplete-path callouts, context-reference callouts, a separate provenance ledger, and a verbatim snapshot of the complete input model. The snapshot permits exact recovery of the Phase 0.3N input from this specification.
 
 ## Deterministic layout
 1. Build weakly connected components from explicit directed edges.
@@ -36,6 +36,7 @@ The JSON defines location markers, directed relation arrows, measurement callout
 - Reject wrong phase/schema, bad input digest, duplicate IDs, missing evidence references, and dangling edge/qualifier references.
 - Repeated builds produce identical coordinates and specification digest.
 - Preserve source IDs, evidence IDs, verbatim labels/phrases, uncertainty roles, and unresolved states.
+- Embed the complete Phase 0.3N input object unchanged so no input fields are lost.
 - Distinguish approximate values from lower-bound thresholds.
 - Do not turn ambiguous units into certain assignments.
 - Do not infer missing endpoints or attach measurements to edges without explicit binding.
