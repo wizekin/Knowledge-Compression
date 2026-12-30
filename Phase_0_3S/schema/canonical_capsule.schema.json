@@ -370,7 +370,9 @@
                 "epistemic"
               ]
             },
-            "value": {}
+            "value": {
+              "$ref": "#/$defs/typedValue"
+            }
           },
           "additionalProperties": false
         },
