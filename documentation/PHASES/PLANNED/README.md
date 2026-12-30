@@ -1,7 +1,7 @@
 # Planned Phase 0 Closure Work
 
 **Latest completed visual-analysis stage:** Phase 0.3R.  
-**Last completed packet:** Phase 0.3X — integrated Phase 0 decision (run 49 passed; 11/11 Phase X tests and all reproduced upstream suites/runners passed).  
+**Last completed packet:** Phase 0.3X — integrated Phase 0 decision (run 52 passed; 12/12 Phase X tests, 20/20 legacy fixed queries and all reproduced upstream suites/runners passed).  
 **Next implementation:** Main Phase 1 — Architecture and canonical knowledge model, limited to specification and explicit source-field fidelity contracts. 0.3U-G and E001 remain optional.  
 **Status:** Phase 0.3S, 0.3T, 0.3V-K, 0.3W and 0.3X are complete for their bounded scopes. The X decision records schema/provenance/decoder structural passes, but source-field fidelity is not established, pattern reuse/storage are negative on the tested corpus, and visual usefulness is unmeasured.
 
