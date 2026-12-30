@@ -2,6 +2,7 @@
   "phase": "Phase_3",
   "title": "Deterministic knowledge acquisition",
   "schema_version": "1.0.0",
+  "phase_revision": 2,
   "python_version": "3.12",
   "dependencies": [],
   "tests_dir": "Phase_3/tests",
@@ -13,7 +14,7 @@
   "acceptance": [
     "Only explicit exact surface rules may produce claims.",
     "Every extracted claim has an ordered typed relation and a source excerpt.",
-    "Every extracted source excerpt is verified against exact UTF-8 snapshot byte offsets.",
+    "Every extracted source excerpt is verified against exact UTF-8 snapshot byte offsets and line boundaries.",
     "Unmatched and ambiguous source lines are preserved as residuals.",
     "Alias collisions, unknown entity IDs, invalid role order and source mutation fail closed.",
     "Output validates against the Phase 1 canonical Knowledge Capsule validator.",
