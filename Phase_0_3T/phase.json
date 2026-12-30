@@ -29,5 +29,6 @@
     "Complete publisher-document hashes remain explicitly uncomputed when source bytes are unavailable.",
     "No human annotation, LLM, embedding, or neural extractor is used."
   ],
-  "schema_version": "0.3T.1"
-}
+  "schema_version": "0.3T.1",
+  "validation_revision": 2
+}\n
