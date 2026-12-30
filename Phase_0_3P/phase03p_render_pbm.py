@@ -73,13 +73,12 @@ class Bitmap:
             bits=FONT.get(ch)
             if bits is None:
                 bits=FONT["?"]; self.unsupported[ch]=self.unsupported.get(ch,0)+1
-            for row in range(0,len(bits),2):
-                n=int(bits[row:row+2],16)
-                row//=2
+            for glyph_row,offset in enumerate(range(0,len(bits),2)):
+                n=int(bits[offset:offset+2],16)
                 for col in range(5):
                     if n & (1 << (4-col)):
                         for yy in range(scale):
-                            for xx in range(scale): self.dot(x+col*scale+xx,y+row*scale+yy)
+                            for xx in range(scale): self.dot(x+col*scale+xx,y+glyph_row*scale+yy)
             x+=6*scale
         return x-start
     def wrap(self,x,y,s,max_chars=40):
