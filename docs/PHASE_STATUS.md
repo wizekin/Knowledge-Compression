@@ -313,3 +313,12 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - The natural-image arm was not run: the runner reports NOT_RUN_NO_NATURAL_IMAGE_INPUT. The synthetic PNG in tests checks PNG parsing and address-map mechanics only; it is not counted as a natural photograph or natural-image result.
 - The implemented spatial representation is a flat 2D patch-address prototype, not yet a hierarchical Knowledge Forest; no forest/tree-learning result is claimed.
 - No human-usability, factual-truth, semantic-generalization, natural-language-understanding, compression-advantage, or semantic-photo-decoding result is claimed.
+
+
+### Phase 6 hierarchical Knowledge Forest extension (CI pending)
+
+- Added a deterministic quadtree forest over occupied entity coordinates. Each entity has a root-to-leaf quadrant path; retrieval visits the source and target paths and then checks the exact claim index.
+- Added synthetic-canvas and seeded-random forest controls, plus an optional natural-image forest arm. This separates the effect of hierarchical navigation from the choice of spatial layout.
+- The flat canvas, random, and optional natural-image strategies remain as controls. The forest records depth, node count, construction cost and serialized forest/index size.
+- This is a spatial quadtree, not a learned semantic/concept hierarchy. No semantic image interpretation is added.
+- Tests were extended for path lookup, hierarchy metadata, and exact claim/evidence retrieval. The extension's CI status and measurements will be recorded only after the workflow completes.
