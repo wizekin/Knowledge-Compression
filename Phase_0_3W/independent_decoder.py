@@ -501,23 +501,25 @@ def decode_visual_spec(spec: dict) -> dict:
         "context_reference_ids": [x["id"] for x in snapshot.get("context_references_preserved", [])],
     }
     for key, values in registry_expect.items():
-        if registry.get(key) != values: _fail("VISUAL_REGISTRY_MISMATCH", key)
-    if [x["source_location_id"] for x in arrays["location_primitives"]] != registry["location_ids"]:
+        actual_values = registry.get(key)
+        if not isinstance(actual_values, list) or sorted(actual_values) != sorted(values) or len(actual_values) != len(set(actual_values)):
+            _fail("VISUAL_REGISTRY_MISMATCH", key)
+    if sorted(x["source_location_id"] for x in arrays["location_primitives"]) != sorted(registry["location_ids"]):
         _fail("VISUAL_LOCATION_REGISTRY_MISMATCH")
-    if [x["measurement_id"] for x in arrays["measurement_primitives"]] != registry["measurement_ids"]:
+    if sorted(x["measurement_id"] for x in arrays["measurement_primitives"]) != sorted(registry["measurement_ids"]):
         _fail("VISUAL_MEASUREMENT_REGISTRY_MISMATCH")
-    if [x["qualifier_id"] for x in arrays["qualifier_primitives"]] != registry["qualifier_ids"]:
+    if sorted(x["qualifier_id"] for x in arrays["qualifier_primitives"]) != sorted(registry["qualifier_ids"]):
         _fail("VISUAL_QUALIFIER_REGISTRY_MISMATCH")
-    if [x["context_reference_id"] for x in arrays["context_reference_primitives"]] != registry["context_reference_ids"]:
+    if sorted(x["context_reference_id"] for x in arrays["context_reference_primitives"]) != sorted(registry["context_reference_ids"]):
         _fail("VISUAL_CONTEXT_REGISTRY_MISMATCH")
     edge_ids = [x["primitive_id"].removeprefix("visual:edge:") for x in arrays["edge_primitives"]]
-    if edge_ids != registry["edge_ids"]: _fail("VISUAL_EDGE_REGISTRY_MISMATCH")
+    if sorted(edge_ids) != sorted(registry["edge_ids"]): _fail("VISUAL_EDGE_REGISTRY_MISMATCH")
     return copy.deepcopy(spec)
 
 
 def parse_p4(data: bytes) -> dict:
     if not data.startswith(b"P4"): _fail("PBM_BAD_MAGIC")
-    pos = 2
+    pos = 0
     def token(position):
         while position < len(data):
             if data[position] in WHITESPACE:
