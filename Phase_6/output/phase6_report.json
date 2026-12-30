@@ -32,11 +32,12 @@
       "negative_specificity": 1.0,
       "mean_navigation_operations": 1,
       "median_navigation_operations": 1.0,
-      "mean_query_time_ns": 233.84666666666666,
+      "mean_query_time_ns": 210.79,
       "timing_repeats": 25,
-      "serialized_index_bytes": 787,
-      "index_construction_time_ns": 2844,
+      "serialized_index_bytes": 811,
+      "index_construction_time_ns": 3917,
       "layout_construction_time_ns": 0,
+      "hierarchy": null,
       "returned_claim_ids": [
         "CLM-00001",
         null,
@@ -87,11 +88,12 @@
       "negative_specificity": 1.0,
       "mean_navigation_operations": 1,
       "median_navigation_operations": 1.0,
-      "mean_query_time_ns": 321.2766666666667,
+      "mean_query_time_ns": 285.34666666666664,
       "timing_repeats": 25,
-      "serialized_index_bytes": 654,
-      "index_construction_time_ns": 5058,
+      "serialized_index_bytes": 678,
+      "index_construction_time_ns": 5687,
       "layout_construction_time_ns": 0,
+      "hierarchy": null,
       "returned_claim_ids": [
         "CLM-00001",
         null,
@@ -142,11 +144,12 @@
       "negative_specificity": 1.0,
       "mean_navigation_operations": 3.1666666666666665,
       "median_navigation_operations": 3.0,
-      "mean_query_time_ns": 622.0466666666667,
+      "mean_query_time_ns": 717.1766666666667,
       "timing_repeats": 25,
-      "serialized_index_bytes": 876,
-      "index_construction_time_ns": 2243,
-      "layout_construction_time_ns": 2764,
+      "serialized_index_bytes": 900,
+      "index_construction_time_ns": 2966,
+      "layout_construction_time_ns": 2467,
+      "hierarchy": null,
       "returned_claim_ids": [
         "CLM-00001",
         null,
@@ -197,11 +200,132 @@
       "negative_specificity": 1.0,
       "mean_navigation_operations": 3.1666666666666665,
       "median_navigation_operations": 3.0,
-      "mean_query_time_ns": 607.1666666666666,
+      "mean_query_time_ns": 655.2466666666667,
       "timing_repeats": 25,
-      "serialized_index_bytes": 876,
-      "index_construction_time_ns": 1883,
-      "layout_construction_time_ns": 17967,
+      "serialized_index_bytes": 900,
+      "index_construction_time_ns": 2500,
+      "layout_construction_time_ns": 18738,
+      "hierarchy": null,
+      "returned_claim_ids": [
+        "CLM-00001",
+        null,
+        "CLM-00002",
+        null,
+        "CLM-00003",
+        null,
+        "CLM-00004",
+        null,
+        "CLM-JSON-00001",
+        null,
+        "CLM-JSON-00002",
+        null
+      ],
+      "returned_evidence_ids": [
+        [
+          "EVD-00001"
+        ],
+        [],
+        [
+          "EVD-00002"
+        ],
+        [],
+        [
+          "EVD-00003"
+        ],
+        [],
+        [
+          "EVD-00004"
+        ],
+        [],
+        [
+          "EVD-JSON-00001"
+        ],
+        [],
+        [
+          "EVD-JSON-00002"
+        ],
+        []
+      ]
+    },
+    {
+      "strategy": "synthetic_forest",
+      "query_count": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "positive_recall": 1.0,
+      "negative_specificity": 1.0,
+      "mean_navigation_operations": 6,
+      "median_navigation_operations": 6.0,
+      "mean_query_time_ns": 921.2133333333333,
+      "timing_repeats": 25,
+      "serialized_index_bytes": 1464,
+      "index_construction_time_ns": 31354,
+      "layout_construction_time_ns": 0,
+      "hierarchy": {
+        "depth": 2,
+        "node_count": 14,
+        "side_length": 4
+      },
+      "returned_claim_ids": [
+        "CLM-00001",
+        null,
+        "CLM-00002",
+        null,
+        "CLM-00003",
+        null,
+        "CLM-00004",
+        null,
+        "CLM-JSON-00001",
+        null,
+        "CLM-JSON-00002",
+        null
+      ],
+      "returned_evidence_ids": [
+        [
+          "EVD-00001"
+        ],
+        [],
+        [
+          "EVD-00002"
+        ],
+        [],
+        [
+          "EVD-00003"
+        ],
+        [],
+        [
+          "EVD-00004"
+        ],
+        [],
+        [
+          "EVD-JSON-00001"
+        ],
+        [],
+        [
+          "EVD-JSON-00002"
+        ],
+        []
+      ]
+    },
+    {
+      "strategy": "random_forest",
+      "query_count": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "positive_recall": 1.0,
+      "negative_specificity": 1.0,
+      "mean_navigation_operations": 6,
+      "median_navigation_operations": 6.0,
+      "mean_query_time_ns": 892.9633333333333,
+      "timing_repeats": 25,
+      "serialized_index_bytes": 1464,
+      "index_construction_time_ns": 40704,
+      "layout_construction_time_ns": 0,
+      "hierarchy": {
+        "depth": 2,
+        "node_count": 14,
+        "side_length": 4
+      },
       "returned_claim_ids": [
         "CLM-00001",
         null,
