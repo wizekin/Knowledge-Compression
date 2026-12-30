@@ -238,7 +238,7 @@ Phase 1 establishes a carrier-independent canonical model with nine collections:
 
 ### Main Phase 5 completion record
 
-GitHub Actions run 70 (https://github.com/wizekin/Knowledge-Compression/actions/runs/52811023846) succeeded on Python 3.12: **11/11 tests passed** and the runner completed. The independent decoder does not import encoder code. Both Phase 4 synthetic capsules reconstructed exactly and passed the Phase 1 validator.
+GitHub Actions run 71 (https://github.com/wizekin/Knowledge-Compression/actions/runs/52811023846) succeeded on Python 3.12: **11/11 tests passed** and the runner completed. The independent decoder does not import encoder code. Both Phase 4 synthetic capsules reconstructed exactly and passed the Phase 1 validator.
 
 - Nine distinct 8×8 monochrome glyphs identify SOURCE, ENTITY, PREDICATE, CLAIM, EVIDENCE, EXCERPT, CONTEXT, PATTERN and VISUAL_BINDING collections.
 - PBM P4 width is 8; each serialized byte becomes one raster row. The PBM height carries the exact raster byte count; no sidecar is required. The in-band grammar descriptor, envelope, record lengths, glyphs and PBM header are included in the measured cost.
