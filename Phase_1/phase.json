@@ -28,5 +28,5 @@
     "No source truth, open-domain prose understanding, compression advantage or natural-image semantic decoding is claimed.",
     "No human annotation, LLM, embedding or neural extractor is used."
   ],
-  "validation_revision": 2
+  "validation_revision": 3
 }
