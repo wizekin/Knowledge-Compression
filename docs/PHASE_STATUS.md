@@ -298,3 +298,14 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - No VISUAL_BINDING records were added. The Phase 4 candidate pattern remains proposed, not validated. The glyphs identify record collections only; record bodies remain canonical JSON bytes carried in the PBM raster.
 - Visual usefulness and natural-image semantics are not measured. No natural photographs, object recognition, semantic image decoding or task comparison was performed. Main Phase 6 remains conditional and is not authorized without a named task and evidence of advantage over IDs/graphs/synthetic alternatives.
 - Actions artifact: Phase_5-52811023846, ID 18265981420, 8,172 bytes, SHA-256 9b0e43c4c664a6acbf4f378f1a88d89cd61a4ba06aa715d9e66376f68c325041.
+
+
+## Main Phase 6 implementation status
+
+- **Status: partial implementation; automated CI evidence pending.** The named task is machine-only retrieval of a claim together with its linked evidence. No human participants, human annotation, ratings, or adjudication are part of the design.
+- Added a deterministic benchmark that compares numeric-ID lookup, knowledge-graph adjacency, synthetic-grid navigation, seeded-random address navigation, and an optional natural-image-derived patch address space.
+- Each supported two-entity claim creates one positive query and one hard-negative query. A positive result is correct only when both the exact claim ID and linked evidence IDs are returned. Queries are exact structured IDs, not natural-language questions.
+- The natural-image arm reads non-interlaced 8-bit PNG pixels and derives per-tile RGB/luminance/edge features. These features provide spatial addresses only; no semantic image recognition is implemented.
+- The checked-in Phase 3 inputs contain six synthetic claims. A natural photograph is not part of the repository inputs, so the default runner explicitly marks NOT_RUN_NO_NATURAL_IMAGE_INPUT and the phase report PARTIAL_NATURAL_IMAGE_INPUT_REQUIRED.
+- Local development tests used temporary synthetic fixtures only. They validate the parser and benchmark mechanics, not natural-image performance. GitHub Actions results must be added after the Phase 6 workflow executes.
+- No human-usability, factual-truth, semantic-generalization, natural-language-understanding, compression-advantage, or semantic-photo-decoding result is claimed.
