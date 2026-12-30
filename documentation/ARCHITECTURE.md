@@ -29,6 +29,12 @@ A visual position, pixel pattern, integer identifier, or path is not a source of
 
 Main Phase 1 defines KC-KNOWLEDGE-CAPSULE 1.0.0, a versioned JSON Schema and a standard-library reference validator. It preserves the seven 0.3S record collections and adds optional PATTERN and VISUAL_BINDING collections. The migration is conservative; it does not infer semantics absent from the legacy records. The schema and validator establish structural conformance, not source truth.
 
+## Source identity and provenance — Main Phase 2
+
+Main Phase 2 defines a separate `KC-SOURCE-PROVENANCE` 1.0.0 manifest; it does not change the Phase 1 canonical capsule wire format or historical 0.3T.1 sidecar. Work, edition, version and manifestation are separate declared identity dimensions. A snapshot binds canonical identity metadata to the exact captured bytes using an identity digest; a separate content digest covers only those bytes. Capture completeness is explicit (`complete_document`, `partial_excerpt_bundle`, `structured_record`, or `unknown`) and hashes never imply completeness or authenticity.
+
+Field-level provenance maps an exact source JSON Pointer to a canonical target JSON Pointer. Each present source value receives a canonical-value digest and typed expected value. Missing fields require an explicit non-present state. The verifier checks snapshot bytes, identity, field hashes, source-to-snapshot association and (when supplied) the canonical projection. These are deterministic provenance checks, not automatic semantic extraction or proof that the mapping is conceptually correct. The current conformance fixture is synthetic and does not validate external publisher data.
+
 ## Canonical invariants
 
 - IDs are unique within declared namespaces and versions.
