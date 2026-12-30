@@ -1,0 +1,5 @@
+Lingen is located in Germany.
+Marl is located in Germany.
+RWE operates the hydrogen facility.
+München is located in Germany.
+Unmapped sentence remains untouched.
