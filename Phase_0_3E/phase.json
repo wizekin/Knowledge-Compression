@@ -1,0 +1,9 @@
+{
+  "phase": "0.3E",
+  "tests_dir": "Phase_0_3E",
+  "run_command": [
+    "python",
+    "Phase_0_3E/run_phase03e.py"
+  ],
+  "revision": "development-frame-extraction-automation-1"
+}
