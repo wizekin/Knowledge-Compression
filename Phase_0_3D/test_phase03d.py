@@ -1,6 +1,7 @@
 import hashlib,json,tempfile,unittest
 from pathlib import Path
 import run_phase03d
+from score_phase03d import score_records
 ROOT=Path(__file__).resolve().parent
 class Phase03DTests(unittest.TestCase):
  def test_all_heldout_sentences_are_processed(self):
@@ -29,4 +30,30 @@ class Phase03DTests(unittest.TestCase):
   self.assertTrue(all(x['annotation_status']=='NOT_ANNOTATED' for x in template['sentences']))
  def test_phase03c_rule_count_unchanged(self):
   self.assertEqual(len(run_phase03d.run_phase03c.PATTERNS),15)
+
+ def test_optional_scorer_compares_predicate_and_nested_slots(self):
+  preds=[{'id':'S1','status':'EXTRACTED','proposition':{'predicate':'ARRIVE_AT','slots':{'destination':'Marl','subject':'hydrogen'}}}]
+  gold=[{'id':'S1','proposition_units':[{'predicate':'ARRIVE_AT','slots':{'destination':'Marl','subject':'hydrogen'}}]}]
+  result=score_records(preds,gold)
+  self.assertEqual(result['slot_scores']['predicate']['correct'],1)
+  self.assertEqual(result['slot_scores']['destination']['correct'],1)
+  self.assertEqual(result['slot_scores']['subject']['correct'],1)
+  self.assertEqual(result['single_proposition_exact_match']['correct'],1)
+
+ def test_optional_scorer_penalizes_extra_and_missing_slots(self):
+  preds=[{'id':'S1','status':'EXTRACTED','proposition':{'predicate':'ARRIVE_AT','slots':{'destination':'Marl','origin':'Lingen'}}}]
+  gold=[{'id':'S1','proposition_units':[{'predicate':'ARRIVE_AT','slots':{'destination':'Marl','subject':'hydrogen'}}]}]
+  result=score_records(preds,gold)
+  self.assertEqual(result['slot_scores']['destination']['correct'],1)
+  self.assertEqual(result['slot_scores']['origin']['incorrect'],1)
+  self.assertEqual(result['slot_scores']['subject']['incorrect'],1)
+  self.assertEqual(result['single_proposition_exact_match']['incorrect'],1)
+
+ def test_optional_scorer_marks_multi_proposition_rows_unscorable(self):
+  preds=[{'id':'S1','status':'UNSUPPORTED','proposition':{'predicate':None,'slots':{}}}]
+  gold=[{'id':'S1','proposition_units':[{'predicate':'A','slots':{}},{'predicate':'B','slots':{}}]}]
+  result=score_records(preds,gold)
+  self.assertEqual(result['single_proposition_exact_match']['unscorable'],1)
+  self.assertEqual(result['slot_scores']['predicate']['unscorable'],1)
+
 if __name__=='__main__': unittest.main(verbosity=2)
