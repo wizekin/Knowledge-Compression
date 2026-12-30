@@ -19,15 +19,15 @@ A visual position, pixel pattern, integer identifier, or path is not a source of
 | Record | Responsibility | Invariant |
 |---|---|---|
 | SOURCE | Work, edition, version, manifestation, snapshot, locator | Title/URL alone is not snapshot identity |
-| CONCEPT / ENTITY | Stable identity for an abstract concept or particular thing | Identity is independent of label |
+| ENTITY (concept or particular thing) | Stable identity for an abstract concept or particular thing | Identity is independent of label |
 | PREDICATE | Reusable relation with ordered, typed roles | Role reversal may change meaning |
 | CLAIM | Predicate instance with role-bound arguments and qualifiers | Claim is not evidence |
 | EVIDENCE | Source locator linked to claim with a support stance | Excerpt hash is not automatically a full-document hash |
 | CONTEXT | Bounded grouping of claims and sources | Membership does not merge claims |
-| PATTERN | Validated recurring structure with variable slots | Promotion requires fidelity and cost tests |
+| PATTERN | Proposed or validated recurring structure with variable slots | Validation requires exact reconstruction, held-out testing and complete-cost measurement |
 | VISUAL_BINDING | Mapping from canonical object/pattern to symbol or path | Binding never replaces the canonical object |
 
-The Phase 0 capsule is an experimental subset. Phase 0.3S now provides a versioned prototype contract, conservative migrations and an early validator; Phase 1 must generalise and review it before it becomes the full architecture schema.
+Main Phase 1 defines KC-KNOWLEDGE-CAPSULE 1.0.0, a versioned JSON Schema and a standard-library reference validator. It preserves the seven 0.3S record collections and adds optional PATTERN and VISUAL_BINDING collections. The migration is conservative; it does not infer semantics absent from the legacy records. The schema and validator establish structural conformance, not source truth.
 
 ## Canonical invariants
 
@@ -37,7 +37,7 @@ The Phase 0 capsule is an experimental subset. Phase 0.3S now provides a version
 - Negation, uncertainty, contradiction, modality, time, units, and scope remain explicit.
 - Claims and evidence remain separate.
 - Ambiguous references, incomplete relationships, and unresolved units remain reviewable.
-- Serialization is deterministic and versioned.
+- Serialization is deterministic and versioned (KC-KNOWLEDGE-CAPSULE 1.0.0).
 - Decoder output is compared with canonical input, not only encoder intermediates.
 
 ## Transformation pipeline
@@ -90,7 +90,7 @@ USG and ORE are not dependencies. DWB is a separate literal-text codec track. No
 
 ## Pattern-learning path
 
-The main unresolved mechanism is automatic discovery and reuse of recurring structure. The current `templates.py` Library prototype is a small surface-line experiment, not part of the repository runtime and not a validated codec. Its current algorithm only clusters equal token-count lines and encodes single-token wildcard positions. It is retained as the baseline for E001, where variable-length spans, grammar induction, held-out coverage, and full model cost will be compared.
+The main unresolved mechanism is automatic discovery and reuse of recurring structure. The current `templates.py` Library prototype is a small surface-line experiment, not part of the repository runtime and not a validated codec. Main Phase 1 defines PATTERN as a proposed/validated/rejected record and VISUAL_BINDING as a separate optional mapping; neither implies a successful pattern learner or visual decoder. Its current algorithm only clusters equal token-count lines and encodes single-token wildcard positions. It is retained as the baseline for E001, where variable-length spans, grammar induction, held-out coverage, and full model cost will be compared.
 
 Two experiments must remain separate:
 
