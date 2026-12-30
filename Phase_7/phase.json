@@ -1,0 +1,37 @@
+{
+  "phase": "Phase_7",
+  "title": "Numerical/Entropy Codec and Independent Decoder",
+  "revision": "0.1.0",
+  "status": "foundation_experiment",
+  "tests_dir": "Phase_7/tests",
+  "run_command": [
+    "python",
+    "Phase_7/run_phase7.py"
+  ],
+  "inputs": [
+    "optional KC-KNOWLEDGE-CAPSULE JSON; otherwise deterministic synthetic integer triples"
+  ],
+  "outputs": [
+    "Phase_7/output/phase7_report.json"
+  ],
+  "codecs": [
+    "fixed-width",
+    "unsigned-varint",
+    "Elias-gamma",
+    "Elias-delta",
+    "field-wise delta plus zigzag"
+  ],
+  "baselines": [
+    "canonical JSON",
+    "zlib level 9",
+    "bzip2 level 9",
+    "XZ preset 9"
+  ],
+  "limitations": [
+    "synthetic default fixture",
+    "numeric suffix adapter is not general ID parsing",
+    "shared dictionary and residual models deferred",
+    "no semantic or source-truth claim",
+    "PBM carrier not benchmarked in this packet"
+  ]
+}
