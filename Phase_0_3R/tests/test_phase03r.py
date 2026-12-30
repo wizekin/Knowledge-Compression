@@ -70,6 +70,14 @@ class Phase03RTests(unittest.TestCase):
     def test_pixel_detector_does_not_accept_sidecar(self):
         self.assertEqual(len(inspect.signature(detect_lines).parameters),5)
 
+
+    def test_peak_cap_is_reported(self):
+        points=[(x,12) for x in range(4,44)]+[(12,y) for y in range(4,44)]
+        pbm=raster(48,48,points)
+        result=detect_lines(pbm,min_votes=15,max_peaks=1,min_length=10)
+        self.assertEqual(result["hough_peak_count"],1)
+        self.assertTrue(result["peak_limit_reached"])
+
     def test_repeat_execution_is_deterministic(self):
         pbm=raster(48,48,[(x,12) for x in range(4,44)])
         first=detect_lines(pbm,min_votes=15,max_peaks=10)
