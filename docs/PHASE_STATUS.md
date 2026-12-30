@@ -25,7 +25,7 @@ Historical user-reported test results are labelled as such; they are not represe
 | 0.3Q | Pixel-only PBM analysis: foreground statistics, horizontal runs, 8-connected components, projections, multiscale occupancy and downsampled occupancy PBM. GitHub Actions run 9: 19/19 unittest tests passed; execution succeeded; outputs committed and artifact uploaded. | **Complete for the defined Phase 0.3Q scope** |
 | 0.3R | Pixel-only Hough line detection: 180 one-degree angle bins, deterministic peak suppression, pixel-supported segments, endpoints/orientations and input hash. GitHub Actions run 11: 11/11 unittest tests passed; execution succeeded; outputs committed and artifact uploaded. Hough peak cap reached (80 peaks; 79 yielded segments), so candidate set is truncated. | **Complete for the defined Phase 0.3R scope** |
 | 0.3S | Versioned canonical capsule schema, conservative migration of Phase 0 and 0.2, typed values, deterministic serialization, stable parser errors, reference/role/context/evidence checks. GitHub Actions run 33: 29/29 unittest tests passed; both migration vectors reproduced and validated; execution report committed. | **Complete for the defined Phase 0.3S scope; structural validity only** |
-| 0.3T | Versioned provenance sidecar; three snapshots for Phase 0 and four for Phase 0.2; exact UTF-8 excerpt bundles, internal byte locators, evidence spans, snapshot identity/content hashes and canonical-record hashes. GitHub Actions run 38: 18/18 tests passed; both manifests and all snapshot hashes verified; outputs committed. Full publisher-document bytes were unavailable and are not claimed. | **Complete for the available excerpt-bundle provenance scope** |
+| 0.3T | Versioned provenance sidecar; three snapshots for Phase 0 and four for Phase 0.2; exact UTF-8 excerpt bundles, internal byte locators, evidence spans, snapshot identity/content hashes and canonical-record hashes. GitHub Actions run 39: 19/19 tests passed; both manifests and all snapshot hashes verified; outputs committed. Full publisher-document bytes were unavailable and are not claimed. | **Complete for the available excerpt-bundle provenance scope** |
 
 ## Phase 0.3S automated execution record
 
@@ -40,13 +40,13 @@ Historical user-reported test results are labelled as such; they are not represe
 
 ## Phase 0.3T automated execution record
 
-- GitHub Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52756597432 (run 38), conclusion success.
-- Tests: 18 passed, 0 failed; Python 3.12 standard-library unittest.
+- GitHub Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52757171909 (run 39), conclusion success.
+- Tests: 19 passed, 0 failed; Python 3.12 standard-library unittest.
 - Runner: both frozen 0.3S capsules produced provenance manifests and verified every declared local snapshot, byte-range locator, evidence span, canonical record hash and canonical capsule hash.
 - Phase 0 capsule: 3 snapshots, 1,254 snapshot bytes, 13 local locators, 11 evidence spans and 110 canonical records verified.
 - Phase 0.2 capsule: 4 snapshots, 2,414 snapshot bytes, 16 local locators, 25 evidence spans and 164 canonical records verified.
 - Report: Phase_0_3T/output/phase03t_report.json. Manifests: phase0_provenance.json and phase02_provenance.json. Snapshot files are under Phase_0_3T/output/snapshots/.
-- Generated output commit: 4eb5877d2b90b406441394d7150b23481c00b6db. Actions artifact: Phase_0_3T-52756597432, artifact ID 18243147247, 28,319 bytes, ZIP SHA-256 c9ec03a169d9b5399d59db24d697bc6c29afe9e327263c91fb193c95ff16e36b.
+- Generated output commit: 4eb5877d2b90b406441394d7150b23481c00b6db. Actions artifact: Phase_0_3T-52757171909, artifact ID 18242289574, 28,337 bytes, ZIP SHA-256 085fb1a67da2b3d0b8f0de852376a78583dc302f3c9d0266021bda577f546fa2. The generated phase outputs were unchanged from the prior successful run and remain committed at 4eb5877d2b90b406441394d7150b23481c00b6db.
 - Version and publication date remain separate; missing versions remain unknown. A changed declared version or captured text creates a new snapshot identity. Publisher line/page locators are preserved as external locator text and are not claimed to resolve against the local excerpt bundle.
 - Scope limit: no complete publisher page/PDF bytes were present in the frozen inputs. Full-document hashes are uncomputed. The phase verifies byte identity and links, not authenticity, source truth, paraphrase accuracy, or compression advantage.
 
