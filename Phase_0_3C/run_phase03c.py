@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_INPUT = ROOT / 'Phase_0_3B' / 'blind_sentences.json'
+DEFAULT_INPUT = ROOT.parent / 'Phase_0_3B' / 'blind_sentences.json'
 DEFAULT_OUT = ROOT / 'output'
 
 # Phase 0.3C is deliberately a bounded, auditable rule extractor, not a general NLP system.
