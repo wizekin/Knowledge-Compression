@@ -34,5 +34,5 @@
     "No human annotation, manual correction, LLM, embedding or neural model."
   ],
   "schema_version": "0.3W.1",
-  "validation_revision": 1
+  "validation_revision": 2
 }
