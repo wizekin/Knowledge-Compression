@@ -1,0 +1,31 @@
+{
+  "source": {
+    "id": "SRC-PHASE3-STRUCTURED",
+    "identity": {"state": "declared", "value": "Synthetic equipment register"}
+  },
+  "context_id": "CTX-STRUCTURED-FIXTURE",
+  "entities": [
+    {"id": "ENT-PUMP-01", "label": "Pump 01", "entity_type": "equipment"},
+    {"id": "ENT-PUMP-02", "label": "Pump 02", "entity_type": "equipment"},
+    {"id": "ENT-PLANT-A", "label": "Plant A", "entity_type": "facility"}
+  ],
+  "predicates": [
+    {"id": "PRED-LOCATED-AT", "label": "located at", "ordered_roles": ["asset", "location"]}
+  ],
+  "relations": [
+    {
+      "id": "REL-001",
+      "predicate_id": "PRED-LOCATED-AT",
+      "arguments": {"asset": "ENT-PUMP-01", "location": "ENT-PLANT-A"},
+      "qualifiers": {"active": false, "count": 0, "note": null},
+      "polarity": "positive",
+      "modality": "asserted"
+    },
+    {
+      "id": "REL-002",
+      "predicate_id": "PRED-LOCATED-AT",
+      "arguments": {"asset": "ENT-PUMP-02", "location": "ENT-PLANT-A"},
+      "qualifiers": {"status": "commissioning"}
+    }
+  ]
+}
