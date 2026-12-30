@@ -210,12 +210,18 @@ def _layout_maps(entity_ids: list[str], natural_image: bytes | None, seed: int =
     n = len(entity_ids)
     width, height = _grid_shape(n)
     cells = [(x, y) for y in range(height) for x in range(width)]
+    started = time.perf_counter_ns()
     synthetic = {eid: cells[i] for i, eid in enumerate(entity_ids)}
+    synthetic_ns = time.perf_counter_ns() - started
+    started = time.perf_counter_ns()
     shuffled = list(cells)
     random.Random(seed).shuffle(shuffled)
     random_map = {eid: shuffled[i] for i, eid in enumerate(entity_ids)}
+    random_ns = time.perf_counter_ns() - started
     natural_map = natural_meta = None
+    natural_ns = 0
     if natural_image is not None:
+        started = time.perf_counter_ns()
         iw, ih, features = image_patch_features(natural_image)
         if len(features) < n:
             raise ValueError(f"NATURAL_IMAGE_TOO_FEW_PATCHES:{len(features)}<{n}")
@@ -228,16 +234,25 @@ def _layout_maps(entity_ids: list[str], natural_image: bytes | None, seed: int =
             "feature_definition": "integer mean RGB, derived luminance, and mean within-tile RGB edge difference; lexicographic rank",
             "mapping_policy": "entity IDs sorted lexically; assigned to the n lexicographically lowest patch-feature tuples; no semantic image recognition"
         }
-    return synthetic, random_map, natural_map, natural_meta
+        natural_ns = time.perf_counter_ns() - started
+    return synthetic, random_map, natural_map, natural_meta, {
+        "synthetic_canvas": synthetic_ns, "random_address": random_ns, "natural_image": natural_ns
+    }
 
 
 def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], maps: dict,
-                       natural_image: bytes | None, repeats: int):
-    index = {(c["source_entity"], c["predicate_id"], c["target_entity"]): c["claim_id"] for c in claims}
-    adjacency: dict[str, list[dict]] = defaultdict(list)
+                       natural_image: bytes | None, repeats: int, layout_times: dict):
+    build_started = time.perf_counter_ns()
     claims_by_id = {c["claim_id"]: c for c in claims}
-    for claim in claims:
-        adjacency[claim["source_entity"]].append(claim)
+    index = None
+    adjacency: dict[str, list[dict]] | None = None
+    if strategy in ("numeric_id", "synthetic_canvas", "random_address", "natural_image"):
+        index = {(c["source_entity"], c["predicate_id"], c["target_entity"]): c["claim_id"] for c in claims}
+    if strategy == "knowledge_graph":
+        adjacency = defaultdict(list)
+        for claim in claims:
+            adjacency[claim["source_entity"]].append(claim)
+    index_build_ns = time.perf_counter_ns() - build_started
     positions = {
         "synthetic_canvas": maps["synthetic"],
         "random_address": maps["random"],
@@ -301,6 +316,8 @@ def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], m
         "median_navigation_operations": statistics.median(x[3] for x in results) if results else 0,
         "mean_query_time_ns": statistics.mean(elapsed_samples) / max(1, len(queries)) if elapsed_samples else None,
         "timing_repeats": repeats, "serialized_index_bytes": storage_bytes,
+        "index_construction_time_ns": index_build_ns,
+        "layout_construction_time_ns": layout_times.get(strategy, 0),
         "returned_claim_ids": [f for _, f, _, _ in results],
         "returned_evidence_ids": [e for _, _, e, _ in results]
     }
@@ -314,12 +331,12 @@ def run_benchmark(capsule_paths: list[Path], natural_image_path: Path | None = N
         raise ValueError("NO_SUPPORTED_TWO_ENTITY_CLAIMS")
     queries = make_queries(claims, entities)
     image_bytes = natural_image_path.read_bytes() if natural_image_path else None
-    synthetic_map, random_map, natural_map, natural_meta = _layout_maps(sorted(entities), image_bytes)
+    synthetic_map, random_map, natural_map, natural_meta, layout_times = _layout_maps(sorted(entities), image_bytes)
     strategies = ["numeric_id", "knowledge_graph", "synthetic_canvas", "random_address"]
     if natural_map is not None:
         strategies.append("natural_image")
     maps = {"synthetic": synthetic_map, "random": random_map, "natural": natural_map}
-    results = [_evaluate_strategy(s, queries, claims, maps, image_bytes, repeats) for s in strategies]
+    results = [_evaluate_strategy(s, queries, claims, maps, image_bytes, repeats, layout_times) for s in strategies]
     return {
         "phase": "Phase_6",
         "experiment": "AUTOMATED_KNOWLEDGE_RETRIEVAL_ADDRESS_SPACE_COMPARISON",
@@ -332,6 +349,7 @@ def run_benchmark(capsule_paths: list[Path], natural_image_path: Path | None = N
             "negative_queries": sum(q["kind"] == "negative" for q in queries)
         },
         "query_contract": "Exact structured (source_entity_id, predicate_id, target_entity_id) queries; success requires the exact claim and linked evidence IDs; no natural-language parsing or semantic inference.",
+        "cost_accounting": "Per-strategy serialized index/address-map size is reported; the common source capsules are excluded from each strategy. Natural-image cost additionally includes the complete supplied PNG file. Index and layout construction times are separately reported."
         "strategies": results,
         "natural_image": {
             "status": "MEASURED" if natural_meta else "NOT_RUN_NO_NATURAL_IMAGE_INPUT",
