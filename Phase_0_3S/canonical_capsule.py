@@ -102,8 +102,9 @@ def _validate_value(value, path, indexes):
     elif kind == "decimal":
         # Canonical decimal is a base-10 string, avoiding float ambiguity.
         v=value.get("value")
-        if not isinstance(v, str) or not v or any(ch not in "0123456789-." for ch in v) or v.count(".")>1 or v.count("-")>(1 if v.startswith("-") else 0):
-            _fail("INVALID_TYPED_VALUE", path, "decimal value must be a canonical decimal string")
+        import re
+        if not isinstance(v, str) or not re.fullmatch(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?", v):
+            _fail("INVALID_TYPED_VALUE", path, "decimal value must be a canonical base-10 string")
     elif kind == "boolean":
         if not isinstance(value.get("value"), bool): _fail("INVALID_TYPED_VALUE", path, "boolean value required")
     elif kind == "null":
@@ -130,6 +131,23 @@ def _validate_value(value, path, indexes):
     elif kind == "date_range":
         _validate_value({"type":"date","value":value.get("start")},path+".start",indexes)
         _validate_value({"type":"date","value":value.get("end")},path+".end",indexes)
+        if value.get("start") > value.get("end"):
+            _fail("INVALID_DATE_RANGE",path,"start date must not follow end date")
+    elif kind == "polarity":
+        if value.get("value") not in ("positive","negative","both","unspecified"):
+            _fail("INVALID_POLARITY",path+".value","unsupported polarity value")
+    elif kind == "modality":
+        if value.get("value") not in ("asserted","possible","probable","necessary","required","planned","intended","conditional","counterfactual","unspecified"):
+            _fail("INVALID_MODALITY",path+".value","unsupported modality value")
+    elif kind == "uncertainty":
+        if value.get("kind") not in ("qualitative","probability","interval","confidence","epistemic"):
+            _fail("INVALID_UNCERTAINTY",path+".kind","unsupported uncertainty kind")
+        if "value" in value and not isinstance(value["value"],(str,int,dict,list)):
+            _fail("INVALID_UNCERTAINTY",path+".value","uncertainty value must be JSON-compatible structured data")
+    elif kind == "scope":
+        if value.get("kind") not in ("temporal","geographic","epistemic","source","project","population","process","other"):
+            _fail("INVALID_SCOPE",path+".kind","unsupported scope kind")
+        _nonempty_string(value.get("value"),path+".value")
     elif kind == "array":
         _array(value.get("items"), path + ".items")
         for i,item in enumerate(value["items"]): _validate_value(item,f"{path}.items[{i}]",indexes)
