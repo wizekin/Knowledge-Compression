@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
-**Revision:** updated after Main Phase 2 CI, 30 December 2026.  
-**Current implementation stage:** Main Phase 2 complete for its declared source-identity and field-provenance conformance scope; GitHub Actions run 57 passed 14/14 tests and the runner.  
-**Current research status:** source identity and field-level provenance are represented by a separate versioned sidecar; no reproducible compression advantage or natural-image knowledge decoding has been demonstrated.  
-**Next action:** Main Phase 3 — Deterministic knowledge acquisition. Phase 0.3U-G and E001 remain optional; neither is a prerequisite.
+**Revision:** updated after Main Phase 3 CI, 30 December 2026.  
+**Current implementation stage:** Main Phase 3 complete for bounded structured-JSON import and literal surface-rule acquisition; GitHub Actions run 65 passed 29/29 tests and both runners.  
+**Current research status:** source-traceable canonical claims can be acquired from explicit structured fields and narrowly declared text templates. External-source fidelity, general prose understanding, compression advantage and natural-image knowledge decoding remain unestablished.  
+**Next action:** Main Phase 4 — Automatic pattern discovery and reusable knowledge structures. Phase 0.3U-G and E001 remain optional; neither is a prerequisite.
 
 ## 1. Authority and scope
 
@@ -179,11 +179,24 @@ The seven main phases remain the high-level programme. The Phase 0 packets above
 
 1. **Phase 1 — Architecture and canonical knowledge model. COMPLETE for bounded scope.** KC-KNOWLEDGE-CAPSULE 1.0.0, JSON Schema, reference validator, deterministic canonical serialization, conservative 0.3S.1 migration and declared source-field contract are implemented. Run 56: 19/19 tests passed. The seven-field fidelity fixture is synthetic; external-source and Phase 0 claim fidelity remain unestablished.
 2. **Phase 2 — Source identity and provenance. COMPLETE FOR BOUNDED SCOPE.** `KC-SOURCE-PROVENANCE` 1.0.0 sidecar; GitHub Actions run 57 passed 14/14 tests and the runner. Work, edition, version, manifestation and capture completeness remain distinct; JSON Pointer field links carry scoped value hashes and explicit missing states. One synthetic structured-record snapshot and six field links verified. The Phase 1 capsule wire format and historical 0.3T.1 format are unchanged. External publisher fidelity is not established.
-3. **Phase 3 — Deterministic knowledge acquisition.** Develop bounded structured imports and deterministic surface/relationship extraction. Preserve unknowns rather than inventing fields. Scope claims to the tested input families.
+3. **Phase 3 — Deterministic knowledge acquisition. COMPLETE FOR BOUNDED SCOPE.** Two independent adapters emit Phase 1 canonical capsules: (A) strict normalized-JSON entity/predicate/relation import with JSON Pointer provenance; (B) exact two-slot literal surface rules over one-statement-per-line UTF-8 text, with unmatched/ambiguous residuals and verified byte spans. GitHub Actions run 65 passed 29/29 tests. Synthetic results: structured track 3 entities/1 predicate/2 relations; text track 4 exact claims from 5 lines (1 unmatched, 0 ambiguous). Both capsules passed structural validation and provenance verification. No general NLP, external-source truth, compression or visual advantage is claimed.
 4. **Phase 4 — Automatic pattern discovery and reusable knowledge structures.** Generalise only patterns that pass full-cost and fidelity tests. Measure structural novelty, model growth, residual rate, and amortized cost.
 5. **Phase 5 — Mathematical visual language and PBM representation.** Design symbols for accepted canonical types and learned patterns. Keep the visual grammar separate from the PBM bitstream carrier; require an independent decoder.
 6. **Phase 6 — Knowledge Forest and natural-image integration (conditional).** Compare natural photos against synthetic canvases, random address spaces, graph navigation, and numeric identifiers on a named task. Do not start without measured usefulness.
 7. **Phase 7 — Numerical/entropy codec and independent decoder.** Test injectivity, exact reconstruction, integer growth, field-aware coding, shared dictionaries, residuals, and full cost. A Unique Number Formula or bijection is not presumed compact; retain it only if measured against strong coding baselines.
+
+
+
+### Main Phase 3 completion record
+
+GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/runs/52798854668) succeeded on Python 3.12: **29/29 tests passed**, and the Phase 3 runner completed. Two separate bounded acquisition tracks were exercised.
+
+- **Literal surface rules:** 5 source lines; 4 exact matches emitted 4 claims; 1 unmatched line preserved byte-for-byte as a residual; 0 ambiguous lines. Output: 1 source, 6 entities, 2 predicates, 4 claims, 4 evidence records, 4 excerpts, 1 context. The 163-byte UTF-8 snapshot and all 4 excerpt spans were verified, including multibyte UTF-8 and LF/CRLF/CR line-ending tests.
+- **Structured JSON import:** 3 entities, 1 predicate definition, 2 relation records, 2 claims, 2 evidence records and 2 excerpts. The 1,029-byte exact JSON snapshot and both relation JSON Pointer links were verified. False, zero and explicit null remain distinct; missing polarity/modality remain unknown.
+- Both outputs passed the Phase 1 KC-KNOWLEDGE-CAPSULE 1.0.0 structural validator. Mutation tests reject invalid snapshots, spans, role sets, alias collisions, unknown IDs/fields, duplicate JSON keys and unsupported floats.
+- Text fixture SHA-256: `2e6ea16f94fcddce7992d1c26b063bb6c2090882b0d4457c5661eeb1d1f55685`. Structured JSON fixture SHA-256: `465e47e350130fc01e90b33d6455c34a8c4d2aac0c5d9fa443c14fcfe3e98ff5`.
+- Generated report: `Phase_3/output/phase3_report.json`, GitHub file SHA `361b4095a79914488057cbb968877d829ade987a`. Output commit: `a989300`. Actions artifact `Phase_3-52798854668`, artifact ID `18259858862`, 10,453 bytes, ZIP SHA-256 `266bd89c43355ea9eb03371e37c8817365dcafc83f1edd492a02c54ed71ef74f`.
+- Scope limits: both fixtures are synthetic and small. The text adapter is exact-template matching, not general NLP; the structured adapter requires a normalized explicit JSON representation. These tests do not establish external-source fidelity, semantic correctness, source truth, compression advantage, natural-image encoding, or visual usefulness.
 
 ### Main Phase 2 completion record
 
