@@ -113,16 +113,16 @@ A phase becomes complete only after its phase-specific tests pass, its actual ex
 
 - Phase 0.3B final CI run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52714805339 (run 25), 4/4 tests passed; regenerated `output/evaluation.json` uses `slot_agreement`, not an accuracy metric. Output commit `5e41e5f`.
 
-## Planned phases after Phase 0.3R
+## Phase 0.3S and remaining planned phases
 
-The following packets are specified in the [Documentation Hub roadmap](../documentation/ROADMAP.md). They are **planned only**; no implementation folders, manifests, tests, or outputs are implied.
+The remaining packets are specified in the [Documentation Hub roadmap](../documentation/ROADMAP.md). Phase 0.3S has an implementation folder and manifest; its CI result is pending. The later packets remain planned.
 
 | Phase | Scope | Status |
 |---|---|---|
-| 0.3S | Canonical capsule schema candidate and reference/qualifier validation | Planned — not implemented |
+| 0.3S | Canonical capsule schema, conservative Phase 0/0.2 migration, typed values, parser and conformance tests | Implementation committed; CI verification pending |
 | 0.3T | Source snapshots, locators, and evidence provenance | Planned — not implemented |
-| 0.3U | Mathematical pattern/path representation prototype | Planned — not implemented |
-| 0.3V | Pattern reuse and complete bit-cost benchmark | Planned — not implemented |
+| 0.3V-K | Knowledge-pattern reuse and complete bit-cost benchmark | Planned — not implemented |
+| 0.3U-G | Conditional mathematical geometry/path experiment | Conditional — not implemented |
 | 0.3W | Independent decoder and cross-representation conformance | Planned — not implemented |
 | 0.3X | Integrated Phase 0 exit review and Phase 1 go/no-go | Planned — not implemented |
 
