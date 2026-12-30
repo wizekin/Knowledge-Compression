@@ -1,0 +1,88 @@
+# Knowledge Compression — Architecture and Data Flow
+
+## Architectural principle
+
+The architecture is knowledge-first and carrier-independent:
+
+1. Acquire source material with explicit provenance.
+2. Represent reviewed information as canonical, typed knowledge records.
+3. Preserve evidence and unresolved interpretations.
+4. Discover repeated structures without merging distinct meanings.
+5. Select a representation or carrier for a stated task.
+6. Decode independently and compare the recovered canonical object with the original.
+7. Measure fidelity, usability, and storage separately.
+
+A visual position, pixel pattern, integer identifier, or path is not a source of meaning without a shared, versioned rule that defines the binding.
+
+## Canonical Knowledge Capsule
+
+| Record | Responsibility | Invariant |
+|---|---|---|
+| SOURCE | Work, edition, version, manifestation, snapshot, locator | Title/URL alone is not snapshot identity |
+| CONCEPT / ENTITY | Stable identity for an abstract concept or particular thing | Identity is independent of label |
+| PREDICATE | Reusable relation with ordered, typed roles | Role reversal may change meaning |
+| CLAIM | Predicate instance with role-bound arguments and qualifiers | Claim is not evidence |
+| EVIDENCE | Source locator linked to claim with a support stance | Excerpt hash is not automatically a full-document hash |
+| CONTEXT | Bounded grouping of claims and sources | Membership does not merge claims |
+| PATTERN | Validated recurring structure with variable slots | Promotion requires fidelity and cost tests |
+| VISUAL_BINDING | Mapping from canonical object/pattern to symbol or path | Binding never replaces the canonical object |
+
+The Phase 0 capsule is an experimental subset, not yet the final versioned schema. Planned 0.3S formalizes this subset and its edge cases before the wider Phase 1 architecture work.
+
+## Canonical invariants
+
+- IDs are unique within declared namespaces and versions.
+- Every reference resolves to the expected record type.
+- Predicate roles are ordered, typed, and validated.
+- Negation, uncertainty, contradiction, modality, time, units, and scope remain explicit.
+- Claims and evidence remain separate.
+- Ambiguous references, incomplete relationships, and unresolved units remain reviewable.
+- Serialization is deterministic and versioned.
+- Decoder output is compared with canonical input, not only encoder intermediates.
+
+## Transformation pipeline
+
+```mermaid
+flowchart LR
+  A["Source bytes / structured input"] --> B["Snapshot and locator provenance"]
+  B --> C["Bounded acquisition and review"]
+  C --> D["Canonical Knowledge Capsule"]
+  D --> E["Pattern discovery and reuse"]
+  D --> F["Numerical serialization"]
+  D --> G["Mathematical visual grammar"]
+  E --> F
+  E --> G
+  F --> H["PBM P4 data carrier"]
+  G --> I["Separate visual rendering"]
+  H --> J["Pixel-to-byte extraction"]
+  J --> K["Independent canonical decoder"]
+  K --> L["Canonical fidelity comparison"]
+  I --> M["Visual usefulness evaluation"]
+```
+
+The carrier and visualization branches are separate. A direct PBM P4 bitstream can preserve serialized bytes exactly; that does not make a graph preview or natural photograph a lossless encoding.
+
+## PBM P4 data carrier
+
+The initial carrier maps one serialized data bit to one raster pixel, with the documented polarity: 1 is black and 0 is white. The P4 header declares dimensions; an independent reader validates dimensions, row stride, padding, and payload length before extracting the byte stream for canonical decoding.
+
+This direct one-pixel-per-bit layout is a binary carrier, not semantic compression. Header overhead must be counted. A preview image is not a substitute for the data-bearing PBM.
+
+## Visual-analysis branch
+
+- **0.3O:** deterministic abstract 2-D visual specification from the corrected spatial model. Coordinates are canvas positions, not geography.
+- **0.3P:** synthetic PBM reference raster and provenance sidecar.
+- **0.3Q:** pixel statistics, horizontal runs, 8-connected components, projections, and multiscale occupancy.
+- **0.3R:** Hough line candidates from PBM pixels only; the detector does not inspect the sidecar or graph model.
+
+Q and R are sibling analyses of P, not a pipeline in which R consumes Q. R's configured 80-peak cap was reached. Its returned candidates are truncated, and glyph strokes/aligned text edges can contribute votes. Lines are geometric hypotheses, not semantic relations.
+
+## Independent decoding
+
+Tests should cover canonical encode/decode equality, PBM pixel-to-byte extraction, duplicate IDs, unresolved references, role reversal, negative/uncertain/contradictory claims, malformed dimensions, truncated bytes, padding bits, version mismatch, and complete bit-cost accounting.
+
+A passing validator is not factual verification. A passing round-trip proves fidelity to the represented object, not correctness of the source interpretation.
+
+## External research boundaries
+
+USG and ORE are not dependencies. DWB is a separate literal-text codec track. No component inherits validation from another repository.

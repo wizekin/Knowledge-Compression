@@ -112,3 +112,18 @@ A phase becomes complete only after its phase-specific tests pass, its actual ex
 - Added automated manifests for Phases 0.3, 0.3C, 0.3D, 0.3E and 0.3F. These manifests run each phase's own tests and declared command.
 
 - Phase 0.3B final CI run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52714805339 (run 25), 4/4 tests passed; regenerated `output/evaluation.json` uses `slot_agreement`, not an accuracy metric. Output commit `5e41e5f`.
+
+## Planned phases after Phase 0.3R
+
+The following packets are specified in the [Documentation Hub roadmap](../documentation/ROADMAP.md). They are **planned only**; no implementation folders, manifests, tests, or outputs are implied.
+
+| Phase | Scope | Status |
+|---|---|---|
+| 0.3S | Canonical capsule schema candidate and reference/qualifier validation | Planned — not implemented |
+| 0.3T | Source snapshots, locators, and evidence provenance | Planned — not implemented |
+| 0.3U | Mathematical pattern/path representation prototype | Planned — not implemented |
+| 0.3V | Pattern reuse and complete bit-cost benchmark | Planned — not implemented |
+| 0.3W | Independent decoder and cross-representation conformance | Planned — not implemented |
+| 0.3X | Integrated Phase 0 exit review and Phase 1 go/no-go | Planned — not implemented |
+
+The visual-analysis branch is currently at Phase 0.3R. Phases 0.3Q and 0.3R are parallel analyses of the Phase 0.3P synthetic PBM. The recorded Hough peak cap was reached, so the Phase 0.3R candidate list is truncated. See the [phase index](../documentation/PHASES/README.md) for the dependency map.
