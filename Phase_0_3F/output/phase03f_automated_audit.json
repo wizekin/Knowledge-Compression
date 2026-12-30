@@ -1,0 +1,43 @@
+{
+  "phase": "0.3F",
+  "audit_type": "AUTOMATED_STRUCTURAL_AND_PROVENANCE_AUDIT",
+  "input_hashes": {
+    "sentences_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+    "predictions_sha256": "fbb7e6fe6c3de192f1e9e39814793f0fc5dc30ea1101258b64dd8cba106937fb",
+    "extractor_sha256": "5deb309c58b84561813cdef7f30fc14f4dc0cda51a4b05f1b1cfe755b9131696",
+    "run_summary_sha256": "e45bc21b0aaab0d26a8d48c64c9e333e0987158819022f12599180c1c15bd308"
+  },
+  "checks": {
+    "sentence_count": 24,
+    "status_counts": {
+      "CANDIDATE_MATCH": 14,
+      "UNSUPPORTED": 10
+    },
+    "candidate_frame_counts": {
+      "ANNUAL_TRANSPORT_LIMIT": 1,
+      "BEGIN_STORAGE_ACTIVITY": 1,
+      "BUILD_PIPELINE_FROM_TO": 1,
+      "COMPLETED_PIPELINE_LINK": 1,
+      "CONNECTION_VIA_PIPELINES": 1,
+      "CONVERT_PIPELINE_BETWEEN": 1,
+      "EXISTING_ROUTE_CONVERSION": 1,
+      "PIPELINE_ENTERED_OPERATION": 1,
+      "PLANT_STAGED_CAPACITY": 1,
+      "PRODUCTION_RATE": 1,
+      "ROUTE_COMPOSITION": 1,
+      "SCHEDULED_OPERATION_CAPACITY": 1,
+      "SCHEDULED_START_OPERATIONS": 1,
+      "TRANSPORTED_TO": 1
+    },
+    "candidate_slot_count": 52,
+    "exact_source_text_spans_verified": 52,
+    "all_prediction_ids_and_order_match": true,
+    "all_candidate_spans_are_exact_substrings": true,
+    "all_unsupported_records_abstain_cleanly": true
+  },
+  "semantic_correctness_assessed": false,
+  "factual_truth_assessed": false,
+  "accuracy_scored": false,
+  "independent_annotation_required": false,
+  "interpretation": "This audit confirms frozen-input integrity, record alignment, exact sentence text, and evidence-span offsets. It does not establish that extracted predicates or slots correctly represent sentence meaning, nor that source statements are true."
+}
