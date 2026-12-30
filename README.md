@@ -14,7 +14,7 @@ These are separate outcomes. A successful round-trip is not semantic understandi
 
 ## Current position
 
-Phase 0.3X has closed the Phase 0 decision gate; its final CI run passed 12/12 tests, re-ran 84 upstream tests, and rechecked the ten fixed queries on both legacy capsules (20/20). The schema, available excerpt provenance and bounded independent Python decoder gates passed; knowledge-field fidelity remains unestablished, held-out pattern reuse was 0/13, the complete pattern codec lost to every measured baseline, and visual usefulness remains unmeasured. Main Phase 1 may proceed only as knowledge-architecture specification with explicit fidelity contracts. Compression and natural-image claims remain on hold. 0.3U-G and E001 remain optional.
+Main Phase 1 is implemented as KC-KNOWLEDGE-CAPSULE 1.0.0. GitHub Actions run 56 passed 19/19 tests and the phase runner. Both frozen 0.3S.1 capsules migrated with all seven existing record collections and payloads preserved; the synthetic source-field contract passed 7/7 declared mappings, including explicit null, false and an absent field. This demonstrates the contract mechanism only, not fidelity to an external source or the manually curated Phase 0 claims. Phase 0.3X's negative pattern/storage result and unmeasured visual usefulness remain binding. Main Phase 2 — Source identity and provenance — is next.
 
 Natural images and the Knowledge Forest remain conditional research directions. Phases 0.3P–R use a synthetic PBM image and do not demonstrate natural-image semantic decoding.
 
