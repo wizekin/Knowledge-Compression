@@ -1,0 +1,127 @@
+{
+  "canonical_capsules": {
+    "canonical_roundtrip_equal": true,
+    "phase0": {
+      "canonical_sha256": "270b8815384aec77e8acf07eb0c729c4f22a0acf20ade8f9249bb4d5620bc6e4",
+      "counts": {
+        "claims": 27,
+        "contexts": 1,
+        "entities": 37,
+        "evidence": 11,
+        "excerpts": 10,
+        "predicates": 21,
+        "sources": 3
+      },
+      "schema_version": "0.3S.1",
+      "status": "PASS"
+    },
+    "phase02": {
+      "canonical_sha256": "2ca9b0848bdf882428901fd1602cbf7b3050574f669cfd53c58e0313693fe61a",
+      "counts": {
+        "claims": 40,
+        "contexts": 1,
+        "entities": 54,
+        "evidence": 25,
+        "excerpts": 12,
+        "predicates": 28,
+        "sources": 4
+      },
+      "schema_version": "0.3S.1",
+      "status": "PASS"
+    }
+  },
+  "classification": "INDEPENDENT_DECODER_AND_CROSS_REPRESENTATION_CONFORMANCE",
+  "corruption_vectors": {
+    "unit_tests_cover": [
+      "duplicate JSON keys",
+      "unsupported versions",
+      "unknown canonical references",
+      "qualifier state/value corruption",
+      "provenance path traversal",
+      "capsule and snapshot hash mismatch",
+      "unknown pattern IDs",
+      "invalid pattern slots",
+      "unknown geometry endpoints",
+      "geometry coordinate mismatch",
+      "PBM truncated/extra raster bytes",
+      "PBM sidecar and raster hash mismatch"
+    ]
+  },
+  "determinism": {
+    "canonical_serialization_repeatable": true,
+    "decoded_claim_digest_stable": true
+  },
+  "geometry": {
+    "exact_specification_reconstruction": true,
+    "primitives": {
+      "context_references": 4,
+      "directed_relations": 3,
+      "incomplete_relationships": 1,
+      "locations": 6,
+      "measurements": 6,
+      "qualifiers": 8
+    },
+    "semantic_pixel_to_vector_reconstruction": "NOT_IMPLEMENTED; sidecar supplies the exact vector specification",
+    "visual_spec_sha256": "dd1dda5d457b9ee1cfca70e4ad630d41bb5b925d37b021b6c71fd6b00acca0ae"
+  },
+  "implementation_independence": {
+    "contract_implementations": [
+      "0.3S canonical capsule parser/validator",
+      "0.3T provenance manifest and snapshot verifier",
+      "0.3V-K pattern stream decoder",
+      "0.3O geometry grammar validator/decoder",
+      "0.3P PBM P4 parser and sidecar verifier"
+    ],
+    "imports_phase_producer_modules": false,
+    "module": "Phase_0_3W/independent_decoder.py"
+  },
+  "pattern_stream": {
+    "decoded_sha256": "9803e1f20ce162d286265ab1b6e64cb5f03245cc098f532eeba12804b59f5ecf",
+    "encoded_sha256": "1a47def3eb4d3714fe464660ac4bf07e85ffc3bc5e4009488b86012742f55b64",
+    "exact_object_reconstruction": true,
+    "expected_new_claims": 13,
+    "expected_sha256": "9803e1f20ce162d286265ab1b6e64cb5f03245cc098f532eeba12804b59f5ecf",
+    "records_decoded": 13
+  },
+  "pbm_p4": {
+    "height": 3214,
+    "padding_bits_per_row": 0,
+    "pbm_sha256": "6757a460716153b5c0f25a74609f97838b2158bc92695421aaa4eb1dc2dbee51",
+    "primitive_count": 28,
+    "raster_bytes": 1047764,
+    "sidecar_sha256": "b20d14dfefd8788e4ad0f74b9e691b326982b0037cc7b3020fc10d5aeb4b4ac1",
+    "status": "PASS",
+    "stride_bytes": 326,
+    "width": 2608
+  },
+  "phase": "0.3W",
+  "provenance": {
+    "full_publisher_document_bytes_verified": 0,
+    "phase0": {
+      "canonical_records_verified": 110,
+      "evidence_spans_verified": 11,
+      "full_document_hashes": 0,
+      "locators_verified": 13,
+      "snapshots_verified": 3,
+      "status": "PASS"
+    },
+    "phase02": {
+      "canonical_records_verified": 164,
+      "evidence_spans_verified": 25,
+      "full_document_hashes": 0,
+      "locators_verified": 16,
+      "snapshots_verified": 4,
+      "status": "PASS"
+    }
+  },
+  "scope_limits": [
+    "The decoder is an independently written Python implementation of the declared contracts, not a second-language implementation.",
+    "Canonical-object equality and hash verification do not establish source truth or semantic correctness.",
+    "Phase 0.3T verifies available excerpt-bundle snapshots only; full publisher documents are absent.",
+    "The 0.3V-K stream contains raw fallback records; decoder support for template slots is tested with synthetic corruption/conformance vectors.",
+    "The 0.3O grammar is an abstract vector scene; its coordinates are not geographic facts.",
+    "The PBM P4 raster is a synthetic visual reference. This phase verifies header, dimensions, row stride, pixels/padding and sidecar hashes; it does not infer vector semantics from pixels.",
+    "The 0.3V-K experiment showed no held-out pattern reuse or storage advantage; independent decoding does not change that result."
+  ],
+  "status": "PASS"
+}
