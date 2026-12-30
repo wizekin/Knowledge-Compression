@@ -52,6 +52,7 @@ Timing is descriptive and can vary by machine. Operation counts and correctness 
 - With no \`--natural-image\`, the natural-image arm is explicitly \`NOT_RUN_NO_NATURAL_IMAGE_INPUT\`; the report is partial.
 - A supplied photograph enables an image-derived address-space comparison, not semantic image understanding.
 - The forest is a deterministic spatial quadtree, not a learned semantic hierarchy. Entity-to-coordinate assignment is supplied by the layout policy; the tree does not discover concepts or interpret image content.
+- CI run 21 passed 7/7 tests. On the six-claim synthetic fixture, the flat canvas and random layouts each used 3.17 mean spatial operations/query and 900 bytes; both quadtree variants used 6 mean node visits/query and 1,464 bytes. This is a negative result for the tested quadtree design on this fixture.
 - Queries are already structured IDs; no natural-language parsing, open-domain search, or semantic inference is evaluated.
 - Exact retrieval does not establish source truth, semantic fidelity, compression advantage, or human usability.
 - This phase tests whether natural-image spatial structure is useful as a machine navigation/address layer for linked knowledge, not whether a photograph itself losslessly carries text.
