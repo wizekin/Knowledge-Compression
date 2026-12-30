@@ -1,0 +1,62 @@
+{
+  "phase": "0.3V-K",
+  "status": "PASS",
+  "classification": "STRUCTURAL_KNOWLEDGE_PATTERN_REUSE_BENCHMARK",
+  "training": {
+    "source": "Phase_0_3S/fixtures/phase0_migrated.json",
+    "sha256": "ad363a18603b289bc168ab8f2ada5da30cba344e7edbc2ac001b0d1b10087cd1",
+    "claims": 27,
+    "patterns": 3,
+    "pattern_frequencies": [
+      2,
+      2,
+      3
+    ]
+  },
+  "held_out": {
+    "source": "Phase_0_3S/fixtures/phase02_migrated.json",
+    "sha256": "1e880d274e8c30354652b8e1c628357d06da30032bfc75b3be7a74054f41ff86",
+    "split": "new claim IDs only; all IDs present in Phase 0 excluded",
+    "claims": 13,
+    "pattern_encoded": 0,
+    "raw_fallback": 13,
+    "coverage_percent": 0.0,
+    "exact_reconstruction": true
+  },
+  "cost": {
+    "model_bytes": 3544,
+    "payload_bytes": 11388,
+    "framing_bytes": 60,
+    "total_bytes": 15015,
+    "baselines": {
+      "raw_bytes": 11076,
+      "xz_bytes": 1388,
+      "zstandard_bytes": 1336,
+      "zstandard_status": "MEASURED",
+      "repair_bytes": 5034,
+      "repair_rules": 114,
+      "repair_model_bytes": 4239
+    },
+    "savings_percent_positive_means_smaller": {
+      "vs_raw": -35.5634,
+      "vs_xz": -981.7723,
+      "vs_repair": -198.2718,
+      "vs_zstandard": -1023.8772
+    },
+    "schema_and_decoder_runtime": "excluded as shared preinstalled infrastructure"
+  },
+  "integrity": {
+    "encoded_sha256": "1a47def3eb4d3714fe464660ac4bf07e85ffc3bc5e4009488b86012742f55b64",
+    "decoded_sha256": "9803e1f20ce162d286265ab1b6e64cb5f03245cc098f532eeba12804b59f5ecf",
+    "heldout_sha256": "9803e1f20ce162d286265ab1b6e64cb5f03245cc098f532eeba12804b59f5ecf",
+    "exact_hash_match": true
+  },
+  "scope_limits": [
+    "The capsules are cumulative; earlier Phase 0 claim IDs are excluded from held-out data.",
+    "This is one small single-topic incremental corpus, not independent-domain validation.",
+    "Patterns are structural templates, not inferred semantic equivalence classes.",
+    "Residuals preserve claim IDs, references, typed values, evidence links and glosses.",
+    "Full pattern model, payload and framing are counted; shared canonical schema and decoder runtime are excluded.",
+    "No pixels or natural images are processed; visual usefulness and image decoding remain unmeasured."
+  ]
+}
