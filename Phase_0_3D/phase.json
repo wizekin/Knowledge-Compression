@@ -1,0 +1,9 @@
+{
+  "phase": "0.3D",
+  "tests_dir": "Phase_0_3D",
+  "run_command": [
+    "python",
+    "Phase_0_3D/run_phase03d.py"
+  ],
+  "revision": "heldout-probe-and-scorer-regression-1"
+}
