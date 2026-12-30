@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "phases/**/phase.json"
+      - "Phase_*/phase.json"
 
 permissions:
   contents: read
@@ -36,26 +37,38 @@ jobs:
           set -euo pipefail
           if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
             phase="${{ inputs.phase }}"
+            if [[ -f "phases/$phase/phase.json" ]]; then
+              phase_dir="phases/$phase"
+            elif [[ -f "$phase/phase.json" ]]; then
+              phase_dir="$phase"
+            else
+              echo "Missing phase manifest for $phase"
+              exit 1
+            fi
           else
             changed="$(git diff --name-only HEAD^ HEAD)"
-            mapfile -t manifests < <(printf '%s\n' "$changed" | grep -E '^phases/[^/]+/phase\.json$' || true)
+            mapfile -t manifests < <(printf '%s\n' "$changed" | grep -E '^(phases/[^/]+|Phase_[^/]+)/phase\.json$' || true)
             if [[ "${#manifests[@]}" -ne 1 ]]; then
               echo "Expected exactly one changed phase manifest; found ${#manifests[@]}."
               printf '%s\n' "$changed"
               exit 1
             fi
-            phase="$(cut -d/ -f2 <<< "${manifests[0]}")"
+            manifest_path="${manifests[0]}"
+            if [[ "$manifest_path" == phases/* ]]; then
+              phase="$(cut -d/ -f2 <<< "$manifest_path")"
+              phase_dir="phases/$phase"
+            else
+              phase="$(cut -d/ -f1 <<< "$manifest_path")"
+              phase_dir="$phase"
+            fi
           fi
           if [[ ! "$phase" =~ ^Phase_[A-Za-z0-9_]+$ ]]; then
             echo "Invalid phase identifier: $phase"
             exit 1
           fi
-          if [[ ! -f "phases/$phase/phase.json" ]]; then
-            echo "Missing phases/$phase/phase.json"
-            exit 1
-          fi
           echo "phase=$phase" >> "$GITHUB_OUTPUT"
-          echo "Selected phase: $phase"
+          echo "phase_dir=$phase_dir" >> "$GITHUB_OUTPUT"
+          echo "Selected phase: $phase ($phase_dir)"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -63,16 +76,14 @@ jobs:
           python-version: "3.12"
 
       - name: Validate phase manifest
-        id: manifest
         shell: bash
         run: |
           set -euo pipefail
-          phase="${{ steps.select.outputs.phase }}"
-          python - "$phase" <<'PY'
+          phase_dir="${{ steps.select.outputs.phase_dir }}"
+          python - "$phase_dir" <<'PY'
           import json, pathlib, sys
-          phase = sys.argv[1]
-          path = pathlib.Path("phases") / phase / "phase.json"
-          data = json.loads(path.read_text(encoding="utf-8"))
+          phase_dir = pathlib.Path(sys.argv[1])
+          data = json.loads((phase_dir / "phase.json").read_text(encoding="utf-8"))
           required = ("tests_dir", "run_command")
           missing = [key for key in required if not data.get(key)]
           if missing:
@@ -87,26 +98,34 @@ jobs:
           forbidden = {"pytest", "py.test"}
           if any(pathlib.Path(token).name.lower() in forbidden for token in data["run_command"]):
               raise SystemExit("pytest execution is disabled in this repository; use the phase unittest suite")
-          print(f"Manifest valid for {phase}; pytest is disabled")
+          print(f"Manifest valid; pytest is disabled")
           PY
 
       - name: Run selected phase tests
         shell: bash
         run: |
-          set -o pipefail
+          set -euo pipefail
           phase="${{ steps.select.outputs.phase }}"
+          phase_dir="${{ steps.select.outputs.phase_dir }}"
+          tests_dir="$(python - "$phase_dir" <<'PY'
+          import json, pathlib, sys
+          data = json.loads((pathlib.Path(sys.argv[1]) / "phase.json").read_text(encoding="utf-8"))
+          print(data["tests_dir"])
+          PY
+          )"
           mkdir -p "outputs/$phase"
-          python -m unittest discover -s "phases/$phase/tests" -v 2>&1 | tee "outputs/$phase/test.log"
+          python -m unittest discover -s "$tests_dir" -v 2>&1 | tee "outputs/$phase/test.log"
 
       - name: Execute selected phase
         shell: bash
         run: |
           set -euo pipefail
           phase="${{ steps.select.outputs.phase }}"
-          python - "$phase" <<'PY' | tee "outputs/$phase/execution.log"
-          import json, pathlib, subprocess, sys
+          phase_dir="${{ steps.select.outputs.phase_dir }}"
+          PHASE_DIR="$phase_dir" python - "$phase" <<'PY' | tee "outputs/$phase/execution.log"
+          import json, os, pathlib, subprocess, sys
           phase = sys.argv[1]
-          manifest = json.loads((pathlib.Path("phases") / phase / "phase.json").read_text(encoding="utf-8"))
+          manifest = json.loads((pathlib.Path(os.environ["PHASE_DIR"]) / "phase.json").read_text(encoding="utf-8"))
           command = manifest["run_command"]
           print("Executing:", " ".join(command), flush=True)
           subprocess.run(command, check=True)
@@ -119,7 +138,7 @@ jobs:
           phase="${{ steps.select.outputs.phase }}"
           if [[ -n "$phase" && -d "outputs/$phase" ]]; then
             PHASE="$phase" python - <<'PY'
-          import hashlib, json, os, pathlib, platform, subprocess
+          import hashlib, json, os, pathlib, platform
           phase = os.environ["PHASE"]
           root = pathlib.Path("outputs") / phase
           files = {}
@@ -143,6 +162,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.select.outputs.phase || 'phase-run' }}-${{ github.run_id }}
-          path: outputs/${{ steps.select.outputs.phase }}/
+          path: |
+            outputs/${{ steps.select.outputs.phase }}/
+            ${{ steps.select.outputs.phase_dir }}/output/
           if-no-files-found: warn
           retention-days: 30
