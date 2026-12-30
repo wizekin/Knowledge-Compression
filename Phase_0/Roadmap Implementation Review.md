@@ -4,7 +4,7 @@
 **Archive status:** Historical roadmap and implementation record. The active, sole roadmap is [documentation/ROADMAP.md](../documentation/ROADMAP.md); use [documentation/REVIEW-ALIGNMENT.md](../documentation/REVIEW-ALIGNMENT.md) for the current reconciliation. Older recommendations below remain for traceability and are not active instructions where they conflict. Phase 0 remains a partial pass. PBM correction: the primary `.pbm` file is a bitstream carrier, not a rendered graph diagram.  
 **Active experiment:** GET H2 Nukleus — Lingen to Marl, three overlapping sources.  
 
-> **Authority rule:** The roadmap in this opening section replaces all earlier roadmap sequences in the historical conversation below. The historical material is retained for traceability, but must not be interpreted as the active implementation order where it conflicts with this section.
+> **Authority rule:** This file is a historical design and conversation archive. The sole active roadmap is [documentation/ROADMAP.md](../documentation/ROADMAP.md). The opening roadmap below is retained as the original 28 December 2026 design snapshot, not as a competing current implementation order.
 
 ---
 
@@ -226,7 +226,7 @@ The first Phase 0 output mistakenly used a PBM drawing of the knowledge graph as
 
 ## 8. Historical material — retained for traceability, not active roadmap authority
 
-The full previous contents of `Roadmap Implementation Review.md` follow unchanged. Earlier Phase 1-first sequences, Forest Atlas-first recommendations and pre-Phase-0 implementation suggestions are historical. The revised roadmap above supersedes them where they differ.
+The full previous contents of `Roadmap Implementation Review.md` follow as a historical archive. Earlier Phase 1-first sequences, Forest Atlas-first recommendations and pre-Phase-0 implementation suggestions are historical. The active roadmap in `documentation/ROADMAP.md` supersedes them where they differ.
 
 ---
 
@@ -2105,7 +2105,7 @@ Markdown · 21 sections · approximately 10,500 words
 
 (Ready)
 
-[Download the Knowledge Compression summary](sandbox:/mnt/data/Knowledge_Compression_Project_Summary.md)
+The generated summary was a session-local artifact and is not included in this repository.
 
 The document covers the complete architecture, semantic knowledge model, Knowledge Capsule, Forest Atlas, mathematical path construction, hierarchical patterns, Unique Number Formulas, storage calculations, validation rules, and the **authoritative seven-phase roadmap**\.
 
