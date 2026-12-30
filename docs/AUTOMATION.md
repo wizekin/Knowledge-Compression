@@ -38,3 +38,14 @@ A phase is not complete merely because its tests pass. Completion requires succe
 ## Public repository and Actions
 
 This public repository uses GitHub-hosted Ubuntu runners. Public repositories have free standard GitHub-hosted runner usage under GitHub's applicable limits and policies. Artifact retention and other platform limits still apply.
+
+
+## Test framework policy: pytest disabled
+
+Pytest is not an approved test runner in this repository. GitHub Actions must not install, invoke, or auto-discover pytest tests. The phase workflow runs only Python's standard-library `unittest` command for the selected phase:
+
+```bash
+python -m unittest discover -s "phases/<Phase_ID>/tests" -v
+```
+
+The workflow validates the phase manifest and rejects a declared implementation command that invokes `pytest` or `py.test`. Do not add pytest workflows, pytest dependencies, pytest configuration, or pytest-based test commands. This policy applies to automated repository execution; it cannot prevent a person with repository access from manually running arbitrary commands on their own machine.
