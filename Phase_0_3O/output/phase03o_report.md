@@ -2,7 +2,7 @@
 
 - Schema: 0.3O-1
 - Input Phase 0.3N model SHA-256: ba0f76fe481fd1b3ce105ee045240a0fd513323632be30846d16c390b29bbd72
-- Specification SHA-256: 5823a5e21bf8a6c19d0e762ce81743180499597196faa8c201baa39b59e1e7aa
+- Specification SHA-256: dd1dda5d457b9ee1cfca70e4ad630d41bb5b925d37b021b6c71fd6b00acca0ae
 - Coordinate space: ABSTRACT_CANVAS_PIXELS_NOT_GEOGRAPHIC_COORDINATES
 
 ## Summary
