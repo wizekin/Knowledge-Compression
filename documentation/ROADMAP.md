@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
 **Revision:** aligned to the Library review and repository inspection, 30 December 2026.  
-**Current implementation stage:** Phase 0.3T complete for its defined excerpt-bundle provenance scope.  
+**Current implementation stage:** Phase 0.3V-K complete for its bounded same-project structural-reuse benchmark; no held-out reuse or compression advantage demonstrated.  
 **Current research status:** source-linked capsule and bit-carrier prototypes exist; no reproducible compression advantage or natural-image knowledge decoding has been demonstrated.  
-**Next action:** implement Phase 0.3V-K knowledge-pattern reuse benchmark. E001 remains a separate optional text-pattern experiment, not a prerequisite.
+**Next action:** implement Phase 0.3W independent decoder/conformance. Phase 0.3U-G remains optional and conditional; E001 remains a separate optional text-pattern experiment, not a prerequisite.
 
 ## 1. Authority and scope
 
@@ -46,7 +46,7 @@ The repository contains:
 The first two storage comparisons did not show a win: Phase 0's recorded XZ numeric stream was 5,388 B versus 4,244 B for its committed text baseline; Phase 0.2 was 7,360 B versus 5,716 B. The later Library review reports a lean shared-registry comparison with a possible marginal saving, but its supporting files and measurement command are not available in the repository. Treat it as an unverified hypothesis pending reproduction.
 
 The repository has **not** yet demonstrated:
-- automatic reusable pattern learning on a reproducible held-out corpus;
+- broad automatic reusable pattern learning on independent held-out domains (0.3V-K tested only 13 new claims from the same cumulative project corpus; none reused a learned pattern);
 - a complete pattern model whose full cost beats fair baselines;
 - general automatic extraction of knowledge from arbitrary prose;
 - a versioned canonical schema shared by all phases;
@@ -135,11 +135,13 @@ Separate source work, edition, version, manifestation, captured bytes, excerpt b
 
 ### Phase 0.3V-K — Knowledge-pattern reuse benchmark
 
+**Status:** complete for the bounded same-project incremental probe; GitHub Actions run 43 passed 10/10 tests and the runner. Exact recovery passed, but 0/13 held-out claims reused a learned pattern and the full codec was larger than raw, XZ, Zstandard and Re-Pair baselines.
+
 **Move this ahead of geometry.** It depends on S and T, not U.
 
 Test repeated claim shapes, role-typed subgraphs, common qualifier structures, IDs, evidence/provenance shapes, and shared registries over growing machine-readable corpora. Include near-matches that differ in role order, polarity, unit, time, scope, source, or evidence. Compare independent representation and shared pattern definitions, including the complete model and all residual costs.
 
-**Exit:** reproducible totals; exact object recovery; no invalid merges; a pattern is promoted as a compression mechanism only when complete cost falls versus XZ, Zstandard, and relevant grammar baselines. Otherwise retain it only as a non-compression structure if a separate task supports that use.
+**Exit:** reproducible totals and exact object recovery were achieved for the tested subset. No pattern was promoted as a compression mechanism: held-out coverage was 0/13 and the complete codec cost 15,015 B versus 11,076 B raw, 1,388 B XZ, 1,336 B Zstandard and 5,034 B Re-Pair. This negative result is limited to one small, single-topic incremental corpus; it does not establish that reusable knowledge structures cannot compress other datasets.
 
 ### Phase 0.3U-G — Conditional mathematical geometry/path experiment
 
