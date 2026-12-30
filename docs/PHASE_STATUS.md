@@ -141,13 +141,13 @@ A phase becomes complete only after its phase-specific tests pass, its actual ex
 
 ## Phase 0.3S and remaining planned phases
 
-The remaining packets are specified in the [Documentation Hub roadmap](../documentation/ROADMAP.md). Phase 0.3S and 0.3T have implementation folders, manifests and successful CI runs. The later packets remain planned.
+The remaining packets are specified in the [Documentation Hub roadmap](../documentation/ROADMAP.md). Phase 0.3S, 0.3T and 0.3V-K have implementation folders, manifests and successful CI runs. Phase 0.3W remains planned; 0.3U-G is conditional.
 
 | Phase | Scope | Status |
 |---|---|---|
 | 0.3S | Canonical capsule schema, conservative Phase 0/0.2 migration, typed values, parser and conformance tests | 29/29 CI tests passed; migration runner passed (run 33) |
 | 0.3T | Versioned excerpt-bundle provenance sidecar, local UTF-8 byte locators, evidence spans, snapshot/content identity hashes and canonical-record hashes. GitHub Actions run 39: 19/19 tests passed; Phase 0 and 0.2 manifests verified. Full publisher-document bytes unavailable. | **Complete for available excerpt-bundle provenance scope** |
-| 0.3V-K | Knowledge-pattern reuse and complete bit-cost benchmark | Planned — not implemented |
+| 0.3V-K | Structural knowledge-pattern reuse benchmark, exact decoder, held-out cost and XZ/Zstandard/Re-Pair comparisons | **Complete negative result:** 10/10 tests; exact reconstruction; 0/13 held-out reuse; complete codec larger than all measured baselines (run 43) |
 | 0.3U-G | Conditional mathematical geometry/path experiment | Conditional — not implemented |
 | 0.3W | Independent decoder and cross-representation conformance | Planned — not implemented |
 | 0.3X | Integrated Phase 0 exit review and Phase 1 go/no-go | Planned — not implemented |
