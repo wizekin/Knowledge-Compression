@@ -35,5 +35,5 @@
     "Do not claim natural-image semantic decoding or compression advantage."
   ],
   "schema_version": "0.3X.1",
-  "validation_revision": 2
+  "validation_revision": 3
 }
