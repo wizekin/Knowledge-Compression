@@ -145,7 +145,7 @@ The remaining packets are specified in the [Documentation Hub roadmap](../docume
 | Phase | Scope | Status |
 |---|---|---|
 | 0.3S | Canonical capsule schema, conservative Phase 0/0.2 migration, typed values, parser and conformance tests | 29/29 CI tests passed; migration runner passed (run 33) |
-| 0.3T | Versioned excerpt-bundle provenance sidecar, local UTF-8 byte locators, evidence spans, snapshot/content identity hashes and canonical-record hashes. GitHub Actions run 38: 18/18 tests passed; Phase 0 and 0.2 manifests verified. Full publisher-document bytes unavailable. | **Complete for available excerpt-bundle provenance scope** |
+| 0.3T | Versioned excerpt-bundle provenance sidecar, local UTF-8 byte locators, evidence spans, snapshot/content identity hashes and canonical-record hashes. GitHub Actions run 39: 19/19 tests passed; Phase 0 and 0.2 manifests verified. Full publisher-document bytes unavailable. | **Complete for available excerpt-bundle provenance scope** |
 | 0.3V-K | Knowledge-pattern reuse and complete bit-cost benchmark | Planned — not implemented |
 | 0.3U-G | Conditional mathematical geometry/path experiment | Conditional — not implemented |
 | 0.3W | Independent decoder and cross-representation conformance | Planned — not implemented |
