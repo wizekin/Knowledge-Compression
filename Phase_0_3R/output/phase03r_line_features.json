@@ -11,6 +11,7 @@
   "minimum_votes": 26,
   "hough_angle_resolution_degrees": 1,
   "hough_peak_count": 80,
+  "peak_limit_reached": true,
   "detected_line_count": 79,
   "line_segments": [
     {
@@ -8023,5 +8024,5 @@
     "The detector uses one-degree angle bins and a fixed pixel-distance tolerance.",
     "No natural-image generalization, semantic graph reconstruction, text decoding, or compression is demonstrated."
   ],
-  "feature_report_sha256": "5e189bb72a1915bc9f2fcc49aa624ce5a00cfbacc8f7bff85fb0c3c56c032432"
+  "feature_report_sha256": "c6c9a74447b2e0340deb5b8466f2ca5f46e15925bbaebd40a1e4a49e66fd9f54"
 }

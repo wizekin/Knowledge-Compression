@@ -5,8 +5,9 @@
 - Foreground pixels: 29,529
 - Minimum Hough votes: 26
 - Hough peaks: 80
+- Peak limit reached: True
 - Peaks with accepted line segments: 79
-- Feature report SHA-256: 5e189bb72a1915bc9f2fcc49aa624ce5a00cfbacc8f7bff85fb0c3c56c032432
+- Feature report SHA-256: c6c9a74447b2e0340deb5b8466f2ca5f46e15925bbaebd40a1e4a49e66fd9f54
 
 ## Strongest line candidates
 
