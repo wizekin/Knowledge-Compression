@@ -1,0 +1,22 @@
+{
+  "contract_version": "1.0.0",
+  "description": "Synthetic fixture mapping; demonstrates exact field preservation and explicit absence handling, not source truth.",
+  "source_fields": [
+    {"id": "project_name", "source_pointer": "/project/name"},
+    {"id": "capacity_mw", "source_pointer": "/project/capacity_mw"},
+    {"id": "operational", "source_pointer": "/project/operational"},
+    {"id": "target_year", "source_pointer": "/project/target_year"},
+    {"id": "commissioning_date", "source_pointer": "/project/commissioning_date"},
+    {"id": "publisher", "source_pointer": "/registry/publisher"},
+    {"id": "registry_record_id", "source_pointer": "/registry/record_id"}
+  ],
+  "mappings": [
+    {"source_field_id": "project_name", "canonical_pointer": "/project/name", "transform": "typed_value"},
+    {"source_field_id": "capacity_mw", "canonical_pointer": "/project/capacity", "transform": "typed_value"},
+    {"source_field_id": "operational", "canonical_pointer": "/project/operational", "transform": "stateful_typed_value"},
+    {"source_field_id": "target_year", "canonical_pointer": "/project/target_year", "transform": "typed_value"},
+    {"source_field_id": "commissioning_date", "canonical_pointer": "/project/missing_commissioning_date", "transform": "identity", "missing_state": "unknown"},
+    {"source_field_id": "publisher", "canonical_pointer": "/registry/publisher", "transform": "identity"},
+    {"source_field_id": "registry_record_id", "canonical_pointer": "/registry/record_id", "transform": "typed_value"}
+  ]
+}
