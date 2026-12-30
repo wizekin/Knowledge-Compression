@@ -1,0 +1,198 @@
+{
+  "classification": "INTEGRATED_PHASE_0_TRACK_DECISION",
+  "decisions": {
+    "E001": "OPTIONAL; not required to close Phase 0 and not run in this decision",
+    "compression_claim": "DO_NOT_CLAIM_COMPRESSION; tested pattern codec loses to every measured baseline",
+    "main_phase_1_knowledge_architecture": "PROCEED_WITH_LIMITS",
+    "new_visual_language_or_natural_image_work": "HOLD; no demonstrated visual task advantage or pixel-to-semantic decoder",
+    "phase_0_3U_G": "DEFER; no specific unresolved geometry question justifies making it a prerequisite"
+  },
+  "next_scope": {
+    "allowed": [
+      "specify and generalise the versioned Knowledge Capsule architecture",
+      "define explicit source-field fidelity contracts and deterministic structured-source tests",
+      "preserve unknown, absent, contradictory and unresolved states without inference"
+    ],
+    "not_authorised_by_this_decision": [
+      "claiming automatic open-domain prose understanding",
+      "claiming a compression advantage",
+      "claiming natural-image semantic encoding or decoding",
+      "treating manually curated capsules as independently validated source truth"
+    ],
+    "phase": "Main Phase 1"
+  },
+  "phase": "0.3X",
+  "reproduction": {
+    "all_upstream_commands_passed": true,
+    "frozen_input_sha256": {
+      "Phase_0_2/capsule.json": "1b19e04bb40ea3b4f2e318da3a9aeb84c97407d016ea96fa8e21d32a829b1e1e",
+      "Phase_0_2/capsule_phase02.json": "6a8695a4af492223e8a6931dbc3fd29924f2c8bedddb27a098e6c6fa0400dd02",
+      "Phase_0_3O/output/phase03o_visual_spec.json": "997d75505db1cb7c3ca849fc3dee0c18b866b786c4531b02b94c77f9c74be787",
+      "Phase_0_3P/output/phase03p_reference.pbm": "6757a460716153b5c0f25a74609f97838b2158bc92695421aaa4eb1dc2dbee51",
+      "Phase_0_3P/output/phase03p_sidecar.json": "4fab23cd434a9d1b5df18b90e07dd17ca4dfd20ad44d223f791cf5b00b010748",
+      "Phase_0_3S/fixtures/phase02_migrated.json": "1e880d274e8c30354652b8e1c628357d06da30032bfc75b3be7a74054f41ff86",
+      "Phase_0_3S/fixtures/phase0_migrated.json": "ad363a18603b289bc168ab8f2ada5da30cba344e7edbc2ac001b0d1b10087cd1"
+    },
+    "report_sha256": {
+      "Phase_0_3S/output/phase03s_report.json": "3efeb9e29cd0dc6151759cc1e6c206f409368eae473466348a9d9c0a7775f978",
+      "Phase_0_3T/output/phase03t_report.json": "a2aa17fefefe2b644b741fc34bfef8a325346443d24d8855fda0e37b9fe9efef",
+      "Phase_0_3V_K/output/phase03vk_report.json": "b56865d93f3fa066ec97c13a9f1634079c203cb0dd6d3a59117f5436e0a0d099",
+      "Phase_0_3W/output/phase03w_report.json": "231beb9646bc4c18a0c84a87f7d33b59f6dac262c5fa87964bda448465394938"
+    },
+    "upstream_executions": [
+      {
+        "command": [
+          "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "Phase_0_3S/tests",
+          "-v"
+        ],
+        "label": "Phase_0_3S test suite",
+        "status": "PASS",
+        "tests_run": 29
+      },
+      {
+        "command": [
+          "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+          "Phase_0_3S/run_phase03s.py"
+        ],
+        "label": "Phase_0_3S runner",
+        "status": "PASS",
+        "tests_run": null
+      },
+      {
+        "command": [
+          "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "Phase_0_3T/tests",
+          "-v"
+        ],
+        "label": "Phase_0_3T test suite",
+        "status": "PASS",
+        "tests_run": 19
+      },
+      {
+        "command": [
+          "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+          "Phase_0_3T/run_phase03t.py"
+        ],
+        "label": "Phase_0_3T runner",
+        "status": "PASS",
+        "tests_run": null
+      },
+      {
+        "command": [
+          "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "Phase_0_3V_K/tests",
+          "-v"
+        ],
+        "label": "Phase_0_3V_K test suite",
+        "status": "PASS",
+        "tests_run": 10
+      },
+      {
+        "command": [
+          "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+          "Phase_0_3V_K/run_phase03vk.py"
+        ],
+        "label": "Phase_0_3V_K runner",
+        "status": "PASS",
+        "tests_run": null
+      },
+      {
+        "command": [
+          "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "Phase_0_3W/tests",
+          "-v"
+        ],
+        "label": "Phase_0_3W test suite",
+        "status": "PASS",
+        "tests_run": 26
+      },
+      {
+        "command": [
+          "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+          "Phase_0_3W/run_phase03w.py"
+        ],
+        "label": "Phase_0_3W runner",
+        "status": "PASS",
+        "tests_run": null
+      }
+    ]
+  },
+  "scorecards": {
+    "automatic_pattern_reuse": {
+      "exact_reconstruction": true,
+      "held_out_claims": 13,
+      "held_out_coverage_percent": 0.0,
+      "held_out_pattern_matches": 0,
+      "learned_patterns": 3,
+      "scope": "one small, single-topic incremental corpus; not independent-domain validation",
+      "status": "NEGATIVE_ON_TESTED_CORPUS",
+      "training_claims": 27
+    },
+    "exact_decoding": {
+      "independent_implementation": "separate Python implementation; not cross-language",
+      "publisher_document_bytes_verified": 0,
+      "scope": "canonical objects, excerpt provenance, pattern stream, abstract geometry specification, and PBM P4 raster/sidecar",
+      "status": "PASS_BOUNDED"
+    },
+    "knowledge_field_fidelity": {
+      "reason": "The capsule records are manually curated and the available phases do not perform a complete independent source-field-to-capsule comparison. Schema validation, hashes and excerpt provenance establish structure and byte identity, not that every source fact or distinction was faithfully captured.",
+      "status": "NOT_ESTABLISHED"
+    },
+    "storage_efficiency": {
+      "codec_smaller_than_baseline": {
+        "raw_bytes": false,
+        "repair_bytes": false,
+        "xz_bytes": false,
+        "zstandard_bytes": false
+      },
+      "complete_pattern_codec_bytes": 15015,
+      "measured_baselines_bytes": {
+        "raw_bytes": 11076,
+        "repair_bytes": 5034,
+        "xz_bytes": 1388,
+        "zstandard_bytes": 1336
+      },
+      "scope": "same 13 held-out claims; full pattern model, payload and framing counted; shared schema/runtime excluded",
+      "status": "NEGATIVE_ON_TESTED_CORPUS"
+    },
+    "visual_usefulness": {
+      "pixel_to_semantic_vector_decoding": "NOT_IMPLEMENTED; sidecar supplies the exact vector specification",
+      "scope": "no natural photograph task, no semantic pixel decoder, and no measured advantage over simpler representations",
+      "status": "UNMEASURED",
+      "synthetic_pbm_dimensions": [
+        2608,
+        3214
+      ]
+    }
+  },
+  "status": "PASS",
+  "structural_gates": {
+    "canonical_schema_and_migration": "PASS",
+    "captured_excerpt_provenance": "PASS",
+    "independent_decoder_conformance": "PASS",
+    "provenance_totals": {
+      "evidence_spans_verified": 36,
+      "full_publisher_document_hashes": 0,
+      "locators_verified": 29,
+      "snapshots_verified": 7
+    }
+  },
+  "visual_carrier_connection": "The knowledge structures are potential symbolic inputs to a future visual carrier. The current PBM result verifies a synthetic raster and its sidecar only. Because held-out structural reuse was zero and no pixel-to-semantic decoder or task advantage exists, the evidence does not yet justify mapping these structures onto natural-image patterns."
+}
