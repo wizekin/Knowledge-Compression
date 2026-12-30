@@ -188,17 +188,16 @@ The following review suggestions are not included in the active plan:
 
 Learning efficiency is instead measured by automatic pattern reuse: held-out residual rate, learned-model growth, marginal bits per new record, and cost amortization as the training corpus grows.
 
-## 7. Priority order for repository alignment
+## 7. Current implementation order
 
-1. **Before E001:** freeze licensed corpora, hashes, baseline settings, split policy, and measurement schema.
-2. **E001:** correct the template experiment and test its exact decoder and complete cost accounting.
-3. **0.3S:** version the minimal Knowledge Capsule schema and early parser/conformance skeleton.
-4. **0.3T:** implement snapshot and locator provenance.
-5. **0.3V-K:** run the knowledge-pattern benchmark independently of geometry.
-6. **0.3W:** complete for the frozen cross-representation Python conformance scope (26/26 tests; no second-language or pixel-to-vector semantic decoding).
-7. **0.3U-G:** optional; run only if the geometry hypothesis still has a defined objective and a reason to run.
-8. **0.3X:** complete — integrated gate and track-specific decisions.
-9. **Main Phase 1:** complete for architecture specification and synthetic declared-field contract conformance; no external-source fidelity claim.
-10. **Main Phase 2:** next — source identity and provenance. Main Phases 3–7 proceed only within their evidence gates; Phase 6 remains conditional.
+1. **0.3S:** canonical capsule schema and migration contract — complete for bounded scope.
+2. **0.3T:** excerpt snapshot and locator provenance — complete for available excerpt bundles.
+3. **0.3V-K:** knowledge-pattern reuse benchmark — complete; negative on tested corpus.
+4. **0.3W:** independent Python decoder and frozen cross-representation conformance — complete for declared scope.
+5. **0.3X:** integrated Phase 0 decision — complete; compression and visual work remain gated.
+6. **Main Phase 1:** architecture and canonical Knowledge Capsule 1.0.0 — complete for declared specification and synthetic field-contract scope.
+7. **Main Phase 2:** source identity and provenance — next.
+8. **E001 and 0.3U-G:** optional; neither is a prerequisite unless a separately justified research question is activated.
+9. **Main Phases 3–7:** proceed only within their evidence gates; Phase 6 remains conditional.
 
 This alignment does not change historical phase results. Phase 0.3W passed its bounded scope, Phase 0.3X closed Phase 0, and Main Phase 1 has now implemented the 1.0.0 canonical architecture. Its 7/7 field checks use a synthetic fixture only; fidelity to external sources and manually curated Phase 0 claims remains unestablished. The negative V-K reuse/storage result and unmeasured visual scorecard remain binding.
