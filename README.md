@@ -10,7 +10,7 @@ A binary raster such as PBM is only a direct binary carrier; it is not, by itsel
 
 ## Automated phase workflow
 
-Each phase lives under `phases/Phase_x/`. A phase runs independently through GitHub Actions. The workflow runs only that phase's unit tests and its declared implementation command. It records logs, outputs, hashes, and run metadata as an Actions artifact.
+Each phase runs independently through GitHub Actions. The workflow supports both `phases/<ID>/` and root-level `Phase_<ID>/` folders. The workflow runs only that phase's unit tests and its declared implementation command. It records logs, outputs, hashes, and run metadata as an Actions artifact.
 
 See [Automation](docs/AUTOMATION.md) and [Phase status](docs/PHASE_STATUS.md).
 
