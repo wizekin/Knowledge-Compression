@@ -240,44 +240,88 @@ def _layout_maps(entity_ids: list[str], natural_image: bytes | None, seed: int =
     }
 
 
+def _build_knowledge_forest(positions: dict[str, tuple[int, int]]):
+    """Build a deterministic quadtree over occupied spatial cells."""
+    if not positions:
+        return {"children": {}, "entities": []}, {}, 0, 0, 0
+    max_x = max(x for x, _ in positions.values())
+    max_y = max(y for _, y in positions.values())
+    side = 1
+    while side <= max(max_x, max_y):
+        side *= 2
+    depth = int(math.log2(side))
+    root = {"children": {}, "entities": []}
+    paths = {}
+    for entity_id, (x, y) in sorted(positions.items()):
+        path = tuple((((y >> bit) & 1) << 1) | ((x >> bit) & 1) for bit in range(depth - 1, -1, -1))
+        paths[entity_id] = path
+        node = root
+        for quadrant in path:
+            node = node["children"].setdefault(str(quadrant), {"children": {}, "entities": []})
+        node["entities"].append(entity_id)
+    node_count = 0
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        node_count += 1
+        stack.extend(node["children"].values())
+    return root, paths, depth, node_count, side
+
+
+def _forest_lookup(forest: dict, path: tuple[int, ...], entity_id: str) -> int:
+    node = forest
+    visited = 1
+    for quadrant in path:
+        node = node["children"].get(str(quadrant))
+        visited += 1
+        if node is None:
+            return visited
+    return visited
+
+
 def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], maps: dict,
                        natural_image: bytes | None, repeats: int, layout_times: dict):
     build_started = time.perf_counter_ns()
     claims_by_id = {c["claim_id"]: c for c in claims}
     index = None
-    adjacency: dict[str, list[dict]] | None = None
-    if strategy in ("numeric_id", "synthetic_canvas", "random_address", "natural_image"):
+    adjacency = None
+    if strategy in ("numeric_id", "synthetic_canvas", "random_address", "natural_image",
+                    "synthetic_forest", "random_forest", "natural_forest"):
         index = {(c["source_entity"], c["predicate_id"], c["target_entity"]): c["claim_id"] for c in claims}
     if strategy == "knowledge_graph":
         adjacency = defaultdict(list)
         for claim in claims:
             adjacency[claim["source_entity"]].append(claim)
-    index_build_ns = time.perf_counter_ns() - build_started
     positions = {
-        "synthetic_canvas": maps["synthetic"],
-        "random_address": maps["random"],
-        "natural_image": maps["natural"]
+        "synthetic_canvas": maps["synthetic"], "random_address": maps["random"],
+        "natural_image": maps["natural"], "synthetic_forest": maps["synthetic"],
+        "random_forest": maps["random"], "natural_forest": maps["natural"]
     }.get(strategy)
+    forest = paths = forest_meta = None
+    if strategy.endswith("_forest"):
+        forest, paths, depth, node_count, side = _build_knowledge_forest(positions)
+        forest_meta = {"depth": depth, "node_count": node_count, "side_length": side}
+    index_build_ns = time.perf_counter_ns() - build_started
     width, height = _grid_shape(len(maps["synthetic"]))
     storage_obj = {
         "numeric_id_order": {c["claim_id"]: i for i, c in enumerate(claims)} if strategy == "numeric_id" else None,
         "graph_adjacency": {
             k: [{"predicate": x["predicate_id"], "target": x["target_entity"], "claim_id": x["claim_id"]} for x in v]
             for k, v in adjacency.items()
-        } if strategy == "knowledge_graph" else None,
+        } if adjacency is not None else None,
         "entity_positions": positions,
+        "knowledge_forest": forest,
         "query_index": [
             {"source": k[0], "predicate": k[1], "target": k[2], "claim_id": v}
             for k, v in sorted(index.items())
-        ] if strategy in ("numeric_id", "synthetic_canvas", "random_address", "natural_image") else None
+        ] if index is not None else None
     }
     storage_bytes = len(_canonical_json_bytes(storage_obj))
     if strategy in ("synthetic_canvas", "random_address"):
         storage_bytes += width * height
-    if strategy == "natural_image" and natural_image is not None:
+    if strategy in ("natural_image", "natural_forest") and natural_image is not None:
         storage_bytes += len(natural_image)
-    elapsed_samples = []
-    results = []
+    elapsed_samples, results = [], []
     for _ in range(repeats):
         started = time.perf_counter_ns()
         run_results = []
@@ -292,6 +336,12 @@ def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], m
                     if edge["predicate_id"] == predicate and edge["target_entity"] == target:
                         found = edge["claim_id"]
                         break
+            elif strategy.endswith("_forest"):
+                found, operations = None, 0
+                if source in paths and target in paths:
+                    operations = _forest_lookup(forest, paths[source], source)
+                    operations += _forest_lookup(forest, paths[target], target)
+                    found = index.get((source, predicate, target))
             else:
                 found, operations = None, 0
                 if source in positions and target in positions:
@@ -301,10 +351,7 @@ def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], m
             run_results.append((query, found, evidence_ids, operations))
         elapsed_samples.append(time.perf_counter_ns() - started)
         results = run_results
-    correct = sum(
-        found == q["expected_claim_id"] and evidence == q["expected_evidence_ids"]
-        for q, found, evidence, _ in results
-    )
+    correct = sum(found == q["expected_claim_id"] and evidence == q["expected_evidence_ids"] for q, found, evidence, _ in results)
     positives = [x for x in results if x[0]["kind"] == "positive"]
     negatives = [x for x in results if x[0]["kind"] == "negative"]
     return {
@@ -318,10 +365,10 @@ def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], m
         "timing_repeats": repeats, "serialized_index_bytes": storage_bytes,
         "index_construction_time_ns": index_build_ns,
         "layout_construction_time_ns": layout_times.get(strategy, 0),
+        "hierarchy": forest_meta,
         "returned_claim_ids": [f for _, f, _, _ in results],
         "returned_evidence_ids": [e for _, _, e, _ in results]
     }
-
 
 def run_benchmark(capsule_paths: list[Path], natural_image_path: Path | None = None, repeats: int = 25) -> dict:
     if repeats < 1:
@@ -332,9 +379,10 @@ def run_benchmark(capsule_paths: list[Path], natural_image_path: Path | None = N
     queries = make_queries(claims, entities)
     image_bytes = natural_image_path.read_bytes() if natural_image_path else None
     synthetic_map, random_map, natural_map, natural_meta, layout_times = _layout_maps(sorted(entities), image_bytes)
-    strategies = ["numeric_id", "knowledge_graph", "synthetic_canvas", "random_address"]
+    strategies = ["numeric_id", "knowledge_graph", "synthetic_canvas", "random_address",
+                  "synthetic_forest", "random_forest"]
     if natural_map is not None:
-        strategies.append("natural_image")
+        strategies.extend(["natural_image", "natural_forest"])
     maps = {"synthetic": synthetic_map, "random": random_map, "natural": natural_map}
     results = [_evaluate_strategy(s, queries, claims, maps, image_bytes, repeats, layout_times) for s in strategies]
     return {
