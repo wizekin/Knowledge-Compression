@@ -128,8 +128,8 @@ def acquire_structured(source_bytes: bytes):
             ("polarity", {"positive", "negative", "both", "unspecified"}),
             ("modality", {"asserted", "possible", "probable", "necessary", "required", "planned", "intended", "conditional", "counterfactual", "unspecified"}),
         ):
-            value = row.get(dimension)
-            _need(value is None or value in allowed_values, "INVALID_RELATION_" + dimension.upper(), rid)
+            if dimension in row:
+                _need(row[dimension] in allowed_values, "INVALID_RELATION_" + dimension.upper(), rid)
         n = index + 1
         claim_id, evidence_id, excerpt_id = f"CLM-JSON-{n:05d}", f"EVD-JSON-{n:05d}", f"EXC-JSON-{n:05d}"
         pointer = f"/relations/{index}"
@@ -206,6 +206,7 @@ def verify_structured_provenance(manifest: dict, root: Path, capsule: dict):
     excerpts = {x["id"]: x for x in capsule["records"]["excerpts"]}
     rows = manifest.get("relation_locators", [])
     _need(len(rows) == len(claims) == len(evidence) == len(excerpts), "STRUCTURED_LINK_COUNT_MISMATCH", "relation/claim/evidence/excerpt counts differ")
+    _need({r.get("claim_id") for r in rows} == set(claims) and {r.get("evidence_id") for r in rows} == set(evidence) and {r.get("excerpt_id") for r in rows} == set(excerpts), "STRUCTURED_LINK_COVERAGE_MISMATCH", "each generated record must have one unique provenance link")
     seen = set()
     for locator in rows:
         pointer = locator["relation_pointer"]
