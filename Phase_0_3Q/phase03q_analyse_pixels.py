@@ -120,7 +120,7 @@ def analyse_pixels(pbm: bytes) -> dict:
     dsu=DisjointSet(); previous=[]
     run_count=0
     for y in range(height):
-        base=y*stride; intervals=[]; x=0
+        base=y*stride; intervals=[]; x=0; previous_start=0
         while x<width:
             if not (payload[base+(x>>3)] & (1 << (7-(x&7)))):
                 x+=1; continue
@@ -131,10 +131,12 @@ def analyse_pixels(pbm: bytes) -> dict:
             for cx in range(x0,x1): col_projection[cx]+=1
             rid=dsu.add(x0,x1,y)
             # 8-connectivity: intervals separated by at most one white pixel connect.
-            for px0,px1,pid in previous:
-                if px1 < x0-1: continue
-                if px0 > x1: break
-                dsu.union(rid,pid)
+            while previous_start < len(previous) and previous[previous_start][1] < x0-1:
+                previous_start += 1
+            k=previous_start
+            while k < len(previous) and previous[k][0] <= x1:
+                dsu.union(rid,previous[k][2])
+                k += 1
             intervals.append((x0,x1,rid))
             for factor in SCALE_FACTORS:
                 ow=factor_width[factor]; oy=y//factor; row=oy*ow
