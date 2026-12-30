@@ -8,6 +8,7 @@ Historical user-reported test results are labelled as such; they are not represe
 | 0.3M | Spatial model JSON and report inspected; user reported 12 tests passed. | Historical baseline; not yet migrated into this repository |
 | 0.3N | Corrected implementation and two approximation regression tests. GitHub Actions run 3: 14/14 unittest tests passed; implementation execution succeeded; regenerated output committed and digest independently recomputed. | **Complete for the defined Phase 0.3N scope** |
 | 0.3O | Deterministic visual-structure specification generated from the corrected Phase 0.3N model. GitHub Actions run 5: 18/18 unittest tests passed; implementation succeeded; generated JSON/report committed; run artifact uploaded. | **Complete for the defined Phase 0.3O scope** |
+| 0.3P | Deterministic synthetic PBM P4 rendering of the Phase 0.3O scene. GitHub Actions run 7: 21/21 unittest tests passed; implementation succeeded; 28 primitives rendered; PBM and provenance sidecar committed; run artifact uploaded. | **Complete for the defined Phase 0.3P scope** |
 
 ## Phase 0.3N outstanding issue
 
@@ -43,3 +44,17 @@ A phase becomes complete only after its phase-specific tests pass, its actual ex
 - The complete Phase 0.3N input JSON is embedded unchanged as source_model_snapshot; its model digest matches input_spatial_model_sha256, allowing exact recovery of the full upstream input.
 - Coordinates are deterministic abstract canvas positions, not geographic coordinates. No natural-image pixels/features were processed; no image mapping, encoding, decoding, lossless recovery, compression ratio, or semantic accuracy was demonstrated.
 - Actions artifact: Phase_0_3O-52681997508, artifact ID 18211529655, SHA-256 3fceaa77a3207a3093dce72a8aa3789e32da41de9f934b9f3dd2cc1fd6ffdd39.
+
+
+## Phase 0.3P execution record
+
+- GitHub Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52683025907 (run number 7); conclusion: success.
+- Tests: 21 passed, 0 failed; Python standard-library unittest; no pytest.
+- Implementation: deterministic raster rendering completed successfully from the verified Phase 0.3O visual specification.
+- Output commit: `e9cbd12` (`Update generated outputs for Phase_0_3P`); the run-7 generated PBM and sidecar hashes match the prior run because the bitmap font correction affected an unused glyph, so the raster bytes did not change.
+- PBM: P4, 2608 × 3214 pixels, 326 bytes per row, SHA-256 `6757a460716153b5c0f25a74609f97838b2158bc92695421aaa4eb1dc2dbee51`.
+- Sidecar SHA-256: `b20d14dfefd8788e4ad0f74b9e691b326982b0037cc7b3020fc10d5aeb4b4ac1`; complete Phase 0.3O input specification is embedded unchanged and hash-linked.
+- Rendered primitives: 28 (6 location markers, 3 directed relations, 6 measurements, 8 qualifiers, 1 incomplete relationship, 4 context references).
+- Unsupported raster glyphs: curly apostrophe and `≤` rendered as question marks; original Unicode strings remain unchanged in the sidecar snapshot.
+- Actions artifact: `Phase_0_3P-52683025907`, artifact ID `18212007845`, SHA-256 `434e05d1ea8cd583bf0ba11c2913038397aae540ec88f9541ca9b42bfb79d0b1`.
+- Scope limit: this is a synthetic raster of an abstract scene, not a natural image. The PBM alone is not a lossless source-text/graph encoding; exact source specification is retained in the JSON sidecar. No natural-image detection, matching, decoding, compression, or semantic accuracy is demonstrated.
