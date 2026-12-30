@@ -1,5 +1,45 @@
 """Evidence-based, track-specific Phase 0 decision logic."""
 from __future__ import annotations
+from collections import Counter
+
+
+
+def evaluate_fixed_queries(capsule: dict) -> dict:
+    """Re-run the ten deterministic Phase 0 lookups on a legacy capsule."""
+    sources = {item["id"]: item for item in capsule["sources"]}
+    evidence_by_id = {item["id"]: item for item in capsule["evidence"]}
+    claims = capsule["claims"]
+    claims_by_id = {item["id"]: item for item in claims}
+
+    def supporting_sources(claim: dict) -> list[str]:
+        return sorted({evidence_by_id[eid]["source_id"] for eid in claim["evidence_ids"]})
+
+    cl002, cl003, cl006 = (claims_by_id[key] for key in ("CL002", "CL003", "CL006"))
+    cl025, cl027 = (claims_by_id[key] for key in ("CL025", "CL027"))
+    cl012, cl013 = (claims_by_id[key] for key in ("CL012", "CL013"))
+    cl008, cl009 = (claims_by_id[key] for key in ("CL008", "CL009"))
+    predicate_counts = Counter(item["predicate"] for item in claims)
+    checks = [
+        ("Q01", cl002["arguments"]["producer"] == "E002"),
+        ("Q02", cl003["arguments"]["destination"] == "E004"),
+        ("Q03", cl006["arguments"]["capacity"] == "E032" and cl006["qualifiers"].get("effective_by") == "E038"),
+        ("Q04", cl025["arguments"]["status"] == "E027" and cl025["qualifiers"].get("temporal_scope") == "at FID in 2024"),
+        ("Q05", cl027["arguments"]["status"] == "E029" and cl027["qualifiers"].get("temporal_scope") == "after FID"),
+        ("Q06", cl012["arguments"]["use"] == "E023" and cl013["arguments"]["use"] == "E024"),
+        ("Q07", cl025["qualifiers"].get("temporal_scope") == "at FID in 2024" and cl027["qualifiers"].get("temporal_scope") == "after FID"),
+        ("Q08", cl008["arguments"]["operator"] == "E009" and cl009["arguments"]["operator"] == "E010"
+         and all(len(supporting_sources(item)) == 2 for item in (cl008, cl009))),
+        ("Q09", len(capsule["contexts"]) == 1
+         and len(capsule["contexts"][0]["claim_ids"]) == len(claims)
+         and set(capsule["contexts"][0]["source_ids"]) == set(sources)),
+        ("Q10", predicate_counts.get("P006") == 3 and predicate_counts.get("P007") == 3
+         and predicate_counts.get("P008") == 3 and predicate_counts.get("P016") == 2),
+    ]
+    return {
+        "total": len(checks),
+        "passed": sum(1 for _, passed in checks if passed),
+        "tests": [{"id": test_id, "passed": bool(passed)} for test_id, passed in checks],
+    }
 
 
 def assess_phase0(schema: dict, provenance: dict, patterns: dict, decoder: dict) -> dict:
