@@ -22,5 +22,7 @@
     "Canonical serialization is deterministic.",
     "Contradictory claims remain distinct.",
     "No human annotation, LLM, embedding, or neural extractor is used."
-  ]
+  ],
+  "schema_version": "0.3S.1",
+  "validation_revision": 2
 }
