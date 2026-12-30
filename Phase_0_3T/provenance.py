@@ -226,7 +226,13 @@ def verify_provenance(capsule: dict, manifest: dict, snapshot_root: Path) -> dic
         raise ProvenanceError("DUPLICATE_SNAPSHOT_ID", "snapshot IDs must be unique")
     loaded: dict[str, bytes] = {}
     for snapshot_id, entry in snapshot_by_id.items():
-        path = snapshot_root / entry["path"]
+        relative_path = Path(entry.get("path", ""))
+        if relative_path.is_absolute() or ".." in relative_path.parts:
+            raise ProvenanceError("UNSAFE_SNAPSHOT_PATH", str(relative_path))
+        root_resolved = snapshot_root.resolve()
+        path = (root_resolved / relative_path).resolve()
+        if not path.is_relative_to(root_resolved):
+            raise ProvenanceError("UNSAFE_SNAPSHOT_PATH", str(relative_path))
         try:
             data = path.read_bytes()
         except OSError as exc:
