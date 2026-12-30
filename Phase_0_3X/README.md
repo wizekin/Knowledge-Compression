@@ -14,7 +14,7 @@ python -m pip install zstandard==0.23.0
 python Phase_0_3X/run_phase03x.py
 ```
 
-The runner re-executes the test suites and runners for 0.3S, 0.3T, 0.3V-K and 0.3W in dependency order. It then builds a deterministic decision report and records SHA-256 hashes for the frozen source capsules, migrated fixtures, geometry/PBM inputs and upstream reports. It does not modify those inputs. Upstream runners regenerate their declared outputs.
+The runner re-runs the ten legacy deterministic query checks on both the original Phase 0 and integrated Phase 0.2 capsules (20/20 total), then re-executes the test suites and runners for 0.3S, 0.3T, 0.3V-K and 0.3W in dependency order. It then builds a deterministic decision report and records SHA-256 hashes for the frozen source capsules, migrated fixtures, geometry/PBM inputs and upstream reports. It does not modify those inputs. Upstream runners regenerate their declared outputs.
 
 ## Integrated findings
 
@@ -37,3 +37,8 @@ The current knowledge structures are potential symbolic inputs to a later visual
 ## Scope and integrity
 
 This is a decision over the frozen Phase 0 corpus and declared tests. It is not independent source verification, broad-domain generalisation, cross-language interoperability, compression proof, or natural-image understanding. A negative result is preserved rather than hidden behind the structural PASS.
+
+
+## Verified CI run
+
+GitHub Actions run 52 passed: 12/12 Phase 0.3X tests; 29/29 0.3S, 19/19 0.3T, 10/10 0.3V-K and 26/26 0.3W tests were re-run, and all four upstream runners succeeded. The ten deterministic lookups passed on both Phase 0 and Phase 0.2 capsules (20/20). See [run 52](https://github.com/wizekin/Knowledge-Compression/actions/runs/52774865468).
