@@ -63,6 +63,9 @@ def canonical_bytes(obj: dict) -> bytes:
 def _object(value, path):
     if not isinstance(value, dict):
         _fail("EXPECTED_OBJECT", path, "expected object")
+def _allowed_keys(value, allowed, path):
+    extra=set(value)-set(allowed)
+    if extra: _fail("UNKNOWN_FIELD",path,f"unexpected fields: {sorted(extra)!r}")
 def _array(value, path):
     if not isinstance(value, list):
         _fail("EXPECTED_ARRAY", path, "expected array")
@@ -87,6 +90,15 @@ def _unique_records(records, collection, namespace):
 def _validate_value(value, path, indexes):
     _object(value, path)
     kind = value.get("type")
+    allowed={
+      "reference":{"type","target_namespace","target_id"},
+      "string":{"type","value"},"integer":{"type","value"},"decimal":{"type","value"},
+      "boolean":{"type","value"},"null":{"type"},"quantity":{"type","amount","unit","approximate","operator"},
+      "date":{"type","value","precision"},"date_range":{"type","start","end"},
+      "polarity":{"type","value"},"modality":{"type","value"},"uncertainty":{"type","kind","value"},
+      "scope":{"type","kind","value"},"array":{"type","items"},"object":{"type","entries"}
+    }
+    if kind in allowed: _allowed_keys(value,allowed[kind],path)
     if kind == "reference":
         ns, target = value.get("target_namespace"), value.get("target_id")
         if ns not in NAMESPACES:
@@ -152,8 +164,7 @@ def _validate_value(value, path, indexes):
     elif kind == "uncertainty":
         if value.get("kind") not in ("qualitative","probability","interval","confidence","epistemic"):
             _fail("INVALID_UNCERTAINTY",path+".kind","unsupported uncertainty kind")
-        if "value" in value and not isinstance(value["value"],(str,int,dict,list)):
-            _fail("INVALID_UNCERTAINTY",path+".value","uncertainty value must be JSON-compatible structured data")
+        if "value" in value: _validate_value(value["value"],path+".value",indexes)
     elif kind == "scope":
         if value.get("kind") not in ("temporal","geographic","epistemic","source","project","population","process","other"):
             _fail("INVALID_SCOPE",path+".kind","unsupported scope kind")
@@ -179,13 +190,19 @@ def _validate_stateful(value, path, allowed):
         _fail("INVALID_STATE",path+".state",f"expected one of {sorted(allowed)}")
     if state=="present" and "value" not in value:
         _fail("MISSING_STATE_VALUE",path,"present state requires value")
+    if state!="present" and "value" in value:
+        _fail("UNEXPECTED_STATE_VALUE",path,"non-present state must not carry a value")
 
 def validate_capsule(obj: dict) -> dict:
     _object(obj,"$")
+    _allowed_keys(obj,{"format","schema_version","metadata","records","migration"},"$")
     if obj.get("format") != FORMAT: _fail("UNSUPPORTED_FORMAT","$.format","unsupported capsule format")
     if obj.get("schema_version") != SUPPORTED_VERSION:
         _fail("UNSUPPORTED_VERSION","$.schema_version",f"supported version is {SUPPORTED_VERSION}")
+    _object(obj.get("metadata"),"$.metadata")
     records=obj.get("records"); _object(records,"$.records")
+    _allowed_keys(records,set(RECORD_COLLECTIONS),"$.records")
+    if "migration" in obj: _object(obj["migration"],"$.migration")
     indexes={}
     for collection,(namespace,_) in RECORD_COLLECTIONS.items():
         if collection not in records: _fail("MISSING_COLLECTION",f"$.records.{collection}","collection required")
