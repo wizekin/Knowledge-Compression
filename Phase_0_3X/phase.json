@@ -24,6 +24,7 @@
     "zstandard==0.23.0"
   ],
   "acceptance": [
+    "Re-run all ten legacy deterministic query checks on both the Phase 0 and Phase 0.2 source capsules.",
     "Re-run 0.3S, 0.3T, 0.3V-K and 0.3W tests and runners in dependency order.",
     "Record SHA-256 digests for frozen source capsules, migrated fixtures, geometry/PBM inputs and upstream reports.",
     "Report five scorecards independently; do not infer source-field fidelity from structural validation.",
@@ -35,5 +36,5 @@
     "Do not claim natural-image semantic decoding or compression advantage."
   ],
   "schema_version": "0.3X.1",
-  "validation_revision": 3
+  "validation_revision": 4
 }
