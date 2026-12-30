@@ -4,34 +4,42 @@
 
 ## Purpose
 
-Turn bounded source text into Phase 1 canonical Knowledge Capsule records while preserving exact source spans and a separately verifiable source snapshot. Phase 3 is the acquisition step between Phase 2 provenance and Phase 4 pattern discovery.
+Turn bounded source material into Phase 1 canonical Knowledge Capsule records while preserving exact source references and independently verifiable snapshots. Phase 3 is the acquisition step between Phase 2 provenance and Phase 4 pattern discovery.
 
-## Supported acquisition method
+## Two bounded acquisition tracks
 
-The adapter handles UTF-8 text with one candidate statement per line and an explicit, versioned rule specification. Each rule declares exact literal text before, between and after two entity slots; the allowed entity IDs and exact surface aliases for each slot; a predicate ID; ordered role names; polarity; and modality.
+### A. Structured JSON import
 
-The matcher is case-sensitive and exact. It does not use fuzzy matching, stemming, embeddings, an LLM, statistical NLP or inferred entities. A line becomes a claim only when exactly one rule matches. No match is retained as an unmatched residual; multiple matches are retained as ambiguous residuals and produce no claim. Alias collisions and invalid role definitions fail closed.
+A strict importer maps a normalized JSON source containing entities, predicate definitions and relation records into the canonical capsule. Entity IDs, predicate IDs, ordered roles and relation arguments are taken only from declared fields. Qualifier values retain JSON types, including the distinctions between false, zero and explicit null. Missing polarity/modality are represented as unknown. Unknown or missing relation fields, unresolved IDs and role-set mismatches fail closed.
+
+Each imported relation is linked to its exact JSON Pointer in the source snapshot. The verifier checks source bytes, row hashes, ordered role bindings, entity references, typed qualifiers, epistemic states and claim/evidence/excerpt cross-links. The importer does not infer entities, predicates or facts.
+
+### B. Literal surface/relationship extraction
+
+A UTF-8 text adapter handles one candidate statement per line with an explicit, versioned rule specification. Each rule declares exact literal text before, between and after two entity slots; allowed entity IDs and exact surface aliases; predicate ID; ordered roles; polarity; and modality.
+
+Matching is case-sensitive and exact. It does not use fuzzy matching, stemming, embeddings, an LLM or statistical NLP. A line becomes a claim only when exactly one rule matches. No match is retained as an unmatched residual; multiple matches are retained as ambiguous residuals and produce no claim. Alias collisions and invalid role definitions fail closed.
 
 This is a bounded surface-pattern extractor, not general natural-language understanding. It extracts only relationships explicitly declared in the rule file. It does not infer transitive relations, entity identity, missing qualifiers, or truth.
 
 ## Canonical output
 
-The acquisition creates a Phase 1 KC-KNOWLEDGE-CAPSULE 1.0.0:
-- SOURCE with declared identity and exact snapshot digest;
-- ENTITY records from the explicit entity registry (no entity invention);
+Both tracks produce a Phase 1 KC-KNOWLEDGE-CAPSULE 1.0.0:
+- SOURCE records with declared identity and exact snapshot digest;
+- ENTITY records from explicit registries;
 - PREDICATE records with ordered roles;
-- CLAIM records with ordered typed entity references and rule-declared polarity/modality;
+- CLAIM records with ordered typed entity references;
 - EXCERPT and EVIDENCE records linked to each acquired claim;
 - CONTEXT membership;
 - empty PATTERN and VISUAL_BINDING collections.
 
-Evidence stance is mentions: the matched text is linked to the claim but is not represented as independent proof of truth.
+Evidence stance is mentions: matched source data is linked to a claim but is not represented as independent proof of truth.
 
 ## Source provenance
 
-KC-TEXT-SOURCE-PROVENANCE 1.0.0 stores the exact supplied UTF-8 source bytes and SHA-256 scope. Every acquired claim, evidence record and excerpt has a byte-range locator (end-exclusive) into the snapshot, plus an excerpt hash. The verifier checks snapshot bytes, UTF-8 decoding, excerpt contents, hashes, line numbers and capsule cross-links.
+Structured JSON imports use exact JSON Pointer locators to source relation rows. Text extraction uses UTF-8 byte-range locators (end-exclusive) into the exact source snapshot. Both verifiers check snapshot bytes, scoped hashes and claim/evidence/excerpt links. Text locators also check line boundaries and line numbers.
 
-The snapshot is the exact supplied fixture text. This does not mean it is a complete publisher document or an authenticated external source.
+A snapshot is the exact supplied fixture data. This does not mean it is a complete publisher document or an authenticated external source.
 
 ## Run
 
@@ -44,12 +52,11 @@ Python 3.12 standard library only.
 
 ## Connection to the visual-carrier objective
 
-Phase 3 supplies source-traceable, typed entities and ordered relationships as candidate information units for a future mathematical visual grammar. Exact byte spans allow later symbols to remain traceable to their originating text. This phase does not design symbols, encode pixels, decode natural photographs, or demonstrate compression or visual usefulness.
+Both acquisition tracks supply source-traceable, typed entities and ordered relationships as candidate information units for a future mathematical visual grammar. Exact source references allow later symbols to remain traceable to originating text or structured fields. This phase does not design symbols, encode pixels, decode natural photographs, or demonstrate compression or visual usefulness.
 
 ## Limitations
 
-- The conformance fixture is synthetic and intentionally small.
-- Supported text form is one candidate statement per line.
-- Only explicit literal two-slot rules are supported.
-- Matching is exact and case-sensitive.
-- No external publisher content, general prose extraction, semantic correctness, source truth, compression advantage, or visual usefulness is established.
+- Both conformance fixtures are synthetic and intentionally small.
+- Structured import requires a normalized, explicitly mapped JSON representation.
+- Text extraction supports one candidate statement per line and explicit literal two-slot rules only.
+- No external publisher content, general prose understanding, semantic correctness, source truth, compression advantage, or visual usefulness is established.
