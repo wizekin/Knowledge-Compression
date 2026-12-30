@@ -1,36 +1,37 @@
 {
   "phase": "0.3S",
-  "status": "IMPLEMENTED_STRUCTURAL_SCHEMA_AND_MIGRATION",
+  "status": "IMPLEMENTATION_COMMITTED_CI_PENDING",
   "input_fixtures": [
     {
       "path": "Phase_0_2/capsule.json",
-      "sha": "a968dfa2f04bd4c04ba8a66ac735285481eda5d9",
       "sources": 3,
       "entities": 37,
       "predicates": 21,
       "claims": 27,
       "evidence": 11,
       "excerpts": 10,
-      "contexts": 1
+      "contexts": 1,
+      "git_blob_sha": "a968dfa2f04bd4c04ba8a66ac735285481eda5d9"
     },
     {
       "path": "Phase_0_2/capsule_phase02.json",
-      "sha": "ba18a12bbdc6c03218a00dc12eada6f8281bcabf",
       "sources": 4,
       "entities": 54,
       "predicates": 28,
       "claims": 40,
       "evidence": 25,
       "excerpts": 12,
-      "contexts": 1
+      "contexts": 1,
+      "git_blob_sha": "ba18a12bbdc6c03218a00dc12eada6f8281bcabf"
     }
   ],
-  "migration_policy": "Structural and conservative. Legacy claim role order is taken from the referenced predicate definition. String values resolving to concept IDs become ENTITY references; other values retain JSON types. All legacy qualifier values remain origin=legacy_untyped. No semantic type is inferred from a label or key.",
+  "migration_policy": "Structural and conservative. Legacy claim role order is taken from its predicate definition. Strings resolving to concept IDs become typed ENTITY references; other JSON values retain their types. Every non-record top-level field, including list-valued design_notes and not_a_goal, is preserved in metadata. Legacy qualifiers are marked origin=legacy_untyped. No semantic type is inferred from labels or qualifier names.",
   "migration_losses": [],
   "known_untyped_semantics": [
     "Legacy quantity-like labels such as 100 MW remain labels, not parsed quantities.",
     "Existing qualifiers remain untyped because their keys/values are not a sufficient machine-readable semantic contract.",
     "Polarity, modality and uncertainty are unknown unless explicitly encoded in a new-format record."
   ],
-  "validation_claim": "All results indicate structural validity only, not source truth or correctness of the historical interpretation."
+  "validation_claim": "All results indicate structural validity only, not source truth or correctness of the historical interpretation.",
+  "conformance_tests": 29
 }
