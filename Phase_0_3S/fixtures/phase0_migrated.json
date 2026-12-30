@@ -7,7 +7,23 @@
     "format": "Knowledge-Capsule/0.1-demo",
     "representation_goal": "semantic_claims_with_provenance",
     "source_capture_policy": "selected excerpts and cited locators only; not full source snapshots",
-    "subject": "GET H2 Nukleus: renewable hydrogen from Lingen to industrial use in Marl"
+    "subject": "GET H2 Nukleus: renewable hydrogen from Lingen to industrial use in Marl",
+    "design_notes": [
+      "Concept/entity IDs are independent of labels.",
+      "Predicate roles are ordered and typed; reversing roles changes the proposition.",
+      "Claims are separate from predicate definitions and evidence records.",
+      "A claim may reference multiple evidence records; sources are not collapsed.",
+      "Claims can be grouped by a context record without changing their source evidence or temporal qualifiers.",
+      "Two publishers do not automatically mean statistically independent evidence; source relationships must be evaluated.",
+      "Evidence-note SHA-256 hashes the curated paraphrase/locator bundle, not a full source snapshot.",
+      "Temporal qualifiers preserve project state at FID separately from later 2026 events.",
+      "Human glosses are review aids; the canonical claim structure is the ID/predicate/argument/qualifier/evidence graph."
+    ],
+    "not_a_goal": [
+      "reconstructing source wording",
+      "automatic open-domain text understanding",
+      "proving natural-image path compression"
+    ]
   },
   "records": {
     "sources": [
@@ -2351,7 +2367,9 @@
     "preserved_legacy_top_level_fields": [
       "capsule_id",
       "created_date",
+      "design_notes",
       "format",
+      "not_a_goal",
       "representation_goal",
       "source_capture_policy",
       "subject"
