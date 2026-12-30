@@ -70,7 +70,9 @@ def encode_claims(claims,model):
     for c in claims:
         p=by_sig.get(_signature(c))
         if p is None: rows.append({"kind":"residual","claim":copy.deepcopy(c)})
-        else: rows.append({"kind":"pattern","pattern_id":p["pattern_id"],"slots":_template_slots(c)[1]})
+        else:
+            slots=_template_slots(c)[1]
+            rows.append({"kind":"pattern","pattern_id":p["pattern_id"],"slots":slots,"slots_sha256":hashlib.sha256(canonical_bytes(slots)).hexdigest()})
     return {"format":FORMAT,"version":VERSION,"model":model,"records":rows}
 
 def _parts(pointer):
@@ -97,6 +99,7 @@ def decode_claims(bundle):
         if p is None: raise PatternError("UNKNOWN_PATTERN_ID")
         claim=copy.deepcopy(p["template"]); slots=row.get("slots")
         if not isinstance(slots,dict): raise PatternError("INVALID_SLOT_MAP")
+        if hashlib.sha256(canonical_bytes(slots)).hexdigest()!=row.get("slots_sha256"): raise PatternError("SLOT_HASH_MISMATCH")
         locations={}
         def walk(x,path=()):
             if isinstance(x,dict):
