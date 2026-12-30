@@ -3,7 +3,7 @@
 **Latest completed visual-analysis stage:** Phase 0.3R.  
 **Last completed packet:** Phase 0.3S (29/29 CI tests passed; migration runner passed).
 **Next implementation after S:** Phase 0.3T source snapshots and locator provenance.  
-**Status:** Phase 0.3S is implemented with CI verification pending; later packets remain planned.
+**Status:** Phase 0.3S is complete for its bounded scope; later packets remain planned.
 
 ## Sequence
 
