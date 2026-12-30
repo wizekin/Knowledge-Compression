@@ -1,0 +1,85 @@
+{
+  "phase": "Phase_7",
+  "dataset": "deterministic_synthetic_fixture",
+  "triple_count": 12,
+  "integer_count": 36,
+  "results": [
+    {
+      "representation": "flat_unsigned",
+      "codec": "fixed",
+      "bytes": 43,
+      "payload_bits": 216
+    },
+    {
+      "representation": "flat_unsigned",
+      "codec": "varint",
+      "bytes": 52,
+      "payload_bits": 288
+    },
+    {
+      "representation": "flat_unsigned",
+      "codec": "gamma",
+      "bytes": 49,
+      "payload_bits": 258
+    },
+    {
+      "representation": "flat_unsigned",
+      "codec": "delta",
+      "bytes": 50,
+      "payload_bits": 265
+    },
+    {
+      "representation": "fieldwise_delta_zigzag",
+      "codec": "fixed",
+      "bytes": 48,
+      "payload_bits": 252
+    },
+    {
+      "representation": "fieldwise_delta_zigzag",
+      "codec": "varint",
+      "bytes": 52,
+      "payload_bits": 288
+    },
+    {
+      "representation": "fieldwise_delta_zigzag",
+      "codec": "gamma",
+      "bytes": 35,
+      "payload_bits": 152
+    },
+    {
+      "representation": "fieldwise_delta_zigzag",
+      "codec": "delta",
+      "bytes": 39,
+      "payload_bits": 180
+    }
+  ],
+  "baselines": [
+    {
+      "representation": "baseline",
+      "codec": "canonical_json",
+      "bytes": 126
+    },
+    {
+      "representation": "baseline",
+      "codec": "zlib_9",
+      "bytes": 92
+    },
+    {
+      "representation": "baseline",
+      "codec": "bz2_9",
+      "bytes": 109
+    },
+    {
+      "representation": "baseline",
+      "codec": "xz_9",
+      "bytes": 144
+    }
+  ],
+  "limitations": [
+    "synthetic fixture unless --capsule is supplied",
+    "numeric suffix extraction is an adapter, not semantic parsing",
+    "no shared dictionary is trained in this bounded foundation experiment",
+    "decoder and encoder conformance does not establish source truth",
+    "PBM is not benchmarked in this phase"
+  ]
+}
