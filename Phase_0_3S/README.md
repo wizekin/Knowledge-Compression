@@ -1,6 +1,6 @@
 # Phase 0.3S — Canonical Capsule Schema and Early Conformance Parser
 
-**Status:** implemented; CI execution pending.
+**Status:** complete for the defined structural-schema and migration scope. GitHub Actions run 33 passed 29/29 tests and the migration runner; no source-truth or compression claim is implied.
 
 ## Purpose
 
