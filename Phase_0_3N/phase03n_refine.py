@@ -242,9 +242,16 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
             for q in qualifier_bindings
             if q.get("operator") == "GT"
         ]
+        approximate_ids = [
+            q["qualifier_id"]
+            for q in qualifier_bindings
+            if q.get("operator") == "APPROX"
+        ]
 
         if threshold_ids:
             measurement_role = "LOWER_BOUND_THRESHOLD_REFERENCE"
+        elif approximate_ids:
+            measurement_role = "APPROXIMATE_SOURCE_VALUE"
 
         component = next(
             (
@@ -264,8 +271,9 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
             "qualifier_bindings": qualifier_bindings,
             "numeric_interpretation": {
                 "role": measurement_role,
-                "exact_value_asserted": not bool(threshold_ids),
+                "exact_value_asserted": not bool(threshold_ids or approximate_ids),
                 "threshold_qualifier_ids": threshold_ids,
+                "approximation_qualifier_ids": approximate_ids,
             },
             "binding_status": (
                 "PARTIALLY_BOUND"
