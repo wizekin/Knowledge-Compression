@@ -28,7 +28,7 @@ Start at the [Knowledge Compression Documentation Hub](documentation/README.md).
 - [Authoritative roadmap](documentation/ROADMAP.md)
 - [Architecture](documentation/ARCHITECTURE.md)
 - [Phase index](documentation/PHASES/README.md)
-- [Planned phases after 0.3R](documentation/PHASES/PLANNED/README.md)
+- [Planned Phase 0 closure work](documentation/PHASES/PLANNED/README.md)
 - [Research gates](documentation/RESEARCH-GATES.md)
 - [Evidence and results](documentation/EVIDENCE-AND-RESULTS.md)
 
