@@ -61,6 +61,7 @@ def load_claims(capsule_paths: list[Path]) -> tuple[list[dict], dict[str, str]]:
 def make_queries(claims: list[dict], entities: dict[str, str]) -> list[dict]:
     """Create one positive and one deterministic hard-negative query per claim."""
     ids = sorted(entities)
+    known = {(c["source_entity"], c["predicate_id"], c["target_entity"]) for c in claims}
     queries = []
     for claim in claims:
         key = (claim["source_entity"], claim["predicate_id"], claim["target_entity"])
@@ -70,7 +71,11 @@ def make_queries(claims: list[dict], entities: dict[str, str]) -> list[dict]:
             "expected_evidence_ids": [e["evidence_id"] for e in claim["evidence"]],
             "kind": "positive"
         })
-        alternatives = [x for x in ids if x != claim["target_entity"]]
+        alternatives = [
+            x for x in ids
+            if x != claim["target_entity"]
+            and (claim["source_entity"], claim["predicate_id"], x) not in known
+        ]
         if alternatives:
             queries.append({
                 "query_id": "Q-" + claim["claim_id"],
