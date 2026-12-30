@@ -1,0 +1,26 @@
+{
+  "phase": "Phase_0_3S",
+  "title": "Minimal canonical capsule schema and early conformance parser",
+  "tests_dir": "Phase_0_3S/tests",
+  "run_command": [
+    "python",
+    "Phase_0_3S/run_phase03s.py"
+  ],
+  "inputs": [
+    "Phase_0_2/capsule.json",
+    "Phase_0_2/capsule_phase02.json"
+  ],
+  "outputs": [
+    "Phase_0_3S/output/phase03s_report.json"
+  ],
+  "python_version": "3.12",
+  "dependencies": [],
+  "acceptance": [
+    "Both historical capsules migrate deterministically and validate structurally.",
+    "Stable failures for duplicate IDs, unresolved references, role order/count, malformed qualifier/value states, and unsupported versions.",
+    "Typed quantity, date/range, polarity, modality, uncertainty, and scope values are supported.",
+    "Canonical serialization is deterministic.",
+    "Contradictory claims remain distinct.",
+    "No human annotation, LLM, embedding, or neural extractor is used."
+  ]
+}
