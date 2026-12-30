@@ -2,7 +2,7 @@ import json, hashlib
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
-BASE=Path('/mnt/data/Knowledge_Compression_Phase_0_2/capsule_phase02.json')
+BASE=ROOT.parent / 'Phase_0_2' / 'capsule_phase02.json'
 capsule=json.loads(BASE.read_text(encoding='utf-8'))
 
 # Paired propositions have human-authored gold annotations. The sentence text is
@@ -82,7 +82,7 @@ summary['new_false_splits']=sum((not r['qualifier_aware_same']) and r['gold_same
 report={
  'experiment':'Knowledge Compression Phase 0.3 — structured proposition identity stress test',
  'status':'PASS_FOR_QUALIFIER_AWARE_STRUCTURAL_MATCHING_ONLY; NATURAL_LANGUAGE_SEMANTIC_MATCHING_NOT_TESTED',
- 'source_capsule':str(BASE),
+ 'source_capsule':'Phase_0_2/capsule_phase02.json',
  'method':'Twelve paired proposition cases. Gold structured annotations were manually prepared; two matchers compared them. Legacy matcher uses predicate + arguments. Candidate matcher uses predicate + arguments + all qualifiers. Sentence paraphrases are included as labels, but no sentence parser or semantic model is evaluated.',
  'summary':summary,
  'results':results,
