@@ -17,8 +17,8 @@ Historical user-reported test results are labelled as such; they are not represe
 | 0.3I | Structural audit: 157 checks, 147 passed, 3 warnings, 7 informational, 0 structural errors; user reported 14 tests passed. | Historical user-reported result |
 | 0.3J | Candidate proposition graph: 125 nodes, 177 edges, 25 review items; IDs, edge endpoints and digests checked. No J test result was located. | Historical graph artifact; not semantic validation |
 | 0.3K | Graph structural validator: 10 checks passed, 0 errors, 0 warnings, 1 informational review item; user reported tests OK. | Historical structural validation result |
-| 0.3L | Decomposition JSON and report inspected; user reported tests passed. | Historical baseline; not yet migrated into this repository |
-| 0.3M | Spatial model JSON and report inspected; user reported 12 tests passed. | Historical baseline; not yet migrated into this repository |
+| 0.3L | Decomposition JSON and report are present in the repository; user reported tests passed. | Historical user-reported test result; artifacts retained |
+| 0.3M | Spatial model JSON and report are present in the repository; user reported 12 tests passed. | Historical user-reported test result; artifacts retained |
 | 0.3N | Corrected implementation and two approximation regression tests. GitHub Actions run 3: 14/14 unittest tests passed; implementation execution succeeded; regenerated output committed and digest independently recomputed. | **Complete for the defined Phase 0.3N scope** |
 | 0.3O | Deterministic visual-structure specification generated from the corrected Phase 0.3N model. GitHub Actions run 5: 18/18 unittest tests passed; implementation succeeded; generated JSON/report committed; run artifact uploaded. | **Complete for the defined Phase 0.3O scope** |
 | 0.3P | Deterministic synthetic PBM P4 rendering of the Phase 0.3O scene. GitHub Actions run 7: 21/21 unittest tests passed; implementation succeeded; 28 primitives rendered; PBM and provenance sidecar committed; run artifact uploaded. | **Complete for the defined Phase 0.3P scope** |
