@@ -1,0 +1,10 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Local test output
+output_test/
+
+# Local virtual environments
+.venv/
+venv/
