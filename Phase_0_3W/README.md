@@ -46,3 +46,19 @@ Python 3.12 standard library only. Generated report: `output/phase03w_report.jso
 - Geometry coordinates are abstract layout coordinates, not geographic coordinates.
 - The PBM is a synthetic reference, not a natural photograph or demonstrated natural-image carrier.
 - No natural-image semantic decoding, compression advantage, or visual usefulness is claimed.
+
+## Verified results — GitHub Actions run 46
+
+**PASS — 26/26 tests**
+
+- Phase 0 canonical capsule: 27 claims; 37 entities; 21 predicates; 11 evidence records; 10 excerpts; 3 sources; 1 context. Canonical SHA-256: `270b8815384aec77e8acf07eb0c729c4f22a0acf20ade8f9249bb4d5620bc6e4`.
+- Phase 0.2 canonical capsule: 40 claims; 54 entities; 28 predicates; 25 evidence records; 12 excerpts; 4 sources; 1 context. Canonical SHA-256: `2ca9b0848bdf882428901fd1602cbf7b3050574f669cfd53c58e0313693fe61a`.
+- Provenance verified across both capsules: 7 snapshots, 29 locators, 36 evidence spans and 274 canonical-record hashes. Complete publisher-document hashes: 0 (the inputs contain excerpt bundles only).
+- V-K stream: 13 held-out records decoded exactly; decoded and expected SHA-256 both `9803e1f20ce162d286265ab1b6e64cb5f03245cc098f532eeba12804b59f5ecf`.
+- O geometry grammar: 6 locations, 3 directed relations, 6 measurements, 8 qualifiers, 1 incomplete relationship and 4 context references; specification reconstructed exactly.
+- P4: 2608 × 3214 pixels; 326 bytes per row; 1,047,764 raster bytes; 0 padding bits per row; 28 primitive IDs; PBM and sidecar hashes verified.
+- Corruption tests cover duplicate JSON keys, unsupported versions, unknown references, qualifier corruption, unsafe provenance paths, changed capsule/snapshot hashes, unknown pattern IDs, invalid slots, invalid geometry references/coordinates, and truncated/extra PBM raster data.
+
+Run: [GitHub Actions run 46](https://github.com/wizekin/Knowledge-Compression/actions/runs/52771849171). Generated report: `output/phase03w_report.json`. Output commit: `3bef0865530cf21e6f86de28c80d2cdac9f93cd0`. Artifact: `Phase_0_3W-52771849171` (5,284 bytes; SHA-256 `101eb008a7b3533d83323a75ecc750cfe029864331fab25b50048b0b49d070fb`).
+
+**Interpretation:** this is an independently written Python decoder, not a second-language implementation. The PBM pixels and sidecar are verified, but pixel-to-semantic-vector reconstruction is not implemented. Exact structural recovery and hash verification do not establish source truth, factual accuracy, compression advantage or natural-image semantic decoding.
