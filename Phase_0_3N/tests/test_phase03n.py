@@ -54,6 +54,18 @@ def fixtures():
                 ],
             },
             {
+                "sentence_id": "D24",
+                "proposition_node_id": "proposition:D24",
+                "components": [
+                    {"component_id": "c10", "slot_path": "route_distance", "slot_key": "route_distance", "role_class": "QUANTITY_ATTRIBUTE", "value": 130},
+                    {"component_id": "c11", "slot_path": "distance_unit", "slot_key": "distance_unit", "role_class": "UNIT_ATTRIBUTE", "value": "kilometre"},
+                    {"component_id": "c12", "slot_path": "unit2", "slot_key": "unit2", "role_class": "UNIT_ATTRIBUTE", "value": "kilometres"},
+                ],
+                "qualifiers": [
+                    {"node_id": "q3", "path": "route_distance", "operator": "APPROX", "source_phrase": "approximately 130-kilometre"}
+                ],
+            },
+            {
                 "sentence_id": "D21",
                 "proposition_node_id": "proposition:D21",
                 "components": [
@@ -130,6 +142,16 @@ def fixtures():
                 "unit_candidates": [],
                 "qualifier_ids": ["q1"],
                 "evidence_span_ids": ["e1"],
+            },
+            {
+                "measurement_id": "m5",
+                "sentence_id": "D24",
+                "proposition_node_id": "proposition:D24",
+                "field": "route_distance",
+                "value": 130,
+                "unit_candidates": [],
+                "qualifier_ids": ["q3"],
+                "evidence_span_ids": ["e5"],
             },
             {
                 "measurement_id": "m2",
@@ -268,6 +290,26 @@ class Phase03NTests(unittest.TestCase):
             d21["unit_binding"]["status"],
             "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION",
         )
+
+    def test_approximate_d01_measurement_is_not_exact(self):
+        l_model, m_model = fixtures()
+        model = build_model(l_model, m_model)
+        item = next(x for x in model["measurements"]
+                    if x["measurement_id"] == "m1")
+        interpretation = item["numeric_interpretation"]
+        self.assertEqual(interpretation["role"], "APPROXIMATE_SOURCE_VALUE")
+        self.assertFalse(interpretation["exact_value_asserted"])
+        self.assertEqual(interpretation["approximation_qualifier_ids"], ["q1"])
+
+    def test_approximate_d24_measurement_is_not_exact(self):
+        l_model, m_model = fixtures()
+        model = build_model(l_model, m_model)
+        item = next(x for x in model["measurements"]
+                    if x["measurement_id"] == "m5")
+        interpretation = item["numeric_interpretation"]
+        self.assertEqual(interpretation["role"], "APPROXIMATE_SOURCE_VALUE")
+        self.assertFalse(interpretation["exact_value_asserted"])
+        self.assertEqual(interpretation["approximation_qualifier_ids"], ["q3"])
 
     def test_gt_threshold_not_exact_measurement(self):
         l_model, m_model = fixtures()
