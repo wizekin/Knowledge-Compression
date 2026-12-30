@@ -1,0 +1,256 @@
+{
+  "phase": "LS-0",
+  "title": "Lexical-Semantic Baseline Audit",
+  "status": "completed",
+  "method": "deterministic execution of the existing Phase 3 text acquisition adapter against fixed synthetic diagnostic probes",
+  "python_compatibility": "3.12+",
+  "inputs": {
+    "phase3_rule_spec_sha256": "5389694a999e51da411110674afb7a57b41510f70b1ad18016d512198a1eb1da",
+    "probe_fixture_sha256": "45a2d9e2b8b787887ab919bb61ec0aa7edca601dc359d12a97c3ab0a3677dde8",
+    "phase3_acquisition_source_sha256": "31c677f6719de6e601a4ef021e485ec2a53451a8a93a1c8f9803ff0f1112e551"
+  },
+  "summary": {
+    "probe_count": 12,
+    "exact_rule_matches": 2,
+    "preserved_residuals": 10,
+    "other_outcomes": 0,
+    "interpretation": "Observed outcomes characterize exact-rule coverage only; residuals do not establish semantic equivalence or non-equivalence."
+  },
+  "capability_inventory": [
+    {
+      "capability": "exact configured surface-pattern matching",
+      "status": "implemented_bounded",
+      "evidence": "Phase_3/acquisition.py: compiled full-line regex rules; exactly one match required"
+    },
+    {
+      "capability": "explicit entity aliases",
+      "status": "implemented_bounded",
+      "evidence": "Phase_3/acquisition.py: aliases declared in acquisition_spec.json; alias collisions rejected"
+    },
+    {
+      "capability": "structured JSON field mapping",
+      "status": "implemented_bounded",
+      "evidence": "Phase_3/structured_import.py: explicit source-field mapping and JSON Pointer provenance"
+    },
+    {
+      "capability": "canonical semantic record representation",
+      "status": "representation_only",
+      "evidence": "Phase_1 capsule schema: typed entities, predicates, ordered roles, claims, qualifiers, polarity and modality"
+    },
+    {
+      "capability": "lemmatization and stemming",
+      "status": "not_implemented_in_audited_text_path",
+      "evidence": "No morphological normalization in Phase_3/acquisition.py"
+    },
+    {
+      "capability": "part-of-speech tagging",
+      "status": "not_implemented_in_audited_text_path",
+      "evidence": "No POS analysis in Phase_3/acquisition.py"
+    },
+    {
+      "capability": "synonym and lexical-relation lookup",
+      "status": "not_implemented_in_audited_text_path",
+      "evidence": "Only configured aliases are consulted; no lexical database"
+    },
+    {
+      "capability": "word-sense disambiguation",
+      "status": "not_implemented_in_audited_text_path",
+      "evidence": "No sense inventory or contextual sense selection"
+    },
+    {
+      "capability": "coreference resolution",
+      "status": "not_implemented_in_audited_text_path",
+      "evidence": "Entity mentions are matched only against explicit aliases"
+    },
+    {
+      "capability": "compositional negation and modality detection",
+      "status": "not_implemented_in_audited_text_path",
+      "evidence": "Polarity and modality are copied from rule declarations, not inferred from sentence composition"
+    },
+    {
+      "capability": "paraphrase and semantic-equivalence recognition",
+      "status": "not_implemented_in_audited_text_path",
+      "evidence": "Exact literal connector and full-line matching"
+    },
+    {
+      "capability": "automatic relation or role inference",
+      "status": "not_implemented_in_audited_text_path",
+      "evidence": "Predicate and ordered roles are declared in the rule specification"
+    }
+  ],
+  "probe_results": [
+    {
+      "id": "P01",
+      "category": "exact_surface_control",
+      "input": "Lingen is located in Germany.",
+      "purpose": "Exact configured positive control.",
+      "matched_claim_count": 1,
+      "residual_count": 0,
+      "residual_classification": [],
+      "candidate_rule_ids": [],
+      "outcome": "matched_declared_rule",
+      "source_line_count": 1
+    },
+    {
+      "id": "P02",
+      "category": "exact_surface_control",
+      "input": "RWE operates the hydrogen facility.",
+      "purpose": "Second exact configured positive control.",
+      "matched_claim_count": 1,
+      "residual_count": 0,
+      "residual_classification": [],
+      "candidate_rule_ids": [],
+      "outcome": "matched_declared_rule",
+      "source_line_count": 1
+    },
+    {
+      "id": "P03",
+      "category": "synonym_or_paraphrase",
+      "input": "Lingen is situated in Germany.",
+      "purpose": "Connector synonym; no equivalent rule is declared.",
+      "matched_claim_count": 0,
+      "residual_count": 1,
+      "residual_classification": [
+        "unmatched"
+      ],
+      "candidate_rule_ids": [],
+      "outcome": "preserved_as_residual",
+      "source_line_count": 1
+    },
+    {
+      "id": "P04",
+      "category": "morphological_or_tense_variation",
+      "input": "Lingen was located in Germany.",
+      "purpose": "Verb tense variation.",
+      "matched_claim_count": 0,
+      "residual_count": 1,
+      "residual_classification": [
+        "unmatched"
+      ],
+      "candidate_rule_ids": [],
+      "outcome": "preserved_as_residual",
+      "source_line_count": 1
+    },
+    {
+      "id": "P05",
+      "category": "syntactic_voice_variation",
+      "input": "Germany is where Lingen is located.",
+      "purpose": "Different syntactic construction.",
+      "matched_claim_count": 0,
+      "residual_count": 1,
+      "residual_classification": [
+        "unmatched"
+      ],
+      "candidate_rule_ids": [],
+      "outcome": "preserved_as_residual",
+      "source_line_count": 1
+    },
+    {
+      "id": "P06",
+      "category": "argument_order_variation",
+      "input": "Germany contains Lingen.",
+      "purpose": "Different predicate and argument order.",
+      "matched_claim_count": 0,
+      "residual_count": 1,
+      "residual_classification": [
+        "unmatched"
+      ],
+      "candidate_rule_ids": [],
+      "outcome": "preserved_as_residual",
+      "source_line_count": 1
+    },
+    {
+      "id": "P07",
+      "category": "negation_composition",
+      "input": "Lingen is not located in Germany.",
+      "purpose": "Negation expressed in the sentence rather than a rule declaration.",
+      "matched_claim_count": 0,
+      "residual_count": 1,
+      "residual_classification": [
+        "unmatched"
+      ],
+      "candidate_rule_ids": [],
+      "outcome": "preserved_as_residual",
+      "source_line_count": 1
+    },
+    {
+      "id": "P08",
+      "category": "modality_composition",
+      "input": "Lingen may be located in Germany.",
+      "purpose": "Possibility expressed in the sentence.",
+      "matched_claim_count": 0,
+      "residual_count": 1,
+      "residual_classification": [
+        "unmatched"
+      ],
+      "candidate_rule_ids": [],
+      "outcome": "preserved_as_residual",
+      "source_line_count": 1
+    },
+    {
+      "id": "P09",
+      "category": "coreference",
+      "input": "It is located in Germany.",
+      "purpose": "Pronoun requiring contextual resolution.",
+      "matched_claim_count": 0,
+      "residual_count": 1,
+      "residual_classification": [
+        "unmatched"
+      ],
+      "candidate_rule_ids": [],
+      "outcome": "preserved_as_residual",
+      "source_line_count": 1
+    },
+    {
+      "id": "P10",
+      "category": "case_variation",
+      "input": "lingen is located in Germany.",
+      "purpose": "Case variation of a declared alias.",
+      "matched_claim_count": 0,
+      "residual_count": 1,
+      "residual_classification": [
+        "unmatched"
+      ],
+      "candidate_rule_ids": [],
+      "outcome": "preserved_as_residual",
+      "source_line_count": 1
+    },
+    {
+      "id": "P11",
+      "category": "unregistered_lexical_alias",
+      "input": "Lingen is located in Deutschland.",
+      "purpose": "Unregistered German country name.",
+      "matched_claim_count": 0,
+      "residual_count": 1,
+      "residual_classification": [
+        "unmatched"
+      ],
+      "candidate_rule_ids": [],
+      "outcome": "preserved_as_residual",
+      "source_line_count": 1
+    },
+    {
+      "id": "P12",
+      "category": "word_sense_context",
+      "input": "The bank approved the loan. They sat on the bank of the river.",
+      "purpose": "Two contexts for the polysemous word bank; current adapter accepts one statement per line and has no word-sense model.",
+      "matched_claim_count": 0,
+      "residual_count": 1,
+      "residual_classification": [
+        "unmatched"
+      ],
+      "candidate_rule_ids": [],
+      "outcome": "preserved_as_residual",
+      "source_line_count": 1
+    }
+  ],
+  "limitations": [
+    "synthetic probes, not an external benchmark or semantic gold dataset",
+    "one existing rule specification and one-statement-per-line acquisition path",
+    "no human annotation, human adjudication, LLM, embeddings or neural extractor",
+    "no factual truth evaluation",
+    "no lexical or semantic subsystem is implemented by LS-0",
+    "structured JSON import is assessed by code inspection and existing tests, not semantic interpretation"
+  ],
+  "visual_carrier_connection": "LS-0 audits the upstream language-to-knowledge step. Better lexical-semantic interpretation is a prerequisite for mapping meaningful canonical structures to a mathematical visual carrier; this phase does not alter PBM or image handling."
+}
