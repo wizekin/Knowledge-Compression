@@ -245,7 +245,7 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 - Report: `Phase_1/output/phase1_report.json`, report SHA-256 `df6d7ed71f5a7bf08c82e25d3e9e58214badfaef`.
 - Actions artifact: `Phase_1-52777539482`, artifact ID `18252002827`, 3,557 bytes, ZIP SHA-256 `9c70e5cebc88781f335abf55c72977dd3f724f00feea7d34f77d1a45d89992f9`.
 - Scope limits: the source-field fixture is synthetic and tests only seven declared mappings. It does not verify external source truth or field fidelity of the manually curated Phase 0/0.2 claims. No compression, open-domain prose extraction, visual encoding, or natural-image semantic decoding was attempted.
-- **Next:** Main Phase 2 — Source identity and provenance.
+- **Next:** Main Phase 3 — Deterministic knowledge acquisition.
 
 ## Main Phase 2 automated execution record
 
