@@ -153,7 +153,9 @@ class IndependentDecoderTests(unittest.TestCase):
 
     def test_visual_coordinate_tampering_rejected(self):
         bad=copy.deepcopy(self.visual)
-        bad["location_primitives"][0]["x"] += 1
+        edge = bad["edge_primitives"][0]
+        source_location = next(x for x in bad["location_primitives"] if x["source_location_id"] == edge["from_location_id"])
+        source_location["x"] += 1
         body=dict(bad);body.pop("specification_sha256")
         bad["specification_sha256"]=sha256(canonical_json_bytes(body))
         with self.assertRaises(ConformanceError) as cm: decode_visual_spec(bad)
@@ -166,6 +168,10 @@ class IndependentDecoderTests(unittest.TestCase):
         self.assertEqual(result["stride_bytes"],326)
         self.assertEqual(result["padding_bits_per_row"],0)
         self.assertEqual(result["primitive_count"],28)
+
+    def test_p4_comments_crlf_and_raster_hash_byte_are_parsed(self):
+        self.assertEqual(parse_p4(b"P4\\r\\n# header comment\\r\\n8 1\\r\\n#")["raster"], b"#")
+        self.assertEqual(parse_p4(b"P4\\n8 1\\n#")["rows"], [[0,0,1,0,0,0,1,1]])
 
     def test_p4_non_byte_aligned_rows_use_independent_stride(self):
         # Width 9 => two bytes per row; the seven low bits of each row are padding.
