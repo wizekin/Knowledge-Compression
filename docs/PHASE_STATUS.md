@@ -26,6 +26,7 @@ Historical user-reported test results are labelled as such; they are not represe
 | 0.3R | Pixel-only Hough line detection: 180 one-degree angle bins, deterministic peak suppression, pixel-supported segments, endpoints/orientations and input hash. GitHub Actions run 11: 11/11 unittest tests passed; execution succeeded; outputs committed and artifact uploaded. Hough peak cap reached (80 peaks; 79 yielded segments), so candidate set is truncated. | **Complete for the defined Phase 0.3R scope** |
 | 0.3S | Versioned canonical capsule schema, conservative migration of Phase 0 and 0.2, typed values, deterministic serialization, stable parser errors, reference/role/context/evidence checks. GitHub Actions run 33: 29/29 unittest tests passed; both migration vectors reproduced and validated; execution report committed. | **Complete for the defined Phase 0.3S scope; structural validity only** |
 | 0.3T | Versioned provenance sidecar; three snapshots for Phase 0 and four for Phase 0.2; exact UTF-8 excerpt bundles, internal byte locators, evidence spans, snapshot identity/content hashes and canonical-record hashes. GitHub Actions run 39: 19/19 tests passed; both manifests and all snapshot hashes verified; outputs committed. Full publisher-document bytes were unavailable and are not claimed. | **Complete for the available excerpt-bundle provenance scope** |
+| 0.3V-K | Deterministic structural pattern learner trained on 27 Phase 0 claims; 3 patterns found. Held out 13 new Phase 0.2 claims after excluding cumulative IDs; 0/13 reused a pattern. Exact reconstruction and hash equality passed. Full codec 15,015 B versus 11,076 B raw, 1,388 B XZ, 1,336 B Zstandard and 5,034 B Re-Pair. GitHub Actions run 43: 10/10 tests passed; generated report and encoded output committed. | **Complete negative reuse/compression result for this bounded corpus; no generalization claim** |
 
 ## Phase 0.3S automated execution record
 
@@ -187,3 +188,16 @@ The visual-analysis branch is currently at Phase 0.3R. Phases 0.3Q and 0.3R are 
 | 0.3R | CI-observed (run 11) | Geometric candidates; not semantic objects; cap accounting needs correction |
 
 See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code and automation findings. Evidence grades must be updated from the run logs and reports, not inferred from folder presence.
+
+
+## Phase 0.3V-K automated execution record
+
+- GitHub Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52759605427 (run 43), conclusion success.
+- Tests: 10 passed, 0 failed; Python 3.12 standard-library unittest.
+- Training input: 27 Phase 0 claims, SHA-256 `ad363a18603b289bc168ab8f2ada5da30cba344e7edbc2ac001b0d1b10087cd1`; three recurring structural patterns were learned, with training frequencies 2, 2 and 3.
+- Held-out input: 13 new Phase 0.2 claim IDs, SHA-256 `1e880d274e8c30354652b8e1c628357d06da30032bfc75b3be7a74054f41ff86`. Existing Phase 0 claim IDs were excluded because Phase 0.2 is cumulative.
+- Pattern coverage: 0/13 (0%); all 13 records used raw fallback. Exact canonical object reconstruction passed and decoded/held-out SHA-256 values matched: `9803e1f20ce162d286265ab1b6e64cb5f03245cc098f532eeba12804b59f5ecf`.
+- Complete codec cost: 15,015 B (3,544 B model + 11,388 B payload + 60 B framing + 23 B container overhead). Baselines on the same held-out claim bytes: raw 11,076 B; XZ 1,388 B; Zstandard 1,336 B; Re-Pair 5,034 B (114 rules; 4,239 B vocabulary/rule model).
+- The pattern codec was 35.5634% larger than raw, 981.7723% larger than XZ, 1,023.8772% larger than Zstandard and 198.2718% larger than Re-Pair. No compression advantage was demonstrated.
+- Generated report: `Phase_0_3V_K/output/phase03vk_report.json`; exact encoded held-out records: `Phase_0_3V_K/output/heldout_encoded.json`. Output commit: `9fe1b0509dcccf20469f8c3cd13ddecaa0db1f02`. Actions artifact: `Phase_0_3V_K-52759605427`, artifact ID `18243279728`, 5,597 bytes, ZIP SHA-256 `1870f9848678bc81e3a7a831f961ee6e8a6617974dbf145a53d98528719cc962`.
+- Scope limits: this is one small, single-topic incremental corpus sharing project/source history, not independent-domain validation. Patterns are structural templates, not semantic equivalence classes. Full model, payload, framing and container overhead are counted; shared schema and decoder runtime are excluded. No natural-image encoding or visual-usefulness measurement was performed.
