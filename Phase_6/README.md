@@ -47,6 +47,7 @@ Timing is descriptive and can vary by machine. Operation counts and correctness 
 ## Interpretation and limits
 - With no \`--natural-image\`, the natural-image arm is explicitly \`NOT_RUN_NO_NATURAL_IMAGE_INPUT\`; the report is partial.
 - A supplied photograph enables an image-derived address-space comparison, not semantic image understanding.
+- The current implementation is a flat 2D patch-address prototype, not yet a hierarchical Knowledge Forest. No tree-learning or forest-navigation result is claimed.
 - Queries are already structured IDs; no natural-language parsing, open-domain search, or semantic inference is evaluated.
 - Exact retrieval does not establish source truth, semantic fidelity, compression advantage, or human usability.
 - This phase tests whether natural-image spatial structure is useful as a machine navigation/address layer for linked knowledge, not whether a photograph itself losslessly carries text.
