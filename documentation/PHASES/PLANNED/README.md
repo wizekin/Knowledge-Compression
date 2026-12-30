@@ -33,9 +33,9 @@ flowchart TD
   T --> W
   V --> W
   U -. "only if selected" .-> W
-  W --> X["0.3X: Phase 0 exit gate"]
+  W --> X["0.3X: Phase 0 exit gate — complete"]
   V --> X
-  X --> M["Main Phase 1 decision"]
+  X --> M["Main Phase 1: architecture specification"]
 ```
 
 E001 is independent of the S/T/V-K critical path and is not a prerequisite. It tests exact text reconstruction from surface-pattern reuse; V-K tests canonical knowledge-record reuse. A positive result in one does not imply a positive result in the other.
