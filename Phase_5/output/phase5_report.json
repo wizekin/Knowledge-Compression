@@ -1,0 +1,88 @@
+{
+  "phase": "Phase_5",
+  "status": "PASS_EXACT_PBM_CARRIER_ROUNDTRIP",
+  "grammar": "KC-VISUAL-LANGUAGE 1.0.0; nine distinct 8x8 glyphs identify canonical record collections",
+  "carrier": "PBM P4 width=8; each stream byte is one raster row; header height gives exact raster byte count; no sidecar",
+  "tracks": {
+    "literal_surface_rules": {
+      "source_sha256": "787dbcaeda7e1f36dbf07da300d2b7938f5d0ccf6e38b187fe06639e9b33a572",
+      "canonical_sha256": "3095d06063d8155bed75e8cb78fca97b88102da802945111f2cd8dc9ebcbdc5f",
+      "decoded_sha256": "3095d06063d8155bed75e8cb78fca97b88102da802945111f2cd8dc9ebcbdc5f",
+      "exact_reconstruction": true,
+      "record_counts": {
+        "claims": 4,
+        "contexts": 1,
+        "entities": 6,
+        "evidence": 4,
+        "excerpts": 4,
+        "patterns": 1,
+        "predicates": 2,
+        "sources": 1,
+        "visual_bindings": 0
+      },
+      "pbm": {
+        "path": "Phase_5/output/literal_surface_rules.pbm",
+        "width": 8,
+        "height": 7839,
+        "file_bytes": 7849,
+        "sha256": "d9e93d9f8ead637563f158ee935c84336d7c1f08394ab5c1b1dec3c2af039320"
+      },
+      "baselines": {
+        "canonical_json_bytes": 6688,
+        "xz_preset_9_bytes": 1716,
+        "zstandard_level_19_bytes": null,
+        "zstandard_status": "NOT_AVAILABLE_IN_STANDARD_LIBRARY_RUNNER"
+      },
+      "pbm_minus_raw_bytes": 1161,
+      "pbm_minus_xz_bytes": 6133,
+      "proposed_patterns_not_promoted": true,
+      "visual_bindings_added": 0
+    },
+    "structured_json": {
+      "source_sha256": "054777cdf15ef7fb63e0e1174c88654ea08274d4b911d8df1b056429171cc8b5",
+      "canonical_sha256": "81e181b9f4b5b212fe4936391e645018ab926abdc85a4faaa84d561f50295282",
+      "decoded_sha256": "81e181b9f4b5b212fe4936391e645018ab926abdc85a4faaa84d561f50295282",
+      "exact_reconstruction": true,
+      "record_counts": {
+        "claims": 2,
+        "contexts": 1,
+        "entities": 3,
+        "evidence": 2,
+        "excerpts": 2,
+        "patterns": 0,
+        "predicates": 1,
+        "sources": 1,
+        "visual_bindings": 0
+      },
+      "pbm": {
+        "path": "Phase_5/output/structured_json.pbm",
+        "width": 8,
+        "height": 4692,
+        "file_bytes": 4702,
+        "sha256": "ebaa01a2a37458fa850437ac29766769781b60b11b564cd46a654cb7cdc86d7e"
+      },
+      "baselines": {
+        "canonical_json_bytes": 3663,
+        "xz_preset_9_bytes": 1236,
+        "zstandard_level_19_bytes": null,
+        "zstandard_status": "NOT_AVAILABLE_IN_STANDARD_LIBRARY_RUNNER"
+      },
+      "pbm_minus_raw_bytes": 1039,
+      "pbm_minus_xz_bytes": 3466,
+      "proposed_patterns_not_promoted": true,
+      "visual_bindings_added": 0
+    }
+  },
+  "visual_usefulness": "NOT_MEASURED_NO_TASK_OR_ADVANTAGE_ESTABLISHED",
+  "natural_image_semantics": "NOT_IMPLEMENTED",
+  "pattern_gate": "Phase 4 candidates remain proposed; Phase 5 maps canonical record types only and does not claim learned-pattern visualisation.",
+  "interpretation": "Exact decode establishes a reversible PBM carrier for canonical capsule records, not visual comprehension, natural-photo semantic decoding or compression advantage.",
+  "limitations": [
+    "two small synthetic Phase 4 capsules only",
+    "glyphs identify record collections, not concepts or meanings",
+    "record bodies remain canonical JSON payloads represented as raster rows",
+    "PBM cost includes in-band grammar descriptor, envelope, lengths, glyphs and header; decoder implementation is assumed shared",
+    "no natural photographs or independent-domain patterns",
+    "no visual task comparing glyph navigation with IDs or graph navigation"
+  ]
+}
