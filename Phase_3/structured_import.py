@@ -42,6 +42,8 @@ def _pairs_no_duplicates(pairs):
 
 
 def _typed(value):
+    if isinstance(value, float):
+        raise StructuredImportError("FLOAT_NOT_CANONICAL", "use an exact integer or declared decimal string")
     if value is None:
         return {"type": "null"}
     if isinstance(value, bool):
