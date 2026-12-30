@@ -1,0 +1,13 @@
+{
+  "fixture_notice": "Synthetic machine-readable conformance fixture; not a real-world source or factual claim.",
+  "project": {
+    "name": "Example industrial project",
+    "capacity_mw": 120,
+    "operational": false,
+    "target_year": null
+  },
+  "registry": {
+    "publisher": "Example registry",
+    "record_id": "REG-001"
+  }
+}
