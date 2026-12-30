@@ -30,7 +30,13 @@ def decode_pbm(data:bytes)->dict:
     grammar=json.loads(raster[pos:pos+glen]); pos+=glen
     if grammar.get("format")!="KC-VISUAL-LANGUAGE" or grammar.get("version")!="1.0.0" or grammar.get("glyph_size")!=[8,8]: raise VisualDecodeError("UNSUPPORTED_VISUAL_GRAMMAR")
     symbols=grammar.get("symbols")
-    if not isinstance(symbols,list) or len(symbols)!=9: raise VisualDecodeError("INVALID_SYMBOL_TABLE")
+    expected=[{"code":i+1,"collection":name,"record_type":kind} for i,(name,kind) in enumerate(COLLECTIONS)]
+    if symbols!=expected or grammar.get("collection_order")!=[name for name,_ in COLLECTIONS]:
+        raise VisualDecodeError("NONCANONICAL_SYMBOL_TABLE")
+    if grammar.get("carrier")!="PBM-P4" or grammar.get("carrier_layout")!="width=8; each raster row is one stream byte":
+        raise VisualDecodeError("INVALID_CARRIER_LAYOUT")
+    if grammar.get("record_layout")!="8 glyph rows; 4-byte big-endian JSON length; canonical UTF-8 JSON record":
+        raise VisualDecodeError("INVALID_RECORD_LAYOUT")
     sm={}
     for item in symbols:
         code=item.get("code"); pair=(item.get("collection"),item.get("record_type"))
