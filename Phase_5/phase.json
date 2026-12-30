@@ -1,7 +1,7 @@
 {
   "phase": "Phase_5",
   "title": "Mathematical Visual Language and PBM Representation",
-  "revision": "1.0.0",
+  "revision": "1.0.1",
   "tests_dir": "Phase_5/tests",
   "run_command": [
     "python",
