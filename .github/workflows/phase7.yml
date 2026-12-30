@@ -1,0 +1,30 @@
+name: Phase 7 — Numerical Codec
+on:
+  push:
+    paths:
+      - "Phase_7/**"
+      - ".github/workflows/phase7.yml"
+  pull_request:
+    paths:
+      - "Phase_7/**"
+      - ".github/workflows/phase7.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phase7:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test independent codec and decoder
+        run: python -m unittest discover -s Phase_7/tests -v
+      - name: Run benchmark
+        run: python Phase_7/run_phase7.py
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: Phase_7-report
+          path: Phase_7/output/phase7_report.json
