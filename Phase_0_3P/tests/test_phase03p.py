@@ -93,7 +93,7 @@ class Phase03PTests(unittest.TestCase):
 
     def test_primitive_registry_includes_all_visual_primitives(self):
         _,side=render(fixture())
-        self.assertEqual(side["primitive_count"],6)
+        self.assertEqual(side["primitive_count"],7)
         self.assertEqual(set(side["primitive_ids_rendered"]),{
             "visual:location:a","visual:location:b","visual:edge:ab",
             "visual:measurement:m1","visual:qualifier:q1",
