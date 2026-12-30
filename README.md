@@ -1,1 +1,27 @@
-# Knowledge-Compression
+# Knowledge Compression
+
+Research software for investigating whether structures and patterns in natural images can serve as carriers or representations for text and knowledge.
+
+## Research boundary
+
+Current stages establish text-derived propositions, evidence links, graph structure, and spatial relationships. These are preparatory representations. They do **not** yet demonstrate natural-image feature detection, image-based encoding, lossless recovery from natural images, or compression.
+
+A binary raster such as PBM is only a direct binary carrier; it is not, by itself, semantic image representation.
+
+## Automated phase workflow
+
+Each phase lives under `phases/Phase_x/`. A phase runs independently through GitHub Actions. The workflow runs only that phase's unit tests and its declared implementation command. It records logs, outputs, hashes, and run metadata as an Actions artifact.
+
+See [Automation](docs/AUTOMATION.md) and [Phase status](docs/PHASE_STATUS.md).
+
+## Research integrity
+
+- Report only outputs actually produced by the implementation.
+- Distinguish structural validation from semantic correctness.
+- Preserve source provenance and input/output hashes.
+- Do not claim image mapping or compression until directly demonstrated.
+- Do not advance to the next phase until the current phase has been inspected and accepted.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
