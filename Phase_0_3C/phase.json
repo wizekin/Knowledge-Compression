@@ -1,0 +1,13 @@
+{
+  "phase": "0.3C",
+  "tests_dir": "Phase_0_3C",
+  "run_command": [
+    "python",
+    "Phase_0_3C/run_phase03c.py",
+    "--input",
+    "Phase_0_3B/blind_sentences.json",
+    "--output",
+    "Phase_0_3C/output"
+  ],
+  "revision": "canonical-shared-input-and-path-regression-test-1"
+}
