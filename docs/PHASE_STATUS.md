@@ -25,7 +25,7 @@ Historical user-reported test results are labelled as such; they are not represe
 | 0.3Q | Pixel-only PBM analysis: foreground statistics, horizontal runs, 8-connected components, projections, multiscale occupancy and downsampled occupancy PBM. GitHub Actions run 9: 19/19 unittest tests passed; execution succeeded; outputs committed and artifact uploaded. | **Complete for the defined Phase 0.3Q scope** |
 | 0.3R | Pixel-only Hough line detection: 180 one-degree angle bins, deterministic peak suppression, pixel-supported segments, endpoints/orientations and input hash. GitHub Actions run 11: 11/11 unittest tests passed; execution succeeded; outputs committed and artifact uploaded. Hough peak cap reached (80 peaks; 79 yielded segments), so candidate set is truncated. | **Complete for the defined Phase 0.3R scope** |
 | 0.3S | Versioned canonical capsule schema, conservative migration of Phase 0 and 0.2, typed values, deterministic serialization, stable parser errors, reference/role/context/evidence checks. GitHub Actions run 33: 29/29 unittest tests passed; both migration vectors reproduced and validated; execution report committed. | **Complete for the defined Phase 0.3S scope; structural validity only** |
-| 0.3T | Versioned provenance sidecar; 3/4 source snapshots for Phase 0/0.2; exact UTF-8 excerpt bundles, internal byte locators, evidence spans, snapshot identity/content hashes and canonical-record hashes. GitHub Actions run 38: 18/18 tests passed; both manifests and all snapshot hashes verified; outputs committed. Full publisher-document bytes were unavailable and are not claimed. | **Complete for the available excerpt-bundle provenance scope** |
+| 0.3T | Versioned provenance sidecar; three snapshots for Phase 0 and four for Phase 0.2; exact UTF-8 excerpt bundles, internal byte locators, evidence spans, snapshot identity/content hashes and canonical-record hashes. GitHub Actions run 38: 18/18 tests passed; both manifests and all snapshot hashes verified; outputs committed. Full publisher-document bytes were unavailable and are not claimed. | **Complete for the available excerpt-bundle provenance scope** |
 
 ## Phase 0.3S automated execution record
 
@@ -145,7 +145,7 @@ The remaining packets are specified in the [Documentation Hub roadmap](../docume
 | Phase | Scope | Status |
 |---|---|---|
 | 0.3S | Canonical capsule schema, conservative Phase 0/0.2 migration, typed values, parser and conformance tests | 29/29 CI tests passed; migration runner passed (run 33) |
-| 0.3T | Source snapshots, locators, and evidence provenance | Planned — not implemented |
+| 0.3T | Versioned excerpt-bundle provenance sidecar, local UTF-8 byte locators, evidence spans, snapshot/content identity hashes and canonical-record hashes. GitHub Actions run 38: 18/18 tests passed; Phase 0 and 0.2 manifests verified. Full publisher-document bytes unavailable. | **Complete for available excerpt-bundle provenance scope** |
 | 0.3V-K | Knowledge-pattern reuse and complete bit-cost benchmark | Planned — not implemented |
 | 0.3U-G | Conditional mathematical geometry/path experiment | Conditional — not implemented |
 | 0.3W | Independent decoder and cross-representation conformance | Planned — not implemented |
