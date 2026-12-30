@@ -1,0 +1,15 @@
+{
+  "phase": "0.3Q",
+  "tests_dir": "Phase_0_3Q/tests",
+  "run_command": [
+    "python",
+    "Phase_0_3Q/phase03q_analyse_pixels.py",
+    "--input-pbm",
+    "Phase_0_3P/output/phase03p_reference.pbm",
+    "--sidecar",
+    "Phase_0_3P/output/phase03p_sidecar.json",
+    "--output-dir",
+    "Phase_0_3Q/output"
+  ],
+  "revision": "pixel-only-structural-analysis-1"
+}
