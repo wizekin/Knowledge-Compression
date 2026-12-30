@@ -1,0 +1,6 @@
+{
+  "phase_id": "Phase_LS0",
+  "title": "LS-0 Lexical-Semantic Baseline Audit",
+  "tests_dir": "Phase_LS0/tests",
+  "run_command": ["python", "Phase_LS0/run_ls0.py"]
+}
