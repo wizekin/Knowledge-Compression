@@ -45,6 +45,6 @@ class PatternTests(unittest.TestCase):
   raw=b'{"a":[1,2,1,2],"b":"repeat","c":"repeat"}';self.assertEqual(repair_decode(repair_encode(raw)),raw)
  def test_full_cost_includes_model_and_framing(self):
   t=capsule([claim("C1"),claim("C2")]);e=encode_claims([claim("C3")],{"P1":t["records"]["predicates"][0]},build_model(t));c=encode_cost(e)
-  self.assertGreater(c["total_bytes"],c["payload_bytes"]);self.assertGreater(c["total_bytes"],c["model_bytes"])
+  self.assertGreater(c["total_bytes"],c["payload_bytes"]);self.assertGreater(c["total_bytes"],c["model_bytes"]);self.assertEqual(c["total_bytes"],c["model_bytes"]+c["payload_bytes"]+c["framing_bytes"]+c["container_overhead_bytes"])
 
 if __name__=="__main__": unittest.main()
