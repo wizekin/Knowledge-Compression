@@ -1,0 +1,259 @@
+{
+  "phase": "Phase_6",
+  "experiment": "AUTOMATED_KNOWLEDGE_RETRIEVAL_ADDRESS_SPACE_COMPARISON",
+  "status": "PARTIAL_NATURAL_IMAGE_INPUT_REQUIRED",
+  "evaluation_mode": "MACHINE_ONLY_DETERMINISTIC_RETRIEVAL_AGENT",
+  "source_capsules": [
+    {
+      "path": "/home/runner/work/Knowledge-Compression/Knowledge-Compression/Phase_3/output/capsule.json",
+      "sha256": "e970a275c95b21591b699b12247e10f6892f05d4f20ea2c3e0138f6c04a629d3"
+    },
+    {
+      "path": "/home/runner/work/Knowledge-Compression/Knowledge-Compression/Phase_3/output/structured/capsule.json",
+      "sha256": "054777cdf15ef7fb63e0e1174c88654ea08274d4b911d8df1b056429171cc8b5"
+    }
+  ],
+  "corpus": {
+    "claim_count": 6,
+    "entity_count": 9,
+    "query_count": 12,
+    "positive_queries": 6,
+    "negative_queries": 6
+  },
+  "query_contract": "Exact structured (source_entity_id, predicate_id, target_entity_id) queries; success requires the exact claim and linked evidence IDs; no natural-language parsing or semantic inference.",
+  "cost_accounting": "Per-strategy serialized index/address-map size is reported; the common source capsules are excluded from each strategy. Natural-image cost additionally includes the complete supplied PNG file. Index and layout construction times are separately reported.",
+  "strategies": [
+    {
+      "strategy": "numeric_id",
+      "query_count": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "positive_recall": 1.0,
+      "negative_specificity": 1.0,
+      "mean_navigation_operations": 1,
+      "median_navigation_operations": 1.0,
+      "mean_query_time_ns": 234.34666666666666,
+      "timing_repeats": 25,
+      "serialized_index_bytes": 787,
+      "index_construction_time_ns": 2785,
+      "layout_construction_time_ns": 0,
+      "returned_claim_ids": [
+        "CLM-00001",
+        null,
+        "CLM-00002",
+        null,
+        "CLM-00003",
+        null,
+        "CLM-00004",
+        null,
+        "CLM-JSON-00001",
+        null,
+        "CLM-JSON-00002",
+        null
+      ],
+      "returned_evidence_ids": [
+        [
+          "EVD-00001"
+        ],
+        [],
+        [
+          "EVD-00002"
+        ],
+        [],
+        [
+          "EVD-00003"
+        ],
+        [],
+        [
+          "EVD-00004"
+        ],
+        [],
+        [
+          "EVD-JSON-00001"
+        ],
+        [],
+        [
+          "EVD-JSON-00002"
+        ],
+        []
+      ]
+    },
+    {
+      "strategy": "knowledge_graph",
+      "query_count": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "positive_recall": 1.0,
+      "negative_specificity": 1.0,
+      "mean_navigation_operations": 1,
+      "median_navigation_operations": 1.0,
+      "mean_query_time_ns": 337.63,
+      "timing_repeats": 25,
+      "serialized_index_bytes": 654,
+      "index_construction_time_ns": 4938,
+      "layout_construction_time_ns": 0,
+      "returned_claim_ids": [
+        "CLM-00001",
+        null,
+        "CLM-00002",
+        null,
+        "CLM-00003",
+        null,
+        "CLM-00004",
+        null,
+        "CLM-JSON-00001",
+        null,
+        "CLM-JSON-00002",
+        null
+      ],
+      "returned_evidence_ids": [
+        [
+          "EVD-00001"
+        ],
+        [],
+        [
+          "EVD-00002"
+        ],
+        [],
+        [
+          "EVD-00003"
+        ],
+        [],
+        [
+          "EVD-00004"
+        ],
+        [],
+        [
+          "EVD-JSON-00001"
+        ],
+        [],
+        [
+          "EVD-JSON-00002"
+        ],
+        []
+      ]
+    },
+    {
+      "strategy": "synthetic_canvas",
+      "query_count": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "positive_recall": 1.0,
+      "negative_specificity": 1.0,
+      "mean_navigation_operations": 3.1666666666666665,
+      "median_navigation_operations": 3.0,
+      "mean_query_time_ns": 679.41,
+      "timing_repeats": 25,
+      "serialized_index_bytes": 876,
+      "index_construction_time_ns": 2023,
+      "layout_construction_time_ns": 3055,
+      "returned_claim_ids": [
+        "CLM-00001",
+        null,
+        "CLM-00002",
+        null,
+        "CLM-00003",
+        null,
+        "CLM-00004",
+        null,
+        "CLM-JSON-00001",
+        null,
+        "CLM-JSON-00002",
+        null
+      ],
+      "returned_evidence_ids": [
+        [
+          "EVD-00001"
+        ],
+        [],
+        [
+          "EVD-00002"
+        ],
+        [],
+        [
+          "EVD-00003"
+        ],
+        [],
+        [
+          "EVD-00004"
+        ],
+        [],
+        [
+          "EVD-JSON-00001"
+        ],
+        [],
+        [
+          "EVD-JSON-00002"
+        ],
+        []
+      ]
+    },
+    {
+      "strategy": "random_address",
+      "query_count": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "positive_recall": 1.0,
+      "negative_specificity": 1.0,
+      "mean_navigation_operations": 3.1666666666666665,
+      "median_navigation_operations": 3.0,
+      "mean_query_time_ns": 623.22,
+      "timing_repeats": 25,
+      "serialized_index_bytes": 876,
+      "index_construction_time_ns": 1582,
+      "layout_construction_time_ns": 17506,
+      "returned_claim_ids": [
+        "CLM-00001",
+        null,
+        "CLM-00002",
+        null,
+        "CLM-00003",
+        null,
+        "CLM-00004",
+        null,
+        "CLM-JSON-00001",
+        null,
+        "CLM-JSON-00002",
+        null
+      ],
+      "returned_evidence_ids": [
+        [
+          "EVD-00001"
+        ],
+        [],
+        [
+          "EVD-00002"
+        ],
+        [],
+        [
+          "EVD-00003"
+        ],
+        [],
+        [
+          "EVD-00004"
+        ],
+        [],
+        [
+          "EVD-JSON-00001"
+        ],
+        [],
+        [
+          "EVD-JSON-00002"
+        ],
+        []
+      ]
+    }
+  ],
+  "natural_image": {
+    "status": "NOT_RUN_NO_NATURAL_IMAGE_INPUT",
+    "metadata": null,
+    "image_sha256": null,
+    "limitations": [
+      "image pixels supply address-space features only; they are not semantically decoded",
+      "entity-to-patch assignment is deterministic but non-semantic",
+      "PNG input must be a non-interlaced 8-bit RGB/RGBA/grayscale image"
+    ]
+  },
+  "interpretation": "This measures deterministic machine retrieval over exact structured queries. It does not measure human usability, natural-language understanding, factual truth, semantic image recognition, lossless text compression, or generalization beyond the supplied capsules.",
+  "visual_carrier_connection": "Natural-image patch statistics are used as an address layout for linked knowledge records. The experiment tests whether this image-derived spatial address space improves machine retrieval over a synthetic grid, graph traversal, numeric lookup, and seeded random layout; it does not claim that image pixels encode claim meaning."
+}
