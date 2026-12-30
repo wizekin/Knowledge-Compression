@@ -13,7 +13,7 @@ class Phase7Tests(unittest.TestCase):
         encoded=field_delta(rows)
         # signed zigzag inverse after independent unsigned decode
         signed=[(v//2 if v%2==0 else -(v//2)-1) for v in encoded]
-        cols=[signed[i::3] for i in range(3)]
+        cols=[signed[i*3:(i+1)*3] for i in range(3)]
         restored=[] 
         for col in cols:
             prev=0; vals=[]
