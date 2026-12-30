@@ -30,5 +30,5 @@
     "No human annotation, LLM, embedding, or neural extractor is used."
   ],
   "schema_version": "0.3T.1",
-  "validation_revision": 3
+  "validation_revision": 4
 }
