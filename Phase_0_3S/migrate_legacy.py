@@ -45,11 +45,11 @@ def migrate(old):
       "records":records,
       "migration":{
        "source_format":old.get("format"),"source_capsule_id":old.get("capsule_id"),
-       "policy":"Conservative structural migration. Legacy strings that resolve to concept IDs become typed ENTITY references; other JSON values are preserved as typed JSON literals. Legacy qualifiers are retained with origin=legacy_untyped. No semantic interpretation is inferred.",
+       "policy":"Conservative structural migration. Legacy strings that resolve to concept IDs become typed ENTITY references; other JSON values are preserved as typed JSON literals. Legacy qualifiers are retained with origin=legacy_untyped. No polarity, modality, uncertainty, quantity, unit, date, or scope meaning is inferred.",
        "preserved_legacy_top_level_fields":[k for k in old if k not in {"sources","concepts","predicates","claims","evidence","evidence_excerpts","contexts"}],\n       "unresolved_semantic_inference":[
         "Legacy qualifier keys and values are preserved without semantic reinterpretation.",
-        "Quantity-like concept labels remain ENTITY labels unless the source explicitly supplies a typed quantity.",
-        "Polarity, modality, and uncertainty are unknown where the legacy format did not encode them."
+        "Concept labels such as '100 MW' and 'approximately 120 km' remain ENTITY labels unless a source fixture explicitly supplies a typed quantity.",
+        "Polarity, modality, and uncertainty are marked unknown where the legacy format did not encode those dimensions."
        ]}}
     validate_capsule(migrated)
     return migrated
