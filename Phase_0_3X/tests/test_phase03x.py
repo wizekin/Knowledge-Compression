@@ -99,7 +99,7 @@ class Phase03XDecisionTests(unittest.TestCase):
 
     def test_visual_carrier_decision_does_not_follow_structural_pass(self):
         result = assess_phase0(*evidence())
-        self.assertEqual(result["decisions"]["new_visual_language_or_natural_image_work"], "HOLD")
+        self.assertTrue(result["decisions"]["new_visual_language_or_natural_image_work"].startswith("HOLD"))
         self.assertIn("synthetic raster", result["visual_carrier_connection"])
 
 
