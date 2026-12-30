@@ -1,0 +1,22 @@
+{
+  "phase": "Phase_3",
+  "title": "Deterministic knowledge acquisition",
+  "schema_version": "1.0.0",
+  "python_version": "3.12",
+  "dependencies": [],
+  "tests_dir": "Phase_3/tests",
+  "run_command": ["python", "Phase_3/run_phase3.py"],
+  "test_command": ["python", "-m", "unittest", "discover", "-s", "Phase_3/tests", "-v"],
+  "input_spec_schema": "Phase_3/schema/acquisition_spec.schema.json",
+  "inputs": ["Phase_3/fixtures/source.txt", "Phase_3/fixtures/acquisition_spec.json", "Phase_1/knowledge_capsule.py"],
+  "outputs": ["Phase_3/output/capsule.json", "Phase_3/output/text_provenance.json", "Phase_3/output/residuals.json", "Phase_3/output/snapshots/", "Phase_3/output/phase3_report.json"],
+  "acceptance": [
+    "Only explicit exact surface rules may produce claims.",
+    "Every extracted claim has an ordered typed relation and a source excerpt.",
+    "Every extracted source excerpt is verified against exact UTF-8 snapshot byte offsets.",
+    "Unmatched and ambiguous source lines are preserved as residuals.",
+    "Alias collisions, unknown entity IDs, invalid role order and source mutation fail closed.",
+    "Output validates against the Phase 1 canonical Knowledge Capsule validator.",
+    "No LLM, embedding, neural model, human annotation or manual correction loop is required."
+  ]
+}
