@@ -335,3 +335,14 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - On this tiny fixture, the quadtree is worse than flat spatial layouts in both navigation operations and serialized storage. These timings are machine-specific; operation counts and byte counts are deterministic for this fixture.
 - The natural-image and natural-image-forest arms were not run because no natural photograph was supplied. The synthetic PNG test is only a parser/mechanics fixture.
 - Conclusion: retain the quadtree as a negative experimental result, not as an adopted improvement. This does not establish that every possible hierarchy is ineffective.
+
+
+
+## LS-0 — Lexical-semantic baseline audit (CI pending)
+
+- Added a deterministic audit harness that invokes the existing Phase 3 exact surface-rule extractor against 12 synthetic diagnostic probes: two exact configured controls and ten lexical/syntactic/contextual variations.
+- The code audit distinguishes bounded exact matching and explicit structured-field mapping from missing lexical interpretation. It records morphology, POS, synonym lookup, word-sense disambiguation, coreference, compositional negation/modality, paraphrase recognition and automatic relation inference as absent from the audited text path.
+- Probe outcomes are diagnostics of the current extractor only. A residual is not a semantic judgment, and this is not an external semantic benchmark or accuracy score.
+- No human annotation/adjudication, LLM, embeddings or neural extractor are used. LS-0 does not add a lexical/semantic subsystem.
+- Source, probe and rule-spec SHA-256 digests are recorded in the generated report. See `Phase_LS0/README.md` and `Phase_LS0/output/ls0_report.json` after execution.
+- **Status: implementation added; automated verification pending.**
