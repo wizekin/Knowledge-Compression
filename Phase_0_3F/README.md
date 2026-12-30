@@ -56,7 +56,7 @@ The audit reports structural/provenance checks only. It deliberately reports:
 Automated consistency checks cannot substitute for a semantic ground truth. The honest conclusion is that the candidate outputs are structurally traceable, not that they are semantically correct.
 
 ### Optional legacy annotation materials
-The earlier blank annotator templates and exact-match scorer are retained as optional research materials only. They are **not required** to run, pass, or advance this phase. Their existence does not make their annotations independent or establish accuracy.
+The earlier blank annotator templates and exact-match scorer are retained as optional research materials only. They are **not required** to run, pass, or advance this phase. Their existence does not make their annotations independent or establish accuracy. `docs/gate_rejection.txt` records the expected fail-closed rejection of blank templates by that optional scorer; it is not a failure of the automated audit.
 
 ### Connection to the Knowledge Compression objective
 Traceable propositions could later form candidate semantic nodes and relations for mathematical structures in natural images. This phase audits the text-derived records that might feed that later work. It does not detect patterns in natural photographs, encode knowledge into image structures, decode text from images, or demonstrate compression.
