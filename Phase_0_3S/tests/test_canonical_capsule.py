@@ -128,6 +128,29 @@ class CanonicalCapsuleTests(unittest.TestCase):
         self.assertTrue(validate_capsule(obj)["valid"])
         self.assertEqual(len([c for c in obj["records"]["claims"] if c["predicate_ref"]==a["predicate_ref"]]),2)
 
+    def test_noncanonical_float_rejected(self):
+        with self.assertRaises(ValidationError) as cm: canonical_bytes({"value":1.25})
+        self.assertEqual(cm.exception.code,"FLOAT_NOT_CANONICAL")
+
+    def test_invalid_calendar_date_rejected(self):
+        obj=copy.deepcopy(self.valid0)
+        obj["records"]["claims"][0]["qualifiers"].append({"key":"bad_date","state":"present","value":{"type":"date","value":"2026-13"}})
+        self.assertCode("INVALID_DATE",obj)
+
+    def test_context_membership_must_be_bidirectional(self):
+        obj=copy.deepcopy(self.valid0);obj["records"]["contexts"][0]["claim_refs"].remove("CL001")
+        self.assertCode("CONTEXT_MEMBERSHIP_MISMATCH",obj)
+
+    def test_evidence_and_excerpt_source_must_match(self):
+        obj=copy.deepcopy(self.valid0);obj["records"]["evidence"][0]["source_id"]="S002"
+        self.assertCode("EVIDENCE_SOURCE_MISMATCH",obj)
+
+    def test_json_schema_declares_all_canonical_collections_and_typed_values(self):
+        schema=json.loads((ROOT/"schema"/"canonical_capsule.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(schema["properties"]["schema_version"]["const"],"0.3S.1")
+        self.assertIn("quantity",str(schema["$defs"]["typedValue"]))
+        self.assertIn("date_range",str(schema["$defs"]["typedValue"]))
+        self.assertIn("polarity",str(schema["$defs"]["typedValue"]))
     def test_duplicate_json_key_rejected(self):
         with self.assertRaises(ValidationError) as cm: parse_json('{"x":1,"x":2}')
         self.assertEqual(cm.exception.code,"JSON_DUPLICATE_KEY")
