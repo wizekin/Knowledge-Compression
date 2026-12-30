@@ -1,9 +1,9 @@
 # Planned Phase 0 Closure Work
 
-**Current implemented stage:** Phase 0.3R.  
+**Latest completed visual-analysis stage:** Phase 0.3R.  
 **Current packet:** Phase 0.3S implementation committed; automated verification pending.
 **Next implementation after S:** Phase 0.3T source snapshots and locator provenance.  
-**Status:** these pages specify work only; this update does not implement any planned phase.
+**Status:** Phase 0.3S is implemented with CI verification pending; later packets remain planned.
 
 ## Sequence
 
