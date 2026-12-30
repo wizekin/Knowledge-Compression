@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
-**Revision:** redirected to lexical-semantic capability research, 30 December 2026.  
-**Current implementation stage:** Main Phases 1–7 remain preserved as historical/current bounded artifacts. Phase 7.1 did not establish a storage advantage over the strongest tested baseline. The new active development track begins with LS-0, a baseline audit of the existing language-to-knowledge path.  
+**Revision:** LS-0 baseline verified; lexical-semantic capability track active, 30 December 2026.  
+**Current implementation stage:** Main Phases 1–7 remain preserved as bounded artifacts. Phase 7.1 did not establish a storage advantage over the strongest tested baseline. LS-0 is complete for its baseline-characterization scope: 12 synthetic probes produced 2 exact configured matches and 10 residuals; all tests and both main-branch workflows succeeded.  
 **Current research status:** The current Phase 3 text path uses exact, case-sensitive, explicitly configured full-line patterns with declared entity aliases and two slots. The structured JSON path maps declared fields but does not infer missing meanings. Canonical capsules can represent typed entities, predicates, ordered roles, claims, qualifiers, polarity and modality; representational capacity is not language interpretation. General lexical coverage, word-sense disambiguation, compositional semantics, coreference and paraphrase recognition remain unimplemented in the audited text path.  
-**Next action:** Complete LS-0, then design LS-1 from its measured gaps. Pause Phase 7.2 and other compression-first work unless a later experiment directly enables or measures lexical-semantic knowledge quality. Preserve the PBM/natural-image objective as a downstream carrier research goal, not a substitute for understanding the information being carried.
+**Next action:** Design LS-1 from the verified LS-0 gaps, beginning with a lexical foundation and an evaluation plan. Pause Phase 7.2 and other compression-first work unless a later experiment directly enables or measures lexical-semantic knowledge quality. Preserve the PBM/natural-image objective as a downstream carrier research goal, not a substitute for understanding the information being carried.
 
 ## 1. Authority and scope
 

@@ -338,11 +338,14 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 
 
 
-## LS-0 — Lexical-semantic baseline audit (CI pending)
+## LS-0 — Lexical-semantic baseline audit (verified complete)
 
 - Added a deterministic audit harness that invokes the existing Phase 3 exact surface-rule extractor against 12 synthetic diagnostic probes: two exact configured controls and ten lexical/syntactic/contextual variations.
 - The code audit distinguishes bounded exact matching and explicit structured-field mapping from missing lexical interpretation. It records morphology, POS, synonym lookup, word-sense disambiguation, coreference, compositional negation/modality, paraphrase recognition and automatic relation inference as absent from the audited text path.
 - Probe outcomes are diagnostics of the current extractor only. A residual is not a semantic judgment, and this is not an external semantic benchmark or accuracy score.
 - No human annotation/adjudication, LLM, embeddings or neural extractor are used. LS-0 does not add a lexical/semantic subsystem.
 - Source, probe and rule-spec SHA-256 digests are recorded in the generated report. See `Phase_LS0/README.md` and `Phase_LS0/output/ls0_report.json` after execution.
-- **Status: implementation added; automated verification pending.**
+- GitHub Actions PR run 52844610735 succeeded; merged-main run 52844864426 succeeded; the selected-phase runner run 52844864348 also succeeded on the merge commit.
+- Verified generated report: Phase_LS0/output/ls0_report.json (blob SHA 87f4c10361cfc6e24a535091beeb4bb0de59cede). It records 12 probes: 2 exact configured matches, 10 preserved residuals, 0 other outcomes. The two positive controls matched; all ten variation probes remained residuals.
+- The report is deterministic for the frozen fixture/spec/source hashes. The result is a bounded diagnostic of exact-rule coverage, not semantic accuracy or generalization.
+- **Status: complete for baseline characterization; no lexical-semantic improvement has yet been implemented.**
