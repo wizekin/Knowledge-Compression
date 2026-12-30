@@ -41,8 +41,8 @@ A matched substring is not necessarily a complete proposition. Review `evidence`
 Independent annotation is not a required project step. Phase 0.3F now provides the primary automated structural/provenance audit without claiming semantic accuracy. If this optional annotation experiment is ever conducted, label its provenance honestly; do not call developer-authored labels independent.
 
 ### What would be needed for a future semantic-accuracy claim
-- Independent annotations must exist.
-- Every extracted slot must be checked against the annotation, including missing and extra slots.
+- A separate reference oracle must be defined and its provenance documented. Independent human annotation is optional, not a required project gate; a machine-generated oracle must be limited to cases it can genuinely validate and must not be described as independent.
+- Every extracted slot must be checked against that reference, including missing and extra slots.
 - Compound sentences must be scored at proposition-unit level.
 - Report precision, recall and F1 for slot types and proposition extraction, not just match coverage.
 - A new unseen corpus must be evaluated after rules are frozen.
