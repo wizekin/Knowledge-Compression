@@ -27,6 +27,7 @@
     "model_bytes": 3544,
     "payload_bytes": 11388,
     "framing_bytes": 60,
+    "container_overhead_bytes": 23,
     "total_bytes": 15015,
     "baselines": {
       "raw_bytes": 11076,
