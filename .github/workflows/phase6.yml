@@ -26,10 +26,14 @@ jobs:
           python-version: "3.12"
       - name: Run Phase 6 tests
         run: python -m unittest discover -s Phase_6/tests -v
-      - name: Run machine-only retrieval benchmark
+      - name: Run synthetic-fixture benchmark
         run: python Phase_6/run_phase6.py --repeats 25
-      - name: Upload Phase 6 report
+      - name: Run external-source and natural-image benchmark
+        run: python Phase_6/external_retrieval_experiment.py --repeats 25
+      - name: Upload Phase 6 reports
         uses: actions/upload-artifact@v4
         with:
-          name: Phase_6-report
-          path: Phase_6/output/phase6_report.json
+          name: Phase_6-reports
+          path: |
+            Phase_6/output/phase6_report.json
+            Phase_6/output/phase6_external_report.json
