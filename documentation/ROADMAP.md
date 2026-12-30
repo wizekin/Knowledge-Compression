@@ -50,7 +50,7 @@ The repository has **not** yet demonstrated:
 - a complete pattern model whose full cost beats fair baselines;
 - general automatic extraction of knowledge from arbitrary prose;
 - a versioned canonical schema shared by all phases;
-- a complete reproducible source-snapshot registry;
+- a complete reproducible registry of full publisher-document snapshots (not yet available; current 0.3T captures only excerpt bundles);
 - independent interoperability across a separate implementation;
 - semantic decoding of natural photographs;
 - a natural-image knowledge encoding or storage advantage.
