@@ -9,6 +9,14 @@ This page is the navigation index for implemented, historical, and planned phase
 - **Planned:** documentation only; no implementation or result is implied.
 - **Conditional:** proceed only when earlier controlled evidence justifies it.
 
+## Active lexical-semantic track
+
+| Phase | Scope | Recorded status | Entry |
+|---|---|---|---|
+| LS-0 | Baseline audit of the existing language-to-knowledge path | Implemented; awaiting CI execution; diagnostic only, not semantic accuracy | [README](../../Phase_LS0/README.md) · [manifest](../../Phase_LS0/phase.json) |
+
+The lexical-semantic track is now the active priority. Compression-first Phase 7.2 work is paused until the system's ability to interpret and structure meaning has been improved and evaluated.
+
 ## Implemented and historical phases
 
 Main Phases 1–5 are complete for their bounded declared scopes. Main Phase 5 is a reversible PBM carrier prototype only. Main Phase 6 has a machine-only retrieval benchmark and a hierarchical quadtree forest extension; CI verification for the extension and a real-photo run remain outstanding.
