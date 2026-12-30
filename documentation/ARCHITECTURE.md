@@ -42,7 +42,15 @@ Main Phase 3 implements two separate bounded acquisition paths, both emitting KC
 - **Structured JSON import:** strict, declarative import of source-defined entities, predicate definitions, ordered roles, relation arguments and typed qualifiers. Unknown/missing relation fields, unresolved entity/predicate IDs, role-set mismatches, duplicate JSON keys and binary floats fail closed. Every relation row is linked to a JSON Pointer and verified against the exact source snapshot.
 - **Literal surface-rule extraction:** exact case-sensitive templates with two declared entity slots and a literal connector. Only exactly one matching rule emits a claim. Unmatched and ambiguous lines remain residuals; no fuzzy matching, entity invention, general NLP or inferred relation is performed. Each claim has a UTF-8 byte-range excerpt locator verified against the exact snapshot.
 
-Both paths create SOURCE, ENTITY, PREDICATE, CLAIM, EVIDENCE, EXCERPT and CONTEXT records. Evidence stance is `mentions`, not proof of truth. PATTERN and VISUAL_BINDING remain empty. The checked-in fixtures are synthetic; these tests establish deterministic mapping and structural/provenance conformance, not semantic correctness or external-source fidelity. GitHub Actions run 65 passed 29/29 tests. No compression or visual encoding was measured.
+Both paths create SOURCE, ENTITY, PREDICATE, CLAIM, EVIDENCE, EXCERPT and CONTEXT records. Evidence stance is `mentions`, not proof of truth. Phase 3 initially leaves PATTERN and VISUAL_BINDING empty. The checked-in fixtures are synthetic; tests establish deterministic mapping and structural/provenance conformance, not semantic correctness or external-source fidelity. GitHub Actions run 65 passed 29/29 tests. No compression or visual encoding was measured.
+
+## Automatic structural pattern discovery — Main Phase 4
+
+Main Phase 4 learns deterministic canonical claim skeletons separately for the two Phase 3 acquisition tracks. Claim/entity IDs and evidence/context/source-relation references are slots; predicate identity, ordered roles, qualifier structure and values, polarity and modality remain invariant. A skeleton must occur at least twice in training before it is learned. Unseen structures remain explicit residuals. The split is predeclared by claim ID, and held-out claims do not contribute to model construction.
+
+The decoder reconstructs complete canonical claim objects and compares canonical bytes. Proposed patterns are emitted in the Phase 1 `PATTERN` collection as `proposed`; they are not promoted to `validated` when the complete representation loses to storage baselines. Run 66 passed 20/20 tests. On the synthetic text fixture, 1/1 held-out claim reused a pattern, but complete codec cost was 1,174 B versus 557 B raw and 360 B XZ. On the synthetic structured fixture, reuse was 0/1 and cost was 829 B versus 589 B raw and 388 B XZ. Zstandard was unavailable in the runner; the included byte-pair grammar is Re-Pair-style, not reference Re-Pair. This is structural recurrence within two tiny fixtures, not semantic generalization or a compression result.
+
+The pattern skeleton could later map to a mathematical visual symbol while slots retain entity and evidence bindings. No visual grammar, PBM encoding, image decoding or visual-usefulness task is implemented in Phase 4.
 
 ## Canonical invariants
 
