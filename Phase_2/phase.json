@@ -1,0 +1,22 @@
+{
+  "phase": "Phase_2",
+  "title": "Source identity and field-level provenance",
+  "schema_version": "1.0.0",
+  "python_version": "3.12",
+  "dependencies": [],
+  "tests_dir": "Phase_2/tests",
+  "run_command": ["python", "Phase_2/run_phase2.py"],
+  "test_command": ["python", "-m", "unittest", "discover", "-s", "Phase_2/tests", "-v"],
+  "schema": "Phase_2/schema/provenance_manifest.schema.json",
+  "inputs": ["Phase_1 canonical capsule format", "explicitly supplied source identity records and exact captured bytes"],
+  "outputs": ["Phase_2/output/provenance_manifest.json", "Phase_2/output/snapshots/", "Phase_2/output/phase2_report.json"],
+  "acceptance": [
+    "Work, edition, version, manifestation and capture completeness remain separate declared dimensions.",
+    "Snapshot content hashes cover only exact captured bytes; identity hashes include canonical identity metadata and exact bytes.",
+    "Field-level source locators and value hashes resolve to exact snapshot data.",
+    "Canonical target pointers are checked against explicit source-derived typed values.",
+    "Missing fields, duplicate mappings, changed bytes, changed values and unsafe paths fail closed.",
+    "Partial excerpt bundles are never labelled complete publisher documents.",
+    "No human annotation, LLM, embedding or neural extractor is required."
+  ]
+}
