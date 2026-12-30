@@ -1,26 +1,12 @@
 {
-  "source_lines": 5,
-  "matched_statements": 4,
-  "unmatched_lines": 1,
-  "ambiguous_lines": 0,
-  "canonical_counts": {
-    "sources": 1,
-    "entities": 6,
-    "predicates": 2,
-    "claims": 4,
-    "evidence": 4,
-    "excerpts": 4,
-    "contexts": 1,
-    "patterns": 0,
-    "visual_bindings": 0
-  },
-  "source_sha256": "2e6ea16f94fcddce7992d1c26b063bb6c2090882b0d4457c5661eeb1d1f55685",
-  "classification": "DETERMINISTIC_RULE_EXTRACTION_NOT_GENERAL_NLP",
-  "canonical_validation": {
-    "valid": true,
-    "classification": "STRUCTURAL_VALIDITY_ONLY",
-    "schema_version": "1.0.0",
-    "counts": {
+  "phase": "Phase_3",
+  "status": "PASS",
+  "surface_rule_acquisition": {
+    "source_lines": 5,
+    "matched_statements": 4,
+    "unmatched_lines": 1,
+    "ambiguous_lines": 0,
+    "canonical_counts": {
       "sources": 1,
       "entities": 6,
       "predicates": 2,
@@ -30,20 +16,90 @@
       "contexts": 1,
       "patterns": 0,
       "visual_bindings": 0
-    }
+    },
+    "source_sha256": "2e6ea16f94fcddce7992d1c26b063bb6c2090882b0d4457c5661eeb1d1f55685",
+    "classification": "DETERMINISTIC_RULE_EXTRACTION_NOT_GENERAL_NLP",
+    "canonical_validation": {
+      "valid": true,
+      "classification": "STRUCTURAL_VALIDITY_ONLY",
+      "schema_version": "1.0.0",
+      "counts": {
+        "sources": 1,
+        "entities": 6,
+        "predicates": 2,
+        "claims": 4,
+        "evidence": 4,
+        "excerpts": 4,
+        "contexts": 1,
+        "patterns": 0,
+        "visual_bindings": 0
+      }
+    },
+    "provenance_verification": {
+      "valid": true,
+      "snapshot_bytes_verified": 163,
+      "excerpt_spans_verified": 4,
+      "classification": "EXACT_SOURCE_SPAN_AND_DECLARED_LINKS_VERIFIED"
+    },
+    "limitations": [
+      "synthetic fixture only",
+      "exact literal templates; no general prose understanding",
+      "no external publisher source or source-truth validation",
+      "unmatched and ambiguous lines remain residuals"
+    ]
   },
-  "provenance_verification": {
-    "valid": true,
-    "snapshot_bytes_verified": 163,
-    "excerpt_spans_verified": 4,
-    "classification": "EXACT_SOURCE_SPAN_AND_DECLARED_LINKS_VERIFIED"
+  "structured_json_acquisition": {
+    "source_entities_imported": 3,
+    "predicate_definitions_imported": 1,
+    "relations_imported": 2,
+    "evidence_links_created": 2,
+    "canonical_counts": {
+      "sources": 1,
+      "entities": 3,
+      "predicates": 1,
+      "claims": 2,
+      "evidence": 2,
+      "excerpts": 2,
+      "contexts": 1,
+      "patterns": 0,
+      "visual_bindings": 0
+    },
+    "source_sha256": "465e47e350130fc01e90b33d6455c34a8c4d2aac0c5d9fa443c14fcfe3e98ff5",
+    "classification": "EXPLICIT_STRUCTURED_FIELD_IMPORT_NOT_SEMANTIC_INFERENCE",
+    "canonical_validation": {
+      "valid": true,
+      "classification": "STRUCTURAL_VALIDITY_ONLY",
+      "schema_version": "1.0.0",
+      "counts": {
+        "sources": 1,
+        "entities": 3,
+        "predicates": 1,
+        "claims": 2,
+        "evidence": 2,
+        "excerpts": 2,
+        "contexts": 1,
+        "patterns": 0,
+        "visual_bindings": 0
+      }
+    },
+    "provenance_verification": {
+      "valid": true,
+      "source_bytes_verified": 1029,
+      "relation_links_verified": 2,
+      "classification": "STRUCTURED_SOURCE_FIELDS_AND_CANONICAL_MAPPINGS_VERIFIED"
+    },
+    "limitations": [
+      "synthetic structured JSON fixture only",
+      "strict declared field mapping; unknown relation fields fail closed",
+      "no external publisher source or source-truth validation",
+      "no compression or visual encoding measured"
+    ]
   },
-  "limitations": [
-    "synthetic fixture only",
-    "exact literal templates; no general prose understanding",
-    "no external publisher source or source-truth validation",
-    "unmatched and ambiguous lines remain residuals",
-    "no compression or visual encoding measured"
-  ],
-  "visual_carrier_connection": "emits source-traceable typed entities and ordered relations as candidate units for a later mathematical visual grammar; no image encoding/decoding is implemented"
+  "visual_carrier_connection": "both acquisition tracks emit source-traceable typed entities and ordered relations as candidate units for a later mathematical visual grammar; no image encoding/decoding is implemented",
+  "overall_limitations": [
+    "both fixtures are synthetic and small",
+    "no general natural-language understanding",
+    "no external-source fidelity or semantic truth is established",
+    "no compression advantage or visual usefulness was measured"
+  ]
 }
