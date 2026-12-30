@@ -33,3 +33,15 @@ python -m unittest discover -s Phase_0_3V_K/tests -v
 python -m pip install zstandard==0.23.0
 python Phase_0_3V_K/run_phase03vk.py
 ```
+
+## Verified run 43 results
+
+- GitHub Actions run 43 passed all 10 tests and the phase runner.
+- Training: 27 claims; 3 recurring patterns were found (frequencies 2, 2 and 3).
+- Held-out: 13 new Phase 0.2 claims; 0 pattern matches (0% coverage); all used raw fallback.
+- Exact reconstruction passed; decoded and held-out canonical SHA-256 hashes match.
+- Complete codec: 15,015 B = 3,544 B pattern model + 11,388 B payload + 60 B framing + 23 B container overhead.
+- Baselines for the same held-out claims: 11,076 B raw; 1,388 B XZ; 1,336 B Zstandard; 5,034 B Re-Pair (114 rules; 4,239 B vocabulary/rule model).
+- The pattern codec was 35.5634% larger than raw, 981.7723% larger than XZ, 1,023.8772% larger than Zstandard and 198.2718% larger than Re-Pair.
+
+**Conclusion:** exact reconstruction succeeded, but the new claims did not reuse any learned pattern and the complete model made the encoding larger than every baseline. This is a negative result for this small, single-topic incremental corpus, not a general impossibility result.
