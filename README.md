@@ -14,7 +14,7 @@ These are separate outcomes. A successful round-trip is not semantic understandi
 
 ## Current position
 
-The latest implemented stage is Phase 0.3R. The next research action is the planned E001 pattern-induction preflight, followed by the revised Phase 0.3S–0.3X closure sequence. No E001 or S–X result is claimed yet.
+Phase 0.3R remains the latest completed visual-analysis stage. Phase 0.3S implementation is now committed, with automated verification pending. The next implementation after S is 0.3T; E001 remains an optional independent text-pattern experiment.
 
 Natural images and the Knowledge Forest remain conditional research directions. Phases 0.3P–R use a synthetic PBM image and do not demonstrate natural-image semantic decoding.
 
