@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 from retrieval_benchmark import run_benchmark, decode_png_rgb
 
-WIKIDATA_ENDPOINT = "https://query.wikidata.org/sparql"
+WIKIDATA_ENDPOINT = "https://query-next.wikidata.org/sparql"
 SPARQL = """
 SELECT ?subject ?subjectLabel ?property ?propertyLabel ?object ?objectLabel WHERE {
   VALUES ?p { wdt:P36 wdt:P30 wdt:P37 wdt:P38 }
