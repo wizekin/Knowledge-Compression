@@ -48,11 +48,12 @@ flowchart TD
 
 Q and R are sibling analyses of P. R does not use Q's report; it reads the P PBM directly. The existing R cap flag only indicates that selected count reached its configured maximum. The detector must count omitted unsuppressed candidates before claiming that truncation actually occurred.
 
+| 0.3S | Canonical capsule schema and early conformance parser | Implementation committed; automated verification pending | [README](../../Phase_0_3S/README.md) · [manifest](../../Phase_0_3S/phase.json) |
+
 ## Next work after 0.3R
 
-The active sequence is [E001 and 0.3S–0.3X](PLANNED/README.md):
-1. E001: text-pattern induction preflight (an experiment, not a new phase ID).
-2. 0.3S: minimal canonical schema and early conformance parser.
+The active sequence is [0.3S–0.3X](PLANNED/README.md). E001 is an optional, independent text-pattern experiment, not a prerequisite.
+1. 0.3S: minimal canonical schema and early conformance parser (implemented; CI pending).
 3. 0.3T: source snapshots and locators.
 4. 0.3V-K: knowledge-pattern reuse benchmark, independent of geometry.
 5. 0.3U-G: optional geometry/path experiment.
