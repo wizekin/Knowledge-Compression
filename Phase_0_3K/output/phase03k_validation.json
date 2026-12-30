@@ -1,0 +1,64 @@
+{
+  "phase": "0.3K",
+  "implementation": "deterministic_candidate_graph_validator",
+  "input_phase": "0.3J",
+  "input_schema_version": "0.3J-1",
+  "source_corpus_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "validation_result": "STRUCTURAL_VALIDATION_PASS",
+  "validation_scope": [
+    "Node identity and uniqueness",
+    "Edge endpoint existence and node types",
+    "Source sentence coverage and summary reconciliation",
+    "Candidate proposition provenance",
+    "Unsupported sentence preservation",
+    "Exact evidence text and offsets",
+    "Qualifier operators and proposition links",
+    "Context reference status and links",
+    "Derived-check epistemic labels",
+    "Graph digest and summary reconciliation"
+  ],
+  "counts": {
+    "nodes": 125,
+    "edges": 177,
+    "node_types": {
+      "source_sentence": 24,
+      "candidate_proposition": 14,
+      "source_text_span": 74,
+      "qualifier_constraint": 8,
+      "context_reference": 4,
+      "derived_consistency_check": 1
+    },
+    "edge_types": {
+      "EXTRACTED_FROM_SENTENCE": 14,
+      "TEXT_ANCHOR_FOR_SLOT": 52,
+      "CONTAINS_EXACT_SPAN": 74,
+      "REFINEMENT_TEXT_ANCHOR": 22,
+      "QUALIFIES_PROPOSITION": 8,
+      "CONTAINS_CONTEXT_REFERENCE": 4,
+      "CANDIDATE_CONTEXT_ANTECEDENT": 2,
+      "CHECKS_NUMERIC_COMPATIBILITY": 1
+    },
+    "errors": 0,
+    "warnings": 0,
+    "information": 1
+  },
+  "errors": [],
+  "warnings": [],
+  "information": [
+    {
+      "code": "CONTEXT_CANDIDATE_RETAINED",
+      "message": "Candidate antecedent remains explicitly unconfirmed.",
+      "details": {
+        "context_id": "context:D17:0"
+      }
+    }
+  ],
+  "limitations": [
+    "Structural consistency does not prove semantic correctness.",
+    "Exact source anchoring does not prove correct interpretation.",
+    "Context candidates are not independently resolved.",
+    "No external source verification is performed.",
+    "No natural-image pattern mapping or compression is performed."
+  ],
+  "natural_image_connection": "This phase tests whether the text-side graph is a reliable structured input for a later experiment that may map semantic relationships to landmarks and paths in natural-image patterns. It does not perform that mapping."
+}

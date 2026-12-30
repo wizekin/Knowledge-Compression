@@ -1,0 +1,163 @@
+{
+  "phase": "0.3G",
+  "audit_type": "deterministic_artifact_and_trace_integrity_audit",
+  "input_files": {
+    "sentences": "development/development_sentences.json",
+    "predictions": "output/predictions.json",
+    "unsupported": "output/unsupported.json",
+    "run_summary": "output/run_summary.json"
+  },
+  "input_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "expected_phase03e_input_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "counts": {
+    "source_sentences": 24,
+    "prediction_records": 24,
+    "candidate_predictions": 14,
+    "unsupported_sentences": 10,
+    "evidence_spans": 52,
+    "unanchored_slots": 0,
+    "issues": 16,
+    "by_severity": {
+      "WARNING": 4,
+      "INFO": 12
+    }
+  },
+  "integrity": {
+    "prediction_ids_match_source_ids": true,
+    "unsupported_ids_match_status_in_predictions": true,
+    "all_inputs_have_prediction_records": true,
+    "input_hash_matches_phase03e_build": true,
+    "run_summary_matches_artifacts": true
+  },
+  "issues": [
+    {
+      "code": "POTENTIAL_REFERENCE_DEPENDENCY",
+      "severity": "WARNING",
+      "sentence_id": "D01",
+      "message": "Sentence contains pronouns or demonstratives that may require context; this audit does not resolve their referents.",
+      "details": {
+        "terms": [
+          "They"
+        ]
+      }
+    },
+    {
+      "code": "POTENTIAL_COMPOUND_OR_QUALIFIED_SENTENCE",
+      "severity": "INFO",
+      "sentence_id": "D01",
+      "message": "Sentence may contain coordinated clauses or qualifiers; inspect whether one extracted frame captures all proposition units."
+    },
+    {
+      "code": "QUANTITY_OR_TIME_QUALIFIER_PRESENT",
+      "severity": "INFO",
+      "sentence_id": "D01",
+      "message": "A bound, approximation, or deadline qualifier occurs in the source; verify that the proposition preserves it."
+    },
+    {
+      "code": "POTENTIAL_COMPOUND_OR_QUALIFIED_SENTENCE",
+      "severity": "INFO",
+      "sentence_id": "D09",
+      "message": "Sentence may contain coordinated clauses or qualifiers; inspect whether one extracted frame captures all proposition units."
+    },
+    {
+      "code": "POTENTIAL_COMPOUND_OR_QUALIFIED_SENTENCE",
+      "severity": "INFO",
+      "sentence_id": "D16",
+      "message": "Sentence may contain coordinated clauses or qualifiers; inspect whether one extracted frame captures all proposition units."
+    },
+    {
+      "code": "POTENTIAL_REFERENCE_DEPENDENCY",
+      "severity": "WARNING",
+      "sentence_id": "D18",
+      "message": "Sentence contains pronouns or demonstratives that may require context; this audit does not resolve their referents.",
+      "details": {
+        "terms": [
+          "which"
+        ]
+      }
+    },
+    {
+      "code": "POTENTIAL_COMPOUND_OR_QUALIFIED_SENTENCE",
+      "severity": "INFO",
+      "sentence_id": "D18",
+      "message": "Sentence may contain coordinated clauses or qualifiers; inspect whether one extracted frame captures all proposition units."
+    },
+    {
+      "code": "POTENTIAL_REFERENCE_DEPENDENCY",
+      "severity": "WARNING",
+      "sentence_id": "D21",
+      "message": "Sentence contains pronouns or demonstratives that may require context; this audit does not resolve their referents.",
+      "details": {
+        "terms": [
+          "which"
+        ]
+      }
+    },
+    {
+      "code": "POTENTIAL_COMPOUND_OR_QUALIFIED_SENTENCE",
+      "severity": "INFO",
+      "sentence_id": "D21",
+      "message": "Sentence may contain coordinated clauses or qualifiers; inspect whether one extracted frame captures all proposition units."
+    },
+    {
+      "code": "QUANTITY_OR_TIME_QUALIFIER_PRESENT",
+      "severity": "INFO",
+      "sentence_id": "D21",
+      "message": "A bound, approximation, or deadline qualifier occurs in the source; verify that the proposition preserves it."
+    },
+    {
+      "code": "ROUTE_COMPONENTS_EXCEED_LOWER_BOUND",
+      "severity": "INFO",
+      "sentence_id": "D21",
+      "message": "Component sum exceeds the stated lower bound; this is not inherently contradictory.",
+      "details": {
+        "component_sum": 54.0,
+        "lower_bound": 50
+      }
+    },
+    {
+      "code": "POTENTIAL_COMPOUND_OR_QUALIFIED_SENTENCE",
+      "severity": "INFO",
+      "sentence_id": "D22",
+      "message": "Sentence may contain coordinated clauses or qualifiers; inspect whether one extracted frame captures all proposition units."
+    },
+    {
+      "code": "QUANTITY_OR_TIME_QUALIFIER_PRESENT",
+      "severity": "INFO",
+      "sentence_id": "D22",
+      "message": "A bound, approximation, or deadline qualifier occurs in the source; verify that the proposition preserves it."
+    },
+    {
+      "code": "POTENTIAL_REFERENCE_DEPENDENCY",
+      "severity": "WARNING",
+      "sentence_id": "D24",
+      "message": "Sentence contains pronouns or demonstratives that may require context; this audit does not resolve their referents.",
+      "details": {
+        "terms": [
+          "which"
+        ]
+      }
+    },
+    {
+      "code": "POTENTIAL_COMPOUND_OR_QUALIFIED_SENTENCE",
+      "severity": "INFO",
+      "sentence_id": "D24",
+      "message": "Sentence may contain coordinated clauses or qualifiers; inspect whether one extracted frame captures all proposition units."
+    },
+    {
+      "code": "QUANTITY_OR_TIME_QUALIFIER_PRESENT",
+      "severity": "INFO",
+      "sentence_id": "D24",
+      "message": "A bound, approximation, or deadline qualifier occurs in the source; verify that the proposition preserves it."
+    }
+  ],
+  "interpretation_limits": [
+    "A correct source span proves only that the recorded text occurs at the stated offsets; it does not prove that the slot is semantically correct.",
+    "A slot without a span may be a rule-supplied constant or inference; this audit flags it but cannot decide whether it is justified.",
+    "Heuristic pronoun, qualifier, and compound-sentence alerts are review prompts, not NLP resolution.",
+    "The audit cannot discover missing propositions or omitted slots without a trusted reference annotation.",
+    "The audit does not verify external source truth, factual accuracy, or independent generalization.",
+    "The 24-sentence corpus is development data because Phase 0.3E rules were designed after inspection; no held-out accuracy claim is possible."
+  ],
+  "natural_image_connection": "If later validated, proposition slots and relations may form candidate semantic graph nodes/edges that could be explored as landmarks for mathematical paths in natural images. This phase does not encode text into images or demonstrate image compression."
+}

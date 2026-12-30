@@ -1,0 +1,33 @@
+{
+  "phase": "0.3G",
+  "source": "phase03g_audit.json retrieved from the user's connected Google Drive on 2026-12-29",
+  "audit_type": "deterministic_artifact_and_trace_integrity_audit",
+  "counts": {
+    "source_sentences": 24,
+    "prediction_records": 24,
+    "candidate_predictions": 14,
+    "unsupported_sentences": 10,
+    "evidence_spans": 52,
+    "unanchored_slots": 0,
+    "issues": 16,
+    "warnings": 4,
+    "info": 12
+  },
+  "integrity": {
+    "prediction_ids_match_source_ids": true,
+    "unsupported_ids_match_status_in_predictions": true,
+    "all_inputs_have_prediction_records": true,
+    "input_hash_matches_phase03e_build": true,
+    "run_summary_matches_artifacts": true
+  },
+  "selected_review_targets": [
+    {"sentence_id":"D01","issue":"POTENTIAL_REFERENCE_DEPENDENCY","term":"They"},
+    {"sentence_id":"D01","issue":"POTENTIAL_COMPOUND_OR_QUALIFIED_SENTENCE"},
+    {"sentence_id":"D08","issue":"POTENTIAL_REFERENCE_DEPENDENCY","term":"The facility"},
+    {"sentence_id":"D17","issue":"POTENTIAL_REFERENCE_DEPENDENCY","term":"This"},
+    {"sentence_id":"D18","issue":"POTENTIAL_REFERENCE_DEPENDENCY","term":"which"},
+    {"sentence_id":"D21","issue":"POTENTIAL_REFERENCE_DEPENDENCY","term":"which"},
+    {"sentence_id":"D21","issue":"ROUTE_COMPONENTS_EXCEED_LOWER_BOUND","component_sum":54,"lower_bound":50}
+  ],
+  "interpretation_boundary": "The G audit verifies artifact and source-span integrity, not semantic correctness or factual truth. This snapshot is a compact record of the retrieved report, not a substitute for the full report."
+}

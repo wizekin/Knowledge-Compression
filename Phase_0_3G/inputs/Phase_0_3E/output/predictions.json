@@ -1,0 +1,767 @@
+[
+  {
+    "id": "D01",
+    "sentence": "They are transported through a pipeline network spanning around 120 kilometres, operated by transmission system operators Nowega and OGE as well as SYNEQT, a subsidiary of Evonik, to Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "TRANSPORTED_TO",
+    "proposition": {
+      "predicate": "TRANSPORTED_TO",
+      "slots": {
+        "subject": "They",
+        "transport_mode": "pipeline network",
+        "distance": 120,
+        "distance_unit": "kilometres",
+        "destination": "Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "subject",
+        "text": "They",
+        "start": 0,
+        "end": 4
+      },
+      {
+        "slot": "transport_mode",
+        "text": "pipeline network",
+        "start": 31,
+        "end": 47
+      },
+      {
+        "slot": "distance",
+        "text": "120",
+        "start": 64,
+        "end": 67
+      },
+      {
+        "slot": "distance_unit",
+        "text": "kilometres",
+        "start": 68,
+        "end": 78
+      },
+      {
+        "slot": "destination",
+        "text": "Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes",
+        "start": 183,
+        "end": 278
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D02",
+    "sentence": "The pipelines are among the first sections of the hydrogen core network that is being developed across Germany.",
+    "status": "UNSUPPORTED",
+    "frame_id": null,
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "limitations": [
+      "No experimental frame matched; abstained rather than guessing."
+    ]
+  },
+  {
+    "id": "D03",
+    "sentence": "The fact that certified renewable hydrogen from Lingen has reached Marl via pipelines shows that electrolysis, transport infrastructure and industrial offtake can work together.",
+    "status": "UNSUPPORTED",
+    "frame_id": null,
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "limitations": [
+      "No experimental frame matched; abstained rather than guessing."
+    ]
+  },
+  {
+    "id": "D04",
+    "sentence": "From 2027, the entire plant is scheduled to operate at a capacity of 300 megawatts.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "SCHEDULED_OPERATION_CAPACITY",
+    "proposition": {
+      "predicate": "SCHEDULED_TO_OPERATE_AT_CAPACITY",
+      "slots": {
+        "time": {
+          "text": "2027",
+          "kind": "year"
+        },
+        "subject": "entire plant",
+        "quantity": 300,
+        "unit": "megawatts"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "time",
+        "text": "2027",
+        "start": 5,
+        "end": 9
+      },
+      {
+        "slot": "subject",
+        "text": "entire plant",
+        "start": 15,
+        "end": 27
+      },
+      {
+        "slot": "quantity",
+        "text": "300",
+        "start": 69,
+        "end": 72
+      },
+      {
+        "slot": "unit",
+        "text": "megawatts",
+        "start": 73,
+        "end": 82
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D05",
+    "sentence": "The hydrogen produced in RWE’s electrolysis plants complies with the EU requirements for renewable fuels of non-biological origin (RFNBO).",
+    "status": "UNSUPPORTED",
+    "frame_id": null,
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "limitations": [
+      "No experimental frame matched; abstained rather than guessing."
+    ]
+  },
+  {
+    "id": "D06",
+    "sentence": "Customers will receive proof of sustainability, enabling them to include the hydrogen in their decarbonisation accounting.",
+    "status": "UNSUPPORTED",
+    "frame_id": null,
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "limitations": [
+      "No experimental frame matched; abstained rather than guessing."
+    ]
+  },
+  {
+    "id": "D07",
+    "sentence": "At the end of 2026, RWE Gas Storage West will begin filling the first commercial cavern storage facility for hydrogen in Europe.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "BEGIN_STORAGE_ACTIVITY",
+    "proposition": {
+      "predicate": "BEGIN_ACTIVITY",
+      "slots": {
+        "time": {
+          "text": "2026",
+          "kind": "year"
+        },
+        "actor": "RWE Gas Storage West",
+        "action": "filling",
+        "object": "first commercial cavern storage facility"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "time",
+        "text": "2026",
+        "start": 14,
+        "end": 18
+      },
+      {
+        "slot": "actor",
+        "text": "RWE Gas Storage West",
+        "start": 20,
+        "end": 40
+      },
+      {
+        "slot": "action",
+        "text": "filling",
+        "start": 52,
+        "end": 59
+      },
+      {
+        "slot": "object",
+        "text": "first commercial cavern storage facility",
+        "start": 64,
+        "end": 104
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D08",
+    "sentence": "The facility is scheduled to start operations in mid-2027.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "SCHEDULED_START_OPERATIONS",
+    "proposition": {
+      "predicate": "SCHEDULED_TO_START_OPERATIONS",
+      "slots": {
+        "subject": "facility",
+        "time": "mid-2027"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "subject",
+        "text": "facility",
+        "start": 4,
+        "end": 12
+      },
+      {
+        "slot": "time",
+        "text": "mid-2027",
+        "start": 49,
+        "end": 57
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D09",
+    "sentence": "To connect additional industrial customers, OGE and Nowega are also converting an existing pipeline between Legden and Dorsten to carry hydrogen by 2027.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "CONVERT_PIPELINE_BETWEEN",
+    "proposition": {
+      "predicate": "CONVERTING_PIPELINE",
+      "slots": {
+        "actor": "To connect additional industrial customers, OGE and Nowega",
+        "origin": "Legden",
+        "destination": "Dorsten",
+        "commodity": "hydrogen",
+        "time": {
+          "text": "2027",
+          "kind": "year"
+        }
+      }
+    },
+    "evidence": [
+      {
+        "slot": "actor",
+        "text": "To connect additional industrial customers, OGE and Nowega",
+        "start": 0,
+        "end": 58
+      },
+      {
+        "slot": "origin",
+        "text": "Legden",
+        "start": 108,
+        "end": 114
+      },
+      {
+        "slot": "destination",
+        "text": "Dorsten",
+        "start": 119,
+        "end": 126
+      },
+      {
+        "slot": "commodity",
+        "text": "hydrogen",
+        "start": 136,
+        "end": 144
+      },
+      {
+        "slot": "time",
+        "text": "2027",
+        "start": 148,
+        "end": 152
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D10",
+    "sentence": "A further pipeline linking SYNEQT’s Marl Chemical Park with the refinery in Gelsenkirchen-Scholven has already been completed.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "COMPLETED_PIPELINE_LINK",
+    "proposition": {
+      "predicate": "PIPELINE_COMPLETED",
+      "slots": {
+        "origin": "SYNEQT’s Marl Chemical Park",
+        "destination": "the refinery in Gelsenkirchen-Scholven"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "origin",
+        "text": "SYNEQT’s Marl Chemical Park",
+        "start": 27,
+        "end": 54
+      },
+      {
+        "slot": "destination",
+        "text": "the refinery in Gelsenkirchen-Scholven",
+        "start": 60,
+        "end": 98
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D11",
+    "sentence": "The GET H2 partners bp, Evonik, Nowega, OGE, Thyssengas and RWE are jointly building one of the first integrated hydrogen projects.",
+    "status": "UNSUPPORTED",
+    "frame_id": null,
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "limitations": [
+      "No experimental frame matched; abstained rather than guessing."
+    ]
+  },
+  {
+    "id": "D12",
+    "sentence": "A high-performance infrastructure is continuously being created along the entire value chain, enabling connections for all sectors and links to other hydrogen networks.",
+    "status": "UNSUPPORTED",
+    "frame_id": null,
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "limitations": [
+      "No experimental frame matched; abstained rather than guessing."
+    ]
+  },
+  {
+    "id": "D13",
+    "sentence": "In the first step, the GET H2 partners will jointly connect the production of green hydrogen from a 300 MW electrolysis plant with industrial customers in Lower Saxony and North Rhine-Westphalia over the course of 2025.",
+    "status": "UNSUPPORTED",
+    "frame_id": null,
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "limitations": [
+      "No experimental frame matched; abstained rather than guessing."
+    ]
+  },
+  {
+    "id": "D14",
+    "sentence": "A cavern storage facility in Gronau-Epe, which is being built on an existing storage field, will also be connected.",
+    "status": "UNSUPPORTED",
+    "frame_id": null,
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "limitations": [
+      "No experimental frame matched; abstained rather than guessing."
+    ]
+  },
+  {
+    "id": "D15",
+    "sentence": "In the following years up to 2027, OGE and Nowega will create a further connection for Evonik’s chemical park in Marl by building a new pipeline between Dorsten and Marl.",
+    "status": "UNSUPPORTED",
+    "frame_id": null,
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "limitations": [
+      "No experimental frame matched; abstained rather than guessing."
+    ]
+  },
+  {
+    "id": "D16",
+    "sentence": "OGE and Thyssengas will build a new pipeline from Dorsten to Hamborn to connect the steelworks in Duisburg.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "BUILD_PIPELINE_FROM_TO",
+    "proposition": {
+      "predicate": "WILL_BUILD_PIPELINE",
+      "slots": {
+        "actor": "OGE and Thyssengas",
+        "origin": "Dorsten",
+        "destination": "Hamborn",
+        "object": "the steelworks in Duisburg."
+      }
+    },
+    "evidence": [
+      {
+        "slot": "actor",
+        "text": "OGE and Thyssengas",
+        "start": 0,
+        "end": 18
+      },
+      {
+        "slot": "origin",
+        "text": "Dorsten",
+        "start": 50,
+        "end": 57
+      },
+      {
+        "slot": "destination",
+        "text": "Hamborn",
+        "start": 61,
+        "end": 68
+      },
+      {
+        "slot": "object",
+        "text": "the steelworks in Duisburg.",
+        "start": 80,
+        "end": 107
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D17",
+    "sentence": "This will create the connection to the Dutch hydrogen network HYNETWORK.",
+    "status": "UNSUPPORTED",
+    "frame_id": null,
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "limitations": [
+      "No experimental frame matched; abstained rather than guessing."
+    ]
+  },
+  {
+    "id": "D18",
+    "sentence": "The final step is to connect Salzgitter AG via existing gas pipelines, including Nowega, which will be converted to transport hydrogen.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "CONNECTION_VIA_PIPELINES",
+    "proposition": {
+      "predicate": "CONNECT_VIA_EXISTING_PIPELINES",
+      "slots": {
+        "object": "Salzgitter AG"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "object",
+        "text": "Salzgitter AG",
+        "start": 29,
+        "end": 42
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D19",
+    "sentence": "The plant will be built in three stages with a total capacity of 300 megawatts (MW).",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "PLANT_STAGED_CAPACITY",
+    "proposition": {
+      "predicate": "PLANT_BUILT_IN_STAGES",
+      "slots": {
+        "stages": "three",
+        "quantity": 300,
+        "unit": "megawatts"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "stages",
+        "text": "three",
+        "start": 27,
+        "end": 32
+      },
+      {
+        "slot": "quantity",
+        "text": "300",
+        "start": 65,
+        "end": 68
+      },
+      {
+        "slot": "unit",
+        "text": "megawatts",
+        "start": 69,
+        "end": 78
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D20",
+    "sentence": "At full capacity, the plant will produce 5.6 tonnes of renewable hydrogen per hour.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "PRODUCTION_RATE",
+    "proposition": {
+      "predicate": "PRODUCES_PER_TIME",
+      "slots": {
+        "quantity": 5.6,
+        "unit": "tonnes",
+        "object": "renewable hydrogen",
+        "period": "hour"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "quantity",
+        "text": "5.6",
+        "start": 41,
+        "end": 44
+      },
+      {
+        "slot": "unit",
+        "text": "tonnes",
+        "start": 45,
+        "end": 51
+      },
+      {
+        "slot": "object",
+        "text": "renewable hydrogen",
+        "start": 55,
+        "end": 73
+      },
+      {
+        "slot": "period",
+        "text": "hour",
+        "start": 78,
+        "end": 82
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D21",
+    "sentence": "The total route comprises more than 50 kilometers of operational pipeline, 41 kilometers of which were converted from an existing natural gas pipeline to hydrogen, 13 kilometers were newly constructed.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "ROUTE_COMPOSITION",
+    "proposition": {
+      "predicate": "ROUTE_HAS_COMPONENTS",
+      "slots": {
+        "total_route_distance": 50,
+        "distance_unit": "kilometers",
+        "converted_distance": 41,
+        "unit2": "kilometers",
+        "newly_constructed_distance": 13,
+        "unit3": "kilometers"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "total_route_distance",
+        "text": "50",
+        "start": 36,
+        "end": 38
+      },
+      {
+        "slot": "distance_unit",
+        "text": "kilometers",
+        "start": 39,
+        "end": 49
+      },
+      {
+        "slot": "converted_distance",
+        "text": "41",
+        "start": 75,
+        "end": 77
+      },
+      {
+        "slot": "unit2",
+        "text": "kilometers",
+        "start": 78,
+        "end": 88
+      },
+      {
+        "slot": "newly_constructed_distance",
+        "text": "13",
+        "start": 164,
+        "end": 166
+      },
+      {
+        "slot": "unit3",
+        "text": "kilometers",
+        "start": 167,
+        "end": 177
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D22",
+    "sentence": "The system enables the transport of up to 50,000 tons of hydrogen per year and brings renewable hydrogen directly to industrial customers.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "ANNUAL_TRANSPORT_LIMIT",
+    "proposition": {
+      "predicate": "ENABLES_TRANSPORT_UP_TO",
+      "slots": {
+        "quantity": 50000,
+        "unit": "tons",
+        "object": "hydrogen",
+        "period": "year"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "quantity",
+        "text": "50,000",
+        "start": 42,
+        "end": 48
+      },
+      {
+        "slot": "unit",
+        "text": "tons",
+        "start": 49,
+        "end": 53
+      },
+      {
+        "slot": "object",
+        "text": "hydrogen",
+        "start": 57,
+        "end": 65
+      },
+      {
+        "slot": "period",
+        "text": "year",
+        "start": 70,
+        "end": 74
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D23",
+    "sentence": "In December 2025, 400 km of hydrogen pipeline went into operation.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "PIPELINE_ENTERED_OPERATION",
+    "proposition": {
+      "predicate": "PIPELINE_ENTERED_OPERATION",
+      "slots": {
+        "time": "December 2025",
+        "quantity": 400,
+        "unit": "km",
+        "object": "hydrogen pipeline"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "time",
+        "text": "December 2025",
+        "start": 3,
+        "end": 16
+      },
+      {
+        "slot": "quantity",
+        "text": "400",
+        "start": 18,
+        "end": 21
+      },
+      {
+        "slot": "unit",
+        "text": "km",
+        "start": 22,
+        "end": 24
+      },
+      {
+        "slot": "object",
+        "text": "hydrogen pipeline",
+        "start": 28,
+        "end": 45
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  },
+  {
+    "id": "D24",
+    "sentence": "Of the approximately 130-kilometre route, 115 kilometres are existing pipelines currently transporting natural gas, which will be converted for hydrogen transport.",
+    "status": "CANDIDATE_MATCH",
+    "frame_id": "EXISTING_ROUTE_CONVERSION",
+    "proposition": {
+      "predicate": "ROUTE_CONVERSION_PLAN",
+      "slots": {
+        "route_distance": 130,
+        "distance_unit": "kilometre",
+        "existing_pipeline_distance": 115,
+        "unit2": "kilometres"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "route_distance",
+        "text": "130",
+        "start": 21,
+        "end": 24
+      },
+      {
+        "slot": "distance_unit",
+        "text": "kilometre",
+        "start": 25,
+        "end": 34
+      },
+      {
+        "slot": "existing_pipeline_distance",
+        "text": "115",
+        "start": 42,
+        "end": 45
+      },
+      {
+        "slot": "unit2",
+        "text": "kilometres",
+        "start": 46,
+        "end": 56
+      }
+    ],
+    "limitations": [
+      "Experimental surface-frame match only; field completeness and semantic correctness are not independently validated.",
+      "Pronouns and omitted arguments are not resolved from surrounding context.",
+      "A matched pattern does not establish factual truth or source support."
+    ]
+  }
+]

@@ -1,0 +1,1622 @@
+{
+  "phase": "0.3I",
+  "implementation": "deterministic_semantic_consistency_audit",
+  "input_phase": "0.3H",
+  "source_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "source_sentence_count": 24,
+  "h_record_count": 24,
+  "check_count": 157,
+  "severity_counts": {
+    "PASS": 147,
+    "WARNING": 3,
+    "INFO": 7
+  },
+  "status_counts": {
+    "PASS": 147,
+    "REVIEW": 3,
+    "INFO": 7
+  },
+  "error_count": 0,
+  "warning_count": 3,
+  "info_count": 7,
+  "audit_result": "STRUCTURAL_CONSISTENCY_PASS_WITH_REVIEW_ITEMS",
+  "checks": [
+    {
+      "code": "FROZEN_SOURCE_HASH",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": null,
+      "message": "Phase 0.3E source corpus matches the frozen SHA-256 recorded by Phase 0.3H.",
+      "details": {
+        "sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583"
+      }
+    },
+    {
+      "code": "H_REPORT_VERSION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": null,
+      "message": "Input report identifies itself as Phase 0.3H.",
+      "details": {}
+    },
+    {
+      "code": "RECORD_COVERAGE",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": null,
+      "message": "Phase 0.3H contains exactly one record for every source sentence ID.",
+      "details": {
+        "source_records": 24,
+        "h_records": 24
+      }
+    },
+    {
+      "code": "H_SUMMARY_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": null,
+      "message": "Phase 0.3H summary counts match the records and context references actually present.",
+      "details": {
+        "declared": {
+          "new_evidence_spans": 22,
+          "new_evidence_spans_exact": 22,
+          "new_evidence_spans_not_found": 0,
+          "refined_sentence_count": 12,
+          "context_reference_status_counts": {
+            "UNRESOLVED_MISSING_PRIOR_CONTEXT": 1,
+            "RESOLVED_CONTEXTUAL_CANDIDATE": 1,
+            "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW": 1,
+            "UNRESOLVED_ATTACHMENT": 1
+          }
+        },
+        "recomputed": {
+          "new_evidence_spans": 22,
+          "new_evidence_spans_exact": 22,
+          "new_evidence_spans_not_found": 0,
+          "refined_sentence_count": 12,
+          "context_reference_status_counts": {
+            "UNRESOLVED_MISSING_PRIOR_CONTEXT": 1,
+            "RESOLVED_CONTEXTUAL_CANDIDATE": 1,
+            "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW": 1,
+            "UNRESOLVED_ATTACHMENT": 1
+          }
+        }
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D01",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D01",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D01",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D01",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 6,
+        "actual_exact": 6
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D01",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "CLAUSE_DECOMPOSITION",
+        "slot": "destination",
+        "start": 183,
+        "end": 210
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D01",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "CLAUSE_DECOMPOSITION",
+        "slot": "availability_clause",
+        "start": 211,
+        "end": 278
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D01",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "CLAUSE_DECOMPOSITION",
+        "slot": "pipeline_operators",
+        "start": 122,
+        "end": 154
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D01",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "CLAUSE_DECOMPOSITION",
+        "slot": "subsidiary_relation",
+        "start": 156,
+        "end": 178
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D01",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "CLAUSE_DECOMPOSITION",
+        "slot": "approximate_distance",
+        "start": 57,
+        "end": 78
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D01",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "QUALIFIER_PRESERVATION",
+        "slot": "distance",
+        "start": 57,
+        "end": 78
+      }
+    },
+    {
+      "code": "QUALIFIER_OPERATOR_MATCH",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D01",
+      "message": "Declared qualifier operator matches the explicit source wording.",
+      "details": {
+        "path": "distance",
+        "phrase": "around 120 kilometres",
+        "operator": "APPROX"
+      }
+    },
+    {
+      "code": "CONTEXT_UNRESOLVED",
+      "severity": "WARNING",
+      "status": "REVIEW",
+      "sentence_id": "D01",
+      "message": "Context reference is explicitly unresolved; no antecedent is invented.",
+      "details": {
+        "reference": "They",
+        "status": "UNRESOLVED_MISSING_PRIOR_CONTEXT"
+      }
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "severity": "INFO",
+      "status": "INFO",
+      "sentence_id": "D01",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D02",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D02",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D02",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "UNSUPPORTED"
+      }
+    },
+    {
+      "code": "UNSUPPORTED_NOT_PROMOTED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D02",
+      "message": "Unsupported status remains unchanged; refinements are not treated as an extraction.",
+      "details": {}
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D02",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D03",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D03",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D03",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "UNSUPPORTED"
+      }
+    },
+    {
+      "code": "UNSUPPORTED_NOT_PROMOTED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D03",
+      "message": "Unsupported status remains unchanged; refinements are not treated as an extraction.",
+      "details": {}
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D03",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D04",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D04",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D04",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D04",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 1,
+        "actual_exact": 1
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D04",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "QUALIFIER_PRESERVATION",
+        "slot": "time",
+        "start": 0,
+        "end": 9
+      }
+    },
+    {
+      "code": "QUALIFIER_OPERATOR_MATCH",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D04",
+      "message": "Declared qualifier operator matches the explicit source wording.",
+      "details": {
+        "path": "time",
+        "phrase": "From 2027",
+        "operator": "STARTING_FROM"
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D05",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D05",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D05",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "UNSUPPORTED"
+      }
+    },
+    {
+      "code": "UNSUPPORTED_NOT_PROMOTED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D05",
+      "message": "Unsupported status remains unchanged; refinements are not treated as an extraction.",
+      "details": {}
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D05",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D06",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D06",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D06",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "UNSUPPORTED"
+      }
+    },
+    {
+      "code": "UNSUPPORTED_NOT_PROMOTED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D06",
+      "message": "Unsupported status remains unchanged; refinements are not treated as an extraction.",
+      "details": {}
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D06",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D07",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D07",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D07",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D07",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 1,
+        "actual_exact": 1
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D07",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "QUALIFIER_PRESERVATION",
+        "slot": "time",
+        "start": 0,
+        "end": 18
+      }
+    },
+    {
+      "code": "QUALIFIER_OPERATOR_MATCH",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D07",
+      "message": "Declared qualifier operator matches the explicit source wording.",
+      "details": {
+        "path": "time",
+        "phrase": "At the end of 2026",
+        "operator": "END_OF_YEAR"
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D08",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D08",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D08",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D08",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 1,
+        "actual_exact": 1
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D08",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "QUALIFIER_PRESERVATION",
+        "slot": "time",
+        "start": 49,
+        "end": 57
+      }
+    },
+    {
+      "code": "QUALIFIER_OPERATOR_MATCH",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D08",
+      "message": "Declared qualifier operator matches the explicit source wording.",
+      "details": {
+        "path": "time",
+        "phrase": "mid-2027",
+        "operator": "MID_YEAR"
+      }
+    },
+    {
+      "code": "CONTEXT_ANTECEDENT_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D08",
+      "message": "Context candidate has an exact antecedent evidence span.",
+      "details": {
+        "antecedent_id": "D07"
+      }
+    },
+    {
+      "code": "CONTEXT_CANDIDATE_EVIDENCE_MATCH",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D08",
+      "message": "Candidate antecedent text matches its cited antecedent evidence.",
+      "details": {
+        "antecedent_id": "D07"
+      }
+    },
+    {
+      "code": "CONTEXT_SOURCE_LOCATOR",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D08",
+      "message": "Context candidate and antecedent share the same source and locator.",
+      "details": {
+        "antecedent_id": "D07"
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D09",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D09",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D09",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D09",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 3,
+        "actual_exact": 3
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D09",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "PURPOSE_ACTOR_SEPARATION",
+        "slot": "actors",
+        "start": 44,
+        "end": 58
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D09",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "PURPOSE_ACTOR_SEPARATION",
+        "slot": "purpose",
+        "start": 0,
+        "end": 42
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D09",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "PURPOSE_ACTOR_SEPARATION",
+        "slot": "route",
+        "start": 100,
+        "end": 126
+      }
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "severity": "INFO",
+      "status": "INFO",
+      "sentence_id": "D09",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D10",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D10",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D10",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D10",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D11",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D11",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D11",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "UNSUPPORTED"
+      }
+    },
+    {
+      "code": "UNSUPPORTED_NOT_PROMOTED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D11",
+      "message": "Unsupported status remains unchanged; refinements are not treated as an extraction.",
+      "details": {}
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D11",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D12",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D12",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D12",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "UNSUPPORTED"
+      }
+    },
+    {
+      "code": "UNSUPPORTED_NOT_PROMOTED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D12",
+      "message": "Unsupported status remains unchanged; refinements are not treated as an extraction.",
+      "details": {}
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D12",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D13",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D13",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D13",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "UNSUPPORTED"
+      }
+    },
+    {
+      "code": "UNSUPPORTED_NOT_PROMOTED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D13",
+      "message": "Unsupported status remains unchanged; refinements are not treated as an extraction.",
+      "details": {}
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D13",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D14",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D14",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D14",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "UNSUPPORTED"
+      }
+    },
+    {
+      "code": "UNSUPPORTED_NOT_PROMOTED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D14",
+      "message": "Unsupported status remains unchanged; refinements are not treated as an extraction.",
+      "details": {}
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D14",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D15",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D15",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D15",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "UNSUPPORTED"
+      }
+    },
+    {
+      "code": "UNSUPPORTED_NOT_PROMOTED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D15",
+      "message": "Unsupported status remains unchanged; refinements are not treated as an extraction.",
+      "details": {}
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D15",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D16",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D16",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D16",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D16",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 4,
+        "actual_exact": 4
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D16",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "ROUTE_AND_PURPOSE_SEPARATION",
+        "slot": "actors",
+        "start": 0,
+        "end": 18
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D16",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "ROUTE_AND_PURPOSE_SEPARATION",
+        "slot": "origin",
+        "start": 45,
+        "end": 57
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D16",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "ROUTE_AND_PURPOSE_SEPARATION",
+        "slot": "destination",
+        "start": 58,
+        "end": 68
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D16",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "ROUTE_AND_PURPOSE_SEPARATION",
+        "slot": "purpose",
+        "start": 69,
+        "end": 106
+      }
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "severity": "INFO",
+      "status": "INFO",
+      "sentence_id": "D16",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D17",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D17",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D17",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "UNSUPPORTED"
+      }
+    },
+    {
+      "code": "UNSUPPORTED_NOT_PROMOTED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D17",
+      "message": "Unsupported status remains unchanged; refinements are not treated as an extraction.",
+      "details": {}
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D17",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "CONTEXT_ANTECEDENT_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D17",
+      "message": "Context candidate has an exact antecedent evidence span.",
+      "details": {
+        "antecedent_id": "D16"
+      }
+    },
+    {
+      "code": "CONTEXT_CANDIDATE_EVIDENCE_MATCH",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D17",
+      "message": "Candidate antecedent text matches its cited antecedent evidence.",
+      "details": {
+        "antecedent_id": "D16"
+      }
+    },
+    {
+      "code": "CONTEXT_SOURCE_LOCATOR",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D17",
+      "message": "Context candidate and antecedent share the same source and locator.",
+      "details": {
+        "antecedent_id": "D16"
+      }
+    },
+    {
+      "code": "CONTEXT_EVENT_UNCERTAINTY",
+      "severity": "WARNING",
+      "status": "REVIEW",
+      "sentence_id": "D17",
+      "message": "Event-deictic antecedent remains a candidate requiring review, not a resolved fact.",
+      "details": {
+        "antecedent_id": "D16"
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D18",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D18",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D18",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D18",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "CONTEXT_UNRESOLVED",
+      "severity": "WARNING",
+      "status": "REVIEW",
+      "sentence_id": "D18",
+      "message": "Context reference is explicitly unresolved; no antecedent is invented.",
+      "details": {
+        "reference": "which",
+        "status": "UNRESOLVED_ATTACHMENT"
+      }
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "severity": "INFO",
+      "status": "INFO",
+      "sentence_id": "D18",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D19",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D19",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D19",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D19",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D20",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D20",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D20",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D20",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 1,
+        "actual_exact": 1
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D20",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "QUALIFIER_PRESERVATION",
+        "slot": "condition",
+        "start": 0,
+        "end": 16
+      }
+    },
+    {
+      "code": "QUALIFIER_OPERATOR_MATCH",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D20",
+      "message": "Declared qualifier operator matches the explicit source wording.",
+      "details": {
+        "path": "condition",
+        "phrase": "At full capacity",
+        "operator": "CONDITION"
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D21",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D21",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D21",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D21",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 3,
+        "actual_exact": 3
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D21",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "QUALIFIER_PRESERVATION",
+        "slot": "total_route_distance",
+        "start": 26,
+        "end": 49
+      }
+    },
+    {
+      "code": "QUALIFIER_OPERATOR_MATCH",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D21",
+      "message": "Declared qualifier operator matches the explicit source wording.",
+      "details": {
+        "path": "total_route_distance",
+        "phrase": "more than 50 kilometers",
+        "operator": "GT"
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D21",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "ROUTE_COMPONENT_RELATION",
+        "slot": "converted_pipeline_distance",
+        "start": 75,
+        "end": 88
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D21",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "ROUTE_COMPONENT_RELATION",
+        "slot": "newly_constructed_distance",
+        "start": 164,
+        "end": 177
+      }
+    },
+    {
+      "code": "ROUTE_LOWER_BOUND_COMPATIBILITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D21",
+      "message": "Component sum is compatible with the reported strict lower bound; it does not establish the exact total.",
+      "details": {
+        "component_sum_km": 54,
+        "reported_operator": "GT",
+        "threshold_km": 50
+      }
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "severity": "INFO",
+      "status": "INFO",
+      "sentence_id": "D21",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D22",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D22",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D22",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D22",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 1,
+        "actual_exact": 1
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D22",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "QUALIFIER_PRESERVATION",
+        "slot": "annual_transport_quantity",
+        "start": 36,
+        "end": 74
+      }
+    },
+    {
+      "code": "QUALIFIER_OPERATOR_MATCH",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D22",
+      "message": "Declared qualifier operator matches the explicit source wording.",
+      "details": {
+        "path": "annual_transport_quantity",
+        "phrase": "up to 50,000 tons of hydrogen per year",
+        "operator": "LTE"
+      }
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "severity": "INFO",
+      "status": "INFO",
+      "sentence_id": "D22",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D23",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D23",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D23",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D23",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 0,
+        "actual_exact": 0
+      }
+    },
+    {
+      "code": "SOURCE_SENTENCE_IDENTITY",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D24",
+      "message": "Phase 0.3H sentence text matches the frozen source record.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_PREDICTION_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D24",
+      "message": "Embedded Phase 0.3E prediction matches the original prediction artifact.",
+      "details": {}
+    },
+    {
+      "code": "ORIGINAL_STATUS_PRESERVED",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D24",
+      "message": "Original extraction status is preserved.",
+      "details": {
+        "status": "CANDIDATE_MATCH"
+      }
+    },
+    {
+      "code": "ROW_TRACE_COUNTER_RECONCILIATION",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D24",
+      "message": "Per-sentence Phase 0.3H trace counters match the evidence spans in that record.",
+      "details": {
+        "actual_spans": 1,
+        "actual_exact": 1
+      }
+    },
+    {
+      "code": "REFINEMENT_EVIDENCE_SPAN",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D24",
+      "message": "Refinement evidence is an exact source substring at the recorded offsets.",
+      "details": {
+        "refinement_type": "QUALIFIER_PRESERVATION",
+        "slot": "route_distance",
+        "start": 7,
+        "end": 34
+      }
+    },
+    {
+      "code": "QUALIFIER_OPERATOR_MATCH",
+      "severity": "PASS",
+      "status": "PASS",
+      "sentence_id": "D24",
+      "message": "Declared qualifier operator matches the explicit source wording.",
+      "details": {
+        "path": "route_distance",
+        "phrase": "approximately 130-kilometre",
+        "operator": "APPROX"
+      }
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "severity": "INFO",
+      "status": "INFO",
+      "sentence_id": "D24",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      }
+    }
+  ],
+  "interpretation_limits": [
+    "This is a deterministic consistency audit, not a general natural-language understanding system.",
+    "A PASS means only that a specified structural or rule-based invariant passed.",
+    "Exact source spans establish textual anchoring, not that a field has the correct meaning.",
+    "Qualifier checks cover only the explicit operator vocabulary listed in the implementation.",
+    "Context candidates are checked for traceability and provenance, not independently resolved semantically.",
+    "No external source truth, factual accuracy, completeness, or independent validation is established.",
+    "The 24 sentences are development data and are not a held-out generalization test.",
+    "No natural-image encoding, semantic image path discovery, or compression is demonstrated."
+  ],
+  "natural_image_connection": "A consistency-audited proposition graph could later provide candidate node and edge constraints for assigning semantic landmarks and paths in natural images. Phase 0.3I audits text-side relations and qualifiers only; it does not map them into image structures."
+}

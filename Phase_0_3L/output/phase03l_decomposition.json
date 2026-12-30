@@ -1,0 +1,1454 @@
+{
+  "phase": "0.3L",
+  "implementation": "deterministic_semantic_graph_decomposition",
+  "schema_version": "0.3L-1",
+  "source_corpus_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "input_graph_sha256": "6eec16fc68ca0ce7f8ef5a5b024e1c34d0af093866e9452380ad8718e3e5ba8c",
+  "input_graph_phase": "0.3J",
+  "input_graph_schema_version": "0.3J-1",
+  "input_validation_result": "STRUCTURAL_VALIDATION_PASS",
+  "propositions": [
+    {
+      "sentence_id": "D01",
+      "source_sentence": "They are transported through a pipeline network spanning around 120 kilometres, operated by transmission system operators Nowega and OGE as well as SYNEQT, a subsidiary of Evonik, to Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes.",
+      "proposition_node_id": "proposition:D01",
+      "predicate": "TRANSPORTED_TO",
+      "frame_id": "TRANSPORTED_TO",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "subject": "They",
+        "transport_mode": "pipeline network",
+        "distance": 120,
+        "distance_unit": "kilometres",
+        "destination": "Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes"
+      },
+      "components": [
+        {
+          "component_id": "component:D01:0",
+          "slot_path": "subject",
+          "slot_key": "subject",
+          "role_class": "ENTITY_ROLE",
+          "value": "They"
+        },
+        {
+          "component_id": "component:D01:1",
+          "slot_path": "transport_mode",
+          "slot_key": "transport_mode",
+          "role_class": "OTHER_ATTRIBUTE",
+          "value": "pipeline network"
+        },
+        {
+          "component_id": "component:D01:2",
+          "slot_path": "distance",
+          "slot_key": "distance",
+          "role_class": "QUANTITY_ATTRIBUTE",
+          "value": 120
+        },
+        {
+          "component_id": "component:D01:3",
+          "slot_path": "distance_unit",
+          "slot_key": "distance_unit",
+          "role_class": "UNIT_ATTRIBUTE",
+          "value": "kilometres"
+        },
+        {
+          "component_id": "component:D01:4",
+          "slot_path": "destination",
+          "slot_key": "destination",
+          "role_class": "LOCATION_ROLE",
+          "value": "Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes"
+        }
+      ],
+      "candidate_landmarks": [
+        {
+          "landmark_id": "landmark:D01:0",
+          "source_component_id": "component:D01:0",
+          "slot_path": "subject",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "They",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        },
+        {
+          "landmark_id": "landmark:D01:4",
+          "source_component_id": "component:D01:4",
+          "slot_path": "destination",
+          "landmark_role": "LOCATION_ROLE",
+          "value": "Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        }
+      ],
+      "candidate_path": {
+        "status": "INCOMPLETE_PATH",
+        "direction": null,
+        "origin_values": [],
+        "destination_values": [
+          "Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes"
+        ],
+        "missing_endpoint": "origin",
+        "basis": "ONLY_ONE_EXPLICIT_ENDPOINT_SLOT_FOUND"
+      },
+      "qualifiers": [
+        {
+          "node_id": "qualifier:D01:1:1",
+          "path": "distance",
+          "operator": "APPROX",
+          "source_phrase": "around 120 kilometres",
+          "numeric_threshold": null,
+          "numeric_limit": null,
+          "unit": null,
+          "period": null,
+          "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+        }
+      ],
+      "evidence_span_ids": [
+        "evidence:D01:base:0",
+        "evidence:D01:base:1",
+        "evidence:D01:base:2",
+        "evidence:D01:base:3",
+        "evidence:D01:base:4",
+        "evidence:D01:ref:0:0",
+        "evidence:D01:ref:0:1",
+        "evidence:D01:ref:0:2",
+        "evidence:D01:ref:0:3",
+        "evidence:D01:ref:0:4",
+        "evidence:D01:ref:1:0"
+      ],
+      "context_reference_ids": [
+        "context:D01:0"
+      ],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D04",
+      "source_sentence": "From 2027, the entire plant is scheduled to operate at a capacity of 300 megawatts.",
+      "proposition_node_id": "proposition:D04",
+      "predicate": "SCHEDULED_TO_OPERATE_AT_CAPACITY",
+      "frame_id": "SCHEDULED_OPERATION_CAPACITY",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "time": {
+          "text": "2027",
+          "kind": "year"
+        },
+        "subject": "entire plant",
+        "quantity": 300,
+        "unit": "megawatts"
+      },
+      "components": [
+        {
+          "component_id": "component:D04:0",
+          "slot_path": "time.text",
+          "slot_key": "text",
+          "role_class": "OTHER_ATTRIBUTE",
+          "value": "2027"
+        },
+        {
+          "component_id": "component:D04:1",
+          "slot_path": "time.kind",
+          "slot_key": "kind",
+          "role_class": "OTHER_ATTRIBUTE",
+          "value": "year"
+        },
+        {
+          "component_id": "component:D04:2",
+          "slot_path": "subject",
+          "slot_key": "subject",
+          "role_class": "ENTITY_ROLE",
+          "value": "entire plant"
+        },
+        {
+          "component_id": "component:D04:3",
+          "slot_path": "quantity",
+          "slot_key": "quantity",
+          "role_class": "QUANTITY_ATTRIBUTE",
+          "value": 300
+        },
+        {
+          "component_id": "component:D04:4",
+          "slot_path": "unit",
+          "slot_key": "unit",
+          "role_class": "UNIT_ATTRIBUTE",
+          "value": "megawatts"
+        }
+      ],
+      "candidate_landmarks": [
+        {
+          "landmark_id": "landmark:D04:2",
+          "source_component_id": "component:D04:2",
+          "slot_path": "subject",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "entire plant",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        }
+      ],
+      "candidate_path": null,
+      "qualifiers": [
+        {
+          "node_id": "qualifier:D04:0:2",
+          "path": "time",
+          "operator": "STARTING_FROM",
+          "source_phrase": "From 2027",
+          "numeric_threshold": null,
+          "numeric_limit": null,
+          "unit": null,
+          "period": null,
+          "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+        }
+      ],
+      "evidence_span_ids": [
+        "evidence:D04:base:0",
+        "evidence:D04:base:1",
+        "evidence:D04:base:2",
+        "evidence:D04:base:3",
+        "evidence:D04:ref:0:0"
+      ],
+      "context_reference_ids": [],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D07",
+      "source_sentence": "At the end of 2026, RWE Gas Storage West will begin filling the first commercial cavern storage facility for hydrogen in Europe.",
+      "proposition_node_id": "proposition:D07",
+      "predicate": "BEGIN_ACTIVITY",
+      "frame_id": "BEGIN_STORAGE_ACTIVITY",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "time": {
+          "text": "2026",
+          "kind": "year"
+        },
+        "actor": "RWE Gas Storage West",
+        "action": "filling",
+        "object": "first commercial cavern storage facility"
+      },
+      "components": [
+        {
+          "component_id": "component:D07:0",
+          "slot_path": "time.text",
+          "slot_key": "text",
+          "role_class": "OTHER_ATTRIBUTE",
+          "value": "2026"
+        },
+        {
+          "component_id": "component:D07:1",
+          "slot_path": "time.kind",
+          "slot_key": "kind",
+          "role_class": "OTHER_ATTRIBUTE",
+          "value": "year"
+        },
+        {
+          "component_id": "component:D07:2",
+          "slot_path": "actor",
+          "slot_key": "actor",
+          "role_class": "ENTITY_ROLE",
+          "value": "RWE Gas Storage West"
+        },
+        {
+          "component_id": "component:D07:3",
+          "slot_path": "action",
+          "slot_key": "action",
+          "role_class": "ACTION_ATTRIBUTE",
+          "value": "filling"
+        },
+        {
+          "component_id": "component:D07:4",
+          "slot_path": "object",
+          "slot_key": "object",
+          "role_class": "ENTITY_ROLE",
+          "value": "first commercial cavern storage facility"
+        }
+      ],
+      "candidate_landmarks": [
+        {
+          "landmark_id": "landmark:D07:2",
+          "source_component_id": "component:D07:2",
+          "slot_path": "actor",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "RWE Gas Storage West",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        },
+        {
+          "landmark_id": "landmark:D07:4",
+          "source_component_id": "component:D07:4",
+          "slot_path": "object",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "first commercial cavern storage facility",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        }
+      ],
+      "candidate_path": null,
+      "qualifiers": [
+        {
+          "node_id": "qualifier:D07:0:3",
+          "path": "time",
+          "operator": "END_OF_YEAR",
+          "source_phrase": "At the end of 2026",
+          "numeric_threshold": null,
+          "numeric_limit": null,
+          "unit": null,
+          "period": null,
+          "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+        }
+      ],
+      "evidence_span_ids": [
+        "evidence:D07:base:0",
+        "evidence:D07:base:1",
+        "evidence:D07:base:2",
+        "evidence:D07:base:3",
+        "evidence:D07:ref:0:0"
+      ],
+      "context_reference_ids": [],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D08",
+      "source_sentence": "The facility is scheduled to start operations in mid-2027.",
+      "proposition_node_id": "proposition:D08",
+      "predicate": "SCHEDULED_TO_START_OPERATIONS",
+      "frame_id": "SCHEDULED_START_OPERATIONS",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "subject": "facility",
+        "time": "mid-2027"
+      },
+      "components": [
+        {
+          "component_id": "component:D08:0",
+          "slot_path": "subject",
+          "slot_key": "subject",
+          "role_class": "ENTITY_ROLE",
+          "value": "facility"
+        },
+        {
+          "component_id": "component:D08:1",
+          "slot_path": "time",
+          "slot_key": "time",
+          "role_class": "TIME_ATTRIBUTE",
+          "value": "mid-2027"
+        }
+      ],
+      "candidate_landmarks": [
+        {
+          "landmark_id": "landmark:D08:0",
+          "source_component_id": "component:D08:0",
+          "slot_path": "subject",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "facility",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        }
+      ],
+      "candidate_path": null,
+      "qualifiers": [
+        {
+          "node_id": "qualifier:D08:0:4",
+          "path": "time",
+          "operator": "MID_YEAR",
+          "source_phrase": "mid-2027",
+          "numeric_threshold": null,
+          "numeric_limit": null,
+          "unit": null,
+          "period": null,
+          "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+        }
+      ],
+      "evidence_span_ids": [
+        "evidence:D08:base:0",
+        "evidence:D08:base:1",
+        "evidence:D08:ref:0:0"
+      ],
+      "context_reference_ids": [
+        "context:D08:0"
+      ],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D09",
+      "source_sentence": "To connect additional industrial customers, OGE and Nowega are also converting an existing pipeline between Legden and Dorsten to carry hydrogen by 2027.",
+      "proposition_node_id": "proposition:D09",
+      "predicate": "CONVERTING_PIPELINE",
+      "frame_id": "CONVERT_PIPELINE_BETWEEN",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "actor": "To connect additional industrial customers, OGE and Nowega",
+        "origin": "Legden",
+        "destination": "Dorsten",
+        "commodity": "hydrogen",
+        "time": {
+          "text": "2027",
+          "kind": "year"
+        }
+      },
+      "components": [
+        {
+          "component_id": "component:D09:0",
+          "slot_path": "actor",
+          "slot_key": "actor",
+          "role_class": "ENTITY_ROLE",
+          "value": "To connect additional industrial customers, OGE and Nowega"
+        },
+        {
+          "component_id": "component:D09:1",
+          "slot_path": "origin",
+          "slot_key": "origin",
+          "role_class": "LOCATION_ROLE",
+          "value": "Legden"
+        },
+        {
+          "component_id": "component:D09:2",
+          "slot_path": "destination",
+          "slot_key": "destination",
+          "role_class": "LOCATION_ROLE",
+          "value": "Dorsten"
+        },
+        {
+          "component_id": "component:D09:3",
+          "slot_path": "commodity",
+          "slot_key": "commodity",
+          "role_class": "ENTITY_ROLE",
+          "value": "hydrogen"
+        },
+        {
+          "component_id": "component:D09:4",
+          "slot_path": "time.text",
+          "slot_key": "text",
+          "role_class": "OTHER_ATTRIBUTE",
+          "value": "2027"
+        },
+        {
+          "component_id": "component:D09:5",
+          "slot_path": "time.kind",
+          "slot_key": "kind",
+          "role_class": "OTHER_ATTRIBUTE",
+          "value": "year"
+        }
+      ],
+      "candidate_landmarks": [
+        {
+          "landmark_id": "landmark:D09:0",
+          "source_component_id": "component:D09:0",
+          "slot_path": "actor",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "To connect additional industrial customers, OGE and Nowega",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        },
+        {
+          "landmark_id": "landmark:D09:1",
+          "source_component_id": "component:D09:1",
+          "slot_path": "origin",
+          "landmark_role": "LOCATION_ROLE",
+          "value": "Legden",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        },
+        {
+          "landmark_id": "landmark:D09:2",
+          "source_component_id": "component:D09:2",
+          "slot_path": "destination",
+          "landmark_role": "LOCATION_ROLE",
+          "value": "Dorsten",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        },
+        {
+          "landmark_id": "landmark:D09:3",
+          "source_component_id": "component:D09:3",
+          "slot_path": "commodity",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "hydrogen",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        }
+      ],
+      "candidate_path": {
+        "status": "CANDIDATE_DIRECTED_PATH",
+        "direction": "origin_to_destination",
+        "origin_values": [
+          "Legden"
+        ],
+        "destination_values": [
+          "Dorsten"
+        ],
+        "basis": "EXPLICIT_ORIGIN_AND_DESTINATION_SLOT_KEYS"
+      },
+      "qualifiers": [],
+      "evidence_span_ids": [
+        "evidence:D09:base:0",
+        "evidence:D09:base:1",
+        "evidence:D09:base:2",
+        "evidence:D09:base:3",
+        "evidence:D09:base:4",
+        "evidence:D09:ref:0:0",
+        "evidence:D09:ref:0:1",
+        "evidence:D09:ref:0:2"
+      ],
+      "context_reference_ids": [],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D10",
+      "source_sentence": "A further pipeline linking SYNEQT’s Marl Chemical Park with the refinery in Gelsenkirchen-Scholven has already been completed.",
+      "proposition_node_id": "proposition:D10",
+      "predicate": "PIPELINE_COMPLETED",
+      "frame_id": "COMPLETED_PIPELINE_LINK",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "origin": "SYNEQT’s Marl Chemical Park",
+        "destination": "the refinery in Gelsenkirchen-Scholven"
+      },
+      "components": [
+        {
+          "component_id": "component:D10:0",
+          "slot_path": "origin",
+          "slot_key": "origin",
+          "role_class": "LOCATION_ROLE",
+          "value": "SYNEQT’s Marl Chemical Park"
+        },
+        {
+          "component_id": "component:D10:1",
+          "slot_path": "destination",
+          "slot_key": "destination",
+          "role_class": "LOCATION_ROLE",
+          "value": "the refinery in Gelsenkirchen-Scholven"
+        }
+      ],
+      "candidate_landmarks": [
+        {
+          "landmark_id": "landmark:D10:0",
+          "source_component_id": "component:D10:0",
+          "slot_path": "origin",
+          "landmark_role": "LOCATION_ROLE",
+          "value": "SYNEQT’s Marl Chemical Park",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        },
+        {
+          "landmark_id": "landmark:D10:1",
+          "source_component_id": "component:D10:1",
+          "slot_path": "destination",
+          "landmark_role": "LOCATION_ROLE",
+          "value": "the refinery in Gelsenkirchen-Scholven",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        }
+      ],
+      "candidate_path": {
+        "status": "CANDIDATE_DIRECTED_PATH",
+        "direction": "origin_to_destination",
+        "origin_values": [
+          "SYNEQT’s Marl Chemical Park"
+        ],
+        "destination_values": [
+          "the refinery in Gelsenkirchen-Scholven"
+        ],
+        "basis": "EXPLICIT_ORIGIN_AND_DESTINATION_SLOT_KEYS"
+      },
+      "qualifiers": [],
+      "evidence_span_ids": [
+        "evidence:D10:base:0",
+        "evidence:D10:base:1"
+      ],
+      "context_reference_ids": [],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D16",
+      "source_sentence": "OGE and Thyssengas will build a new pipeline from Dorsten to Hamborn to connect the steelworks in Duisburg.",
+      "proposition_node_id": "proposition:D16",
+      "predicate": "WILL_BUILD_PIPELINE",
+      "frame_id": "BUILD_PIPELINE_FROM_TO",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "actor": "OGE and Thyssengas",
+        "origin": "Dorsten",
+        "destination": "Hamborn",
+        "object": "the steelworks in Duisburg."
+      },
+      "components": [
+        {
+          "component_id": "component:D16:0",
+          "slot_path": "actor",
+          "slot_key": "actor",
+          "role_class": "ENTITY_ROLE",
+          "value": "OGE and Thyssengas"
+        },
+        {
+          "component_id": "component:D16:1",
+          "slot_path": "origin",
+          "slot_key": "origin",
+          "role_class": "LOCATION_ROLE",
+          "value": "Dorsten"
+        },
+        {
+          "component_id": "component:D16:2",
+          "slot_path": "destination",
+          "slot_key": "destination",
+          "role_class": "LOCATION_ROLE",
+          "value": "Hamborn"
+        },
+        {
+          "component_id": "component:D16:3",
+          "slot_path": "object",
+          "slot_key": "object",
+          "role_class": "ENTITY_ROLE",
+          "value": "the steelworks in Duisburg."
+        }
+      ],
+      "candidate_landmarks": [
+        {
+          "landmark_id": "landmark:D16:0",
+          "source_component_id": "component:D16:0",
+          "slot_path": "actor",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "OGE and Thyssengas",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        },
+        {
+          "landmark_id": "landmark:D16:1",
+          "source_component_id": "component:D16:1",
+          "slot_path": "origin",
+          "landmark_role": "LOCATION_ROLE",
+          "value": "Dorsten",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        },
+        {
+          "landmark_id": "landmark:D16:2",
+          "source_component_id": "component:D16:2",
+          "slot_path": "destination",
+          "landmark_role": "LOCATION_ROLE",
+          "value": "Hamborn",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        },
+        {
+          "landmark_id": "landmark:D16:3",
+          "source_component_id": "component:D16:3",
+          "slot_path": "object",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "the steelworks in Duisburg.",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        }
+      ],
+      "candidate_path": {
+        "status": "CANDIDATE_DIRECTED_PATH",
+        "direction": "origin_to_destination",
+        "origin_values": [
+          "Dorsten"
+        ],
+        "destination_values": [
+          "Hamborn"
+        ],
+        "basis": "EXPLICIT_ORIGIN_AND_DESTINATION_SLOT_KEYS"
+      },
+      "qualifiers": [],
+      "evidence_span_ids": [
+        "evidence:D16:base:0",
+        "evidence:D16:base:1",
+        "evidence:D16:base:2",
+        "evidence:D16:base:3",
+        "evidence:D16:ref:0:0",
+        "evidence:D16:ref:0:1",
+        "evidence:D16:ref:0:2",
+        "evidence:D16:ref:0:3"
+      ],
+      "context_reference_ids": [],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D18",
+      "source_sentence": "The final step is to connect Salzgitter AG via existing gas pipelines, including Nowega, which will be converted to transport hydrogen.",
+      "proposition_node_id": "proposition:D18",
+      "predicate": "CONNECT_VIA_EXISTING_PIPELINES",
+      "frame_id": "CONNECTION_VIA_PIPELINES",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "object": "Salzgitter AG"
+      },
+      "components": [
+        {
+          "component_id": "component:D18:0",
+          "slot_path": "object",
+          "slot_key": "object",
+          "role_class": "ENTITY_ROLE",
+          "value": "Salzgitter AG"
+        }
+      ],
+      "candidate_landmarks": [
+        {
+          "landmark_id": "landmark:D18:0",
+          "source_component_id": "component:D18:0",
+          "slot_path": "object",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "Salzgitter AG",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        }
+      ],
+      "candidate_path": null,
+      "qualifiers": [],
+      "evidence_span_ids": [
+        "evidence:D18:base:0"
+      ],
+      "context_reference_ids": [
+        "context:D18:0"
+      ],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D19",
+      "source_sentence": "The plant will be built in three stages with a total capacity of 300 megawatts (MW).",
+      "proposition_node_id": "proposition:D19",
+      "predicate": "PLANT_BUILT_IN_STAGES",
+      "frame_id": "PLANT_STAGED_CAPACITY",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "stages": "three",
+        "quantity": 300,
+        "unit": "megawatts"
+      },
+      "components": [
+        {
+          "component_id": "component:D19:0",
+          "slot_path": "stages",
+          "slot_key": "stages",
+          "role_class": "OTHER_ATTRIBUTE",
+          "value": "three"
+        },
+        {
+          "component_id": "component:D19:1",
+          "slot_path": "quantity",
+          "slot_key": "quantity",
+          "role_class": "QUANTITY_ATTRIBUTE",
+          "value": 300
+        },
+        {
+          "component_id": "component:D19:2",
+          "slot_path": "unit",
+          "slot_key": "unit",
+          "role_class": "UNIT_ATTRIBUTE",
+          "value": "megawatts"
+        }
+      ],
+      "candidate_landmarks": [],
+      "candidate_path": null,
+      "qualifiers": [],
+      "evidence_span_ids": [
+        "evidence:D19:base:0",
+        "evidence:D19:base:1",
+        "evidence:D19:base:2"
+      ],
+      "context_reference_ids": [],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D20",
+      "source_sentence": "At full capacity, the plant will produce 5.6 tonnes of renewable hydrogen per hour.",
+      "proposition_node_id": "proposition:D20",
+      "predicate": "PRODUCES_PER_TIME",
+      "frame_id": "PRODUCTION_RATE",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "quantity": 5.6,
+        "unit": "tonnes",
+        "object": "renewable hydrogen",
+        "period": "hour"
+      },
+      "components": [
+        {
+          "component_id": "component:D20:0",
+          "slot_path": "quantity",
+          "slot_key": "quantity",
+          "role_class": "QUANTITY_ATTRIBUTE",
+          "value": 5.6
+        },
+        {
+          "component_id": "component:D20:1",
+          "slot_path": "unit",
+          "slot_key": "unit",
+          "role_class": "UNIT_ATTRIBUTE",
+          "value": "tonnes"
+        },
+        {
+          "component_id": "component:D20:2",
+          "slot_path": "object",
+          "slot_key": "object",
+          "role_class": "ENTITY_ROLE",
+          "value": "renewable hydrogen"
+        },
+        {
+          "component_id": "component:D20:3",
+          "slot_path": "period",
+          "slot_key": "period",
+          "role_class": "TIME_ATTRIBUTE",
+          "value": "hour"
+        }
+      ],
+      "candidate_landmarks": [
+        {
+          "landmark_id": "landmark:D20:2",
+          "source_component_id": "component:D20:2",
+          "slot_path": "object",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "renewable hydrogen",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        }
+      ],
+      "candidate_path": null,
+      "qualifiers": [
+        {
+          "node_id": "qualifier:D20:0:5",
+          "path": "condition",
+          "operator": "CONDITION",
+          "source_phrase": "At full capacity",
+          "numeric_threshold": null,
+          "numeric_limit": null,
+          "unit": null,
+          "period": null,
+          "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+        }
+      ],
+      "evidence_span_ids": [
+        "evidence:D20:base:0",
+        "evidence:D20:base:1",
+        "evidence:D20:base:2",
+        "evidence:D20:base:3",
+        "evidence:D20:ref:0:0"
+      ],
+      "context_reference_ids": [],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D21",
+      "source_sentence": "The total route comprises more than 50 kilometers of operational pipeline, 41 kilometers of which were converted from an existing natural gas pipeline to hydrogen, 13 kilometers were newly constructed.",
+      "proposition_node_id": "proposition:D21",
+      "predicate": "ROUTE_HAS_COMPONENTS",
+      "frame_id": "ROUTE_COMPOSITION",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "total_route_distance": 50,
+        "distance_unit": "kilometers",
+        "converted_distance": 41,
+        "unit2": "kilometers",
+        "newly_constructed_distance": 13,
+        "unit3": "kilometers"
+      },
+      "components": [
+        {
+          "component_id": "component:D21:0",
+          "slot_path": "total_route_distance",
+          "slot_key": "total_route_distance",
+          "role_class": "QUANTITY_ATTRIBUTE",
+          "value": 50
+        },
+        {
+          "component_id": "component:D21:1",
+          "slot_path": "distance_unit",
+          "slot_key": "distance_unit",
+          "role_class": "UNIT_ATTRIBUTE",
+          "value": "kilometers"
+        },
+        {
+          "component_id": "component:D21:2",
+          "slot_path": "converted_distance",
+          "slot_key": "converted_distance",
+          "role_class": "QUANTITY_ATTRIBUTE",
+          "value": 41
+        },
+        {
+          "component_id": "component:D21:3",
+          "slot_path": "unit2",
+          "slot_key": "unit2",
+          "role_class": "UNIT_ATTRIBUTE",
+          "value": "kilometers"
+        },
+        {
+          "component_id": "component:D21:4",
+          "slot_path": "newly_constructed_distance",
+          "slot_key": "newly_constructed_distance",
+          "role_class": "QUANTITY_ATTRIBUTE",
+          "value": 13
+        },
+        {
+          "component_id": "component:D21:5",
+          "slot_path": "unit3",
+          "slot_key": "unit3",
+          "role_class": "UNIT_ATTRIBUTE",
+          "value": "kilometers"
+        }
+      ],
+      "candidate_landmarks": [],
+      "candidate_path": null,
+      "qualifiers": [
+        {
+          "node_id": "qualifier:D21:0:6",
+          "path": "total_route_distance",
+          "operator": "GT",
+          "source_phrase": "more than 50 kilometers",
+          "numeric_threshold": 50,
+          "numeric_limit": null,
+          "unit": null,
+          "period": null,
+          "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+        }
+      ],
+      "evidence_span_ids": [
+        "evidence:D21:base:0",
+        "evidence:D21:base:1",
+        "evidence:D21:base:2",
+        "evidence:D21:base:3",
+        "evidence:D21:base:4",
+        "evidence:D21:base:5",
+        "evidence:D21:ref:0:0",
+        "evidence:D21:ref:1:0",
+        "evidence:D21:ref:1:1"
+      ],
+      "context_reference_ids": [],
+      "derived_check_ids": [
+        "derived_check:D21:1"
+      ]
+    },
+    {
+      "sentence_id": "D22",
+      "source_sentence": "The system enables the transport of up to 50,000 tons of hydrogen per year and brings renewable hydrogen directly to industrial customers.",
+      "proposition_node_id": "proposition:D22",
+      "predicate": "ENABLES_TRANSPORT_UP_TO",
+      "frame_id": "ANNUAL_TRANSPORT_LIMIT",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "quantity": 50000,
+        "unit": "tons",
+        "object": "hydrogen",
+        "period": "year"
+      },
+      "components": [
+        {
+          "component_id": "component:D22:0",
+          "slot_path": "quantity",
+          "slot_key": "quantity",
+          "role_class": "QUANTITY_ATTRIBUTE",
+          "value": 50000
+        },
+        {
+          "component_id": "component:D22:1",
+          "slot_path": "unit",
+          "slot_key": "unit",
+          "role_class": "UNIT_ATTRIBUTE",
+          "value": "tons"
+        },
+        {
+          "component_id": "component:D22:2",
+          "slot_path": "object",
+          "slot_key": "object",
+          "role_class": "ENTITY_ROLE",
+          "value": "hydrogen"
+        },
+        {
+          "component_id": "component:D22:3",
+          "slot_path": "period",
+          "slot_key": "period",
+          "role_class": "TIME_ATTRIBUTE",
+          "value": "year"
+        }
+      ],
+      "candidate_landmarks": [
+        {
+          "landmark_id": "landmark:D22:2",
+          "source_component_id": "component:D22:2",
+          "slot_path": "object",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "hydrogen",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        }
+      ],
+      "candidate_path": null,
+      "qualifiers": [
+        {
+          "node_id": "qualifier:D22:0:7",
+          "path": "annual_transport_quantity",
+          "operator": "LTE",
+          "source_phrase": "up to 50,000 tons of hydrogen per year",
+          "numeric_threshold": null,
+          "numeric_limit": 50000,
+          "unit": "tons",
+          "period": "year",
+          "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+        }
+      ],
+      "evidence_span_ids": [
+        "evidence:D22:base:0",
+        "evidence:D22:base:1",
+        "evidence:D22:base:2",
+        "evidence:D22:base:3",
+        "evidence:D22:ref:0:0"
+      ],
+      "context_reference_ids": [],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D23",
+      "source_sentence": "In December 2025, 400 km of hydrogen pipeline went into operation.",
+      "proposition_node_id": "proposition:D23",
+      "predicate": "PIPELINE_ENTERED_OPERATION",
+      "frame_id": "PIPELINE_ENTERED_OPERATION",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "time": "December 2025",
+        "quantity": 400,
+        "unit": "km",
+        "object": "hydrogen pipeline"
+      },
+      "components": [
+        {
+          "component_id": "component:D23:0",
+          "slot_path": "time",
+          "slot_key": "time",
+          "role_class": "TIME_ATTRIBUTE",
+          "value": "December 2025"
+        },
+        {
+          "component_id": "component:D23:1",
+          "slot_path": "quantity",
+          "slot_key": "quantity",
+          "role_class": "QUANTITY_ATTRIBUTE",
+          "value": 400
+        },
+        {
+          "component_id": "component:D23:2",
+          "slot_path": "unit",
+          "slot_key": "unit",
+          "role_class": "UNIT_ATTRIBUTE",
+          "value": "km"
+        },
+        {
+          "component_id": "component:D23:3",
+          "slot_path": "object",
+          "slot_key": "object",
+          "role_class": "ENTITY_ROLE",
+          "value": "hydrogen pipeline"
+        }
+      ],
+      "candidate_landmarks": [
+        {
+          "landmark_id": "landmark:D23:3",
+          "source_component_id": "component:D23:3",
+          "slot_path": "object",
+          "landmark_role": "ENTITY_ROLE",
+          "value": "hydrogen pipeline",
+          "status": "CANDIDATE_LANDMARK_FROM_EXPLICIT_SLOT"
+        }
+      ],
+      "candidate_path": null,
+      "qualifiers": [],
+      "evidence_span_ids": [
+        "evidence:D23:base:0",
+        "evidence:D23:base:1",
+        "evidence:D23:base:2",
+        "evidence:D23:base:3"
+      ],
+      "context_reference_ids": [],
+      "derived_check_ids": []
+    },
+    {
+      "sentence_id": "D24",
+      "source_sentence": "Of the approximately 130-kilometre route, 115 kilometres are existing pipelines currently transporting natural gas, which will be converted for hydrogen transport.",
+      "proposition_node_id": "proposition:D24",
+      "predicate": "ROUTE_CONVERSION_PLAN",
+      "frame_id": "EXISTING_ROUTE_CONVERSION",
+      "epistemic_status": "SOURCE_EXTRACTED_CANDIDATE_NOT_FACT_VERIFIED",
+      "original_slots": {
+        "route_distance": 130,
+        "distance_unit": "kilometre",
+        "existing_pipeline_distance": 115,
+        "unit2": "kilometres"
+      },
+      "components": [
+        {
+          "component_id": "component:D24:0",
+          "slot_path": "route_distance",
+          "slot_key": "route_distance",
+          "role_class": "OTHER_ATTRIBUTE",
+          "value": 130
+        },
+        {
+          "component_id": "component:D24:1",
+          "slot_path": "distance_unit",
+          "slot_key": "distance_unit",
+          "role_class": "UNIT_ATTRIBUTE",
+          "value": "kilometre"
+        },
+        {
+          "component_id": "component:D24:2",
+          "slot_path": "existing_pipeline_distance",
+          "slot_key": "existing_pipeline_distance",
+          "role_class": "OTHER_ATTRIBUTE",
+          "value": 115
+        },
+        {
+          "component_id": "component:D24:3",
+          "slot_path": "unit2",
+          "slot_key": "unit2",
+          "role_class": "UNIT_ATTRIBUTE",
+          "value": "kilometres"
+        }
+      ],
+      "candidate_landmarks": [],
+      "candidate_path": null,
+      "qualifiers": [
+        {
+          "node_id": "qualifier:D24:0:8",
+          "path": "route_distance",
+          "operator": "APPROX",
+          "source_phrase": "approximately 130-kilometre",
+          "numeric_threshold": null,
+          "numeric_limit": null,
+          "unit": null,
+          "period": null,
+          "epistemic_status": "SOURCE_QUALIFIER_PRESERVED"
+        }
+      ],
+      "evidence_span_ids": [
+        "evidence:D24:base:0",
+        "evidence:D24:base:1",
+        "evidence:D24:base:2",
+        "evidence:D24:base:3",
+        "evidence:D24:ref:0:0"
+      ],
+      "context_reference_ids": [],
+      "derived_check_ids": []
+    }
+  ],
+  "context_only_sentences": [
+    {
+      "sentence_id": "D02",
+      "source_sentence": "The pipelines are among the first sections of the hydrogen core network that is being developed across Germany.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D03",
+      "source_sentence": "The fact that certified renewable hydrogen from Lingen has reached Marl via pipelines shows that electrolysis, transport infrastructure and industrial offtake can work together.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D05",
+      "source_sentence": "The hydrogen produced in RWE’s electrolysis plants complies with the EU requirements for renewable fuels of non-biological origin (RFNBO).",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D06",
+      "source_sentence": "Customers will receive proof of sustainability, enabling them to include the hydrogen in their decarbonisation accounting.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D11",
+      "source_sentence": "The GET H2 partners bp, Evonik, Nowega, OGE, Thyssengas and RWE are jointly building one of the first integrated hydrogen projects.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D12",
+      "source_sentence": "A high-performance infrastructure is continuously being created along the entire value chain, enabling connections for all sectors and links to other hydrogen networks.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D13",
+      "source_sentence": "In the first step, the GET H2 partners will jointly connect the production of green hydrogen from a 300 MW electrolysis plant with industrial customers in Lower Saxony and North Rhine-Westphalia over the course of 2025.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D14",
+      "source_sentence": "A cavern storage facility in Gronau-Epe, which is being built on an existing storage field, will also be connected.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D15",
+      "source_sentence": "In the following years up to 2027, OGE and Nowega will create a further connection for Evonik’s chemical park in Marl by building a new pipeline between Dorsten and Marl.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D17",
+      "source_sentence": "This will create the connection to the Dutch hydrogen network HYNETWORK.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    }
+  ],
+  "context_references_preserved": [
+    {
+      "id": "context:D01:0",
+      "type": "context_reference",
+      "sentence_id": "D01",
+      "reference_text": "They",
+      "status": "UNRESOLVED_MISSING_PRIOR_CONTEXT",
+      "candidate_antecedent_text": null,
+      "candidate_antecedents": null,
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    },
+    {
+      "id": "context:D08:0",
+      "type": "context_reference",
+      "sentence_id": "D08",
+      "reference_text": "The facility",
+      "status": "RESOLVED_CONTEXTUAL_CANDIDATE",
+      "candidate_antecedent_text": "first commercial cavern storage facility for hydrogen in Europe",
+      "candidate_antecedents": null,
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    },
+    {
+      "id": "context:D17:0",
+      "type": "context_reference",
+      "sentence_id": "D17",
+      "reference_text": "This",
+      "status": "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW",
+      "candidate_antecedent_text": "build a new pipeline from Dorsten to Hamborn",
+      "candidate_antecedents": null,
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    },
+    {
+      "id": "context:D18:0",
+      "type": "context_reference",
+      "sentence_id": "D18",
+      "reference_text": "which",
+      "status": "UNRESOLVED_ATTACHMENT",
+      "candidate_antecedent_text": null,
+      "candidate_antecedents": [
+        "Nowega",
+        "existing gas pipelines"
+      ],
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    }
+  ],
+  "derived_checks_preserved": [
+    {
+      "id": "derived_check:D21:1",
+      "type": "derived_consistency_check",
+      "sentence_id": "D21",
+      "fields": {
+        "converted_component_km": 41,
+        "newly_constructed_component_km": 13,
+        "component_sum_km": 54,
+        "reported_total_operator": "GT",
+        "reported_total_threshold_km": 50,
+        "arithmetic_status": "54 km is consistent with a statement that the route is more than 50 km; equality is not asserted."
+      },
+      "epistemic_status": "DERIVED_CHECK_NOT_SOURCE_ASSERTION"
+    }
+  ],
+  "review_items_preserved": [
+    {
+      "code": "CONTEXT_REFERENCE_HAS_NO_TARGET",
+      "sentence_id": "D01",
+      "context_reference_id": "context:D01:0",
+      "message": "No antecedent target was invented."
+    },
+    {
+      "code": "CONTEXT_REQUIRES_REVIEW",
+      "sentence_id": "D01",
+      "context_reference_id": "context:D01:0",
+      "status": "UNRESOLVED_MISSING_PRIOR_CONTEXT"
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D02",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D03",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D05",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D06",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D11",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D12",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D13",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D14",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D15",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D17",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "CONTEXT_REQUIRES_REVIEW",
+      "sentence_id": "D17",
+      "context_reference_id": "context:D17:0",
+      "status": "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW"
+    },
+    {
+      "code": "CONTEXT_REFERENCE_HAS_NO_TARGET",
+      "sentence_id": "D18",
+      "context_reference_id": "context:D18:0",
+      "message": "No antecedent target was invented."
+    },
+    {
+      "code": "CONTEXT_REQUIRES_REVIEW",
+      "sentence_id": "D18",
+      "context_reference_id": "context:D18:0",
+      "status": "UNRESOLVED_ATTACHMENT"
+    },
+    {
+      "code": "CONTEXT_UNRESOLVED",
+      "sentence_id": "D01",
+      "severity": "WARNING",
+      "message": "Context reference is explicitly unresolved; no antecedent is invented.",
+      "details": {
+        "reference": "They",
+        "status": "UNRESOLVED_MISSING_PRIOR_CONTEXT"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D01",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D09",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D16",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CONTEXT_EVENT_UNCERTAINTY",
+      "sentence_id": "D17",
+      "severity": "WARNING",
+      "message": "Event-deictic antecedent remains a candidate requiring review, not a resolved fact.",
+      "details": {
+        "antecedent_id": "D16"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CONTEXT_UNRESOLVED",
+      "sentence_id": "D18",
+      "severity": "WARNING",
+      "message": "Context reference is explicitly unresolved; no antecedent is invented.",
+      "details": {
+        "reference": "which",
+        "status": "UNRESOLVED_ATTACHMENT"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D18",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D21",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D22",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D24",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    }
+  ],
+  "summary": {
+    "source_sentences": 24,
+    "candidate_propositions": 14,
+    "context_only_sentences": 10,
+    "components": 55,
+    "candidate_landmarks": 20,
+    "candidate_directed_paths": 3,
+    "incomplete_paths": 1,
+    "qualifier_links": 8,
+    "evidence_span_links": 74,
+    "context_reference_nodes": 4,
+    "derived_check_nodes": 1,
+    "review_items": 25,
+    "component_role_counts": {
+      "ACTION_ATTRIBUTE": 1,
+      "ENTITY_ROLE": 13,
+      "LOCATION_ROLE": 7,
+      "OTHER_ATTRIBUTE": 10,
+      "QUANTITY_ATTRIBUTE": 9,
+      "TIME_ATTRIBUTE": 4,
+      "UNIT_ATTRIBUTE": 11
+    }
+  },
+  "interpretation_limits": [
+    "Slot classification uses explicit slot keys, not semantic inference from values.",
+    "Candidate landmarks are structural role candidates, not verified real-world entities.",
+    "Candidate paths are emitted only when explicit origin and destination slots exist.",
+    "Missing path endpoints are never inferred.",
+    "Evidence links preserve provenance; they do not prove factual truth.",
+    "Unsupported sentences remain context-only and are not promoted to propositions.",
+    "This phase does not detect natural-image patterns or encode text into images.",
+    "No compression ratio or generalization performance is claimed."
+  ],
+  "natural_image_connection": "This decomposition creates explicit abstract components and candidate relations that a later phase may investigate as possible counterparts to landmarks and paths in natural images. No image correspondence is established in this phase.",
+  "decomposition_sha256": "48acc5c05c032ca2f82e8e30b489baf7fe97f0e04b43a41cdd872d9f47c07291"
+}

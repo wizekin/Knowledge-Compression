@@ -1,0 +1,1003 @@
+{
+  "phase": "0.3N",
+  "implementation": "provenance_preserving_constraint_binding",
+  "schema_version": "0.3N-1",
+  "source_corpus_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "input_decomposition_sha256": "48acc5c05c032ca2f82e8e30b489baf7fe97f0e04b43a41cdd872d9f47c07291",
+  "input_spatial_model_sha256": "81a59e01dd729552c37f20f0d0218b25cdfabbc086fd4cf93abe3411a580b245",
+  "locations": [
+    {
+      "location_id": "location:0000",
+      "label": "Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes",
+      "identity_rule": "EXACT_STRING_MATCH_ONLY",
+      "coordinates": null,
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "entity_label_candidate": "Evonik’s Marl Chemical Park",
+      "descriptive_context": "where the hydrogen is available for industrial production processes",
+      "label_refinement_status": "EXACT_WHERE_CLAUSE_SPLIT",
+      "entity_identity_status": "NOT_CROSS_MERGED",
+      "source_location_id": "location:0000"
+    },
+    {
+      "location_id": "location:0001",
+      "label": "Legden",
+      "identity_rule": "EXACT_STRING_MATCH_ONLY",
+      "coordinates": null,
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "entity_label_candidate": "Legden",
+      "descriptive_context": null,
+      "label_refinement_status": "NO_DESCRIPTION_SPLIT",
+      "entity_identity_status": "NOT_CROSS_MERGED",
+      "source_location_id": "location:0001"
+    },
+    {
+      "location_id": "location:0002",
+      "label": "Dorsten",
+      "identity_rule": "EXACT_STRING_MATCH_ONLY",
+      "coordinates": null,
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "entity_label_candidate": "Dorsten",
+      "descriptive_context": null,
+      "label_refinement_status": "NO_DESCRIPTION_SPLIT",
+      "entity_identity_status": "NOT_CROSS_MERGED",
+      "source_location_id": "location:0002"
+    },
+    {
+      "location_id": "location:0003",
+      "label": "SYNEQT’s Marl Chemical Park",
+      "identity_rule": "EXACT_STRING_MATCH_ONLY",
+      "coordinates": null,
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "entity_label_candidate": "SYNEQT’s Marl Chemical Park",
+      "descriptive_context": null,
+      "label_refinement_status": "NO_DESCRIPTION_SPLIT",
+      "entity_identity_status": "NOT_CROSS_MERGED",
+      "source_location_id": "location:0003"
+    },
+    {
+      "location_id": "location:0004",
+      "label": "the refinery in Gelsenkirchen-Scholven",
+      "identity_rule": "EXACT_STRING_MATCH_ONLY",
+      "coordinates": null,
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "entity_label_candidate": "the refinery in Gelsenkirchen-Scholven",
+      "descriptive_context": null,
+      "label_refinement_status": "NO_DESCRIPTION_SPLIT",
+      "entity_identity_status": "NOT_CROSS_MERGED",
+      "source_location_id": "location:0004"
+    },
+    {
+      "location_id": "location:0005",
+      "label": "Hamborn",
+      "identity_rule": "EXACT_STRING_MATCH_ONLY",
+      "coordinates": null,
+      "epistemic_status": "LEXICAL_DECOMPOSITION_NOT_ENTITY_RESOLUTION",
+      "entity_label_candidate": "Hamborn",
+      "descriptive_context": null,
+      "label_refinement_status": "NO_DESCRIPTION_SPLIT",
+      "entity_identity_status": "NOT_CROSS_MERGED",
+      "source_location_id": "location:0005"
+    }
+  ],
+  "measurements": [
+    {
+      "measurement_id": "measurement:D01:distance",
+      "sentence_id": "D01",
+      "proposition_node_id": "proposition:D01",
+      "field": "distance",
+      "value": 120,
+      "unit_candidates": [
+        {
+          "slot_key": "distance_unit",
+          "value": "kilometres",
+          "component_id": "component:D01:3"
+        }
+      ],
+      "unit_association_status": "ONE_EXPLICIT_UNIT_CANDIDATE",
+      "endpoint_binding_status": "NOT_BOUND_TO_ROUTE",
+      "qualifier_ids": [
+        "qualifier:D01:1:1"
+      ],
+      "evidence_span_ids": [
+        "evidence:D01:base:0",
+        "evidence:D01:base:1",
+        "evidence:D01:base:2",
+        "evidence:D01:base:3",
+        "evidence:D01:base:4",
+        "evidence:D01:ref:0:0",
+        "evidence:D01:ref:0:1",
+        "evidence:D01:ref:0:2",
+        "evidence:D01:ref:0:3",
+        "evidence:D01:ref:0:4",
+        "evidence:D01:ref:1:0"
+      ],
+      "epistemic_status": "SOURCE_STRUCTURE_REFINED_NOT_FACT_VERIFIED",
+      "source_component_id": "component:D01:2",
+      "unit_binding": {
+        "status": "BOUND_SINGLE_EXPLICIT_UNIT_CANDIDATE",
+        "component_id": "component:D01:3",
+        "normalized_unit": "km"
+      },
+      "qualifier_bindings": [
+        {
+          "qualifier_id": "qualifier:D01:1:1",
+          "operator": "APPROX",
+          "source_phrase": "around 120 kilometres",
+          "binding_basis": "EXACT_COMPONENT_PATH_MATCH"
+        }
+      ],
+      "numeric_interpretation": {
+        "role": "SOURCE_NUMERIC_VALUE",
+        "exact_value_asserted": true,
+        "threshold_qualifier_ids": []
+      },
+      "binding_status": "STRUCTURALLY_BOUND"
+    },
+    {
+      "measurement_id": "measurement:D21:total_route_distance",
+      "sentence_id": "D21",
+      "proposition_node_id": "proposition:D21",
+      "field": "total_route_distance",
+      "value": 50,
+      "unit_candidates": [
+        {
+          "slot_key": "distance_unit",
+          "value": "kilometers",
+          "component_id": "component:D21:1"
+        },
+        {
+          "slot_key": "unit2",
+          "value": "kilometers",
+          "component_id": "component:D21:3"
+        },
+        {
+          "slot_key": "unit3",
+          "value": "kilometers",
+          "component_id": "component:D21:5"
+        }
+      ],
+      "unit_association_status": "UNIT_ASSOCIATION_AMBIGUOUS",
+      "endpoint_binding_status": "NOT_BOUND_TO_ROUTE",
+      "qualifier_ids": [
+        "qualifier:D21:0:6"
+      ],
+      "evidence_span_ids": [
+        "evidence:D21:base:0",
+        "evidence:D21:base:1",
+        "evidence:D21:base:2",
+        "evidence:D21:base:3",
+        "evidence:D21:base:4",
+        "evidence:D21:base:5",
+        "evidence:D21:ref:0:0",
+        "evidence:D21:ref:1:0",
+        "evidence:D21:ref:1:1"
+      ],
+      "epistemic_status": "SOURCE_STRUCTURE_REFINED_NOT_FACT_VERIFIED",
+      "source_component_id": "component:D21:0",
+      "unit_binding": {
+        "status": "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION",
+        "candidate_component_ids": [
+          "component:D21:1",
+          "component:D21:3",
+          "component:D21:5"
+        ],
+        "common_normalized_unit": "km",
+        "note": "A common unit label does not establish which unit component belongs to this measurement."
+      },
+      "qualifier_bindings": [
+        {
+          "qualifier_id": "qualifier:D21:0:6",
+          "operator": "GT",
+          "source_phrase": "more than 50 kilometers",
+          "binding_basis": "EXACT_COMPONENT_PATH_MATCH"
+        }
+      ],
+      "numeric_interpretation": {
+        "role": "LOWER_BOUND_THRESHOLD_REFERENCE",
+        "exact_value_asserted": false,
+        "threshold_qualifier_ids": [
+          "qualifier:D21:0:6"
+        ]
+      },
+      "binding_status": "PARTIALLY_BOUND"
+    },
+    {
+      "measurement_id": "measurement:D21:converted_distance",
+      "sentence_id": "D21",
+      "proposition_node_id": "proposition:D21",
+      "field": "converted_distance",
+      "value": 41,
+      "unit_candidates": [
+        {
+          "slot_key": "distance_unit",
+          "value": "kilometers",
+          "component_id": "component:D21:1"
+        },
+        {
+          "slot_key": "unit2",
+          "value": "kilometers",
+          "component_id": "component:D21:3"
+        },
+        {
+          "slot_key": "unit3",
+          "value": "kilometers",
+          "component_id": "component:D21:5"
+        }
+      ],
+      "unit_association_status": "UNIT_ASSOCIATION_AMBIGUOUS",
+      "endpoint_binding_status": "NOT_BOUND_TO_ROUTE",
+      "qualifier_ids": [
+        "qualifier:D21:0:6"
+      ],
+      "evidence_span_ids": [
+        "evidence:D21:base:0",
+        "evidence:D21:base:1",
+        "evidence:D21:base:2",
+        "evidence:D21:base:3",
+        "evidence:D21:base:4",
+        "evidence:D21:base:5",
+        "evidence:D21:ref:0:0",
+        "evidence:D21:ref:1:0",
+        "evidence:D21:ref:1:1"
+      ],
+      "epistemic_status": "SOURCE_STRUCTURE_REFINED_NOT_FACT_VERIFIED",
+      "source_component_id": "component:D21:2",
+      "unit_binding": {
+        "status": "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION",
+        "candidate_component_ids": [
+          "component:D21:1",
+          "component:D21:3",
+          "component:D21:5"
+        ],
+        "common_normalized_unit": "km",
+        "note": "A common unit label does not establish which unit component belongs to this measurement."
+      },
+      "qualifier_bindings": [],
+      "numeric_interpretation": {
+        "role": "SOURCE_NUMERIC_VALUE",
+        "exact_value_asserted": true,
+        "threshold_qualifier_ids": []
+      },
+      "binding_status": "PARTIALLY_BOUND"
+    },
+    {
+      "measurement_id": "measurement:D21:newly_constructed_distance",
+      "sentence_id": "D21",
+      "proposition_node_id": "proposition:D21",
+      "field": "newly_constructed_distance",
+      "value": 13,
+      "unit_candidates": [
+        {
+          "slot_key": "distance_unit",
+          "value": "kilometers",
+          "component_id": "component:D21:1"
+        },
+        {
+          "slot_key": "unit2",
+          "value": "kilometers",
+          "component_id": "component:D21:3"
+        },
+        {
+          "slot_key": "unit3",
+          "value": "kilometers",
+          "component_id": "component:D21:5"
+        }
+      ],
+      "unit_association_status": "UNIT_ASSOCIATION_AMBIGUOUS",
+      "endpoint_binding_status": "NOT_BOUND_TO_ROUTE",
+      "qualifier_ids": [
+        "qualifier:D21:0:6"
+      ],
+      "evidence_span_ids": [
+        "evidence:D21:base:0",
+        "evidence:D21:base:1",
+        "evidence:D21:base:2",
+        "evidence:D21:base:3",
+        "evidence:D21:base:4",
+        "evidence:D21:base:5",
+        "evidence:D21:ref:0:0",
+        "evidence:D21:ref:1:0",
+        "evidence:D21:ref:1:1"
+      ],
+      "epistemic_status": "SOURCE_STRUCTURE_REFINED_NOT_FACT_VERIFIED",
+      "source_component_id": "component:D21:4",
+      "unit_binding": {
+        "status": "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION",
+        "candidate_component_ids": [
+          "component:D21:1",
+          "component:D21:3",
+          "component:D21:5"
+        ],
+        "common_normalized_unit": "km",
+        "note": "A common unit label does not establish which unit component belongs to this measurement."
+      },
+      "qualifier_bindings": [],
+      "numeric_interpretation": {
+        "role": "SOURCE_NUMERIC_VALUE",
+        "exact_value_asserted": true,
+        "threshold_qualifier_ids": []
+      },
+      "binding_status": "PARTIALLY_BOUND"
+    },
+    {
+      "measurement_id": "measurement:D24:route_distance",
+      "sentence_id": "D24",
+      "proposition_node_id": "proposition:D24",
+      "field": "route_distance",
+      "value": 130,
+      "unit_candidates": [
+        {
+          "slot_key": "distance_unit",
+          "value": "kilometre",
+          "component_id": "component:D24:1"
+        },
+        {
+          "slot_key": "unit2",
+          "value": "kilometres",
+          "component_id": "component:D24:3"
+        }
+      ],
+      "unit_association_status": "UNIT_ASSOCIATION_AMBIGUOUS",
+      "endpoint_binding_status": "NOT_BOUND_TO_ROUTE",
+      "qualifier_ids": [
+        "qualifier:D24:0:8"
+      ],
+      "evidence_span_ids": [
+        "evidence:D24:base:0",
+        "evidence:D24:base:1",
+        "evidence:D24:base:2",
+        "evidence:D24:base:3",
+        "evidence:D24:ref:0:0"
+      ],
+      "epistemic_status": "SOURCE_STRUCTURE_REFINED_NOT_FACT_VERIFIED",
+      "source_component_id": "component:D24:0",
+      "unit_binding": {
+        "status": "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION",
+        "candidate_component_ids": [
+          "component:D24:1",
+          "component:D24:3"
+        ],
+        "common_normalized_unit": "km",
+        "note": "A common unit label does not establish which unit component belongs to this measurement."
+      },
+      "qualifier_bindings": [
+        {
+          "qualifier_id": "qualifier:D24:0:8",
+          "operator": "APPROX",
+          "source_phrase": "approximately 130-kilometre",
+          "binding_basis": "EXACT_COMPONENT_PATH_MATCH"
+        }
+      ],
+      "numeric_interpretation": {
+        "role": "SOURCE_NUMERIC_VALUE",
+        "exact_value_asserted": true,
+        "threshold_qualifier_ids": []
+      },
+      "binding_status": "PARTIALLY_BOUND"
+    },
+    {
+      "measurement_id": "measurement:D24:existing_pipeline_distance",
+      "sentence_id": "D24",
+      "proposition_node_id": "proposition:D24",
+      "field": "existing_pipeline_distance",
+      "value": 115,
+      "unit_candidates": [
+        {
+          "slot_key": "distance_unit",
+          "value": "kilometre",
+          "component_id": "component:D24:1"
+        },
+        {
+          "slot_key": "unit2",
+          "value": "kilometres",
+          "component_id": "component:D24:3"
+        }
+      ],
+      "unit_association_status": "UNIT_ASSOCIATION_AMBIGUOUS",
+      "endpoint_binding_status": "NOT_BOUND_TO_ROUTE",
+      "qualifier_ids": [
+        "qualifier:D24:0:8"
+      ],
+      "evidence_span_ids": [
+        "evidence:D24:base:0",
+        "evidence:D24:base:1",
+        "evidence:D24:base:2",
+        "evidence:D24:base:3",
+        "evidence:D24:ref:0:0"
+      ],
+      "epistemic_status": "SOURCE_STRUCTURE_REFINED_NOT_FACT_VERIFIED",
+      "source_component_id": "component:D24:2",
+      "unit_binding": {
+        "status": "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION",
+        "candidate_component_ids": [
+          "component:D24:1",
+          "component:D24:3"
+        ],
+        "common_normalized_unit": "km",
+        "note": "A common unit label does not establish which unit component belongs to this measurement."
+      },
+      "qualifier_bindings": [],
+      "numeric_interpretation": {
+        "role": "SOURCE_NUMERIC_VALUE",
+        "exact_value_asserted": true,
+        "threshold_qualifier_ids": []
+      },
+      "binding_status": "PARTIALLY_BOUND"
+    }
+  ],
+  "qualifier_constraints": [
+    {
+      "node_id": "qualifier:D01:1:1",
+      "path": "distance",
+      "operator": "APPROX",
+      "source_phrase": "around 120 kilometres",
+      "numeric_threshold": null,
+      "numeric_limit": null,
+      "unit": null,
+      "period": null,
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED",
+      "measurement_ids": [
+        "measurement:D01:distance"
+      ],
+      "binding_status": "BOUND_EXACT_PATH",
+      "binding_basis": "EXACT_QUALIFIER_PATH_TO_COMPONENT_PATH"
+    },
+    {
+      "node_id": "qualifier:D04:0:2",
+      "path": "time",
+      "operator": "STARTING_FROM",
+      "source_phrase": "From 2027",
+      "numeric_threshold": null,
+      "numeric_limit": null,
+      "unit": null,
+      "period": null,
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED",
+      "measurement_ids": [],
+      "binding_status": "UNRESOLVED_NO_UNIQUE_MEASUREMENT",
+      "binding_basis": "EXACT_QUALIFIER_PATH_TO_COMPONENT_PATH"
+    },
+    {
+      "node_id": "qualifier:D07:0:3",
+      "path": "time",
+      "operator": "END_OF_YEAR",
+      "source_phrase": "At the end of 2026",
+      "numeric_threshold": null,
+      "numeric_limit": null,
+      "unit": null,
+      "period": null,
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED",
+      "measurement_ids": [],
+      "binding_status": "UNRESOLVED_NO_UNIQUE_MEASUREMENT",
+      "binding_basis": "EXACT_QUALIFIER_PATH_TO_COMPONENT_PATH"
+    },
+    {
+      "node_id": "qualifier:D08:0:4",
+      "path": "time",
+      "operator": "MID_YEAR",
+      "source_phrase": "mid-2027",
+      "numeric_threshold": null,
+      "numeric_limit": null,
+      "unit": null,
+      "period": null,
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED",
+      "measurement_ids": [],
+      "binding_status": "UNRESOLVED_NO_UNIQUE_MEASUREMENT",
+      "binding_basis": "EXACT_QUALIFIER_PATH_TO_COMPONENT_PATH"
+    },
+    {
+      "node_id": "qualifier:D20:0:5",
+      "path": "condition",
+      "operator": "CONDITION",
+      "source_phrase": "At full capacity",
+      "numeric_threshold": null,
+      "numeric_limit": null,
+      "unit": null,
+      "period": null,
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED",
+      "measurement_ids": [],
+      "binding_status": "UNRESOLVED_NO_UNIQUE_MEASUREMENT",
+      "binding_basis": "EXACT_QUALIFIER_PATH_TO_COMPONENT_PATH"
+    },
+    {
+      "node_id": "qualifier:D21:0:6",
+      "path": "total_route_distance",
+      "operator": "GT",
+      "source_phrase": "more than 50 kilometers",
+      "numeric_threshold": 50,
+      "numeric_limit": null,
+      "unit": null,
+      "period": null,
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED",
+      "measurement_ids": [
+        "measurement:D21:total_route_distance"
+      ],
+      "binding_status": "BOUND_EXACT_PATH",
+      "binding_basis": "EXACT_QUALIFIER_PATH_TO_COMPONENT_PATH"
+    },
+    {
+      "node_id": "qualifier:D22:0:7",
+      "path": "annual_transport_quantity",
+      "operator": "LTE",
+      "source_phrase": "up to 50,000 tons of hydrogen per year",
+      "numeric_threshold": null,
+      "numeric_limit": 50000,
+      "unit": "tons",
+      "period": "year",
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED",
+      "measurement_ids": [],
+      "binding_status": "UNRESOLVED_NO_UNIQUE_MEASUREMENT",
+      "binding_basis": "EXACT_QUALIFIER_PATH_TO_COMPONENT_PATH"
+    },
+    {
+      "node_id": "qualifier:D24:0:8",
+      "path": "route_distance",
+      "operator": "APPROX",
+      "source_phrase": "approximately 130-kilometre",
+      "numeric_threshold": null,
+      "numeric_limit": null,
+      "unit": null,
+      "period": null,
+      "epistemic_status": "SOURCE_QUALIFIER_PRESERVED",
+      "measurement_ids": [
+        "measurement:D24:route_distance"
+      ],
+      "binding_status": "BOUND_EXACT_PATH",
+      "binding_basis": "EXACT_QUALIFIER_PATH_TO_COMPONENT_PATH"
+    }
+  ],
+  "derived_checks": [
+    {
+      "id": "derived_check:D21:1",
+      "type": "derived_consistency_check",
+      "sentence_id": "D21",
+      "fields": {
+        "converted_component_km": 41,
+        "newly_constructed_component_km": 13,
+        "component_sum_km": 54,
+        "reported_total_operator": "GT",
+        "reported_total_threshold_km": 50,
+        "arithmetic_status": "54 km is consistent with a statement that the route is more than 50 km; equality is not asserted."
+      },
+      "epistemic_status": "DERIVED_CHECK_NOT_SOURCE_ASSERTION",
+      "measurement_bindings": [
+        {
+          "derived_field": "converted_component_km",
+          "measurement_ids": [
+            "measurement:D21:converted_distance"
+          ],
+          "status": "BOUND_BY_SENTENCE_FIELD_AND_VALUE"
+        },
+        {
+          "derived_field": "newly_constructed_component_km",
+          "measurement_ids": [
+            "measurement:D21:newly_constructed_distance"
+          ],
+          "status": "BOUND_BY_SENTENCE_FIELD_AND_VALUE"
+        },
+        {
+          "derived_field": "reported_total_threshold_km",
+          "measurement_ids": [
+            "measurement:D21:total_route_distance"
+          ],
+          "status": "BOUND_BY_SENTENCE_FIELD_AND_VALUE"
+        }
+      ],
+      "binding_scope": "DERIVED_CHECK_LINKS_NOT_SOURCE_ASSERTIONS"
+    }
+  ],
+  "directed_edges_preserved": [
+    {
+      "edge_id": "spatial_edge:D09",
+      "sentence_id": "D09",
+      "proposition_node_id": "proposition:D09",
+      "from_location_id": "location:0001",
+      "to_location_id": "location:0002",
+      "from_label": "Legden",
+      "to_label": "Dorsten",
+      "direction": "FROM_TO",
+      "relation_predicate": "CONVERTING_PIPELINE",
+      "relation_type": "SOURCE_EXPLICIT_ORIGIN_TO_DESTINATION",
+      "distance_measurement_ids": [],
+      "qualifier_ids": [],
+      "evidence_span_ids": [
+        "evidence:D09:base:0",
+        "evidence:D09:base:1",
+        "evidence:D09:base:2",
+        "evidence:D09:base:3",
+        "evidence:D09:base:4",
+        "evidence:D09:ref:0:0",
+        "evidence:D09:ref:0:1",
+        "evidence:D09:ref:0:2"
+      ],
+      "epistemic_status": "CANDIDATE_SPATIAL_EDGE_NOT_FACT_VERIFIED"
+    },
+    {
+      "edge_id": "spatial_edge:D10",
+      "sentence_id": "D10",
+      "proposition_node_id": "proposition:D10",
+      "from_location_id": "location:0003",
+      "to_location_id": "location:0004",
+      "from_label": "SYNEQT’s Marl Chemical Park",
+      "to_label": "the refinery in Gelsenkirchen-Scholven",
+      "direction": "FROM_TO",
+      "relation_predicate": "PIPELINE_COMPLETED",
+      "relation_type": "SOURCE_EXPLICIT_ORIGIN_TO_DESTINATION",
+      "distance_measurement_ids": [],
+      "qualifier_ids": [],
+      "evidence_span_ids": [
+        "evidence:D10:base:0",
+        "evidence:D10:base:1"
+      ],
+      "epistemic_status": "CANDIDATE_SPATIAL_EDGE_NOT_FACT_VERIFIED"
+    },
+    {
+      "edge_id": "spatial_edge:D16",
+      "sentence_id": "D16",
+      "proposition_node_id": "proposition:D16",
+      "from_location_id": "location:0002",
+      "to_location_id": "location:0005",
+      "from_label": "Dorsten",
+      "to_label": "Hamborn",
+      "direction": "FROM_TO",
+      "relation_predicate": "WILL_BUILD_PIPELINE",
+      "relation_type": "SOURCE_EXPLICIT_ORIGIN_TO_DESTINATION",
+      "distance_measurement_ids": [],
+      "qualifier_ids": [],
+      "evidence_span_ids": [
+        "evidence:D16:base:0",
+        "evidence:D16:base:1",
+        "evidence:D16:base:2",
+        "evidence:D16:base:3",
+        "evidence:D16:ref:0:0",
+        "evidence:D16:ref:0:1",
+        "evidence:D16:ref:0:2",
+        "evidence:D16:ref:0:3"
+      ],
+      "epistemic_status": "CANDIDATE_SPATIAL_EDGE_NOT_FACT_VERIFIED"
+    }
+  ],
+  "incomplete_relationships_preserved": [
+    {
+      "sentence_id": "D01",
+      "proposition_node_id": "proposition:D01",
+      "status": "INCOMPLETE_PATH",
+      "origin_values": [],
+      "destination_values": [
+        "Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes"
+      ],
+      "missing_endpoint": "origin",
+      "no_edge_created": true,
+      "evidence_span_ids": [
+        "evidence:D01:base:0",
+        "evidence:D01:base:1",
+        "evidence:D01:base:2",
+        "evidence:D01:base:3",
+        "evidence:D01:base:4",
+        "evidence:D01:ref:0:0",
+        "evidence:D01:ref:0:1",
+        "evidence:D01:ref:0:2",
+        "evidence:D01:ref:0:3",
+        "evidence:D01:ref:0:4",
+        "evidence:D01:ref:1:0"
+      ]
+    }
+  ],
+  "context_references_preserved": [
+    {
+      "id": "context:D01:0",
+      "type": "context_reference",
+      "sentence_id": "D01",
+      "reference_text": "They",
+      "status": "UNRESOLVED_MISSING_PRIOR_CONTEXT",
+      "candidate_antecedent_text": null,
+      "candidate_antecedents": null,
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    },
+    {
+      "id": "context:D08:0",
+      "type": "context_reference",
+      "sentence_id": "D08",
+      "reference_text": "The facility",
+      "status": "RESOLVED_CONTEXTUAL_CANDIDATE",
+      "candidate_antecedent_text": "first commercial cavern storage facility for hydrogen in Europe",
+      "candidate_antecedents": null,
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    },
+    {
+      "id": "context:D17:0",
+      "type": "context_reference",
+      "sentence_id": "D17",
+      "reference_text": "This",
+      "status": "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW",
+      "candidate_antecedent_text": "build a new pipeline from Dorsten to Hamborn",
+      "candidate_antecedents": null,
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    },
+    {
+      "id": "context:D18:0",
+      "type": "context_reference",
+      "sentence_id": "D18",
+      "reference_text": "which",
+      "status": "UNRESOLVED_ATTACHMENT",
+      "candidate_antecedent_text": null,
+      "candidate_antecedents": [
+        "Nowega",
+        "existing gas pipelines"
+      ],
+      "epistemic_status": "CONTEXT_LINK_NOT_GENERAL_COREFERENCE_RESOLUTION"
+    }
+  ],
+  "context_only_sentences": [
+    {
+      "sentence_id": "D02",
+      "source_sentence": "The pipelines are among the first sections of the hydrogen core network that is being developed across Germany.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D03",
+      "source_sentence": "The fact that certified renewable hydrogen from Lingen has reached Marl via pipelines shows that electrolysis, transport infrastructure and industrial offtake can work together.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D05",
+      "source_sentence": "The hydrogen produced in RWE’s electrolysis plants complies with the EU requirements for renewable fuels of non-biological origin (RFNBO).",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D06",
+      "source_sentence": "Customers will receive proof of sustainability, enabling them to include the hydrogen in their decarbonisation accounting.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D11",
+      "source_sentence": "The GET H2 partners bp, Evonik, Nowega, OGE, Thyssengas and RWE are jointly building one of the first integrated hydrogen projects.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D12",
+      "source_sentence": "A high-performance infrastructure is continuously being created along the entire value chain, enabling connections for all sectors and links to other hydrogen networks.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D13",
+      "source_sentence": "In the first step, the GET H2 partners will jointly connect the production of green hydrogen from a 300 MW electrolysis plant with industrial customers in Lower Saxony and North Rhine-Westphalia over the course of 2025.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D14",
+      "source_sentence": "A cavern storage facility in Gronau-Epe, which is being built on an existing storage field, will also be connected.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D15",
+      "source_sentence": "In the following years up to 2027, OGE and Nowega will create a further connection for Evonik’s chemical park in Marl by building a new pipeline between Dorsten and Marl.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    },
+    {
+      "sentence_id": "D17",
+      "source_sentence": "This will create the connection to the Dutch hydrogen network HYNETWORK.",
+      "status": "UNSUPPORTED_CONTEXT_ONLY_NOT_A_PROPOSITION",
+      "promoted_to_proposition": false
+    }
+  ],
+  "review_items_preserved": [
+    {
+      "code": "CONTEXT_REFERENCE_HAS_NO_TARGET",
+      "sentence_id": "D01",
+      "context_reference_id": "context:D01:0",
+      "message": "No antecedent target was invented."
+    },
+    {
+      "code": "CONTEXT_REQUIRES_REVIEW",
+      "sentence_id": "D01",
+      "context_reference_id": "context:D01:0",
+      "status": "UNRESOLVED_MISSING_PRIOR_CONTEXT"
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D02",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D03",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D05",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D06",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D11",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D12",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D13",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D14",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D15",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "UNSUPPORTED_SENTENCE_RETAINED",
+      "sentence_id": "D17",
+      "message": "Source sentence retained without creating a proposition."
+    },
+    {
+      "code": "CONTEXT_REQUIRES_REVIEW",
+      "sentence_id": "D17",
+      "context_reference_id": "context:D17:0",
+      "status": "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW"
+    },
+    {
+      "code": "CONTEXT_REFERENCE_HAS_NO_TARGET",
+      "sentence_id": "D18",
+      "context_reference_id": "context:D18:0",
+      "message": "No antecedent target was invented."
+    },
+    {
+      "code": "CONTEXT_REQUIRES_REVIEW",
+      "sentence_id": "D18",
+      "context_reference_id": "context:D18:0",
+      "status": "UNRESOLVED_ATTACHMENT"
+    },
+    {
+      "code": "CONTEXT_UNRESOLVED",
+      "sentence_id": "D01",
+      "severity": "WARNING",
+      "message": "Context reference is explicitly unresolved; no antecedent is invented.",
+      "details": {
+        "reference": "They",
+        "status": "UNRESOLVED_MISSING_PRIOR_CONTEXT"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D01",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D09",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D16",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CONTEXT_EVENT_UNCERTAINTY",
+      "sentence_id": "D17",
+      "severity": "WARNING",
+      "message": "Event-deictic antecedent remains a candidate requiring review, not a resolved fact.",
+      "details": {
+        "antecedent_id": "D16"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CONTEXT_UNRESOLVED",
+      "sentence_id": "D18",
+      "severity": "WARNING",
+      "message": "Context reference is explicitly unresolved; no antecedent is invented.",
+      "details": {
+        "reference": "which",
+        "status": "UNRESOLVED_ATTACHMENT"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D18",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D21",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D22",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    },
+    {
+      "code": "CLAUSE_BOUNDARY_REVIEW_RETAINED",
+      "sentence_id": "D24",
+      "severity": "INFO",
+      "message": "Phase 0.3H clause-boundary review prompt is retained; this audit does not resolve it.",
+      "details": {
+        "code": "CLAUSE_BOUNDARY_REVIEW"
+      },
+      "origin": "PHASE_0_3I_AUDIT"
+    }
+  ],
+  "summary": {
+    "input_measurements": 6,
+    "single_unit_bindings": 1,
+    "ambiguous_unit_bindings": 5,
+    "qualifiers_bound": 3,
+    "qualifiers_unresolved": 5,
+    "location_labels_refined": 1,
+    "location_identity_merges": 0,
+    "derived_checks": 1,
+    "context_references_preserved": 4,
+    "context_only_sentences": 10,
+    "review_items_preserved": 25
+  },
+  "interpretation_limits": [
+    "Unit normalization is lexical normalization, not measurement conversion.",
+    "Multiple unit candidates are not assigned by list order.",
+    "A qualifier binds to a measurement only through an exact component-path match.",
+    "A GT threshold is not represented as an exact measured value.",
+    "Derived arithmetic links remain derived and are not source assertions.",
+    "Location descriptions are split only at the exact literal delimiter ' where '.",
+    "Location identity is not merged by substring, similarity, or shared wording.",
+    "No external geocoding or factual verification is performed.",
+    "No image features, pixels, or natural-image mappings are generated.",
+    "No compression or semantic accuracy claim is made."
+  ],
+  "natural_image_connection": "Phase 0.3N refines the graph's measurements and constraints while preserving uncertainty and provenance. These structured relationships are prerequisites for later experiments that may map abstract spatial structures onto natural-image patterns. No such mapping is performed in this phase.",
+  "model_sha256": "c15c2bbde9e997c476dba6300d0ecbd96d94f488148c3c14c1d2360d7fe5b182"
+}

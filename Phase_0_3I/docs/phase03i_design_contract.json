@@ -1,0 +1,27 @@
+{
+  "phase": "0.3I",
+  "name": "Automated Semantic-Consistency Audit",
+  "input": "Actual Phase 0.3H JSON execution report plus frozen Phase 0.3E source, prediction, and manifest artifacts",
+  "output": [
+    "phase03i_audit.json",
+    "phase03i_report.md"
+  ],
+  "invariants": [
+    "source corpus hash and record identity",
+    "original prediction and status preservation",
+    "exact source evidence offsets",
+    "explicit qualifier-operator consistency",
+    "declared route component arithmetic and bound compatibility",
+    "context reference phrase and antecedent evidence traceability",
+    "same-source and same-locator contextual candidate provenance",
+    "preservation of unresolved and review-needed states"
+  ],
+  "non_goals": [
+    "general natural-language understanding",
+    "factual verification against external sources",
+    "independent human validation",
+    "held-out generalization scoring",
+    "natural-image encoding or compression"
+  ],
+  "evidence_policy": "Report programmed check outcomes, not semantic accuracy. PASS applies only to the stated invariant."
+}
