@@ -1,0 +1,13 @@
+{
+  "phase": "0.3R",
+  "tests_dir": "Phase_0_3R/tests",
+  "run_command": [
+    "python",
+    "Phase_0_3R/phase03r_detect_lines.py",
+    "--input-pbm",
+    "Phase_0_3P/output/phase03p_reference.pbm",
+    "--output-dir",
+    "Phase_0_3R/output"
+  ],
+  "revision": "hough-line-detection-1"
+}
