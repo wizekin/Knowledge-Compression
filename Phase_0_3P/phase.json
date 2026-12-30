@@ -9,5 +9,5 @@
     "--output-dir",
     "Phase_0_3P/output"
   ],
-  "revision": "synthetic-pbm-reference-renderer-1"
+  "revision": "synthetic-pbm-reference-renderer-2-font-glyph-fix"
 }
