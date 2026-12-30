@@ -2,6 +2,8 @@ import json, hashlib
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
+OUT=ROOT/'output'
+OUT.mkdir(parents=True,exist_ok=True)
 BASE=ROOT.parent / 'Phase_0_2' / 'capsule_phase02.json'
 capsule=json.loads(BASE.read_text(encoding='utf-8'))
 
@@ -96,6 +98,6 @@ report={
  ],
  'next_required_test':'Evaluate an actual sentence-to-proposition parser on held-out sentences, with independently annotated gold predicates, arguments, qualifiers, and evidence spans; measure extraction and matching separately.'
 }
-(ROOT/'phase03_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
-(ROOT/'phase03_test_cases.json').write_text(json.dumps({'cases':results},ensure_ascii=False,indent=2),encoding='utf-8')
+(OUT/'phase03_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+(OUT/'phase03_test_cases.json').write_text(json.dumps({'cases':results},ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps({'summary':summary,'capsule_qualifier_collisions':collisions,'status':report['status']},ensure_ascii=False,indent=2))
