@@ -4,7 +4,7 @@ Research software for investigating whether structures and patterns in natural i
 
 ## Research boundary
 
-Current stages establish text-derived propositions, evidence links, graph structure, spatial relationships, a synthetic one-bit PBM reference rendering (Phase 0.3P), and pixel-only structural analysis of that raster (Phase 0.3Q). These are preparatory representations. The synthetic PBM is not a natural photograph and does **not** demonstrate natural-image feature detection, image-based encoding, lossless recovery from natural images, or compression.
+Current stages establish text-derived propositions, evidence links, graph structure, spatial relationships, a synthetic one-bit PBM reference rendering (Phase 0.3P), pixel-only structural analysis of that raster (Phase 0.3Q), and pixel-only Hough line detection (Phase 0.3R). These are preparatory representations. The synthetic PBM is not a natural photograph and does **not** demonstrate natural-image feature detection, image-based encoding, lossless recovery from natural images, or compression.
 
 A binary raster such as PBM is only a direct binary carrier; it is not, by itself, semantic image representation.
 
