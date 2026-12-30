@@ -14,7 +14,7 @@ These are separate outcomes. A successful round-trip is not semantic understandi
 
 ## Current position
 
-The visual-analysis branch remains complete through Phase 0.3R. Phase 0.3S (29/29 tests), 0.3T (19/19), 0.3V-K (10/10) and 0.3W (26/26) are complete for their bounded scopes. 0.3W independently verified the canonical capsules, excerpt provenance, pattern stream, abstract geometry grammar and PBM P4 sidecar/raster. It is an independent Python implementation, not a second-language implementation; pixel-to-semantic-vector decoding remains unimplemented. Next is 0.3X, the integrated Phase 0 decision; 0.3U-G and E001 remain optional.
+Phase 0.3X has closed the Phase 0 decision gate. The schema, available excerpt provenance and bounded independent Python decoder gates passed; knowledge-field fidelity remains unestablished, held-out pattern reuse was 0/13, the complete pattern codec lost to every measured baseline, and visual usefulness remains unmeasured. Main Phase 1 may proceed only as knowledge-architecture specification with explicit fidelity contracts. Compression and natural-image claims remain on hold. 0.3U-G and E001 remain optional.
 
 Natural images and the Knowledge Forest remain conditional research directions. Phases 0.3P–R use a synthetic PBM image and do not demonstrate natural-image semantic decoding.
 
