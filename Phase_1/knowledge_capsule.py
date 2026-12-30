@@ -3,6 +3,7 @@
 Standard-library only. Structural validity is not factual verification.
 """
 from __future__ import annotations
+import copy
 import json
 from pathlib import Path
 from typing import Any
@@ -315,7 +316,7 @@ def validate_capsule(obj: dict) -> dict:
         for field in ("symbol_id", "grammar_version", "decoder_id"):
             _nonempty_string(binding.get(field), p + "." + field)
     # Preserve claim identity: no canonical-key deduplication or contradiction merging.
-    return {"valid":True,"classification":"STRUCTURAL_VALIDITY_ONLY","counts":{k:len(records[k]) for k in RECORD_COLLECTIONS}}
+    return {"valid":True,"classification":"STRUCTURAL_VALIDITY_ONLY","schema_version":SUPPORTED_VERSION,"counts":{k:len(records[k]) for k in RECORD_COLLECTIONS}}
 
 def load_capsule(path: str | Path) -> dict:
     return validate_capsule(parse_json(Path(path).read_bytes()))
@@ -328,7 +329,7 @@ def migrate_03s_capsule(old: dict) -> dict:
     expected={"sources","entities","predicates","claims","evidence","excerpts","contexts"}
     if set(old.get("records",{})) != expected:
         _fail("MIGRATION_COLLECTION_MISMATCH", "$.records", "unexpected legacy collection set")
-    records={key:value for key,value in old["records"].items()}
+    records=copy.deepcopy(old["records"])
     records["patterns"]=[]
     records["visual_bindings"]=[]
     migration=dict(old.get("migration",{}))
