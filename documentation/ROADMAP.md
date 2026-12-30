@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
 **Revision:** aligned to the Library review and repository inspection, 30 December 2026.  
-**Current implementation stage:** Phase 0.3S complete for its defined structural-schema and migration scope.  
+**Current implementation stage:** Phase 0.3T complete for its defined excerpt-bundle provenance scope.  
 **Current research status:** source-linked capsule and bit-carrier prototypes exist; no reproducible compression advantage or natural-image knowledge decoding has been demonstrated.  
-**Next action:** implement Phase 0.3T source snapshots and locator provenance. E001 remains a separate optional text-pattern experiment, not a prerequisite.
+**Next action:** implement Phase 0.3V-K knowledge-pattern reuse benchmark. E001 remains a separate optional text-pattern experiment, not a prerequisite.
 
 ## 1. Authority and scope
 
@@ -127,9 +127,11 @@ Define record shapes and namespaces for SOURCE, CONCEPT/ENTITY, PREDICATE, CLAIM
 
 ### Phase 0.3T — Snapshot and locator provenance
 
-Separate source work, edition, version, manifestation, captured bytes, excerpt bundle, evidence span, and locator. Hash only the bytes actually included in the declared digest scope. Distinguish whole-document, snapshot, excerpt-bundle, evidence-span, and canonical-record hashes.
+**Status:** complete for the defined excerpt-bundle provenance scope; 18/18 CI tests passed (run 38).
 
-**Exit:** exact sample bytes or excerpt bundles are stored; hashes recompute; locators resolve to the declared snapshot; source version changes create new snapshot identities.
+Separate source work, edition, version, manifestation, captured bytes, excerpt bundle, evidence span, and locator. Hash only the bytes actually included in the declared digest scope. Distinguish whole-document, snapshot, excerpt-bundle, evidence-span, and canonical-record hashes. The implementation adds a sidecar and preserves the 0.3S wire format. Available captured excerpts and capsule paraphrases are stored separately; publisher line/page locators remain explicitly external and unresolved against local excerpt snapshots.
+
+**Exit:** exact available excerpt-bundle bytes are stored; hashes recompute; internal byte-range locators resolve to the declared snapshot; source version changes create new snapshot identities. Publisher-document bytes were absent, so complete-document hashes remain uncomputed and publisher line/page locators are not claimed as locally resolved.
 
 ### Phase 0.3V-K — Knowledge-pattern reuse benchmark
 
