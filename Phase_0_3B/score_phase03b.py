@@ -18,15 +18,15 @@ def score():
         mismatches=[k for k in keys if p.get(k)!=g.get(k)]
         rows.append({"id":sid,"matched_slots":len(keys)-len(mismatches),
                      "total_slots":len(keys),"mismatches":mismatches,
-                     "exact":not mismatches})
+                     "exact_agreement":not mismatches})
     matched=sum(r["matched_slots"] for r in rows)
     total=sum(r["total_slots"] for r in rows)
     return {
         "sentence_count":len(sentences),
-        "exact_sentence_interpretations":sum(r["exact"] for r in rows),
+        "exact_sentence_agreements":sum(r["exact_agreement"] for r in rows),
         "slot_matches":matched,
         "slot_total":total,
-        "slot_accuracy":round(matched/total,4) if total else None,
+        "slot_agreement":round(matched/total,4) if total else None,
         "per_sentence":rows,
         "interpretation_status":"same-author development annotation; not an independent accuracy estimate",
         "limitations":[
