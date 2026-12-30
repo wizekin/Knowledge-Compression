@@ -1,7 +1,7 @@
 # Planned Phase 0 Closure Work
 
 **Latest completed visual-analysis stage:** Phase 0.3R.  
-**Current packet:** Phase 0.3S implementation committed; automated verification pending.
+**Last completed packet:** Phase 0.3S (29/29 CI tests passed; migration runner passed).
 **Next implementation after S:** Phase 0.3T source snapshots and locator provenance.  
 **Status:** Phase 0.3S is implemented with CI verification pending; later packets remain planned.
 
@@ -9,7 +9,7 @@
 
 | Order | Work | Dependency | Reason |
 |---|---|---|---|
-| 0.3S | Minimal canonical capsule schema + early parser/conformance vectors | Phase 0/0.2 records | Establishes the versioned contract for knowledge patterns; implementation committed, CI pending |
+| 0.3S | Minimal canonical capsule schema + early parser/conformance vectors | Phase 0/0.2 records | Establishes the versioned contract for knowledge patterns; complete for bounded scope, 29/29 CI tests passed |
 | E001 | Optional automatic template-induction preflight (not a new Phase ID) | Frozen corpora and baseline manifest | Independent text-only test; not a knowledge-schema dependency |
 | 0.3T | Source snapshots and locator provenance | 0.3S | Makes source/evidence byte scope reproducible |
 | 0.3V-K | Knowledge-pattern reuse benchmark | 0.3S, 0.3T | Tests claims/subgraphs/registries without geometry dependencies |
