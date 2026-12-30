@@ -1,9 +1,10 @@
-import copy, json, unittest
+import copy, json, sys, unittest
 from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+REPO=ROOT.parent
+sys.path.insert(0,str(ROOT))
 from canonical_capsule import ValidationError, canonical_bytes, parse_json, validate_capsule
 from migrate_legacy import migrate
-
-ROOT=Path(__file__).resolve().parents[1]
 FIX=ROOT/"fixtures"
 
 class CanonicalCapsuleTests(unittest.TestCase):
@@ -11,7 +12,8 @@ class CanonicalCapsuleTests(unittest.TestCase):
     def setUpClass(cls):
         cls.valid0=json.loads((FIX/"phase0_migrated.json").read_text(encoding="utf-8"))
         cls.valid2=json.loads((FIX/"phase02_migrated.json").read_text(encoding="utf-8"))
-        cls.legacy0=json.loads((ROOT.parent/"Phase_0_2"/"capsule.json").read_text(encoding="utf-8")) if (ROOT.parent/"Phase_0_2"/"capsule.json").exists() else None
+        cls.legacy0=json.loads((REPO/"Phase_0_2"/"capsule.json").read_text(encoding="utf-8"))
+        cls.legacy2=json.loads((REPO/"Phase_0_2"/"capsule_phase02.json").read_text(encoding="utf-8"))
 
     def assertCode(self, code, obj):
         with self.assertRaises(ValidationError) as cm: validate_capsule(obj)
@@ -26,6 +28,10 @@ class CanonicalCapsuleTests(unittest.TestCase):
         result=validate_capsule(self.valid2)
         self.assertEqual(result["counts"]["claims"],40)
         self.assertEqual(result["counts"]["sources"],4)
+
+    def test_live_legacy_inputs_migrate_to_committed_vectors(self):
+        self.assertEqual(canonical_bytes(migrate(self.legacy0)),canonical_bytes(self.valid0))
+        self.assertEqual(canonical_bytes(migrate(self.legacy2)),canonical_bytes(self.valid2))
 
     def test_migration_preserves_claim_count_and_identity(self):
         self.assertEqual([x["id"] for x in self.valid0["records"]["claims"]],
@@ -88,6 +94,16 @@ class CanonicalCapsuleTests(unittest.TestCase):
         obj=copy.deepcopy(self.valid0)
         obj["records"]["claims"][0]["qualifiers"].append({"key":"window","state":"present","value":{
             "type":"date_range","start":"2026-01","end":"2026-12"}})
+        self.assertTrue(validate_capsule(obj)["valid"])
+        obj["records"]["claims"][0]["qualifiers"][-1]["value"]={"type":"date_range","start":"2027","end":"2026"}
+        self.assertCode("INVALID_DATE_RANGE",obj)
+
+    def test_typed_polarity_modality_uncertainty_and_scope(self):
+        obj=copy.deepcopy(self.valid0); c=obj["records"]["claims"][0]
+        c["polarity"]={"state":"present","value":{"type":"polarity","value":"negative"}}
+        c["modality"]={"state":"present","value":{"type":"modality","value":"planned"}}
+        c["uncertainty"]={"state":"present","value":{"type":"uncertainty","kind":"qualitative","value":"low"}}
+        c["qualifiers"].append({"key":"scope","state":"present","value":{"type":"scope","kind":"temporal","value":"at FID"}})
         self.assertTrue(validate_capsule(obj)["valid"])
 
     def test_explicit_empty_unknown_and_unresolved_states(self):
