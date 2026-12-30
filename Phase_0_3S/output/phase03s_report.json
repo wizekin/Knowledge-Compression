@@ -1,0 +1,47 @@
+{
+  "canonical_repeatability": true,
+  "classification": "STRUCTURAL_VALIDITY_ONLY",
+  "migration_vectors": [
+    {
+      "fixture": "fixtures/phase0_migrated.json",
+      "fixture_sha256": "270b8815384aec77e8acf07eb0c729c4f22a0acf20ade8f9249bb4d5620bc6e4",
+      "source": "Phase_0_2/capsule.json",
+      "source_sha256": "1b19e04bb40ea3b4f2e318da3a9aeb84c97407d016ea96fa8e21d32a829b1e1e",
+      "validation": {
+        "classification": "STRUCTURAL_VALIDITY_ONLY",
+        "counts": {
+          "claims": 27,
+          "contexts": 1,
+          "entities": 37,
+          "evidence": 11,
+          "excerpts": 10,
+          "predicates": 21,
+          "sources": 3
+        },
+        "valid": true
+      }
+    },
+    {
+      "fixture": "fixtures/phase02_migrated.json",
+      "fixture_sha256": "2ca9b0848bdf882428901fd1602cbf7b3050574f669cfd53c58e0313693fe61a",
+      "source": "Phase_0_2/capsule_phase02.json",
+      "source_sha256": "6a8695a4af492223e8a6931dbc3fd29924f2c8bedddb27a098e6c6fa0400dd02",
+      "validation": {
+        "classification": "STRUCTURAL_VALIDITY_ONLY",
+        "counts": {
+          "claims": 40,
+          "contexts": 1,
+          "entities": 54,
+          "evidence": 25,
+          "excerpts": 12,
+          "predicates": 28,
+          "sources": 4
+        },
+        "valid": true
+      }
+    }
+  ],
+  "phase": "0.3S",
+  "semantic_inference": "none; legacy qualifiers and underspecified semantics preserved as unknown/untyped",
+  "status": "PASS"
+}
