@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
 **Revision:** aligned to the Library review and repository inspection, 30 December 2026.  
-**Current implementation stage:** Phase 0.3V-K complete for its bounded same-project structural-reuse benchmark; no held-out reuse or compression advantage demonstrated.  
+**Current implementation stage:** Phase 0.3W complete for independent Python decoding/conformance of the frozen 0.3S, 0.3T, 0.3V-K, 0.3O and 0.3P representations.  
 **Current research status:** source-linked capsule and bit-carrier prototypes exist; no reproducible compression advantage or natural-image knowledge decoding has been demonstrated.  
-**Next action:** implement Phase 0.3W independent decoder/conformance. Phase 0.3U-G remains optional and conditional; E001 remains a separate optional text-pattern experiment, not a prerequisite.
+**Next action:** implement Phase 0.3X integrated Phase 0 decision. Phase 0.3U-G remains optional and conditional; E001 remains a separate optional text-pattern experiment, not a prerequisite.
 
 ## 1. Authority and scope
 
@@ -51,7 +51,7 @@ The repository has **not** yet demonstrated:
 - general automatic extraction of knowledge from arbitrary prose;
 - a versioned canonical schema shared by all phases;
 - a complete reproducible registry of full publisher-document snapshots (not yet available; current 0.3T captures only excerpt bundles);
-- independent interoperability across a separate implementation;
+- cross-language interoperability or interoperability across an independently maintained implementation (0.3W is an independent Python implementation, not a second-language implementation);
 - semantic decoding of natural photographs;
 - a natural-image knowledge encoding or storage advantage.
 
@@ -153,9 +153,11 @@ If there is a concrete need to encode graph or visual geometry, define a narrow,
 
 ### Phase 0.3W — Independent decoder and cross-representation conformance
 
-Implement an independent parser/decoder that uses the published contracts but not hidden encoder state. Test canonical equality, schema versions, unknown IDs, invalid references, qualifier preservation, corruption, PBM P4 dimensions/stride/padding, and the supported pattern/geometry grammar.
+**Status:** complete for the bounded frozen-input scope. GitHub Actions run 46 passed 26/26 tests and the runner. The independent Python implementation (no imports from 0.3S/T/V-K/O/P producer modules) validated both canonical capsules; verified 7 excerpt-bundle snapshots, 29 locators, 36 evidence spans and 274 canonical-record hashes; reconstructed all 13 held-out V-K claims exactly; validated 28 abstract geometry primitives; and verified the 2608×3214 PBM P4 raster, 326-byte row stride and sidecar hashes.
 
-**Exit:** valid vectors reconstruct exactly; invalid vectors fail closed with stable errors; runs are deterministic. A successful round-trip is not factual verification.
+The implementation is independent at the code level but not a second-language implementation. PBM pixels are verified against the sidecar; vector semantics are not inferred from pixels. Full publisher documents remain unavailable.
+
+**Exit:** valid frozen vectors reconstruct exactly; invalid versions, references, slots, paths, geometry endpoints/coordinates and corrupted PBM/provenance inputs fail closed with stable error codes. Deterministic checks pass. This is structural conformance, not factual verification or compression evidence.
 
 ### Phase 0.3X — Integrated Phase 0 decision
 
