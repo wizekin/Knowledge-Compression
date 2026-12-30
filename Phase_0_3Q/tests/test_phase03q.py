@@ -76,7 +76,7 @@ class Phase03QTests(unittest.TestCase):
 
     def test_source_specification_tampering_rejected(self):
         pbm, side = make_fixture()
-        side["source_visual_spec_snapshot"]["phase"] = "changed"
+        side["source_visual_spec_snapshot"]["tampered_field"] = "changed"
         side["sidecar_sha256"] = object_sha({k:v for k,v in side.items() if k!="sidecar_sha256"})
         with self.assertRaisesRegex(ValueError, "specification digest"):
             validate_inputs(pbm, side)
