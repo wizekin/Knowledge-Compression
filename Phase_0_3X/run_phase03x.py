@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from phase03x_decision import assess_phase0
+from phase03x_decision import assess_phase0, evaluate_fixed_queries
 
 UPSTREAM = [
     ("Phase_0_3S", "Phase_0_3S/run_phase03s.py", "Phase_0_3S/tests"),
@@ -43,6 +43,12 @@ def digest(relative: str) -> str:
 
 
 def main() -> None:
+    fixed_queries = {
+        "Phase_0/capsule.json": evaluate_fixed_queries(read_json("Phase_0/capsule.json")),
+        "Phase_0_2/capsule_phase02.json": evaluate_fixed_queries(read_json("Phase_0_2/capsule_phase02.json")),
+    }
+    if any(result["passed"] != 10 for result in fixed_queries.values()):
+        raise RuntimeError(f"legacy fixed query checks failed: {fixed_queries}")
     executions = []
     for phase, runner, tests in UPSTREAM:
         executions.append(run_checked(
@@ -57,6 +63,8 @@ def main() -> None:
     decoder = read_json("Phase_0_3W/output/phase03w_report.json")
     report = assess_phase0(schema, provenance, patterns, decoder)
     report["reproduction"] = {
+        "legacy_fixed_queries": fixed_queries,
+        "all_legacy_fixed_queries_passed": all(result["passed"] == result["total"] for result in fixed_queries.values()),
         "upstream_executions": executions,
         "all_upstream_commands_passed": all(item["status"] == "PASS" for item in executions),
         "frozen_input_sha256": {
