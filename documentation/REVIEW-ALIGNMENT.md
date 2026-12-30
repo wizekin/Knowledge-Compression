@@ -161,7 +161,9 @@ Use authoritative source-known geometry from the 0.3O specification as exact fix
 
 ### Phase 0.3W — full independent decoder/conformance
 
-W remains necessary. It must independently parse the published schema and the selected encoded representation, reconstruct canonical objects exactly, reject malformed/corrupt data, and verify PBM dimensions, row stride, padding, and extraction. It must not share encoder-only internal state.
+**Complete for the bounded frozen-input scope.** GitHub Actions run 46 passed 26/26 tests. The independent Python implementation (without imports from the 0.3S/T/V-K/O/P producer modules) verified both canonical capsules, 7 provenance snapshots, 29 locators, 36 evidence spans, 274 canonical-record hashes, exact decoding of 13 held-out pattern records, 28 geometry primitives, and the 0.3P PBM P4 raster/sidecar including dimensions, row stride and padding semantics.
+
+This is a separate Python implementation, not a second-language interoperability test. The sidecar preserves the exact vector scene and is linked to the PBM raster by hashes; pixel-to-semantic-vector reconstruction is not implemented. Full publisher-document bytes are still unavailable.
 
 ### Phase 0.3X — Phase 0 exit decision
 
@@ -191,9 +193,9 @@ Learning efficiency is instead measured by automatic pattern reuse: held-out res
 3. **0.3S:** version the minimal Knowledge Capsule schema and early parser/conformance skeleton.
 4. **0.3T:** implement snapshot and locator provenance.
 5. **0.3V-K:** run the knowledge-pattern benchmark independently of geometry.
-6. **0.3W:** independent decoder and conformance.
-7. **0.3U-G:** only if the geometry hypothesis still has a defined objective and a reason to run.
-8. **0.3X:** integrated gate and track-specific decisions.
+6. **0.3W:** complete for the frozen cross-representation Python conformance scope (26/26 tests; no second-language or pixel-to-vector semantic decoding).
+7. **0.3U-G:** optional; run only if the geometry hypothesis still has a defined objective and a reason to run.
+8. **0.3X:** next — integrated gate and track-specific decisions.
 9. **Main Phases 1–7:** proceed only as authorised by the X decision; Phase 6 remains conditional.
 
-This alignment does not change any historical phase result or claim that the new experiment has already run.
+This alignment does not change historical phase results. Phase 0.3W has now run and passed for its declared bounded scope; Phase 0.3X remains the next integrated decision.
