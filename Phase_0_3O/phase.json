@@ -1,0 +1,13 @@
+{
+  "phase": "0.3O",
+  "tests_dir": "Phase_0_3O/tests",
+  "run_command": [
+    "python",
+    "Phase_0_3O/phase03o_visual_spec.py",
+    "--input",
+    "Phase_0_3N/output/phase03n_refined_model.json",
+    "--output-dir",
+    "Phase_0_3O/output"
+  ],
+  "revision": "visual-structure-specification-1"
+}
