@@ -127,9 +127,12 @@
         }
       ],
       "numeric_interpretation": {
-        "role": "SOURCE_NUMERIC_VALUE",
-        "exact_value_asserted": true,
-        "threshold_qualifier_ids": []
+        "role": "APPROXIMATE_SOURCE_VALUE",
+        "exact_value_asserted": false,
+        "threshold_qualifier_ids": [],
+        "approximation_qualifier_ids": [
+          "qualifier:D01:1:1"
+        ]
       },
       "binding_status": "STRUCTURALLY_BOUND"
     },
@@ -197,7 +200,8 @@
         "exact_value_asserted": false,
         "threshold_qualifier_ids": [
           "qualifier:D21:0:6"
-        ]
+        ],
+        "approximation_qualifier_ids": []
       },
       "binding_status": "PARTIALLY_BOUND"
     },
@@ -256,7 +260,8 @@
       "numeric_interpretation": {
         "role": "SOURCE_NUMERIC_VALUE",
         "exact_value_asserted": true,
-        "threshold_qualifier_ids": []
+        "threshold_qualifier_ids": [],
+        "approximation_qualifier_ids": []
       },
       "binding_status": "PARTIALLY_BOUND"
     },
@@ -315,7 +320,8 @@
       "numeric_interpretation": {
         "role": "SOURCE_NUMERIC_VALUE",
         "exact_value_asserted": true,
-        "threshold_qualifier_ids": []
+        "threshold_qualifier_ids": [],
+        "approximation_qualifier_ids": []
       },
       "binding_status": "PARTIALLY_BOUND"
     },
@@ -369,9 +375,12 @@
         }
       ],
       "numeric_interpretation": {
-        "role": "SOURCE_NUMERIC_VALUE",
-        "exact_value_asserted": true,
-        "threshold_qualifier_ids": []
+        "role": "APPROXIMATE_SOURCE_VALUE",
+        "exact_value_asserted": false,
+        "threshold_qualifier_ids": [],
+        "approximation_qualifier_ids": [
+          "qualifier:D24:0:8"
+        ]
       },
       "binding_status": "PARTIALLY_BOUND"
     },
@@ -420,7 +429,8 @@
       "numeric_interpretation": {
         "role": "SOURCE_NUMERIC_VALUE",
         "exact_value_asserted": true,
-        "threshold_qualifier_ids": []
+        "threshold_qualifier_ids": [],
+        "approximation_qualifier_ids": []
       },
       "binding_status": "PARTIALLY_BOUND"
     }
@@ -999,5 +1009,5 @@
     "No compression or semantic accuracy claim is made."
   ],
   "natural_image_connection": "Phase 0.3N refines the graph's measurements and constraints while preserving uncertainty and provenance. These structured relationships are prerequisites for later experiments that may map abstract spatial structures onto natural-image patterns. No such mapping is performed in this phase.",
-  "model_sha256": "c15c2bbde9e997c476dba6300d0ecbd96d94f488148c3c14c1d2360d7fe5b182"
+  "model_sha256": "ba0f76fe481fd1b3ce105ee045240a0fd513323632be30846d16c390b29bbd72"
 }
