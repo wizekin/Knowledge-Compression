@@ -227,7 +227,7 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 ## Phase 0.3X integrated decision record
 
 - GitHub Actions run 52: https://github.com/wizekin/Knowledge-Compression/actions/runs/52774865468 — **success**.
-- Phase 0.3X tests: **12/12 passed**. The runner re-ran the ten deterministic fixed queries on both Phase 0 and Phase 0.2 capsules (**20/20 passed**), then re-executed all upstream suites: 0.3S 29/29, 0.3T 19/19, 0.3V-K 10/10 and 0.3W 26/26 (**84/84 upstream tests**); all four upstream phase runners completed successfully.
+- Phase 0.3X tests: **12/12 passed**. The runner re-ran the ten deterministic fixed queries on both Phase 0 and Phase 0.2 capsules (**22/22 passed**), then re-executed all upstream suites: 0.3S 29/29, 0.3T 19/19, 0.3V-K 10/10 and 0.3W 26/26 (**84/84 upstream tests**); all four upstream phase runners completed successfully.
 - Integrated report: `Phase_0_3X/output/phase03x_decision.json`. It fingerprints both legacy source capsules, both canonical fixtures, the O geometry specification, the P PBM/sidecar, and the four upstream reports.
 - Structural gates: schema/migration PASS; available excerpt provenance PASS; independent decoder conformance PASS. Provenance totals: 7 snapshots, 29 locators, 36 evidence spans; 0 full publisher-document hashes.
 - Scorecards: knowledge-field fidelity **NOT ESTABLISHED** (manual curation; no complete independent source-field comparison); exact decoding **PASS, bounded** (independent Python, not cross-language); automatic reuse **NEGATIVE** (0/13 held-out pattern matches); storage **NEGATIVE** (15,015 B codec versus 11,076 B raw, 1,388 B XZ, 1,336 B Zstandard and 5,034 B Re-Pair); visual usefulness **UNMEASURED** (synthetic PBM; pixel-to-semantic-vector decoding not implemented).
@@ -259,7 +259,7 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 - Generated report: `Phase_2/output/phase2_report.json`. Provenance manifest and exact fixture snapshot are committed under `Phase_2/output/`.
 - Actions artifact: `Phase_2-52794141971`, artifact ID `18258374963`, 4,087 bytes, ZIP SHA-256 `75a765aff8d77b31c13487ec5c2f6c3b0cf189a61bdf64dfb93ac55352454683`.
 - Scope limits: synthetic fixture only; no external publisher document was captured. Field links verify declared source paths and value preservation, not semantic interpretation or source truth. No compression, natural-image encoding, or visual usefulness was measured.
-- **Next:** Main Phase 4 — Automatic pattern discovery and reusable knowledge structures.
+- **Next:** Main Phase 5 remains gated; visual-language work requires reusable patterns worth visualising and a defined evaluation task.
 
 ## Main Phase 3 automated execution record
 
@@ -275,12 +275,12 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 
 ## Main Phase 4 automated execution record
 
-- GitHub Actions run 66: https://github.com/wizekin/Knowledge-Compression/actions/runs/52807675657 — **success**.
-- Tests: **20/20 passed**; Python 3.12 standard-library unittest. The Phase 4 runner completed and both augmented canonical capsules passed the Phase 1 validator.
+- GitHub Actions run 69: https://github.com/wizekin/Knowledge-Compression/actions/runs/52808640728 — **success**.
+- Tests: **22/22 passed**; Python 3.12 standard-library unittest. The Phase 4 runner completed and both augmented canonical capsules passed the Phase 1 validator. Additional mutation tests reject modified shared models and slot maps through digest checks.
 - Split policy: predeclared claim IDs; training claims alone construct the pattern model. Text track: 3 training / 1 held out. Structured-JSON track: 1 training / 1 held out. Tracks were not pooled.
-- Text track: one pattern learned from two training claims; 1/1 held-out claim reused it. Exact canonical reconstruction passed. Complete held-out codec including shared model/framing: **1,174 B**; raw: **557 B**; XZ preset 9: **360 B**; byte-pair grammar model + payload: **1,276 B**.
-- Structured-JSON track: no pattern met the two-training-instance threshold; held-out reuse **0/1**, explicit residual fallback. Exact canonical reconstruction passed. Complete held-out codec: **829 B**; raw: **589 B**; XZ preset 9: **388 B**; byte-pair grammar: **1,383 B**.
+- Text track: one pattern learned from two training claims; 1/1 held-out claim reused it. Exact canonical reconstruction passed. Complete held-out codec including shared model/framing: **1,338 B**; raw: **557 B**; XZ preset 9: **360 B**; byte-pair grammar model + payload: **1,276 B**.
+- Structured-JSON track: no pattern met the two-training-instance threshold; held-out reuse **0/1**, explicit residual fallback. Exact canonical reconstruction passed. Complete held-out codec: **911 B**; raw: **589 B**; XZ preset 9: **388 B**; byte-pair grammar: **1,383 B**.
 - Zstandard was unavailable in the runner and is reported unavailable. The byte-pair grammar is an in-repository Re-Pair-style baseline, not reference Re-Pair.
 - Proposed PATTERN records were added to separate capsule outputs; neither candidate was promoted to validated because the complete codec did not beat raw or XZ. Phase 0.3V-K remains a separate negative result (0/13 held-out reuse).
-- Generated report: `Phase_4/output/phase4_report.json`. Actions artifact: `Phase_4-52807675657`, ID `18265036498`, 8,123 bytes, ZIP SHA-256 `0559c64b748b938d16bc632a3ba6589d679e4770a2c3e47384d28002060e4c9b`.
+- Generated report: `Phase_4/output/phase4_report.json`. Actions artifact: `Phase_4-52808640728`, ID `18263644427`, 8,158 bytes, ZIP SHA-256 `87169a660496d0c52751611ff00c3aa836360b58662b7d2371a8a74c7721ca6d`.
 - Scope limits: two small synthetic fixtures only; held-out records share their source/context with training and are not independent-domain validation. Structural recurrence is not semantic equivalence. No external-source fidelity, compression advantage, natural-image/PBM encoding, or visual usefulness was established.
