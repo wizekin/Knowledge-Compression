@@ -1,0 +1,886 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wizekin.github.io/Knowledge-Compression/Phase_1/schema/knowledge_capsule.schema.json",
+  "title": "KC Knowledge Capsule 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schema_version",
+    "metadata",
+    "records"
+  ],
+  "properties": {
+    "format": {
+      "const": "KC-KNOWLEDGE-CAPSULE"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "records": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sources",
+        "entities",
+        "predicates",
+        "claims",
+        "evidence",
+        "excerpts",
+        "contexts",
+        "patterns",
+        "visual_bindings"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entity"
+          }
+        },
+        "predicates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/predicate"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "excerpts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/excerpt"
+          }
+        },
+        "contexts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/context"
+          }
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pattern"
+          }
+        },
+        "visual_bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/visualBinding"
+          }
+        }
+      }
+    },
+    "migration": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "typedValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "target_namespace",
+            "target_id"
+          ],
+          "properties": {
+            "type": {
+              "const": "reference"
+            },
+            "target_namespace": {
+              "enum": [
+                "SOURCE",
+                "ENTITY",
+                "PREDICATE",
+                "CLAIM",
+                "EVIDENCE",
+                "EXCERPT",
+                "CONTEXT"
+              ]
+            },
+            "target_id": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "integer"
+            },
+            "value": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "decimal"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "boolean"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "null"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "amount",
+            "unit"
+          ],
+          "properties": {
+            "type": {
+              "const": "quantity"
+            },
+            "amount": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "value"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "integer"
+                    },
+                    "value": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "value"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "decimal"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approximate": {
+              "type": "boolean"
+            },
+            "operator": {
+              "enum": [
+                "exact",
+                "approximately",
+                "at_least",
+                "at_most",
+                "less_than",
+                "greater_than",
+                "range"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "date"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+            },
+            "precision": {
+              "enum": [
+                "year",
+                "month",
+                "day"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "start",
+            "end"
+          ],
+          "properties": {
+            "type": {
+              "const": "date_range"
+            },
+            "start": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "polarity"
+            },
+            "value": {
+              "enum": [
+                "positive",
+                "negative",
+                "both",
+                "unspecified"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "modality"
+            },
+            "value": {
+              "enum": [
+                "asserted",
+                "possible",
+                "probable",
+                "necessary",
+                "required",
+                "planned",
+                "intended",
+                "conditional",
+                "counterfactual",
+                "unspecified"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "kind"
+          ],
+          "properties": {
+            "type": {
+              "const": "uncertainty"
+            },
+            "kind": {
+              "enum": [
+                "qualitative",
+                "probability",
+                "interval",
+                "confidence",
+                "epistemic"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/typedValue"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "kind",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "scope"
+            },
+            "kind": {
+              "enum": [
+                "temporal",
+                "geographic",
+                "epistemic",
+                "source",
+                "project",
+                "population",
+                "process",
+                "other"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "items"
+          ],
+          "properties": {
+            "type": {
+              "const": "array"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typedValue"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "entries"
+          ],
+          "properties": {
+            "type": {
+              "const": "object"
+            },
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "key",
+                  "value"
+                ],
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "$ref": "#/$defs/typedValue"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "stateful": {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "present",
+            "explicit_empty",
+            "unknown",
+            "unresolved",
+            "unsupported"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/typedValue"
+        },
+        "key": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "present"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "explicit_empty",
+                  "unknown",
+                  "unresolved",
+                  "unsupported"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "argument": {
+      "type": "object",
+      "required": [
+        "role",
+        "ordinal",
+        "value"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "value": {
+          "$ref": "#/$defs/typedValue"
+        }
+      },
+      "additionalProperties": false
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "id",
+        "record_type"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "record_type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "SOURCE"
+            }
+          }
+        }
+      ]
+    },
+    "entity": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "properties": {
+            "record_type": {
+              "const": "ENTITY"
+            }
+          }
+        }
+      ]
+    },
+    "predicate": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "required": [
+            "ordered_roles"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "PREDICATE"
+            },
+            "ordered_roles": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "claim": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "required": [
+            "predicate_ref",
+            "context_ref",
+            "arguments",
+            "qualifiers",
+            "evidence_refs"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "CLAIM"
+            },
+            "predicate_ref": {
+              "$ref": "#/$defs/id"
+            },
+            "context_ref": {
+              "$ref": "#/$defs/id"
+            },
+            "arguments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/argument"
+              }
+            },
+            "qualifiers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/qualifier"
+              }
+            },
+            "evidence_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "uniqueItems": true
+            },
+            "polarity": {
+              "$ref": "#/$defs/stateful"
+            },
+            "modality": {
+              "$ref": "#/$defs/stateful"
+            },
+            "uncertainty": {
+              "$ref": "#/$defs/stateful"
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "required": [
+            "source_id",
+            "excerpt_ref",
+            "stance"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "EVIDENCE"
+            },
+            "source_id": {
+              "$ref": "#/$defs/id"
+            },
+            "excerpt_ref": {
+              "$ref": "#/$defs/id"
+            },
+            "stance": {
+              "enum": [
+                "supports",
+                "contradicts",
+                "mentions",
+                "neutral",
+                "unknown"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "excerpt": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "required": [
+            "source_id"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "EXCERPT"
+            },
+            "source_id": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        }
+      ]
+    },
+    "context": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "required": [
+            "source_refs",
+            "claim_refs"
+          ],
+          "properties": {
+            "record_type": {
+              "const": "CONTEXT"
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "uniqueItems": true
+            },
+            "claim_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      ]
+    },
+    "qualifier": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/stateful"
+        },
+        {
+          "required": [
+            "key"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "origin": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "pattern": {
+      "type": "object",
+      "required": [
+        "id",
+        "record_type",
+        "status",
+        "member_claim_refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "record_type": {
+          "const": "PATTERN"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "validated",
+            "rejected"
+          ]
+        },
+        "member_claim_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "exact_reconstruction": {
+              "type": "boolean"
+            },
+            "held_out_test": {
+              "type": "boolean"
+            },
+            "full_cost_measured": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "visualBinding": {
+      "type": "object",
+      "required": [
+        "id",
+        "record_type",
+        "target_namespace",
+        "target_id",
+        "symbol_id",
+        "grammar_version",
+        "decoder_id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "record_type": {
+          "const": "VISUAL_BINDING"
+        },
+        "target_namespace": {
+          "enum": [
+            "ENTITY",
+            "PREDICATE",
+            "CLAIM",
+            "PATTERN"
+          ]
+        },
+        "target_id": {
+          "$ref": "#/$defs/id"
+        },
+        "symbol_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grammar_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decoder_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "description": "Canonical v1 envelope and record shapes. Cross-record invariants are enforced by the Python reference validator."
+}
