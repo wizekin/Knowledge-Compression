@@ -245,7 +245,7 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 - Report: `Phase_1/output/phase1_report.json`, report SHA-256 `df6d7ed71f5a7bf08c82e25d3e9e58214badfaef`.
 - Actions artifact: `Phase_1-52777539482`, artifact ID `18252002827`, 3,557 bytes, ZIP SHA-256 `9c70e5cebc88781f335abf55c72977dd3f724f00feea7d34f77d1a45d89992f9`.
 - Scope limits: the source-field fixture is synthetic and tests only seven declared mappings. It does not verify external source truth or field fidelity of the manually curated Phase 0/0.2 claims. No compression, open-domain prose extraction, visual encoding, or natural-image semantic decoding was attempted.
-- **Next:** Main Phase 4 — Automatic pattern discovery and reusable knowledge structures.
+- **Next:** Main Phase 5 remains gated; visual-language work requires reusable patterns worth visualising and a defined evaluation task.
 
 ## Main Phase 2 automated execution record
 
@@ -271,3 +271,16 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Text fixture SHA-256: `2e6ea16f94fcddce7992d1c26b063bb6c2090882b0d4457c5661eeb1d1f55685`. Structured JSON fixture SHA-256: `465e47e350130fc01e90b33d6455c34a8c4d2aac0c5d9fa443c14fcfe3e98ff5`.
 - Generated report: `Phase_3/output/phase3_report.json`, GitHub file SHA `361b4095a79914488057cbb968877d829ade987a`. Output commit: `a989300`. Actions artifact `Phase_3-52798854668`, artifact ID `18259858862`, 10,453 bytes, ZIP SHA-256 `266bd89c43355ea9eb03371e37c8817365dcafc83f1edd492a02c54ed71ef74f`.
 - Scope limits: both fixtures are synthetic and small. The text adapter is exact-template matching, not general NLP; the structured adapter requires a normalized explicit JSON representation. These tests do not establish external-source fidelity, semantic correctness, source truth, compression advantage, natural-image encoding, or visual usefulness.
+
+
+## Main Phase 4 automated execution record
+
+- GitHub Actions run 66: https://github.com/wizekin/Knowledge-Compression/actions/runs/52807675657 — **success**.
+- Tests: **20/20 passed**; Python 3.12 standard-library unittest. The Phase 4 runner completed and both augmented canonical capsules passed the Phase 1 validator.
+- Split policy: predeclared claim IDs; training claims alone construct the pattern model. Text track: 3 training / 1 held out. Structured-JSON track: 1 training / 1 held out. Tracks were not pooled.
+- Text track: one pattern learned from two training claims; 1/1 held-out claim reused it. Exact canonical reconstruction passed. Complete held-out codec including shared model/framing: **1,174 B**; raw: **557 B**; XZ preset 9: **360 B**; byte-pair grammar model + payload: **1,276 B**.
+- Structured-JSON track: no pattern met the two-training-instance threshold; held-out reuse **0/1**, explicit residual fallback. Exact canonical reconstruction passed. Complete held-out codec: **829 B**; raw: **589 B**; XZ preset 9: **388 B**; byte-pair grammar: **1,383 B**.
+- Zstandard was unavailable in the runner and is reported unavailable. The byte-pair grammar is an in-repository Re-Pair-style baseline, not reference Re-Pair.
+- Proposed PATTERN records were added to separate capsule outputs; neither candidate was promoted to validated because the complete codec did not beat raw or XZ. Phase 0.3V-K remains a separate negative result (0/13 held-out reuse).
+- Generated report: `Phase_4/output/phase4_report.json`. Actions artifact: `Phase_4-52807675657`, ID `18265036498`, 8,123 bytes, ZIP SHA-256 `0559c64b748b938d16bc632a3ba6589d679e4770a2c3e47384d28002060e4c9b`.
+- Scope limits: two small synthetic fixtures only; held-out records share their source/context with training and are not independent-domain validation. Structural recurrence is not semantic equivalence. No external-source fidelity, compression advantage, natural-image/PBM encoding, or visual usefulness was established.
