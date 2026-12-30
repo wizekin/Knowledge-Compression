@@ -30,8 +30,8 @@
         "heldout_zstandard_level_19": null,
         "zstandard_status": "NOT_AVAILABLE_IN_STANDARD_LIBRARY_RUNNER",
         "heldout_byte_pair_grammar_model_plus_payload": 1276,
-        "complete_pattern_codec_heldout_including_shared_model": 1256,
-        "complete_pattern_codec_all_records": 2472
+        "complete_pattern_codec_heldout_including_shared_model": 1338,
+        "complete_pattern_codec_all_records": 2554
       },
       "byte_pair_grammar_decode_verified": true,
       "storage_comparison": {
@@ -70,8 +70,8 @@
         "heldout_zstandard_level_19": null,
         "zstandard_status": "NOT_AVAILABLE_IN_STANDARD_LIBRARY_RUNNER",
         "heldout_byte_pair_grammar_model_plus_payload": 1383,
-        "complete_pattern_codec_heldout_including_shared_model": 829,
-        "complete_pattern_codec_all_records": 1658
+        "complete_pattern_codec_heldout_including_shared_model": 911,
+        "complete_pattern_codec_all_records": 1740
       },
       "byte_pair_grammar_decode_verified": true,
       "storage_comparison": {
