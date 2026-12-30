@@ -33,6 +33,7 @@ This page is the navigation index for implemented, historical, and planned phase
 | 0.3P | Synthetic PBM P4 reference rendering | 21/21 CI tests; 28 primitives rendered | [design](../../Phase_0_3P/docs/phase03p_design.md) · [report](../../Phase_0_3P/output/phase03p_report.md) |
 | 0.3Q | Pixel-only statistics and multi-scale occupancy | 19/19 CI tests; 595 connected components | [design](../../Phase_0_3Q/docs/phase03q_design.md) · [report](../../Phase_0_3Q/output/phase03q_report.md) |
 | 0.3R | Pixel-only Hough line candidates | 11/11 CI tests; configured cap selected 80 peaks; omitted-candidate count is not yet calculated | [design](../../Phase_0_3R/docs/phase03r_design.md) · [report](../../Phase_0_3R/output/phase03r_report.md) |
+| 0.3S | Canonical capsule schema and early conformance parser | Implementation committed; automated verification pending | [README](../../Phase_0_3S/README.md) · [manifest](../../Phase_0_3S/phase.json) |
 
 For the evidence provenance of every row, see [Phase status](../../docs/PHASE_STATUS.md).
 
@@ -48,17 +49,16 @@ flowchart TD
 
 Q and R are sibling analyses of P. R does not use Q's report; it reads the P PBM directly. The existing R cap flag only indicates that selected count reached its configured maximum. The detector must count omitted unsuppressed candidates before claiming that truncation actually occurred.
 
-| 0.3S | Canonical capsule schema and early conformance parser | Implementation committed; automated verification pending | [README](../../Phase_0_3S/README.md) · [manifest](../../Phase_0_3S/phase.json) |
 
 ## Next work after 0.3R
 
 The active sequence is [0.3S–0.3X](PLANNED/README.md). E001 is an optional, independent text-pattern experiment, not a prerequisite.
 1. 0.3S: minimal canonical schema and early conformance parser (implemented; CI pending).
-3. 0.3T: source snapshots and locators.
-4. 0.3V-K: knowledge-pattern reuse benchmark, independent of geometry.
-5. 0.3U-G: optional geometry/path experiment.
-6. 0.3W: full independent decoder and conformance.
-7. 0.3X: integrated Phase 0 decision.
+2. 0.3T: source snapshots and locators.
+3. 0.3V-K: knowledge-pattern reuse benchmark, independent of geometry.
+4. 0.3U-G: optional geometry/path experiment.
+5. 0.3W: full independent decoder and conformance.
+6. 0.3X: integrated Phase 0 decision.
 
 ## Inspecting a phase
 
