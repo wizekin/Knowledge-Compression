@@ -21,10 +21,14 @@ jobs:
           python-version: "3.12"
       - name: Test independent codec and decoder
         run: python -m unittest discover -s Phase_7/tests -v
-      - name: Run benchmark
+      - name: Run synthetic foundation benchmark
         run: python Phase_7/run_phase7.py
-      - name: Upload report
+      - name: Run external Wikidata held-out experiment
+        run: python Phase_7/external_wikidata_experiment.py
+      - name: Upload Phase 7 reports and frozen source snapshot
         uses: actions/upload-artifact@v4
         with:
-          name: Phase_7-report
-          path: Phase_7/output/phase7_report.json
+          name: Phase_7-reports
+          path: |
+            Phase_7/output/phase7_report.json
+            Phase_7/output/phase7_1/**
