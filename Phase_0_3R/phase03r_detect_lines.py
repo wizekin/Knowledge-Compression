@@ -108,7 +108,7 @@ def detect_lines(pbm: bytes, min_votes=None, max_peaks=80, max_gap=5, min_length
         raise ValueError("min_votes must be positive.")
     if not points:
         return {"dimensions":{"width":width,"height":height},"foreground_pixels":0,
-                "minimum_votes":threshold,"hough_peak_count":0,"detected_line_count":0,
+                "minimum_votes":threshold,"hough_peak_count":0,"peak_limit_reached":False,"detected_line_count":0,
                 "line_segments":[]}
     accumulator, diagonal, cosines, sines = hough_accumulator(width,height,points)
     peaks = find_peaks(accumulator,diagonal,threshold,max_peaks)
@@ -127,7 +127,7 @@ def detect_lines(pbm: bytes, min_votes=None, max_peaks=80, max_gap=5, min_length
         "dimensions":{"width":width,"height":height},
         "foreground_pixels":len(points),"minimum_votes":threshold,
         "hough_angle_resolution_degrees":1,
-        "hough_peak_count":len(peaks),"detected_line_count":len(results),
+        "hough_peak_count":len(peaks),"peak_limit_reached":len(peaks)>=max_peaks,"detected_line_count":len(results),
         "line_segments":results,
         "detector_parameters":{
             "point_to_line_tolerance_pixels":1.25,
@@ -160,6 +160,7 @@ def run(input_pbm, output_dir):
         f"- Foreground pixels: {features['foreground_pixels']:,}",
         f"- Minimum Hough votes: {features['minimum_votes']}",
         f"- Hough peaks: {features['hough_peak_count']}",
+        f"- Peak limit reached: {features['peak_limit_reached']}",
         f"- Peaks with accepted line segments: {features.get('detected_line_count',0)}",
         f"- Feature report SHA-256: {payload['feature_report_sha256']}","","## Strongest line candidates",""]
     for item in features.get("line_segments",[])[:20]:
