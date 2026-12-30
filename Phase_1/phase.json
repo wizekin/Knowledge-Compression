@@ -2,7 +2,10 @@
   "phase": "Phase_1",
   "title": "Architecture and canonical knowledge model",
   "tests_dir": "Phase_1/tests",
-  "run_command": ["python", "Phase_1/run_phase1.py"],
+  "run_command": [
+    "python",
+    "Phase_1/run_phase1.py"
+  ],
   "inputs": [
     "Phase_0_3S/fixtures/phase0_migrated.json",
     "Phase_0_3S/fixtures/phase02_migrated.json",
@@ -10,7 +13,9 @@
     "Phase_1/fixtures/canonical_projection.json",
     "Phase_1/fixtures/field_contract.json"
   ],
-  "outputs": ["Phase_1/output/phase1_report.json"],
+  "outputs": [
+    "Phase_1/output/phase1_report.json"
+  ],
   "python_version": "3.12",
   "dependencies": [],
   "schema_version": "1.0.0",
@@ -23,5 +28,5 @@
     "No source truth, open-domain prose understanding, compression advantage or natural-image semantic decoding is claimed.",
     "No human annotation, LLM, embedding or neural extractor is used."
   ],
-  "validation_revision": 1
+  "validation_revision": 2
 }
