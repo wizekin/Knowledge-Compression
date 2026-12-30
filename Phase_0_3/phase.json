@@ -1,0 +1,9 @@
+{
+  "phase": "0.3",
+  "tests_dir": "Phase_0_3/tests",
+  "run_command": [
+    "python",
+    "Phase_0_3/run_phase03.py"
+  ],
+  "revision": "repo-relative-baseline-input-1"
+}
