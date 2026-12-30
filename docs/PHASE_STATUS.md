@@ -9,6 +9,7 @@ Historical user-reported test results are labelled as such; they are not represe
 | 0.3N | Corrected implementation and two approximation regression tests. GitHub Actions run 3: 14/14 unittest tests passed; implementation execution succeeded; regenerated output committed and digest independently recomputed. | **Complete for the defined Phase 0.3N scope** |
 | 0.3O | Deterministic visual-structure specification generated from the corrected Phase 0.3N model. GitHub Actions run 5: 18/18 unittest tests passed; implementation succeeded; generated JSON/report committed; run artifact uploaded. | **Complete for the defined Phase 0.3O scope** |
 | 0.3P | Deterministic synthetic PBM P4 rendering of the Phase 0.3O scene. GitHub Actions run 7: 21/21 unittest tests passed; implementation succeeded; 28 primitives rendered; PBM and provenance sidecar committed; run artifact uploaded. | **Complete for the defined Phase 0.3P scope** |
+| 0.3Q | Pixel-only PBM analysis: foreground statistics, horizontal runs, 8-connected components, projections, multiscale occupancy and downsampled occupancy PBM. GitHub Actions run 9: 19/19 unittest tests passed; execution succeeded; outputs committed and artifact uploaded. | **Complete for the defined Phase 0.3Q scope** |
 
 ## Phase 0.3N outstanding issue
 
@@ -58,3 +59,16 @@ A phase becomes complete only after its phase-specific tests pass, its actual ex
 - Unsupported raster glyphs: curly apostrophe and `≤` rendered as question marks; original Unicode strings remain unchanged in the sidecar snapshot.
 - Actions artifact: `Phase_0_3P-52683025907`, artifact ID `18212007845`, SHA-256 `434e05d1ea8cd583bf0ba11c2913038397aae540ec88f9541ca9b42bfb79d0b1`.
 - Scope limit: this is a synthetic raster of an abstract scene, not a natural image. The PBM alone is not a lossless source-text/graph encoding; exact source specification is retained in the JSON sidecar. No natural-image detection, matching, decoding, compression, or semantic accuracy is demonstrated.
+
+
+## Phase 0.3Q execution record
+
+- GitHub Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52683720206 (run number 9); conclusion: success.
+- Tests: 19 passed, 0 failed; Python standard-library unittest; no pytest.
+- Pixel-only analyser executed successfully. The feature extraction function accepts only PBM bytes; the sidecar is used by the driver for provenance/dimension validation and is not passed to the analyser.
+- Input PBM SHA-256: `6757a460716153b5c0f25a74609f97838b2158bc92695421aaa4eb1dc2dbee51` (Phase 0.3P output).
+- Raster dimensions: 2608 × 3214; 8,382,112 pixels; 29,529 foreground pixels (0.352286%); 18,027 horizontal runs; 595 8-connected components; largest component 3,011 pixels.
+- Multi-scale occupied cells: factor 1: 29,529; factor 2: 15,061; factor 4: 6,953; factor 8: 2,641. Factor-8 occupancy map: 326 × 402 pixels; PBM SHA-256 `d3a49b7bdbc2da96b5c323c09456a82cc10ff9b3f4b0417e75a164dc6d71ef07`.
+- Feature report SHA-256: `285aae066aaadcb7e7c871b5c6ed92ef811e2d99eb1673f7966964efbbaf813d`.
+- Output commit: `d8293b4` (`Update generated outputs for Phase_0_3Q`). Actions artifact: `Phase_0_3Q-52683720206`, artifact ID `18213875057`, ZIP SHA-256 `64275ff61c1158f408d0b7ddda367e187765e6cb1c6acd74b09bc97708612d06`.
+- Scope limit: the source raster is synthetic. Components are connected pixel regions, not semantic objects; the analysis does not identify nodes/edges or read labels. No natural-image performance, OCR, graph reconstruction, decoding, lossless recovery, or compression is demonstrated.
