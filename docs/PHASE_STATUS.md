@@ -4,6 +4,19 @@ Historical user-reported test results are labelled as such; they are not represe
 
 | Phase | Evidence previously inspected or reported | Current status |
 |---|---|---|
+| 0 | Three-source source-linked knowledge capsule: 27 claims, 11 evidence records, 10/10 deterministic lookup checks, exact independent numeric and PBM bitstream round-trips. The XZ-compressed numeric stream (5,388 B) was larger than the plain-language baseline (4,244 B); no compression advantage. Manual curation. | **Partial pass; historical baseline, not a compression result** |
+| 0.2 | Integrated fourth source S004: 13 new claims, one overlap attached to CL023, all 27 prior claims preserved; 4 sources and 40 claims; exact numeric/PBM round-trips. XZ numeric stream (7,360 B) exceeded text baseline (5,716 B). Manual curation. | **Pass for incremental structural integration only** |
+| 0.3 | Qualifier-aware proposition identity stress test: 12 manually structured pairs; legacy key 5/12, qualifier-aware key 12/12; 7 legacy false merges avoided. GitHub Actions run 21: 4/4 portability tests passed and experiment executed. No NLP evaluated. | **Complete for the defined structural-matching test** |
+| 0.3B | 15 sentence-only inputs; same-author interpretations/gold produce 15/15 sentence and 114/114 slot agreement. Explicitly a development consistency check, not independent accuracy or held-out evaluation. | **Retain as the development fixture for Phase 0.3C** |
+| 0.3C | 15 deterministic rules; 15/15 development sentences matched, 0 abstentions. GitHub Actions run 14: 7/7 tests passed and execution succeeded. Rules target the supplied development forms; no general English performance. Uses the canonical sibling Phase 0.3B input. | **Complete for the bounded demonstration** |
+| 0.3D | Unchanged Phase 0.3C extractor: 0/24 held-out sentences matched; 24/24 abstained. GitHub Actions run 17: 9/9 tests passed and execution succeeded. No accuracy score. Optional scorer corrected to compare predicate and nested slots properly. | **Complete negative coverage/generalization probe** |
+| 0.3E | 14 experimental frames; 14/24 development sentences yielded candidate matches and 10/24 abstained. GitHub Actions run 18: 7/7 tests passed and execution succeeded. Frames were designed after inspecting this corpus; no accuracy or generalization claim. | **Complete for the development prototype** |
+| 0.3F | Automated structural/provenance audit: 24 records, 14 candidates, 10 abstentions, 52 exact source-text spans verified. GitHub Actions run 15: 15/15 tests passed; audit outputs committed. Semantic correctness and accuracy are not assessed; independent annotation is not required. | **Complete for the automated audit scope** |
+| 0.3G | Automated structural audit of 24 records: 14 candidates, 10 unsupported, 52 evidence spans, 0 unanchored slots; 16 review items. Test status was not confirmed in the inspected record. | Historical audit; no accuracy claim |
+| 0.3H | Refinement of referents, slots and qualifiers while preserving evidence offsets; user reported 12 tests passed. D01 remained unresolved; D17 was a candidate; D18 remained unresolved. | Historical user-reported result |
+| 0.3I | Structural audit: 157 checks, 147 passed, 3 warnings, 7 informational, 0 structural errors; user reported 14 tests passed. | Historical user-reported result |
+| 0.3J | Candidate proposition graph: 125 nodes, 177 edges, 25 review items; IDs, edge endpoints and digests checked. No J test result was located. | Historical graph artifact; not semantic validation |
+| 0.3K | Graph structural validator: 10 checks passed, 0 errors, 0 warnings, 1 informational review item; user reported tests OK. | Historical structural validation result |
 | 0.3L | Decomposition JSON and report inspected; user reported tests passed. | Historical baseline; not yet migrated into this repository |
 | 0.3M | Spatial model JSON and report inspected; user reported 12 tests passed. | Historical baseline; not yet migrated into this repository |
 | 0.3N | Corrected implementation and two approximation regression tests. GitHub Actions run 3: 14/14 unittest tests passed; implementation execution succeeded; regenerated output committed and digest independently recomputed. | **Complete for the defined Phase 0.3N scope** |
@@ -86,3 +99,14 @@ A phase becomes complete only after its phase-specific tests pass, its actual ex
 - Feature report SHA-256: `c6c9a74447b2e0340deb5b8466f2ca5f46e15925bbaebd40a1e4a49e66fd9f54`.
 - Output commit: `d1ec415580b1b98efc40a3dcda38e454f0d18edf` (`Update generated outputs for Phase_0_3R`). Actions artifact: `Phase_0_3R-52685768098`, artifact ID `18213373772`.
 - Scope limit: source is the synthetic Phase 0.3P raster, not a natural photograph. Detected lines are geometric hypotheses, not semantic objects or graph relations. No natural-image generalization, OCR, graph reconstruction, decoding, lossless recovery, or compression is demonstrated.
+
+
+## Repository review and corrections — 30 December 2026
+
+- Reviewed the newly added `Phase_0`, `Phase_0_2`, `Phase_0_3`, and `Phase_0_3B` through `Phase_0_3F` folders. All eight are retained because each records a distinct stage or a necessary frozen input; none is an entire redundant phase.
+- Removed the duplicate `Phase_0_3C/Phase_0_3B` copy and changed Phase 0.3C to read the canonical `../Phase_0_3B/blind_sentences.json` input. Added a regression test and automated phase manifest.
+- Removed tracked Python bytecode caches across Phases 0.3F and 0.3G–0.3N; added root `.gitignore` rules for `__pycache__`, `.pyc`/related bytecode and local `output_test` folders.
+- Replaced the Phase 0.3F required independent-annotation gate with an automated structural/provenance audit. Optional legacy annotation templates/scorer remain non-required. The audit verifies frozen hashes, ID/order alignment, exact sentence text and evidence offsets; 52 spans passed. It does not assess semantic correctness or factual truth.
+- Corrected the Phase 0.3D optional scorer: predicate was previously compared against the nested slot map, and nested slots were not scored correctly. Added regression tests for exact matches, extra/missing slots and multi-proposition abstention.
+- Corrected Phase 0.3's machine-specific `/mnt/data/...` baseline path to a repository-relative Phase 0.2 path. Moved generated report/test-case files into the standard `output/` directory so GitHub Actions can persist them. GitHub Actions run 21 passed 4/4 tests and committed outputs.
+- Added automated manifests for Phases 0.3, 0.3C, 0.3D, 0.3E and 0.3F. These manifests run each phase's own tests and declared command.
