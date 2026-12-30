@@ -349,7 +349,7 @@ def run_benchmark(capsule_paths: list[Path], natural_image_path: Path | None = N
             "negative_queries": sum(q["kind"] == "negative" for q in queries)
         },
         "query_contract": "Exact structured (source_entity_id, predicate_id, target_entity_id) queries; success requires the exact claim and linked evidence IDs; no natural-language parsing or semantic inference.",
-        "cost_accounting": "Per-strategy serialized index/address-map size is reported; the common source capsules are excluded from each strategy. Natural-image cost additionally includes the complete supplied PNG file. Index and layout construction times are separately reported."
+        "cost_accounting": "Per-strategy serialized index/address-map size is reported; the common source capsules are excluded from each strategy. Natural-image cost additionally includes the complete supplied PNG file. Index and layout construction times are separately reported.",
         "strategies": results,
         "natural_image": {
             "status": "MEASURED" if natural_meta else "NOT_RUN_NO_NATURAL_IMAGE_INPUT",
