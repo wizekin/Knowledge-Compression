@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
 **Revision:** aligned to the Library review and repository inspection, 30 December 2026.  
-**Current implementation stage:** Phase 0.3S implementation committed; automated verification pending.  
+**Current implementation stage:** Phase 0.3S complete for its defined structural-schema and migration scope.  
 **Current research status:** source-linked capsule and bit-carrier prototypes exist; no reproducible compression advantage or natural-image knowledge decoding has been demonstrated.  
-**Next action:** complete Phase 0.3S automated verification; then implement 0.3T. E001 remains a separate optional text-pattern experiment, not a prerequisite.
+**Next action:** implement Phase 0.3T source snapshots and locator provenance. E001 remains a separate optional text-pattern experiment, not a prerequisite.
 
 ## 1. Authority and scope
 
@@ -115,7 +115,7 @@ If the method only improves logs, classify it as specialised log-pattern compres
 
 ### Phase 0.3S — Minimal canonical capsule schema and early conformance parser
 
-**Status:** implementation committed; automated tests and execution report are pending.
+**Status:** complete for the defined structural-schema and migration scope; 29/29 CI tests passed (run 33).
 
 **Purpose:** freeze the smallest versioned contract needed by the current Phase 0/0.2 capsules and later pattern experiments.
 
