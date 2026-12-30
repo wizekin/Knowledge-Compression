@@ -1,0 +1,102 @@
+{
+  "phase": "Phase_4",
+  "status": "PASS_BOUNDED_EXACT_RECONSTRUCTION",
+  "input_capsules": {
+    "literal_surface_rules": "e970a275c95b21591b699b12247e10f6892f05d4f20ea2c3e0138f6c04a629d3",
+    "structured_json": "054777cdf15ef7fb63e0e1174c88654ea08274d4b911d8df1b056429171cc8b5"
+  },
+  "split_policy": "PREDECLARED_CLAIM_IDS_IN_PHASE4_RUNNER; no held-out tuning",
+  "tracks": {
+    "literal_surface_rules": {
+      "claim_count": 4,
+      "training_count": 3,
+      "heldout_count": 1,
+      "learned_pattern_count": 1,
+      "training_pattern_instances": 2,
+      "heldout_pattern_reuse_count": 1,
+      "heldout_coverage": 1.0,
+      "heldout_residual_count": 0,
+      "exact_reconstruction_all": true,
+      "exact_reconstruction_heldout": true,
+      "sha256": {
+        "all_claims": "66ade38cd1234693d9e3c192701d22ee3b625f4bf5747cf4c34620162b547766",
+        "heldout_claims": "08be2ec478e70fd1a0b2e7875f5a0b2e61d96f5e013ba5c05237d897a3595132",
+        "decoded_all": "66ade38cd1234693d9e3c192701d22ee3b625f4bf5747cf4c34620162b547766",
+        "decoded_heldout": "08be2ec478e70fd1a0b2e7875f5a0b2e61d96f5e013ba5c05237d897a3595132"
+      },
+      "bytes": {
+        "heldout_raw": 557,
+        "heldout_xz_preset_9": 360,
+        "heldout_zstandard_level_19": null,
+        "zstandard_status": "NOT_AVAILABLE_IN_STANDARD_LIBRARY_RUNNER",
+        "heldout_byte_pair_grammar_model_plus_payload": 1276,
+        "complete_pattern_codec_heldout_including_shared_model": 1174,
+        "complete_pattern_codec_all_records": 2226
+      },
+      "byte_pair_grammar_decode_verified": true,
+      "storage_comparison": {
+        "strongest_measured_baseline_bytes": 360,
+        "pattern_codec_beats_strongest_baseline": false,
+        "pattern_codec_beats_raw": false,
+        "pattern_codec_beats_xz": false
+      },
+      "classification": "SYNTHETIC_FIXTURE_STRUCTURAL_REUSE_EXPERIMENT_NOT_SEMANTIC_GENERALIZATION",
+      "canonical_pattern_registry": {
+        "pattern_records": 1,
+        "capsule_valid": true,
+        "classification": "PROPOSED_PATTERNS_NOT_PROMOTED"
+      }
+    },
+    "structured_json": {
+      "claim_count": 2,
+      "training_count": 1,
+      "heldout_count": 1,
+      "learned_pattern_count": 0,
+      "training_pattern_instances": 0,
+      "heldout_pattern_reuse_count": 0,
+      "heldout_coverage": 0.0,
+      "heldout_residual_count": 1,
+      "exact_reconstruction_all": true,
+      "exact_reconstruction_heldout": true,
+      "sha256": {
+        "all_claims": "84939ed26a1da890319049283d50aa11f0e9d885c4ccd8f0c9ce12ce84892de9",
+        "heldout_claims": "57c72424eb1f4694527c2f57f437bf0be2367df9c7936c114a0a014f541764f7",
+        "decoded_all": "84939ed26a1da890319049283d50aa11f0e9d885c4ccd8f0c9ce12ce84892de9",
+        "decoded_heldout": "57c72424eb1f4694527c2f57f437bf0be2367df9c7936c114a0a014f541764f7"
+      },
+      "bytes": {
+        "heldout_raw": 589,
+        "heldout_xz_preset_9": 388,
+        "heldout_zstandard_level_19": null,
+        "zstandard_status": "NOT_AVAILABLE_IN_STANDARD_LIBRARY_RUNNER",
+        "heldout_byte_pair_grammar_model_plus_payload": 1383,
+        "complete_pattern_codec_heldout_including_shared_model": 829,
+        "complete_pattern_codec_all_records": 1658
+      },
+      "byte_pair_grammar_decode_verified": true,
+      "storage_comparison": {
+        "strongest_measured_baseline_bytes": 388,
+        "pattern_codec_beats_strongest_baseline": false,
+        "pattern_codec_beats_raw": false,
+        "pattern_codec_beats_xz": false
+      },
+      "classification": "SYNTHETIC_FIXTURE_STRUCTURAL_REUSE_EXPERIMENT_NOT_SEMANTIC_GENERALIZATION",
+      "canonical_pattern_registry": {
+        "pattern_records": 0,
+        "capsule_valid": true,
+        "classification": "PROPOSED_PATTERNS_NOT_PROMOTED"
+      }
+    }
+  },
+  "cross_track_interpretation": "Tracks remain separate because acquisition semantics and source scopes differ; counts are not pooled.",
+  "visual_carrier_connection": "An accepted structural pattern could later receive a mathematical visual symbol while slot bindings preserve entity and provenance references. This phase tests symbolic structure only; no image/PBM encoding or visual usefulness is measured.",
+  "limitations": [
+    "only two small synthetic Phase 3 fixtures",
+    "held-out examples are within the same fixture/source context, not independent domains",
+    "structural recurrence is not semantic equivalence or generalization",
+    "Phase 0.3V-K remains a negative result: 0/13 held-out reuse and a codec larger than raw/XZ/Zstandard/Re-Pair",
+    "Zstandard is measured only when the optional zstandard package is installed; otherwise reported unavailable",
+    "byte-pair grammar is an in-repository Re-Pair-style baseline, not the reference Re-Pair implementation",
+    "codec cost includes model, payload, IDs, slots, residuals and framing; excludes shared schema and decoder runtime"
+  ]
+}
