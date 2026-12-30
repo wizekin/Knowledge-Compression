@@ -14,7 +14,7 @@ These are separate outcomes. A successful round-trip is not semantic understandi
 
 ## Current position
 
-The visual-analysis branch remains complete through Phase 0.3R. Phase 0.3S (29/29 CI tests) and Phase 0.3T (19/19 CI tests) are complete for their bounded schema, migration and excerpt-provenance scopes. The next implementation is 0.3V-K; E001 remains an optional independent text-pattern experiment.
+The visual-analysis branch remains complete through Phase 0.3R. Phase 0.3S (29/29 tests), 0.3T (19/19) and 0.3V-K (10/10) are complete for their bounded scopes. 0.3V-K reconstructed all 13 held-out claims exactly but reused no learned pattern; its complete cost (15,015 B) exceeded raw, XZ, Zstandard and Re-Pair baselines. Next is 0.3W independent decoder/conformance; 0.3U-G and E001 remain optional.
 
 Natural images and the Knowledge Forest remain conditional research directions. Phases 0.3P–R use a synthetic PBM image and do not demonstrate natural-image semantic decoding.
 
