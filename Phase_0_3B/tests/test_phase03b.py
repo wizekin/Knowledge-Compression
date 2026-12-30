@@ -39,5 +39,6 @@ class Phase03BTests(unittest.TestCase):
             self.assertTrue(output.is_file())
             saved=__import__("json").loads(output.read_text(encoding="utf-8"))
             self.assertEqual(saved["interpretation_status"],result["interpretation_status"])
-\nif __name__=="__main__":
+
+if __name__=="__main__":
     unittest.main(verbosity=2)
