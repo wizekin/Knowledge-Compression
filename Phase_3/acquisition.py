@@ -258,14 +258,23 @@ def verify_text_provenance(manifest: dict, snapshot_root: Path, capsule: dict) -
     except OSError as exc:
         raise AcquisitionError("SNAPSHOT_MISSING", str(rel)) from exc
     _need(len(raw) == snap.get("byte_length") and sha256(raw) == snap.get("content_sha256"), "SNAPSHOT_CONTENT_MISMATCH", str(rel))
-    _need(manifest.get("source_id") in {r["id"] for r in capsule["records"]["sources"]}, "UNKNOWN_SOURCE", str(manifest.get("source_id")))
+    _need(snap.get("snapshot_id") == "TXT-" + sha256(raw), "SNAPSHOT_ID_MISMATCH", str(rel))
+    source_rows = [r for r in capsule["records"]["sources"] if r.get("id") == manifest.get("source_id")]
+    _need(len(source_rows) == 1, "UNKNOWN_SOURCE", str(manifest.get("source_id")))
+    _need(source_rows[0].get("snapshot_sha256") == sha256(raw) and source_rows[0].get("snapshot_size_bytes") == len(raw), "CAPSULE_SNAPSHOT_MISMATCH", str(manifest.get("source_id")))
     excerpt_index = {r["id"]: r for r in capsule["records"]["excerpts"]}
     evidence_index = {r["id"]: r for r in capsule["records"]["evidence"]}
     claim_index = {r["id"]: r for r in capsule["records"]["claims"]}
     verified = 0
-    for row in manifest.get("excerpt_locators", []):
+    locator_rows = manifest.get("excerpt_locators", [])
+    locator_ids = [row.get("excerpt_id") for row in locator_rows]
+    _need(len(locator_ids) == len(set(locator_ids)) and set(locator_ids) == set(excerpt_index), "DUPLICATE_OR_MISSING_EXCERPT_LOCATOR", "each excerpt must have exactly one locator")
+    for row in locator_rows:
         start, end = row.get("byte_start"), row.get("byte_end")
-        _need(isinstance(start, int) and isinstance(end, int) and 0 <= start <= end <= len(raw), "INVALID_BYTE_RANGE", str(row.get("excerpt_id")))
+        _need(isinstance(start, int) and not isinstance(start, bool) and isinstance(end, int) and not isinstance(end, bool) and 0 <= start < end <= len(raw), "INVALID_BYTE_RANGE", str(row.get("excerpt_id")))
+        _need(start == 0 or raw[start - 1:start] == b"\\n", "LOCATOR_NOT_AT_LINE_START", str(row.get("excerpt_id")))
+        _need(end == len(raw) or raw[end:end + 1] in (b"\\n", b"\\r"), "LOCATOR_NOT_AT_LINE_END", str(row.get("excerpt_id")))
+        _need(raw[:start].count(b"\\n") + 1 == row.get("line_number"), "LOCATOR_LINE_NUMBER_MISMATCH", str(row.get("excerpt_id")))
         excerpt_id = row.get("excerpt_id")
         _need(excerpt_id in excerpt_index, "UNKNOWN_EXCERPT", str(excerpt_id))
         excerpt = excerpt_index[excerpt_id]
