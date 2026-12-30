@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
-from knowledge_capsule import CapsuleError, canonical_bytes, migrate_03s_capsule, parse_json, validate_capsule
+from knowledge_capsule import ValidationError as CapsuleError, canonical_bytes, migrate_03s_capsule, parse_json, validate_capsule
 from source_field_contract import validate_field_contract
 
 FIX = HERE / "fixtures"
