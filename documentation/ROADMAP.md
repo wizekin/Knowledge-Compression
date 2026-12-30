@@ -139,7 +139,7 @@ Separate source work, edition, version, manifestation, captured bytes, excerpt b
 
 **Move this ahead of geometry.** It depends on S and T, not U.
 
-Test repeated claim shapes, role-typed subgraphs, common qualifier structures, IDs, evidence/provenance shapes, and shared registries over growing machine-readable corpora. Include near-matches that differ in role order, polarity, unit, time, scope, source, or evidence. Compare independent representation and shared pattern definitions, including the complete model and all residual costs.
+Implemented scope: a deterministic claim-level template learner trained on the 27 Phase 0 claims and tested against the 13 newly added Phase 0.2 claims. It preserved ordered roles, typed argument/qualifier shapes, units, epistemic state and residual references. This bounded run did not test complete subgraph reuse, shared registries, or multiple independent corpora. The near-match tests covered role order, polarity, units and malformed decoder references. Comparisons included raw canonical claim JSON, XZ, Zstandard and a Re-Pair lexical-token grammar baseline, with model/payload/framing/container costs.
 
 **Exit:** reproducible totals and exact object recovery were achieved for the tested subset. No pattern was promoted as a compression mechanism: held-out coverage was 0/13 and the complete codec cost 15,015 B versus 11,076 B raw, 1,388 B XZ, 1,336 B Zstandard and 5,034 B Re-Pair. This negative result is limited to one small, single-topic incremental corpus; it does not establish that reusable knowledge structures cannot compress other datasets.
 
