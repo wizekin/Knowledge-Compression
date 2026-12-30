@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wizekin.github.io/Knowledge-Compression/Phase_2/schema/provenance_manifest.schema.json",
+  "title": "KC Source Provenance Manifest",
+  "type": "object",
+  "required": ["format", "version", "digest_algorithm", "identity_policy", "snapshot_policy", "snapshots", "field_provenance", "uncomputed_hashes"],
+  "properties": {
+    "format": {"const": "KC-SOURCE-PROVENANCE"},
+    "version": {"const": "1.0.0"},
+    "digest_algorithm": {"const": "sha256"},
+    "identity_policy": {"type": "string", "minLength": 1},
+    "snapshot_policy": {"type": "string", "minLength": 1},
+    "snapshots": {"type": "array", "items": {"$ref": "#/$defs/snapshot"}},
+    "field_provenance": {"type": "array", "items": {"$ref": "#/$defs/field"}},
+    "uncomputed_hashes": {"type": "array", "items": {"type": "object", "required": ["scope", "reason"], "properties": {"scope": {"type": "string"}, "reason": {"type": "string"}}, "additionalProperties": false}}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "snapshot": {
+      "type": "object",
+      "required": ["snapshot_id", "source_id", "path", "content_size_bytes", "content_sha256", "content_hash_scope", "identity_sha256", "identity_hash_scope", "identity", "capture_completeness", "publisher_document_bytes_included"],
+      "properties": {
+        "snapshot_id": {"type": "string", "minLength": 1}, "source_id": {"type": "string", "minLength": 1}, "path": {"type": "string", "minLength": 1},
+        "content_size_bytes": {"type": "integer", "minimum": 0}, "content_sha256": {"$ref": "#/$defs/sha256"}, "content_hash_scope": {"type": "string"},
+        "identity_sha256": {"$ref": "#/$defs/sha256"}, "identity_hash_scope": {"type": "string"}, "identity": {"type": "object"},
+        "capture_completeness": {"enum": ["complete_document", "partial_excerpt_bundle", "structured_record", "unknown"]},
+        "publisher_document_bytes_included": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "field": {
+      "type": "object",
+      "required": ["mapping_id", "source_id", "snapshot_id", "source_locator", "canonical_target", "link_status"],
+      "properties": {
+        "mapping_id": {"type": "string", "minLength": 1}, "source_id": {"type": "string", "minLength": 1}, "snapshot_id": {"type": "string", "minLength": 1},
+        "source_locator": {"type": "object", "required": ["kind", "pointer", "resolution"], "properties": {
+          "kind": {"const": "json_pointer"}, "pointer": {"type": "string"}, "resolution": {"enum": ["present", "missing"]},
+          "value_sha256": {"$ref": "#/$defs/sha256"}, "value_hash_scope": {"type": "string"},
+          "missing_state": {"enum": ["unknown", "unresolved", "unsupported", "explicit_empty"]}
+        }},
+        "canonical_target": {"type": "object", "required": ["pointer", "state", "expected_stateful_value"], "properties": {
+          "pointer": {"type": "string"}, "state": {"enum": ["present", "explicit_empty", "unknown", "unresolved", "unsupported"]}, "expected_stateful_value": {"type": "object"}
+        }, "additionalProperties": false},
+        "link_status": {"const": "declared_mapping_not_semantic_validation"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
