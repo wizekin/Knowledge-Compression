@@ -23,6 +23,7 @@
   },
   "phase": "0.3X",
   "reproduction": {
+    "all_legacy_fixed_queries_passed": true,
     "all_upstream_commands_passed": true,
     "frozen_input_sha256": {
       "Phase_0_2/capsule.json": "1b19e04bb40ea3b4f2e318da3a9aeb84c97407d016ea96fa8e21d32a829b1e1e",
@@ -32,6 +33,100 @@
       "Phase_0_3P/output/phase03p_sidecar.json": "4fab23cd434a9d1b5df18b90e07dd17ca4dfd20ad44d223f791cf5b00b010748",
       "Phase_0_3S/fixtures/phase02_migrated.json": "1e880d274e8c30354652b8e1c628357d06da30032bfc75b3be7a74054f41ff86",
       "Phase_0_3S/fixtures/phase0_migrated.json": "ad363a18603b289bc168ab8f2ada5da30cba344e7edbc2ac001b0d1b10087cd1"
+    },
+    "legacy_fixed_queries": {
+      "Phase_0/capsule.json": {
+        "passed": 10,
+        "tests": [
+          {
+            "id": "Q01",
+            "passed": true
+          },
+          {
+            "id": "Q02",
+            "passed": true
+          },
+          {
+            "id": "Q03",
+            "passed": true
+          },
+          {
+            "id": "Q04",
+            "passed": true
+          },
+          {
+            "id": "Q05",
+            "passed": true
+          },
+          {
+            "id": "Q06",
+            "passed": true
+          },
+          {
+            "id": "Q07",
+            "passed": true
+          },
+          {
+            "id": "Q08",
+            "passed": true
+          },
+          {
+            "id": "Q09",
+            "passed": true
+          },
+          {
+            "id": "Q10",
+            "passed": true
+          }
+        ],
+        "total": 10
+      },
+      "Phase_0_2/capsule_phase02.json": {
+        "passed": 10,
+        "tests": [
+          {
+            "id": "Q01",
+            "passed": true
+          },
+          {
+            "id": "Q02",
+            "passed": true
+          },
+          {
+            "id": "Q03",
+            "passed": true
+          },
+          {
+            "id": "Q04",
+            "passed": true
+          },
+          {
+            "id": "Q05",
+            "passed": true
+          },
+          {
+            "id": "Q06",
+            "passed": true
+          },
+          {
+            "id": "Q07",
+            "passed": true
+          },
+          {
+            "id": "Q08",
+            "passed": true
+          },
+          {
+            "id": "Q09",
+            "passed": true
+          },
+          {
+            "id": "Q10",
+            "passed": true
+          }
+        ],
+        "total": 10
+      }
     },
     "report_sha256": {
       "Phase_0_3S/output/phase03s_report.json": "3efeb9e29cd0dc6151759cc1e6c206f409368eae473466348a9d9c0a7775f978",
