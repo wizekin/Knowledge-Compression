@@ -20,7 +20,9 @@
     "Phase_0_3X/output/phase03x_decision.json"
   ],
   "python_version": "3.12",
-  "dependencies": ["zstandard==0.23.0"],
+  "dependencies": [
+    "zstandard==0.23.0"
+  ],
   "acceptance": [
     "Re-run 0.3S, 0.3T, 0.3V-K and 0.3W tests and runners in dependency order.",
     "Record SHA-256 digests for frozen source capsules, migrated fixtures, geometry/PBM inputs and upstream reports.",
@@ -33,5 +35,5 @@
     "Do not claim natural-image semantic decoding or compression advantage."
   ],
   "schema_version": "0.3X.1",
-  "validation_revision": 1
+  "validation_revision": 2
 }
