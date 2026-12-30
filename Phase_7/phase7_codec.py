@@ -22,7 +22,7 @@ def gamma_bits(w,n):
     b=n.bit_length(); w.put(0,b-1); w.put(n,b)
 def delta_bits(w,n):
     if n < 1: raise ValueError("DELTA_REQUIRES_POSITIVE")
-    b=n.bit_length(); gamma_bits(w,b); w.put(n,b)
+    b=n.bit_length(); gamma_bits(w,b); w.put(n-(1<<(b-1)),b-1)
 
 def encode_values(values, codec):
     if any(type(v) is not int or v < 0 for v in values): raise ValueError("UNSIGNED_INTEGER_SEQUENCE_REQUIRED")
