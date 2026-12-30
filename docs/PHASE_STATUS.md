@@ -6,12 +6,12 @@ Historical user-reported test results are labelled as such; they are not represe
 |---|---|---|
 | 0.3L | Decomposition JSON and report inspected; user reported tests passed. | Historical baseline; not yet migrated into this repository |
 | 0.3M | Spatial model JSON and report inspected; user reported 12 tests passed. | Historical baseline; not yet migrated into this repository |
-| 0.3N | Refined model and report retrieved and inspected. User reported 12 tests passed. | **Review required** |
+| 0.3N | Refined model and report retrieved and inspected. Approximation handling corrected in source; regression tests added for D01 and D24. | **Awaiting automated test and execution run** |
 | 0.3O | Not yet implemented. | Not started |
 
 ## Phase 0.3N outstanding issue
 
-The retrieved N output labels approximate measurements D01 (~120 km) and D24 (~130 km) with `exact_value_asserted: true`, despite preserving an APPROX qualifier. This inconsistency must be fixed with regression tests and a regenerated output before N can be accepted.
+The previously generated N output labels approximate measurements D01 (~120 km) and D24 (~130 km) with `exact_value_asserted: true`, despite preserving an APPROX qualifier. The implementation now assigns these measurements the role `APPROXIMATE_SOURCE_VALUE`, sets `exact_value_asserted: false`, and records their approximation qualifier IDs. Regression tests were added for both cases. The old committed output remains historical until the automated run regenerates it and the result is inspected.
 
 D21 (>50 km) is represented as a lower-bound threshold reference, not an exact assertion.
 
