@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0,str(ROOT))
-from score_phase03b import score
+from score_phase03b import score, write_report
 
 class Phase03BTests(unittest.TestCase):
     def test_same_author_consistency_counts(self):
@@ -30,5 +30,14 @@ class Phase03BTests(unittest.TestCase):
         self.assertEqual(ids,set(predictions))
         self.assertEqual(ids,set(gold))
 
-if __name__=="__main__":
+
+    def test_report_writer_uses_output_directory(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            result=write_report(Path(td))
+            output=Path(td)/"evaluation.json"
+            self.assertTrue(output.is_file())
+            saved=__import__("json").loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(saved["interpretation_status"],result["interpretation_status"])
+\nif __name__=="__main__":
     unittest.main(verbosity=2)
