@@ -73,7 +73,7 @@ def encode_claims(claims,model):
         else:
             slots=_template_slots(c)[1]
             rows.append({"kind":"pattern","pattern_id":p["pattern_id"],"slots":slots,"slots_sha256":hashlib.sha256(canonical_bytes(slots)).hexdigest()})
-    return {"format":FORMAT,"version":VERSION,"model":model,"records":rows}
+    return {"format":FORMAT,"version":VERSION,"model":model,"model_sha256":hashlib.sha256(canonical_bytes(model)).hexdigest(),"records":rows}
 
 def _parts(pointer):
     if not pointer.startswith("/"): raise PatternError("INVALID_SLOT_POINTER")
@@ -89,6 +89,7 @@ def decode_claims(bundle):
     if bundle.get("format")!=FORMAT or bundle.get("version")!=VERSION: raise PatternError("UNSUPPORTED_CODEC_VERSION")
     model=bundle.get("model")
     if not isinstance(model,dict): raise PatternError("MISSING_MODEL")
+    if hashlib.sha256(canonical_bytes(model)).hexdigest()!=bundle.get("model_sha256"): raise PatternError("MODEL_HASH_MISMATCH")
     patterns={p["pattern_id"]:p for p in model.get("patterns",[])}
     if len(patterns)!=len(model.get("patterns",[])): raise PatternError("DUPLICATE_PATTERN_ID")
     output=[]
