@@ -21,5 +21,16 @@
     "mutation tests for corrupted text, offsets, and predicates"
   ],
   "interpretation": "Automated structural and provenance consistency only. This does not establish semantic correctness, factual truth, extraction accuracy, or natural-image generalization.",
-  "natural_image_encoding_demonstrated": false
+  "natural_image_encoding_demonstrated": false,
+  "automated_audit_tests": 8,
+  "optional_legacy_scorer_tests": 7,
+  "total_unittest_tests": 15,
+  "ci_verification": {
+    "run_number": 15,
+    "run_id": 52713218115,
+    "conclusion": "success",
+    "tests_passed": 15,
+    "exact_source_text_spans_verified": 52,
+    "outputs_committed": true
+  }
 }
