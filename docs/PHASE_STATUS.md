@@ -246,3 +246,17 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 - Actions artifact: `Phase_1-52777539482`, artifact ID `18252002827`, 3,557 bytes, ZIP SHA-256 `9c70e5cebc88781f335abf55c72977dd3f724f00feea7d34f77d1a45d89992f9`.
 - Scope limits: the source-field fixture is synthetic and tests only seven declared mappings. It does not verify external source truth or field fidelity of the manually curated Phase 0/0.2 claims. No compression, open-domain prose extraction, visual encoding, or natural-image semantic decoding was attempted.
 - **Next:** Main Phase 2 — Source identity and provenance.
+
+## Main Phase 2 automated execution record
+
+- GitHub Actions run 57: https://github.com/wizekin/Knowledge-Compression/actions/runs/52794141971 — **success**.
+- Tests: **14/14 passed**; Python 3.12 standard-library unittest. Phase runner completed successfully.
+- Format: `KC-SOURCE-PROVENANCE` 1.0.0. The Phase 1 canonical capsule schema and historical 0.3T.1 sidecar were not modified.
+- Identity dimensions: work, edition, version, manifestation, snapshot bytes and capture completeness are represented separately. Snapshot content hash covers exact stored bytes; identity hash covers canonical identity JSON bytes + NUL + exact snapshot bytes.
+- Fixture: one synthetic structured JSON record; one snapshot; six field mappings (five present fields plus one missing field explicitly represented as unknown). `false`, `0`, and explicit `null` remain distinct.
+- Verification: 1/1 snapshot and 6/6 field links passed; complete-document snapshot count **0**. Deliberate byte, field-value, canonical projection, source/snapshot association, path traversal and mapping-duplication mutations are rejected.
+- Snapshot content SHA-256: `f11368148677fcaef34da07c02d4f88cb51a90120d123e23d79e8e27c85fade7`. Snapshot identity SHA-256: `150b4f53f70599b8454ad91bd16dd4b0c0744ea37f5ac054649311cc55ba8130`.
+- Generated report: `Phase_2/output/phase2_report.json`. Provenance manifest and exact fixture snapshot are committed under `Phase_2/output/`.
+- Actions artifact: `Phase_2-52794141971`, artifact ID `18258374963`, 4,087 bytes, ZIP SHA-256 `75a765aff8d77b31c13487ec5c2f6c3b0cf189a61bdf64dfb93ac55352454683`.
+- Scope limits: synthetic fixture only; no external publisher document was captured. Field links verify declared source paths and value preservation, not semantic interpretation or source truth. No compression, natural-image encoding, or visual usefulness was measured.
+- **Next:** Main Phase 3 — Deterministic knowledge acquisition.
