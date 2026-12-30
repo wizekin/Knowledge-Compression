@@ -1,0 +1,37 @@
+{
+  "phase": "Phase_0_3X",
+  "title": "Integrated Phase 0 decision gate",
+  "tests_dir": "Phase_0_3X/tests",
+  "run_command": [
+    "bash",
+    "-lc",
+    "python -m pip install --disable-pip-version-check --quiet zstandard==0.23.0 && python Phase_0_3X/run_phase03x.py"
+  ],
+  "inputs": [
+    "Phase_0_2/capsule.json",
+    "Phase_0_2/capsule_phase02.json",
+    "Phase_0_3S/fixtures/phase0_migrated.json",
+    "Phase_0_3S/fixtures/phase02_migrated.json",
+    "Phase_0_3O/output/phase03o_visual_spec.json",
+    "Phase_0_3P/output/phase03p_reference.pbm",
+    "Phase_0_3P/output/phase03p_sidecar.json"
+  ],
+  "outputs": [
+    "Phase_0_3X/output/phase03x_decision.json"
+  ],
+  "python_version": "3.12",
+  "dependencies": ["zstandard==0.23.0"],
+  "acceptance": [
+    "Re-run 0.3S, 0.3T, 0.3V-K and 0.3W tests and runners in dependency order.",
+    "Record SHA-256 digests for frozen source capsules, migrated fixtures, geometry/PBM inputs and upstream reports.",
+    "Report five scorecards independently; do not infer source-field fidelity from structural validation.",
+    "Keep exact decoding separate from held-out pattern reuse and compression outcomes.",
+    "Report complete pattern codec cost against raw, XZ, Zstandard and Re-Pair baselines.",
+    "Keep visual usefulness unmeasured unless a task and comparative result exist.",
+    "Make track-specific decisions; preserve negative and unmeasured findings.",
+    "No human annotation, manual adjudication, LLM, embedding or neural extractor.",
+    "Do not claim natural-image semantic decoding or compression advantage."
+  ],
+  "schema_version": "0.3X.1",
+  "validation_revision": 1
+}
