@@ -1,0 +1,152 @@
+{
+  "schema_version": "0.3D-1.0",
+  "annotation_status": "NOT_ANNOTATED",
+  "annotator_id": "FILL_IN_BY_INDEPENDENT_ANNOTATOR",
+  "instructions": "Annotate from the sentence text only. Do not inspect Phase 0.3C predictions or rules before completing and freezing this file. For each proposition unit, annotate actor, subject, predicate, objects, location/origin/destination, quantities and units, time, modality, polarity, attribution, scope, temporal_status, and approximation/quantity_operator where expressed. Use null for unexpressed slots. Split compound sentences into multiple proposition_units.",
+  "sentences": [
+    {
+      "id": "D01",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D02",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D03",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D04",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D05",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D06",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D07",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D08",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D09",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D10",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D11",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D12",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D13",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D14",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D15",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D16",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D17",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D18",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D19",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D20",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D21",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D22",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D23",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    },
+    {
+      "id": "D24",
+      "annotation_status": "NOT_ANNOTATED",
+      "proposition_units": [],
+      "annotator_notes": ""
+    }
+  ]
+}

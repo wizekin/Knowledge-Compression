@@ -1,0 +1,338 @@
+[
+  {
+    "id": "D01",
+    "sentence": "They are transported through a pipeline network spanning around 120 kilometres, operated by transmission system operators Nowega and OGE as well as SYNEQT, a subsidiary of Evonik, to Evonik’s Marl Chemical Park where the hydrogen is available for industrial production processes.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D02",
+    "sentence": "The pipelines are among the first sections of the hydrogen core network that is being developed across Germany.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D03",
+    "sentence": "The fact that certified renewable hydrogen from Lingen has reached Marl via pipelines shows that electrolysis, transport infrastructure and industrial offtake can work together.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D04",
+    "sentence": "From 2027, the entire plant is scheduled to operate at a capacity of 300 megawatts.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D05",
+    "sentence": "The hydrogen produced in RWE’s electrolysis plants complies with the EU requirements for renewable fuels of non-biological origin (RFNBO).",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D06",
+    "sentence": "Customers will receive proof of sustainability, enabling them to include the hydrogen in their decarbonisation accounting.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D07",
+    "sentence": "At the end of 2026, RWE Gas Storage West will begin filling the first commercial cavern storage facility for hydrogen in Europe.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D08",
+    "sentence": "The facility is scheduled to start operations in mid-2027.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D09",
+    "sentence": "To connect additional industrial customers, OGE and Nowega are also converting an existing pipeline between Legden and Dorsten to carry hydrogen by 2027.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D10",
+    "sentence": "A further pipeline linking SYNEQT’s Marl Chemical Park with the refinery in Gelsenkirchen-Scholven has already been completed.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D11",
+    "sentence": "The GET H2 partners bp, Evonik, Nowega, OGE, Thyssengas and RWE are jointly building one of the first integrated hydrogen projects.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D12",
+    "sentence": "A high-performance infrastructure is continuously being created along the entire value chain, enabling connections for all sectors and links to other hydrogen networks.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D13",
+    "sentence": "In the first step, the GET H2 partners will jointly connect the production of green hydrogen from a 300 MW electrolysis plant with industrial customers in Lower Saxony and North Rhine-Westphalia over the course of 2025.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D14",
+    "sentence": "A cavern storage facility in Gronau-Epe, which is being built on an existing storage field, will also be connected.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D15",
+    "sentence": "In the following years up to 2027, OGE and Nowega will create a further connection for Evonik’s chemical park in Marl by building a new pipeline between Dorsten and Marl.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D16",
+    "sentence": "OGE and Thyssengas will build a new pipeline from Dorsten to Hamborn to connect the steelworks in Duisburg.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D17",
+    "sentence": "This will create the connection to the Dutch hydrogen network HYNETWORK.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D18",
+    "sentence": "The final step is to connect Salzgitter AG via existing gas pipelines, including Nowega, which will be converted to transport hydrogen.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D19",
+    "sentence": "The plant will be built in three stages with a total capacity of 300 megawatts (MW).",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D20",
+    "sentence": "At full capacity, the plant will produce 5.6 tonnes of renewable hydrogen per hour.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D21",
+    "sentence": "The total route comprises more than 50 kilometers of operational pipeline, 41 kilometers of which were converted from an existing natural gas pipeline to hydrogen, 13 kilometers were newly constructed.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D22",
+    "sentence": "The system enables the transport of up to 50,000 tons of hydrogen per year and brings renewable hydrogen directly to industrial customers.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D23",
+    "sentence": "In December 2025, 400 km of hydrogen pipeline went into operation.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  },
+  {
+    "id": "D24",
+    "sentence": "Of the approximately 130-kilometre route, 115 kilometres are existing pipelines currently transporting natural gas, which will be converted for hydrogen transport.",
+    "status": "UNSUPPORTED",
+    "proposition": {
+      "predicate": null,
+      "slots": {}
+    },
+    "evidence": [],
+    "rule_id": null,
+    "limitations": [
+      "No supported pattern matched. No proposition was guessed."
+    ]
+  }
+]

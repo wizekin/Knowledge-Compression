@@ -1,0 +1,17 @@
+{
+  "phase": "0.3E",
+  "execution_status": "completed",
+  "mode": "development_only",
+  "input": "development/development_sentences.json",
+  "input_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "sentences": 24,
+  "experimental_frame_patterns": 14,
+  "candidate_frame_matches": 14,
+  "unsupported": 10,
+  "gold_annotations_read": false,
+  "independent_validation": false,
+  "accuracy_scored": false,
+  "tests_passed": 7,
+  "tests_failed": 0,
+  "conclusion": "Experimental patterns match some development-set surface forms. This is not independent accuracy or generalization evidence. A new held-out corpus and independent annotations are required."
+}

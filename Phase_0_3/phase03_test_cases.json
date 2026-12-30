@@ -1,0 +1,136 @@
+{
+  "cases": [
+    {
+      "id": "T01",
+      "case": "equivalent_paraphrase",
+      "sentence_a": "The Lingen electrolyser has a planned total capacity of 300 MW.",
+      "sentence_b": "RWE says the Lingen plant is designed for 300 megawatts in total.",
+      "gold_same_fact": true,
+      "old_matcher_same": true,
+      "qualifier_aware_same": true,
+      "old_correct": true,
+      "new_correct": true
+    },
+    {
+      "id": "T02",
+      "case": "different_time",
+      "sentence_a": "The project is planned to reach full capacity in 2027.",
+      "sentence_b": "The project is planned to reach full capacity in 2028.",
+      "gold_same_fact": false,
+      "old_matcher_same": true,
+      "qualifier_aware_same": false,
+      "old_correct": false,
+      "new_correct": true
+    },
+    {
+      "id": "T03",
+      "case": "different_status",
+      "sentence_a": "The hydrogen pipeline is planned.",
+      "sentence_b": "The hydrogen pipeline is already operational.",
+      "gold_same_fact": false,
+      "old_matcher_same": true,
+      "qualifier_aware_same": false,
+      "old_correct": false,
+      "new_correct": true
+    },
+    {
+      "id": "T04",
+      "case": "different_scope",
+      "sentence_a": "The network from Lingen to Gelsenkirchen is approximately 130 km.",
+      "sentence_b": "The Lingen-to-Marl transport route is approximately 120 km.",
+      "gold_same_fact": false,
+      "old_matcher_same": false,
+      "qualifier_aware_same": false,
+      "old_correct": true,
+      "new_correct": true
+    },
+    {
+      "id": "T05",
+      "case": "different_polarity",
+      "sentence_a": "The project has an emissions-reduction potential of up to 16 Mt by 2030.",
+      "sentence_b": "The project has no emissions-reduction potential by 2030.",
+      "gold_same_fact": false,
+      "old_matcher_same": true,
+      "qualifier_aware_same": false,
+      "old_correct": false,
+      "new_correct": true
+    },
+    {
+      "id": "T06",
+      "case": "different_modality",
+      "sentence_a": "A pipeline connection is planned for a later phase.",
+      "sentence_b": "A pipeline connection has been completed.",
+      "gold_same_fact": false,
+      "old_matcher_same": true,
+      "qualifier_aware_same": false,
+      "old_correct": false,
+      "new_correct": true
+    },
+    {
+      "id": "T07",
+      "case": "different_quantity",
+      "sentence_a": "The Lingen plant capacity is 300 MW.",
+      "sentence_b": "The Lingen plant capacity is 200 MW.",
+      "gold_same_fact": false,
+      "old_matcher_same": true,
+      "qualifier_aware_same": false,
+      "old_correct": false,
+      "new_correct": true
+    },
+    {
+      "id": "T08",
+      "case": "same_fact_word_order",
+      "sentence_a": "FNB Gas lists Evonik as a GET H2 partner.",
+      "sentence_b": "Evonik is named among the partners in the GET H2 project.",
+      "gold_same_fact": true,
+      "old_matcher_same": true,
+      "qualifier_aware_same": true,
+      "old_correct": true,
+      "new_correct": true
+    },
+    {
+      "id": "T09",
+      "case": "different_attribution_scope",
+      "sentence_a": "The overall GET H2 project could avoid up to 16 Mt CO2 by 2030.",
+      "sentence_b": "The Lingen-to-Marl segment alone could avoid up to 16 Mt CO2 by 2030.",
+      "gold_same_fact": false,
+      "old_matcher_same": true,
+      "qualifier_aware_same": false,
+      "old_correct": false,
+      "new_correct": true
+    },
+    {
+      "id": "T10",
+      "case": "different_entity",
+      "sentence_a": "RWE is a partner in GET H2.",
+      "sentence_b": "bp is a partner in GET H2.",
+      "gold_same_fact": false,
+      "old_matcher_same": false,
+      "qualifier_aware_same": false,
+      "old_correct": true,
+      "new_correct": true
+    },
+    {
+      "id": "T11",
+      "case": "equivalent_approximation",
+      "sentence_a": "The network is about 130 kilometres long.",
+      "sentence_b": "The network length is approximately 130 km.",
+      "gold_same_fact": true,
+      "old_matcher_same": true,
+      "qualifier_aware_same": true,
+      "old_correct": true,
+      "new_correct": true
+    },
+    {
+      "id": "T12",
+      "case": "different_evidence_date",
+      "sentence_a": "The first hydrogen had reached Marl by 4 August 2026.",
+      "sentence_b": "The first hydrogen had reached Marl by 4 August 2025.",
+      "gold_same_fact": false,
+      "old_matcher_same": true,
+      "qualifier_aware_same": false,
+      "old_correct": false,
+      "new_correct": true
+    }
+  ]
+}

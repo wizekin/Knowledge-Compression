@@ -1,0 +1,689 @@
+[
+  {
+    "id": "B01",
+    "sentence": "The first hydrogen produced by electrolysis in Lingen had reached Marl.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "ARRIVED_AT",
+      "slots": {
+        "subject": "The first hydrogen",
+        "origin": "Lingen",
+        "destination": "Marl",
+        "production_method": "electrolysis",
+        "polarity": "positive",
+        "modality": "asserted",
+        "event": "arrival"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "subject",
+        "text": "The first hydrogen",
+        "start": 0,
+        "end": 18
+      },
+      {
+        "slot": "origin",
+        "text": "Lingen",
+        "start": 47,
+        "end": 53
+      },
+      {
+        "slot": "destination",
+        "text": "Marl",
+        "start": 66,
+        "end": 70
+      }
+    ],
+    "rule_id": "B01_ARRIVAL",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B02",
+    "sentence": "RWE's two 100-megawatt electrolysis units in Lingen were still being commissioned on 4 August 2026.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "UNDER_COMMISSIONING",
+      "slots": {
+        "actor": "RWE",
+        "count": "two",
+        "unit_mw": "100",
+        "location": "Lingen",
+        "date": "4 August 2026",
+        "date_iso": "2026-08-04",
+        "capacity_mw": 200.0,
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_status": "ongoing_at_date"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "actor",
+        "text": "RWE",
+        "start": 0,
+        "end": 3
+      },
+      {
+        "slot": "count",
+        "text": "two",
+        "start": 6,
+        "end": 9
+      },
+      {
+        "slot": "unit_mw",
+        "text": "100",
+        "start": 10,
+        "end": 13
+      },
+      {
+        "slot": "location",
+        "text": "Lingen",
+        "start": 45,
+        "end": 51
+      },
+      {
+        "slot": "date",
+        "text": "4 August 2026",
+        "start": 85,
+        "end": 98
+      }
+    ],
+    "rule_id": "B02_COMMISSIONING",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B03",
+    "sentence": "RWE expected to have 200 MW of electrolysis capacity in Lingen by the end of 2026.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "EXPECTED_CAPACITY",
+      "slots": {
+        "actor": "RWE",
+        "capacity": "200",
+        "location": "Lingen",
+        "year": "2026",
+        "deadline": "2026-12-31",
+        "capacity_mw": 200,
+        "polarity": "positive",
+        "modality": "expected"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "actor",
+        "text": "RWE",
+        "start": 0,
+        "end": 3
+      },
+      {
+        "slot": "capacity",
+        "text": "200",
+        "start": 21,
+        "end": 24
+      },
+      {
+        "slot": "location",
+        "text": "Lingen",
+        "start": 56,
+        "end": 62
+      },
+      {
+        "slot": "year",
+        "text": "2026",
+        "start": 77,
+        "end": 81
+      }
+    ],
+    "rule_id": "B03_EXPECTED_CAPACITY",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B04",
+    "sentence": "The full 300 MW Lingen capacity was planned to be available from 2027.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "PLANNED_CAPACITY",
+      "slots": {
+        "capacity": "300",
+        "location": "Lingen",
+        "year": "2027",
+        "time": "2027",
+        "capacity_mw": 300,
+        "polarity": "positive",
+        "modality": "planned"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "capacity",
+        "text": "300",
+        "start": 9,
+        "end": 12
+      },
+      {
+        "slot": "location",
+        "text": "Lingen",
+        "start": 16,
+        "end": 22
+      },
+      {
+        "slot": "year",
+        "text": "2027",
+        "start": 65,
+        "end": 69
+      }
+    ],
+    "rule_id": "B04_PLANNED_CAPACITY",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B05",
+    "sentence": "Renewable hydrogen travels roughly 120 kilometres from Lingen to Marl through a pipeline network.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "TRANSPORTED_FROM_TO",
+      "slots": {
+        "subject": "Renewable hydrogen",
+        "distance": "120",
+        "distance_unit": "kilometres",
+        "origin": "Lingen",
+        "destination": "Marl",
+        "mode": "pipeline network",
+        "distance_km": 120,
+        "polarity": "positive",
+        "modality": "asserted",
+        "approximate_distance": true
+      }
+    },
+    "evidence": [
+      {
+        "slot": "subject",
+        "text": "Renewable hydrogen",
+        "start": 0,
+        "end": 18
+      },
+      {
+        "slot": "distance",
+        "text": "120",
+        "start": 35,
+        "end": 38
+      },
+      {
+        "slot": "distance_unit",
+        "text": "kilometres",
+        "start": 39,
+        "end": 49
+      },
+      {
+        "slot": "origin",
+        "text": "Lingen",
+        "start": 55,
+        "end": 61
+      },
+      {
+        "slot": "destination",
+        "text": "Marl",
+        "start": 65,
+        "end": 69
+      },
+      {
+        "slot": "mode",
+        "text": "pipeline network",
+        "start": 80,
+        "end": 96
+      }
+    ],
+    "rule_id": "B05_TRANSPORT",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B06",
+    "sentence": "At Marl, renewable hydrogen can serve both as an energy carrier and as a chemical feedstock.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "USED_AS",
+      "slots": {
+        "location": "Marl",
+        "subject": "renewable hydrogen",
+        "polarity": "positive",
+        "modality": "potential_or_capability",
+        "uses": [
+          "energy carrier",
+          "chemical feedstock"
+        ]
+      }
+    },
+    "evidence": [
+      {
+        "slot": "location",
+        "text": "Marl",
+        "start": 3,
+        "end": 7
+      },
+      {
+        "slot": "subject",
+        "text": "renewable hydrogen",
+        "start": 9,
+        "end": 27
+      },
+      {
+        "slot": "use1",
+        "text": "energy carrier",
+        "start": 49,
+        "end": 63
+      },
+      {
+        "slot": "use2",
+        "text": "chemical feedstock",
+        "start": 73,
+        "end": 91
+      }
+    ],
+    "rule_id": "B06_USE_AS",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B07",
+    "sentence": "The new hydrogen infrastructure was connected to the site's existing supply system.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "CONNECTED_TO",
+      "slots": {
+        "subject": "new hydrogen infrastructure",
+        "object": "site's existing supply system",
+        "polarity": "positive",
+        "modality": "reported"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "subject",
+        "text": "new hydrogen infrastructure",
+        "start": 4,
+        "end": 31
+      },
+      {
+        "slot": "object",
+        "text": "site's existing supply system",
+        "start": 53,
+        "end": 82
+      }
+    ],
+    "rule_id": "B07_CONNECTED",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B08",
+    "sentence": "ACER's table gives September 2024 as the FID date for the RWE Lingen project.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "HAS_FID_DATE",
+      "slots": {
+        "source": "ACER",
+        "month": "September",
+        "year": "2024",
+        "project": "RWE Lingen project",
+        "date_iso": "2024-09",
+        "polarity": "positive",
+        "modality": "reported"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "source",
+        "text": "ACER",
+        "start": 0,
+        "end": 4
+      },
+      {
+        "slot": "month",
+        "text": "September",
+        "start": 19,
+        "end": 28
+      },
+      {
+        "slot": "year",
+        "text": "2024",
+        "start": 29,
+        "end": 33
+      },
+      {
+        "slot": "project",
+        "text": "RWE Lingen project",
+        "start": 58,
+        "end": 76
+      }
+    ],
+    "rule_id": "B08_FID_DATE",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B09",
+    "sentence": "At the time of FID, ACER found no publicly secured offtake for the RWE Lingen project.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "ABSENT_AT",
+      "slots": {
+        "source": "ACER",
+        "subject": "offtake",
+        "project": "RWE Lingen project",
+        "polarity": "negative",
+        "modality": "reported",
+        "time_reference": "at_FID"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "source",
+        "text": "ACER",
+        "start": 20,
+        "end": 24
+      },
+      {
+        "slot": "subject",
+        "text": "offtake",
+        "start": 51,
+        "end": 58
+      },
+      {
+        "slot": "project",
+        "text": "RWE Lingen project",
+        "start": 67,
+        "end": 85
+      }
+    ],
+    "rule_id": "B09_NO_OFFTAKE",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B10",
+    "sentence": "ACER says anchor offtake was secured after the final investment decision.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "SECURED_AFTER",
+      "slots": {
+        "source": "ACER",
+        "subject": "anchor offtake",
+        "object": "final investment decision",
+        "polarity": "positive",
+        "modality": "reported",
+        "time_reference": "after_FID"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "source",
+        "text": "ACER",
+        "start": 0,
+        "end": 4
+      },
+      {
+        "slot": "subject",
+        "text": "anchor offtake",
+        "start": 10,
+        "end": 24
+      },
+      {
+        "slot": "object",
+        "text": "final investment decision",
+        "start": 47,
+        "end": 72
+      }
+    ],
+    "rule_id": "B10_POST_FID",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B11",
+    "sentence": "FNB Gas describes a planned connection from Dorsten to Marl, with OGE and Nowega involved and a 2027 target.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "PLANNED_CONNECTION",
+      "slots": {
+        "source": "FNB Gas",
+        "origin": "Dorsten",
+        "destination": "Marl",
+        "actor1": "OGE",
+        "actor2": "Nowega",
+        "year": "2027",
+        "time": "2027",
+        "polarity": "positive",
+        "modality": "planned"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "source",
+        "text": "FNB Gas",
+        "start": 0,
+        "end": 7
+      },
+      {
+        "slot": "origin",
+        "text": "Dorsten",
+        "start": 44,
+        "end": 51
+      },
+      {
+        "slot": "destination",
+        "text": "Marl",
+        "start": 55,
+        "end": 59
+      },
+      {
+        "slot": "actor1",
+        "text": "OGE",
+        "start": 66,
+        "end": 69
+      },
+      {
+        "slot": "actor2",
+        "text": "Nowega",
+        "start": 74,
+        "end": 80
+      },
+      {
+        "slot": "year",
+        "text": "2027",
+        "start": 96,
+        "end": 100
+      }
+    ],
+    "rule_id": "B11_PLANNED_CONNECTION",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B12",
+    "sentence": "FNB Gas says the wider GET H2 project could reduce CO2 emissions by as much as 16 million tonnes by 2030.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "POTENTIAL_CO2_REDUCTION",
+      "slots": {
+        "source": "FNB Gas",
+        "scope": "GET H2 project",
+        "quantity": 16,
+        "unit": "million tonnes",
+        "year": "2030",
+        "time": "2030",
+        "polarity": "positive",
+        "modality": "potential",
+        "quantity_operator": "as_much_as"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "source",
+        "text": "FNB Gas",
+        "start": 0,
+        "end": 7
+      },
+      {
+        "slot": "scope",
+        "text": "GET H2 project",
+        "start": 23,
+        "end": 37
+      },
+      {
+        "slot": "quantity",
+        "text": "16",
+        "start": 79,
+        "end": 81
+      },
+      {
+        "slot": "unit",
+        "text": "million tonnes",
+        "start": 82,
+        "end": 96
+      },
+      {
+        "slot": "year",
+        "text": "2030",
+        "start": 100,
+        "end": 104
+      }
+    ],
+    "rule_id": "B12_CO2_POTENTIAL",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B13",
+    "sentence": "A 300 MW electrolysis plant in Lingen is already operating at full capacity.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "OPERATING_AT_FULL_CAPACITY",
+      "slots": {
+        "capacity": "300",
+        "location": "Lingen",
+        "capacity_mw": 300,
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_status": "already_operating"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "capacity",
+        "text": "300",
+        "start": 2,
+        "end": 5
+      },
+      {
+        "slot": "location",
+        "text": "Lingen",
+        "start": 31,
+        "end": 37
+      }
+    ],
+    "rule_id": "B13_FULL_OPERATION",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B14",
+    "sentence": "The hydrogen pipeline from Lingen to Gelsenkirchen is approximately 130 km long.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "HAS_ROUTE_LENGTH",
+      "slots": {
+        "origin": "Lingen",
+        "destination": "Gelsenkirchen",
+        "distance": "130",
+        "unit": "km",
+        "distance_km": 130,
+        "polarity": "positive",
+        "modality": "reported"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "origin",
+        "text": "Lingen",
+        "start": 27,
+        "end": 33
+      },
+      {
+        "slot": "destination",
+        "text": "Gelsenkirchen",
+        "start": 37,
+        "end": 50
+      },
+      {
+        "slot": "distance",
+        "text": "130",
+        "start": 68,
+        "end": 71
+      },
+      {
+        "slot": "unit",
+        "text": "km",
+        "start": 72,
+        "end": 74
+      }
+    ],
+    "rule_id": "B14_ROUTE_LENGTH",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  },
+  {
+    "id": "B15",
+    "sentence": "The 16-million-tonne CO2 reduction has already been achieved by the Lingen-to-Marl pipeline.",
+    "status": "EXTRACTED",
+    "proposition": {
+      "predicate": "ACHIEVED_BY",
+      "slots": {
+        "quantity": 16,
+        "object": "Lingen-to-Marl pipeline",
+        "polarity": "positive",
+        "modality": "asserted",
+        "temporal_status": "already_achieved",
+        "unit": "million tonnes",
+        "scope": "Lingen-to-Marl pipeline"
+      }
+    },
+    "evidence": [
+      {
+        "slot": "quantity",
+        "text": "16",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "slot": "object",
+        "text": "Lingen-to-Marl pipeline",
+        "start": 68,
+        "end": 91
+      }
+    ],
+    "rule_id": "B15_ACHIEVED_REDUCTION",
+    "limitations": [
+      "Rule-based pattern match; no general semantic inference or evidence verification performed."
+    ]
+  }
+]

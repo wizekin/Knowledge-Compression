@@ -1,0 +1,16 @@
+{
+  "phase": "0.3D",
+  "purpose": "held-out generalization probe of the unchanged Phase 0.3C extractor",
+  "extractor": "Phase 0.3C deterministic rules; no rule changes in this run",
+  "input_file": "heldout_sentences.json",
+  "input_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "sentences": 24,
+  "status_counts": {
+    "UNSUPPORTED": 24
+  },
+  "gold_annotations_read": false,
+  "source_manifest_read": false,
+  "human_gold_available": false,
+  "accuracy_scored": false,
+  "interpretation": "Coverage/abstention diagnostic only; not an accuracy or semantic-understanding score."
+}

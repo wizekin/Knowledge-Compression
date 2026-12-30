@@ -1,0 +1,257 @@
+{
+  "experiment": "KC Phase 0 — miniature overlapping-source demonstration",
+  "date": "2026-12-28",
+  "status": "PARTIAL_PASS",
+  "counts": {
+    "sources": 3,
+    "contexts": 1,
+    "concepts": 37,
+    "predicate_definitions": 21,
+    "claims": 27,
+    "evidence_records": 11,
+    "claims_supported_by_2_or_more_sources": 8
+  },
+  "roundtrip": {
+    "independent_decoder": true,
+    "canonical_object_exact_match": true,
+    "pbm_bitstream_roundtrip_byte_exact": true,
+    "pbm_decoded_canonical_object_exact_match": true,
+    "pbm_dimensions_pixels": {
+      "width": 32,
+      "height": 3449,
+      "pixel_count": 110368
+    },
+    "decoded_claims": 27,
+    "query_tests_passed": 10,
+    "query_tests_total": 10,
+    "query_tests": [
+      {
+        "question": "Who is the producer named for renewable hydrogen at Lingen?",
+        "answer": "RWE Generation SE",
+        "passed": true
+      },
+      {
+        "question": "Where did the first reported Lingen hydrogen delivery reach?",
+        "answer": "Marl",
+        "passed": true
+      },
+      {
+        "question": "What full project capacity is stated, and what is its planned timing?",
+        "answer": "300 MW; scheduled for 2027",
+        "passed": true
+      },
+      {
+        "question": "What was ACER's reported offtake status at FID?",
+        "answer": "Not publicly secured at FID",
+        "passed": true
+      },
+      {
+        "question": "What later offtake status did ACER identify?",
+        "answer": "Anchor offtake secured after FID",
+        "passed": true
+      },
+      {
+        "question": "What two use cases does Evonik report for renewable hydrogen at Marl?",
+        "answer": "Energy carrier; chemical feedstock for industrial processes",
+        "passed": true
+      },
+      {
+        "question": "Does ACER's FID statement conflict with later anchor offtake?",
+        "answer": "No. The first status is explicitly at the September 2024 FID; the second is after FID.",
+        "passed": true
+      },
+      {
+        "question": "Which pipeline operators are named by both RWE and Evonik?",
+        "answer": "Nowega and OGE",
+        "passed": true
+      },
+      {
+        "question": "What context groups these sources and claims?",
+        "answer": "The GET H2 Nukleus production-to-industrial-use chain from Lingen to Marl, with FID and 2026 updates kept in their temporal scope.",
+        "passed": true
+      },
+      {
+        "question": "Which predicate definitions are reused most often?",
+        "answer": "NETWORK_OPERATED_BY (3), AVAILABLE_FOR_USE_AT (3), RECEIVES_FUNDING_FROM (3), and HAS_TOTAL_PROJECT_CAPACITY (2).",
+        "passed": true
+      }
+    ]
+  },
+  "source_overlap": {
+    "CL001": [
+      "S001",
+      "S002"
+    ],
+    "CL002": [
+      "S001",
+      "S002"
+    ],
+    "CL008": [
+      "S001",
+      "S002"
+    ],
+    "CL009": [
+      "S001",
+      "S002"
+    ],
+    "CL018": [
+      "S001",
+      "S002"
+    ],
+    "CL019": [
+      "S001",
+      "S002"
+    ],
+    "CL020": [
+      "S001",
+      "S002"
+    ],
+    "CL023": [
+      "S001",
+      "S003"
+    ]
+  },
+  "multi_source_claim_details": [
+    {
+      "claim_id": "CL001",
+      "predicate": "P001",
+      "claim": "GET H2 Nukleus is located at Lingen.",
+      "source_ids": [
+        "S001",
+        "S002"
+      ]
+    },
+    {
+      "claim_id": "CL002",
+      "predicate": "P002",
+      "claim": "RWE produces renewable hydrogen at Lingen.",
+      "source_ids": [
+        "S001",
+        "S002"
+      ]
+    },
+    {
+      "claim_id": "CL008",
+      "predicate": "P006",
+      "claim": "Nowega operates part of the pipeline network.",
+      "source_ids": [
+        "S001",
+        "S002"
+      ]
+    },
+    {
+      "claim_id": "CL009",
+      "predicate": "P006",
+      "claim": "OGE operates part of the pipeline network.",
+      "source_ids": [
+        "S001",
+        "S002"
+      ]
+    },
+    {
+      "claim_id": "CL018",
+      "predicate": "P008",
+      "claim": "Parts of GET H2 Nukleus receive funding from the German federal government.",
+      "source_ids": [
+        "S001",
+        "S002"
+      ]
+    },
+    {
+      "claim_id": "CL019",
+      "predicate": "P008",
+      "claim": "Parts of GET H2 Nukleus receive funding from the state of Lower Saxony.",
+      "source_ids": [
+        "S001",
+        "S002"
+      ]
+    },
+    {
+      "claim_id": "CL020",
+      "predicate": "P008",
+      "claim": "Parts of GET H2 Nukleus receive funding from North Rhine-Westphalia.",
+      "source_ids": [
+        "S001",
+        "S002"
+      ]
+    },
+    {
+      "claim_id": "CL023",
+      "predicate": "P016",
+      "claim": "Both RWE and ACER identify the Lingen project at 300 MW; RWE gives 2027 as the planned date for full capacity.",
+      "source_ids": [
+        "S001",
+        "S003"
+      ]
+    }
+  ],
+  "predicate_reuse_counts": {
+    "NETWORK_OPERATED_BY": 3,
+    "AVAILABLE_FOR_USE_AT": 3,
+    "RECEIVES_FUNDING_FROM": 3,
+    "HAS_TOTAL_PROJECT_CAPACITY": 2
+  },
+  "integrity_checks": {
+    "all_claim_predicates_resolve": true,
+    "all_argument_roles_match_predicate_definitions": true,
+    "all_string_arguments_resolve_to_concepts": true,
+    "all_evidence_ids_resolve": true,
+    "all_evidence_sources_resolve": true,
+    "all_claim_contexts_resolve": true,
+    "all_context_sources_and_claims_resolve": true
+  },
+  "size_bytes": {
+    "capsule_json_raw": 28600,
+    "capsule_json_compressed": {
+      "zlib_9_bytes": 5586,
+      "bz2_9_bytes": 5153,
+      "xz_9_bytes": 5152
+    },
+    "plain_language_baseline_raw": 15353,
+    "plain_language_baseline_compressed": {
+      "zlib_9_bytes": 4523,
+      "bz2_9_bytes": 4492,
+      "xz_9_bytes": 4244
+    },
+    "numeric_codec_raw_includes_its_string_table_and_structure": 13796,
+    "numeric_codec_compressed": {
+      "zlib_9_bytes": 6160,
+      "bz2_9_bytes": 6096,
+      "xz_9_bytes": 5388
+    },
+    "pbm_data_bitstream_total": 13807,
+    "pbm_data_bitstream_raster_bytes": 13796,
+    "pbm_header_bytes": 11,
+    "pbm_graph_preview_visual_only": 182013,
+    "encoder_source_code": 2866,
+    "independent_decoder_source_code": 3189,
+    "pbm_bitstream_encoder_source_code": 2031,
+    "pbm_bitstream_decoder_source_code": 2834,
+    "optional_graph_renderer_source_code": 9533
+  },
+  "checks": {
+    "concept_ids_independent_of_labels": true,
+    "predicate_roles_explicit": true,
+    "claims_separate_from_predicates": true,
+    "evidence_separate_from_claims": true,
+    "multi_source_support_preserved": true,
+    "fid_status_and_later_status_separated_by_time": true,
+    "evidence_note_hashes_present": true,
+    "all_claim_predicates_resolve": true,
+    "all_argument_roles_match_predicate_definitions": true,
+    "all_string_arguments_resolve_to_concepts": true,
+    "all_evidence_ids_resolve": true,
+    "all_evidence_sources_resolve": true,
+    "all_claim_contexts_resolve": true,
+    "all_context_sources_and_claims_resolve": true
+  },
+  "limitations": [
+    "Claims were curated manually from three real sources; automatic extraction from raw articles was not tested.",
+    "The source capture stores selected excerpts and locators, not complete source snapshots or complete HTML/PDF bytes.",
+    "The capsule_data.pbm file is the actual binary PBM P4 bitstream: each pixel is one bit of capsule.kcnum (1=black, 0=white), and the PBM raster reproduces the numeric stream byte-for-byte.",
+    "The optional knowledge_capsule_graph_preview.pbm is only a human-readable graph drawing and is not the encoded data file.",
+    "The numeric codec is a simple lossless string-table/varint serializer, not the final Unique Number Formula codec.",
+    "This test does not establish general language understanding, autonomous semantic learning, natural-image semantic addressing, or a storage-efficiency win.",
+    "The plain-language baseline is a hand-authored, provenance-bearing summary of the same propositions, not the original full source articles."
+  ]
+}

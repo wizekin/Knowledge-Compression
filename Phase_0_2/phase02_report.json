@@ -1,0 +1,156 @@
+{
+  "experiment": "Knowledge Compression Phase 0.2 — incremental integration of fourth source",
+  "date": "2026-12-28",
+  "status": "PASS_FOR_INCREMENTAL_STRUCTURAL_INTEGRATION; SEMANTIC_EXTRACTION_REMAINS_MANUAL",
+  "source_added": {
+    "id": "S004",
+    "publisher": "FNB Gas e.V.",
+    "url": "https://fnb-gas.de/en/h2-projects/get-h2-nucleus/",
+    "publication_date": "not stated on page",
+    "accessed_date": "2026-12-28",
+    "independence": "distinct sector-association publisher; not an independent regulator/audit"
+  },
+  "integration": {
+    "baseline_sources": 3,
+    "updated_sources": 4,
+    "baseline_claims": 27,
+    "candidate_claims_curated": 14,
+    "structural_matches_to_existing": [
+      {
+        "candidate_id": "CANDIDATE_300MW",
+        "existing_claim_id": "CL023"
+      }
+    ],
+    "new_claims_added": 13,
+    "new_claim_ids": [
+      "CL028",
+      "CL029",
+      "CL030",
+      "CL031",
+      "CL032",
+      "CL033",
+      "CL034",
+      "CL035",
+      "CL036",
+      "CL037",
+      "CL038",
+      "CL039",
+      "CL040"
+    ],
+    "existing_claims_preserved": 27,
+    "multi_source_claims_after_update": [
+      {
+        "claim_id": "CL001",
+        "claim": "GET H2 Nukleus is located at Lingen.",
+        "source_ids": [
+          "S001",
+          "S002"
+        ]
+      },
+      {
+        "claim_id": "CL002",
+        "claim": "RWE produces renewable hydrogen at Lingen.",
+        "source_ids": [
+          "S001",
+          "S002"
+        ]
+      },
+      {
+        "claim_id": "CL008",
+        "claim": "Nowega operates part of the pipeline network.",
+        "source_ids": [
+          "S001",
+          "S002"
+        ]
+      },
+      {
+        "claim_id": "CL009",
+        "claim": "OGE operates part of the pipeline network.",
+        "source_ids": [
+          "S001",
+          "S002"
+        ]
+      },
+      {
+        "claim_id": "CL018",
+        "claim": "Parts of GET H2 Nukleus receive funding from the German federal government.",
+        "source_ids": [
+          "S001",
+          "S002"
+        ]
+      },
+      {
+        "claim_id": "CL019",
+        "claim": "Parts of GET H2 Nukleus receive funding from the state of Lower Saxony.",
+        "source_ids": [
+          "S001",
+          "S002"
+        ]
+      },
+      {
+        "claim_id": "CL020",
+        "claim": "Parts of GET H2 Nukleus receive funding from North Rhine-Westphalia.",
+        "source_ids": [
+          "S001",
+          "S002"
+        ]
+      },
+      {
+        "claim_id": "CL023",
+        "claim": "Both RWE and ACER identify the Lingen project at 300 MW; RWE gives 2027 as the planned date for full capacity.",
+        "source_ids": [
+          "S001",
+          "S003",
+          "S004"
+        ]
+      }
+    ],
+    "method": "Deterministic duplicate check by predicate ID plus role/value arguments. Only CL023 (300 MW capacity) matched an existing proposition. Candidate facts were manually curated from source lines; no raw-prose semantic extractor was tested."
+  },
+  "counts": {
+    "sources": 4,
+    "contexts": 1,
+    "concepts": 54,
+    "predicate_definitions": 28,
+    "claims": 40,
+    "evidence_records": 25
+  },
+  "roundtrip": {
+    "kcnum_to_independent_decoder_exact": true,
+    "pbm_raster_equals_kcnum_byte_for_byte": true,
+    "pbm_to_independent_decoder_exact": true,
+    "pbm_dimensions": [
+      8,
+      20577
+    ],
+    "payload_bits": 164616,
+    "padding_bits": 0
+  },
+  "integrity_checks": {
+    "all_claim_predicates_resolve": true,
+    "all_argument_roles_match_predicate": true,
+    "all_argument_concepts_resolve": true,
+    "all_evidence_ids_resolve": true,
+    "all_evidence_sources_resolve": true,
+    "all_context_refs_resolve": true,
+    "prior_claims_preserved_except_new_evidence_links": true
+  },
+  "size_bytes": {
+    "phase02_capsule_json": 43107,
+    "phase02_numeric_payload": 20577,
+    "phase02_data_pbm_total": 20588,
+    "pbm_header": 11,
+    "plain_language_baseline": 22579,
+    "xz9_numeric": 7360,
+    "xz9_plain_language": 5716
+  },
+  "limitations": [
+    "The incoming source propositions were manually curated; the experiment does not demonstrate automatic semantic extraction from prose.",
+    "FNB Gas is a sector association, not an independent regulator or audit.",
+    "The FNB Gas page does not state a publication date; planned connections are retained as plans, not treated as completed.",
+    "The approximately 130 km Lingen-Gelsenkirchen network and the approximately 120 km transport route described by RWE are not merged; their route scopes may differ.",
+    "The potential CO2 reduction refers to the overall GET H2 project, not solely the Lingen-to-Marl segment.",
+    "The PBM is a direct bit carrier for the numeric serialization, not the final mathematical path/symbol encoding.",
+    "No compression advantage is claimed; all size comparisons depend on the chosen baseline."
+  ]
+}

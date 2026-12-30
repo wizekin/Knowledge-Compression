@@ -1,0 +1,32 @@
+{
+  "phase": "0.3E",
+  "mode": "development_only",
+  "input_file": "development_sentences.json",
+  "input_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "sentences": 24,
+  "status_counts": {
+    "CANDIDATE_MATCH": 14,
+    "UNSUPPORTED": 10
+  },
+  "frame_count": 14,
+  "matched_frame_counts": {
+    "TRANSPORTED_TO": 1,
+    "SCHEDULED_OPERATION_CAPACITY": 1,
+    "BEGIN_STORAGE_ACTIVITY": 1,
+    "SCHEDULED_START_OPERATIONS": 1,
+    "CONVERT_PIPELINE_BETWEEN": 1,
+    "COMPLETED_PIPELINE_LINK": 1,
+    "BUILD_PIPELINE_FROM_TO": 1,
+    "CONNECTION_VIA_PIPELINES": 1,
+    "PLANT_STAGED_CAPACITY": 1,
+    "PRODUCTION_RATE": 1,
+    "ROUTE_COMPOSITION": 1,
+    "ANNUAL_TRANSPORT_LIMIT": 1,
+    "PIPELINE_ENTERED_OPERATION": 1,
+    "EXISTING_ROUTE_CONVERSION": 1
+  },
+  "gold_annotations_read": false,
+  "accuracy_scored": false,
+  "independent_validation": false,
+  "interpretation": "Development coverage only. The Phase 0.3D corpus has been used to design these frames and is no longer a held-out test set."
+}

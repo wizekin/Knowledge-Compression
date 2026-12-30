@@ -1,0 +1,13 @@
+{
+  "phase": "0.3C",
+  "extractor": "deterministic_rule_based",
+  "input_file": "blind_sentences.json",
+  "input_sha256": "fa63794edac417c94e653d57705c764401e705056d11a864f0d87ed79e5754d4",
+  "sentences": 15,
+  "extracted": 15,
+  "unsupported": 0,
+  "rules": 15,
+  "gold_annotations_read": false,
+  "interpretations_read": false,
+  "evidence_verification_performed": false
+}

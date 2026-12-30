@@ -1,0 +1,188 @@
+KNOWLEDGE COMPRESSION PHASE 0.2 — PLAIN-LANGUAGE BASELINE
+Subject: GET H2 Nukleus and related GET H2 infrastructure
+Scope: same reviewed source records, concept and predicate registries, context, claims, qualifiers and evidence locators as the Knowledge Capsule.
+
+SOURCE S001: GET H2 Nukleus gains momentum: First hydrogen from Lingen reaches Marl
+Publisher: RWE Generation SE (joint project-partner announcement)
+Publication date: 2026-08-04
+Accessed: not recorded
+URL: https://www.rwe.com/en/press/rwe-generation/2026-08-04-get-h2-nukleus-gains-momentum/
+Role: producer_and_project_status
+Project relationship: RWE is the producer/project participant; release is a joint partner announcement
+Capture scope: selected_evidence_excerpts_only
+Evidence-note SHA-256 (not source snapshot hash): a4d361e6e3b78ae1795e976faaf8595efcd89f38e61b16e6472576c743db99b6
+
+SOURCE S002: Hydrogen from Renewable Sources Now Available to Companies at Marl Chemical Park
+Publisher: Evonik / C4-Verbund
+Publication date: 2026-12-09
+Accessed: not recorded
+URL: https://c4-chemicals.evonik.com/en/hydrogen-from-renewable-sources-now-available-to-companies-at-marl-chemical-park-318385.html
+Role: industrial_customer_and_downstream_use
+Project relationship: Evonik group/SYNEQT/Oxeno are project or site participants; this is a distinct downstream-use perspective, not a fully independent audit
+Capture scope: selected_evidence_excerpts_only
+Evidence-note SHA-256 (not source snapshot hash): dc99d4a8073fa331e9e8adc29e68a4f73ad431a92362b27c7ff77de097d53ee5
+
+SOURCE S003: European hydrogen markets — 2026 Monitoring Report
+Publisher: ACER — European Union Agency for the Cooperation of Energy Regulators
+Publication date: 2026-11-13
+Accessed: not recorded
+URL: https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER-2026-Monitoring-Report-European-hydrogen-markets.pdf
+Role: independent_market_and_fid_context
+Project relationship: Independent EU regulatory monitoring publication
+Capture scope: selected_evidence_excerpts_only
+Evidence-note SHA-256 (not source snapshot hash): ddbc830883fc46ec8e399271ddb3b129ac519b0086aa9b193918eb53d3aefac0
+
+SOURCE S004: GET H2 Nukleus — Integrated hydrogen project in Lower Saxony and NRW
+Publisher: FNB Gas e.V.
+Publication date: not stated
+Accessed: 2026-12-28
+URL: https://fnb-gas.de/en/h2-projects/get-h2-nucleus/
+Role: transmission_network_and_project_infrastructure_overview
+Project relationship: Sector association describing a project built by transmission-system operators and project partners; a distinct publisher, but not an independent regulator or audit.
+Capture scope: selected_evidence_excerpt_and_claim_locators_only
+Evidence-note SHA-256 (not source snapshot hash): ba0a28803c34a5719581ca124327b7639669b0380b204bb384724230a810bdb2
+
+CONCEPT REGISTRY
+E001 [project]: GET H2 Nukleus
+E002 [organisation]: RWE Generation SE
+E003 [location]: Lingen
+E004 [location]: Marl
+E005 [substance]: Hydrogen
+E006 [substance_type]: Renewable hydrogen
+E007 [facility_type]: Electrolysis plant
+E008 [infrastructure]: Hydrogen pipeline network
+E009 [organisation]: Nowega
+E010 [organisation]: OGE
+E011 [organisation]: SYNEQT
+E012 [organisation]: Evonik
+E013 [facility]: Marl Chemical Park
+E014 [process]: Industrial production processes
+E015 [government]: German federal government
+E016 [state]: Lower Saxony
+E017 [state]: North Rhine-Westphalia
+E018 [funding_programme]: IPCEI Hy2Infra
+E019 [standard]: EU RFNBO requirements
+E021 [organisation]: Oxeno
+E022 [infrastructure]: Marl site's existing hydrogen supply system
+E023 [use_case]: Energy carrier
+E024 [use_case]: Chemical feedstock for industrial processes
+E025 [organisation]: ACER
+E026 [event_type]: Final investment decision (FID)
+E027 [status]: Offtake not publicly secured at FID
+E028 [status]: Hydrogen network committed / future at FID
+E029 [status]: Anchor offtake secured after FID
+E030 [quantity]: 100 MW
+E031 [quantity]: 200 MW
+E032 [quantity]: 300 MW
+E033 [quantity]: approximately 120 km
+E034 [date]: 2024-09
+E035 [date]: 2026-08-04
+E036 [date]: 2026-12-09
+E037 [date]: 2026-12-31
+E038 [date]: 2027
+E039 [organisation]: bp
+E040 [organisation]: Thyssengas
+E041 [location]: Gelsenkirchen
+E042 [infrastructure]: Hydrogen cavern storage facility
+E043 [location]: Gronau-Epe
+E044 [location]: Dorsten
+E045 [location]: Hamborn
+E046 [industrial_facility]: Duisburg steelworks
+E047 [import_point]: Vlieghuis
+E048 [hydrogen_network]: HYNETWORK (Dutch hydrogen network)
+E049 [organisation]: Salzgitter AG
+E050 [quantity]: up to 16 million tonnes CO2
+E051 [date]: 2030
+E052 [distance]: approximately 130 km
+E053 [connection_method]: conversion of existing gas pipelines
+E054 [organisation_group]: OGE and Nowega (joint operators)
+E055 [organisation_group]: OGE and Thyssengas (joint operators)
+
+PREDICATE DEFINITIONS (role order is significant)
+P001 PROJECT_LOCATED_AT (project, location)
+P002 PRODUCES (producer, product, location)
+P003 FIRST_DELIVERY_REACHED (product, origin, destination)
+P004 HAS_ELECTROLYSER_CONFIGURATION (project, plant_type, unit_capacity, unit_count)
+P005 TRANSPORTED_VIA (product, network, origin, destination)
+P006 NETWORK_OPERATED_BY (network, operator)
+P007 AVAILABLE_FOR_USE_AT (product, site, use)
+P008 RECEIVES_FUNDING_FROM (project, funder)
+P009 FUNDED_UNDER_PROGRAMME (project, programme)
+P010 PLANNED_CAPACITY_BY (project, capacity, date)
+P011 COMPLIES_WITH (product, standard)
+P012 CONNECTED_TO_SYSTEM (organisation_1, organisation_2, system)
+P013 SYSTEM_DISTRIBUTES (system, product)
+P014 SYSTEM_COMPRESSES (system, product)
+P015 PREPARES_PRODUCT_FOR_USE (organisation, product, use)
+P016 HAS_TOTAL_PROJECT_CAPACITY (project, capacity)
+P017 FID_OCCURRED (project, date)
+P018 OFFTAKE_STATUS_AT_FID (project, status)
+P019 NETWORK_STATUS_AT_FID (project, status)
+P020 ANCHOR_OFFTAKE_STATUS_AFTER_FID (project, status)
+P021 INTEGRATED_VALUE_CHAIN_INCLUDES (project, stage, location)
+P022 PROJECT_PARTNER (project, partner)
+P023 NETWORK_SPANS (network, origin, destination, distance)
+P024 PROJECT_INCLUDES_STORAGE (project, facility, location)
+P025 PLANS_PIPELINE_CONNECTION (operator, origin, destination, deadline)
+P026 PIPELINE_CONNECTS_TO_IMPORT_NETWORK (operator, import_point, foreign_network)
+P027 PLANNED_NETWORK_CONNECTION_FOR (company, network, connection_mode)
+P028 HAS_EMISSIONS_REDUCTION_POTENTIAL (project, amount, deadline)
+
+EVIDENCE EXCERPTS
+S001_EX1 S001 lines 18-20: RWE reports that the first hydrogen made by electrolysis in Lingen had reached Marl.
+S001_EX2 S001 line 21: Two 100 MW electrolysis plants were under commissioning; Nowega, OGE and SYNEQT are named in the transport chain.
+S001_EX3 S001 line 22: Parts of the project receive federal and state funding under IPCEI Hy2Infra.
+S001_EX4 S001 line 26: RWE planned 200 MW by the end of 2026 and 300 MW from 2027; it states RFNBO compliance.
+S001_EX5 S001 line 29: The announcement says hydrogen reaching Marl is available for direct industrial use.
+S002_EX1 S002 lines 57-60 and 67-68: Evonik reports renewable hydrogen availability at Marl as both an energy carrier and a chemical feedstock.
+S002_EX2 S002 lines 60-68: The new hydrogen infrastructure is connected to the site's existing supply system.
+S002_EX3 S002 lines 69-72: The existing site system distributes and compresses delivered hydrogen, which Oxeno prepares for connected operations.
+S002_EX4 S002 lines 73-75: Evonik describes RWE production at Lingen, transport through the Nowega/OGE pipeline to Marl, and federal/state IPCEI funding.
+S003_EX1 S003 report page 12, Figure 7, RWE Lingen column, lines 400-409: ACER's FID table lists RWE Lingen at 300 MW, FID in September 2024, no publicly secured offtake at FID, a committed/future network, and anchor offtake secured post-FID.
+S004_EX1 S004 lines 17-19: FNB Gas identifies the GET H2 partners and describes the connection of production from a 300 MW electrolysis plant with industrial customers; the approximately 130 km network runs from Lingen to Gelsenkirchen. It also states that a cavern storage facility at Gronau-Epe will be connected.
+S004_EX2 S004 lines 20-21: FNB Gas describes planned pipeline connections from Dorsten to Marl and Hamborn, conversion of an existing Thyssengas pipeline to Vlieghuis and the Dutch HYNETWORK, a later connection to Salzgitter, and potential CO2 reductions of up to 16 million tonnes by 2030.
+
+CONTEXTS
+CTX001 [project_value_chain_context]: GET H2 Nukleus: renewable hydrogen from Lingen production to industrial use at Marl; time=FID in September 2024 through source updates published August-December 2026; FNB Gas page accessed 2026-12-28 (publication date not stated; future milestones retained as plans); sources=S001, S002, S003, S004; claims=CL001, CL002, CL003, CL004, CL005, CL006, CL007, CL008, CL009, CL010, CL011, CL012, CL013, CL014, CL015, CL016, CL017, CL018, CL019, CL020, CL021, CL022, CL023, CL024, CL025, CL026, CL027, CL028, CL029, CL030, CL031, CL032, CL033, CL034, CL035, CL036, CL037, CL038, CL039, CL040; purpose=Keep production, transport, industrial application and historical FID conditions within one navigable context without treating every statement as timeless.
+
+CLAIMS
+CL001 (context CTX001): GET H2 Nukleus is located at Lingen. [predicate PROJECT_LOCATED_AT P001; arguments location=Lingen [E003]; project=GET H2 Nukleus [E001]; qualifiers status=project_site; evidence S001 lines 18-20; S002 lines 73-75].
+CL002 (context CTX001): RWE produces renewable hydrogen at Lingen. [predicate PRODUCES P002; arguments location=Lingen [E003]; producer=RWE Generation SE [E002]; product=Renewable hydrogen [E006]; qualifiers time_scope=reported by 2026-08-04; evidence S001 line 21; S002 lines 73-75].
+CL003 (context CTX001): The first hydrogen from electrolysis in Lingen had reached Marl by 4 August 2026. [predicate FIRST_DELIVERY_REACHED P003; arguments destination=Marl [E004]; origin=Lingen [E003]; product=Renewable hydrogen [E006]; qualifiers event_date=2026-08-04; event_status=first reported arrival; evidence S001 lines 18-20].
+CL004 (context CTX001): Two 100 MW electrolysis plants were being commissioned in Lingen. [predicate HAS_ELECTROLYSER_CONFIGURATION P004; arguments plant_type=Electrolysis plant [E007]; project=GET H2 Nukleus [E001]; unit_capacity=100 MW [E030]; unit_count=2; qualifiers as_of=2026-08-04; status=under_commissioning; evidence S001 line 21].
+CL005 (context CTX001): RWE planned to commission 200 MW of electrolysis capacity in Lingen by the end of 2026. [predicate PLANNED_CAPACITY_BY P010; arguments capacity=200 MW [E031]; date=2026-12-31 [E037]; project=GET H2 Nukleus [E001]; qualifiers as_of=2026-08-04; modality=planned; evidence S001 line 26].
+CL006 (context CTX001): The GET H2 / RWE Lingen project is described as a 300 MW project, with full capacity scheduled for 2027. [predicate HAS_TOTAL_PROJECT_CAPACITY P016; arguments capacity=300 MW [E032]; project=GET H2 Nukleus [E001]; qualifiers effective_by=E038; modality=planned; evidence S001 line 26].
+CL007 (context CTX001): Renewable hydrogen is transported from Lingen to Marl through a pipeline network of about 120 kilometres. [predicate TRANSPORTED_VIA P005; arguments destination=Marl [E004]; network=Hydrogen pipeline network [E008]; origin=Lingen [E003]; product=Renewable hydrogen [E006]; qualifiers as_of=2026-08-04; route_length=E033; evidence S001 line 21].
+CL008 (context CTX001): Nowega operates part of the pipeline network. [predicate NETWORK_OPERATED_BY P006; arguments network=Hydrogen pipeline network [E008]; operator=Nowega [E009]; qualifiers none; evidence S001 line 21; S002 lines 73-75].
+CL009 (context CTX001): OGE operates part of the pipeline network. [predicate NETWORK_OPERATED_BY P006; arguments network=Hydrogen pipeline network [E008]; operator=OGE [E010]; qualifiers none; evidence S001 line 21; S002 lines 73-75].
+CL010 (context CTX001): SYNEQT is also named as an operator in the transport chain. [predicate NETWORK_OPERATED_BY P006; arguments network=Hydrogen pipeline network [E008]; operator=SYNEQT [E011]; qualifiers role_note=SYNEQT is named alongside the transmission system operators; evidence S001 line 21].
+CL011 (context CTX001): The hydrogen had reached Marl Chemical Park and was available for industrial production processes. [predicate AVAILABLE_FOR_USE_AT P007; arguments product=Renewable hydrogen [E006]; site=Marl Chemical Park [E013]; use=Industrial production processes [E014]; qualifiers as_of=2026-08-04; availability_wording=available for industrial production processes; evidence S001 line 21].
+CL012 (context CTX001): By 9 December 2026, renewable hydrogen was available to companies at Marl as an energy carrier. [predicate AVAILABLE_FOR_USE_AT P007; arguments product=Renewable hydrogen [E006]; site=Marl Chemical Park [E013]; use=Energy carrier [E023]; qualifiers as_of=2026-12-09; evidence S002 lines 57-60 and 67-68].
+CL013 (context CTX001): By 9 December 2026, renewable hydrogen was available at Marl as a chemical feedstock for industrial processes. [predicate AVAILABLE_FOR_USE_AT P007; arguments product=Renewable hydrogen [E006]; site=Marl Chemical Park [E013]; use=Chemical feedstock for industrial processes [E024]; qualifiers as_of=2026-12-09; evidence S002 lines 57-60 and 67-68].
+CL014 (context CTX001): SYNEQT and Oxeno connected the new hydrogen infrastructure to Marl's existing supply system. [predicate CONNECTED_TO_SYSTEM P012; arguments organisation_1=SYNEQT [E011]; organisation_2=Oxeno [E021]; system=Marl site's existing hydrogen supply system [E022]; qualifiers as_of=2026-12-09; evidence S002 lines 60-68].
+CL015 (context CTX001): The existing site infrastructure distributes delivered renewable hydrogen. [predicate SYSTEM_DISTRIBUTES P013; arguments product=Renewable hydrogen [E006]; system=Marl site's existing hydrogen supply system [E022]; qualifiers as_of=2026-12-09; evidence S002 lines 69-72].
+CL016 (context CTX001): The existing site infrastructure compresses delivered hydrogen. [predicate SYSTEM_COMPRESSES P014; arguments product=Renewable hydrogen [E006]; system=Marl site's existing hydrogen supply system [E022]; qualifiers as_of=2026-12-09; evidence S002 lines 69-72].
+CL017 (context CTX001): Oxeno prepares the supplied hydrogen for connected operations and customer applications. [predicate PREPARES_PRODUCT_FOR_USE P015; arguments organisation=Oxeno [E021]; product=Renewable hydrogen [E006]; use=Chemical feedstock for industrial processes [E024]; qualifiers as_of=2026-12-09; evidence S002 lines 69-72].
+CL018 (context CTX001): Parts of GET H2 Nukleus receive funding from the German federal government. [predicate RECEIVES_FUNDING_FROM P008; arguments funder=German federal government [E015]; project=GET H2 Nukleus [E001]; qualifiers funding_scope=parts of the project; programme=E018; evidence S001 line 22; S002 line 74].
+CL019 (context CTX001): Parts of GET H2 Nukleus receive funding from the state of Lower Saxony. [predicate RECEIVES_FUNDING_FROM P008; arguments funder=Lower Saxony [E016]; project=GET H2 Nukleus [E001]; qualifiers funding_scope=parts of the project; programme=E018; evidence S001 line 22; S002 line 74].
+CL020 (context CTX001): Parts of GET H2 Nukleus receive funding from North Rhine-Westphalia. [predicate RECEIVES_FUNDING_FROM P008; arguments funder=North Rhine-Westphalia [E017]; project=GET H2 Nukleus [E001]; qualifiers funding_scope=parts of the project; programme=E018; evidence S001 line 22; S002 line 74].
+CL021 (context CTX001): The project is supported under the IPCEI Hy2Infra programme. [predicate FUNDED_UNDER_PROGRAMME P009; arguments programme=IPCEI Hy2Infra [E018]; project=GET H2 Nukleus [E001]; qualifiers funding_scope=parts of the project; evidence S001 line 22].
+CL022 (context CTX001): RWE stated that the produced hydrogen complies with EU RFNBO requirements. [predicate COMPLIES_WITH P011; arguments product=Renewable hydrogen [E006]; standard=EU RFNBO requirements [E019]; qualifiers as_of=2026-08-04; source_wording=complies with EU requirements for RFNBO; evidence S001 line 26].
+CL023 (context CTX001): Both RWE and ACER identify the Lingen project at 300 MW; RWE gives 2027 as the planned date for full capacity. [predicate HAS_TOTAL_PROJECT_CAPACITY P016; arguments capacity=300 MW [E032]; project=GET H2 Nukleus [E001]; qualifiers capacity_scope=total planned plant capacity; project_label=RWE Lingen; source_contexts=['ACER FID comparison', 'RWE project update']; evidence S001 line 26; S003 report page 12, Figure 7 table, RWE Lingen row; lines 400-409; S004 lines 17-19].
+CL024 (context CTX001): ACER records the RWE Lingen project's FID as September 2024. [predicate FID_OCCURRED P017; arguments date=2024-09 [E034]; project=GET H2 Nukleus [E001]; qualifiers date_precision=month; source_context=FID table; evidence S003 report page 12, Figure 7 table, RWE Lingen row; lines 400-409].
+CL025 (context CTX001): ACER reports that public evidence did not show secured demand/offtake at the project's FID. [predicate OFFTAKE_STATUS_AT_FID P018; arguments project=GET H2 Nukleus [E001]; status=Offtake not publicly secured at FID [E027]; qualifiers epistemic_scope=not publicly secured at FID; temporal_scope=at FID in 2024; evidence S003 report page 12, Figure 7 table, RWE Lingen row; lines 400-409].
+CL026 (context CTX001): ACER describes the hydrogen network as committed/future at the project's FID. [predicate NETWORK_STATUS_AT_FID P019; arguments project=GET H2 Nukleus [E001]; status=Hydrogen network committed / future at FID [E028]; qualifiers temporal_scope=at FID in 2024; evidence S003 report page 12, Figure 7 table, RWE Lingen row; lines 400-409].
+CL027 (context CTX001): ACER's interpretation states that anchor offtake was secured after FID. [predicate ANCHOR_OFFTAKE_STATUS_AFTER_FID P020; arguments project=GET H2 Nukleus [E001]; status=Anchor offtake secured after FID [E029]; qualifiers source_context=ACER FID interpretation; temporal_scope=after FID; evidence S003 report page 12, Figure 7 table, RWE Lingen row; lines 400-409].
+CL028 (context CTX001): bp is named as a GET H2 project partner. [predicate PROJECT_PARTNER P022; arguments project=GET H2 Nukleus [E001]; partner=bp [E039]; qualifiers source_scope=FNB Gas project overview; evidence S004 lines 17-19].
+CL029 (context CTX001): Evonik is named as a GET H2 project partner. [predicate PROJECT_PARTNER P022; arguments project=GET H2 Nukleus [E001]; partner=Evonik [E012]; qualifiers source_scope=FNB Gas project overview; evidence S004 lines 17-19].
+CL030 (context CTX001): Nowega is named as a GET H2 project partner. [predicate PROJECT_PARTNER P022; arguments project=GET H2 Nukleus [E001]; partner=Nowega [E009]; qualifiers source_scope=FNB Gas project overview; evidence S004 lines 17-19].
+CL031 (context CTX001): OGE is named as a GET H2 project partner. [predicate PROJECT_PARTNER P022; arguments project=GET H2 Nukleus [E001]; partner=OGE [E010]; qualifiers source_scope=FNB Gas project overview; evidence S004 lines 17-19].
+CL032 (context CTX001): Thyssengas is named as a GET H2 project partner. [predicate PROJECT_PARTNER P022; arguments project=GET H2 Nukleus [E001]; partner=Thyssengas [E040]; qualifiers source_scope=FNB Gas project overview; evidence S004 lines 17-19].
+CL033 (context CTX001): RWE Generation SE is named as a GET H2 project partner. [predicate PROJECT_PARTNER P022; arguments project=GET H2 Nukleus [E001]; partner=RWE Generation SE [E002]; qualifiers source_scope=FNB Gas project overview; evidence S004 lines 17-19].
+CL034 (context CTX001): FNB Gas describes an approximately 130 km hydrogen network from Lingen to Gelsenkirchen. [predicate NETWORK_SPANS P023; arguments network=Hydrogen pipeline network [E008]; origin=Lingen [E003]; destination=Gelsenkirchen [E041]; distance=approximately 130 km [E052]; qualifiers distance_is_approximate=True; route_scope=Lingen to Gelsenkirchen; source_scope=FNB Gas project overview; evidence S004 lines 17-19].
+CL035 (context CTX001): The GET H2 infrastructure plan includes a cavern storage facility at Gronau-Epe. [predicate PROJECT_INCLUDES_STORAGE P024; arguments project=GET H2 Nukleus [E001]; facility=Hydrogen cavern storage facility [E042]; location=Gronau-Epe [E043]; qualifiers site_basis=existing storage field; status=planned / being built at the time described by the page; evidence S004 lines 17-19].
+CL036 (context CTX001): OGE and Nowega are named jointly as the operators planning a new pipeline connection from Dorsten to Marl by 2027. [predicate PLANS_PIPELINE_CONNECTION P025; arguments operator=OGE and Nowega (joint operators) [E054]; origin=Dorsten [E044]; destination=Marl [E004]; deadline=2027 [E038]; qualifiers deadline=by 2027; status=planned in source wording; evidence S004 lines 20-21].
+CL037 (context CTX001): OGE and Thyssengas are named jointly as the operators planning a pipeline from Dorsten to Hamborn to connect the Duisburg steelworks. [predicate PLANS_PIPELINE_CONNECTION P025; arguments operator=OGE and Thyssengas (joint operators) [E055]; origin=Dorsten [E044]; destination=Hamborn [E045]; deadline=2027 [E038]; qualifiers deadline=by 2027; purpose=connect Duisburg steelworks; purpose_concept=E046; status=planned in source wording; evidence S004 lines 20-21].
+CL038 (context CTX001): A Thyssengas pipeline conversion is described as connecting the project infrastructure to the Vlieghuis import point and the Dutch HYNETWORK. [predicate PIPELINE_CONNECTS_TO_IMPORT_NETWORK P026; arguments operator=Thyssengas [E040]; import_point=Vlieghuis [E047]; foreign_network=HYNETWORK (Dutch hydrogen network) [E048]; qualifiers method=conversion of an existing natural-gas pipeline; status=planned / future connection in source wording; evidence S004 lines 20-21].
+CL039 (context CTX001): A later project step is described as connecting Salzgitter AG using existing gas pipelines converted for hydrogen transport. [predicate PLANNED_NETWORK_CONNECTION_FOR P027; arguments company=Salzgitter AG [E049]; network=Hydrogen pipeline network [E008]; connection_mode=conversion of existing gas pipelines [E053]; qualifiers status=planned future step; evidence S004 lines 20-21].
+CL040 (context CTX001): FNB Gas states that the overall GET H2 project has potential to reduce CO2 emissions by up to 16 million tonnes by 2030. [predicate HAS_EMISSIONS_REDUCTION_POTENTIAL P028; arguments project=GET H2 Nukleus [E001]; amount=up to 16 million tonnes CO2 [E050]; deadline=2030 [E051]; qualifiers epistemic_status=potential, not measured outcome; scope=overall GET H2 project, not solely the Lingen-to-Marl segment; evidence S004 lines 20-21].

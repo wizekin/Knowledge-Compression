@@ -1,0 +1,72 @@
+[
+  {
+    "id": "S001_EX1",
+    "source_id": "S001",
+    "text": "RWE reports that the first hydrogen made by electrolysis in Lingen had reached Marl.",
+    "kind": "paraphrase",
+    "locator": "lines 18-20"
+  },
+  {
+    "id": "S001_EX2",
+    "source_id": "S001",
+    "text": "Two 100 MW electrolysis plants were under commissioning; Nowega, OGE and SYNEQT are named in the transport chain.",
+    "kind": "paraphrase",
+    "locator": "line 21"
+  },
+  {
+    "id": "S001_EX3",
+    "source_id": "S001",
+    "text": "Parts of the project receive federal and state funding under IPCEI Hy2Infra.",
+    "kind": "paraphrase",
+    "locator": "line 22"
+  },
+  {
+    "id": "S001_EX4",
+    "source_id": "S001",
+    "text": "RWE planned 200 MW by the end of 2026 and 300 MW from 2027; it states RFNBO compliance.",
+    "kind": "paraphrase",
+    "locator": "line 26"
+  },
+  {
+    "id": "S001_EX5",
+    "source_id": "S001",
+    "text": "The announcement says hydrogen reaching Marl is available for direct industrial use.",
+    "kind": "paraphrase",
+    "locator": "line 29"
+  },
+  {
+    "id": "S002_EX1",
+    "source_id": "S002",
+    "text": "Evonik reports renewable hydrogen availability at Marl as both an energy carrier and a chemical feedstock.",
+    "kind": "paraphrase",
+    "locator": "lines 57-60 and 67-68"
+  },
+  {
+    "id": "S002_EX2",
+    "source_id": "S002",
+    "text": "The new hydrogen infrastructure is connected to the site's existing supply system.",
+    "kind": "paraphrase",
+    "locator": "lines 60-68"
+  },
+  {
+    "id": "S002_EX3",
+    "source_id": "S002",
+    "text": "The existing site system distributes and compresses delivered hydrogen, which Oxeno prepares for connected operations.",
+    "kind": "paraphrase",
+    "locator": "lines 69-72"
+  },
+  {
+    "id": "S002_EX4",
+    "source_id": "S002",
+    "text": "Evonik describes RWE production at Lingen, transport through the Nowega/OGE pipeline to Marl, and federal/state IPCEI funding.",
+    "kind": "paraphrase",
+    "locator": "lines 73-75"
+  },
+  {
+    "id": "S003_EX1",
+    "source_id": "S003",
+    "text": "ACER's FID table lists RWE Lingen at 300 MW, FID in September 2024, no publicly secured offtake at FID, a committed/future network, and anchor offtake secured post-FID.",
+    "kind": "paraphrase",
+    "locator": "report page 12, Figure 7, RWE Lingen column, lines 400-409"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "phase": "0.3D",
+  "execution_status": "completed",
+  "input": "blind/heldout_sentences.json",
+  "input_sha256": "86e19fbf7841d567e84548445bbe825bcb124dd40a5214ee1d50b0bb8c671583",
+  "source_count": 3,
+  "sentence_count": 24,
+  "phase03c_rules_reused": 15,
+  "phase03c_rules_modified": false,
+  "extracted": 0,
+  "unsupported": 24,
+  "gold_annotations": "not yet independently annotated",
+  "accuracy": "not scored",
+  "tests": {"passed": 6, "failed": 0},
+  "conclusion": "The unchanged Phase 0.3C rule set did not generalize to this held-out source-sentence set. The extractor abstained on all 24 sentences. This is a coverage result, not an accuracy result."
+}
