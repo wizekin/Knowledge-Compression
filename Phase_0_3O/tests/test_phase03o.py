@@ -138,6 +138,12 @@ class Phase03OTests(unittest.TestCase):
     def test_specification_digest_recomputes(self):
         self.assertTrue(valid_digest(build_visual_spec(fixture()), "specification_sha256"))
 
+    def test_complete_source_model_snapshot_is_preserved(self):
+        model = fixture()
+        spec = build_visual_spec(model)
+        self.assertEqual(spec["source_model_snapshot"], model)
+        self.assertEqual(spec["source_model_snapshot"]["model_sha256"], spec["input_spatial_model_sha256"])
+
     def test_cycle_uses_deterministic_fallback(self):
         model = fixture()
         model["directed_edges_preserved"].append({
