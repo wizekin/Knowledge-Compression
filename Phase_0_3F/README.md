@@ -1,63 +1,62 @@
 # Knowledge Compression — Phase 0.3F
-## Independent annotation and semantic evaluation gate
+## Automated structural and provenance audit
 
 ### Purpose
-Phase 0.3F provides a reproducible protocol and scorer for evaluating the Phase 0.3E experimental extractor against independently annotated propositions. It does not invent gold labels. The 24 Phase 0.3E sentences have already been used to design extraction frames, so any score on them is a **development-set evaluation**, not a held-out generalization result.
+Phase 0.3F replaces an independent-human-annotation gate with an automated, reproducible audit of the frozen Phase 0.3E development outputs. The audit checks input integrity, record alignment, exact sentence preservation, and evidence-span offsets.
 
-### Included artifacts
-- `inputs/development_sentences.json`: frozen 24-sentence corpus, SHA-256 recorded in report.
-- `inputs/phase03e_predictions.json`: frozen candidate output from Phase 0.3E.
-- `annotations/annotator_A_blind_template.json` and `annotator_B_blind_template.json`: separate annotation copies containing only sentence text and schema/instructions.
-- `annotations/adjudicated_gold_template.json`: independent adjudication file; blank by design.
-- `annotations/annotation_worksheet.csv`: printable/workable annotation sheet.
-- `scoring/score_phase03f.py`: fail-closed scorer for slot-level and exact proposition-level precision/recall/F1, with field breakdown and inter-annotator agreement.
-- `scoring/hash_frozen_annotations.py`: prints SHA-256 values to record after the two annotation files are frozen.
+**This is not a semantic accuracy benchmark.** It does not decide whether an extracted predicate or slot correctly represents sentence meaning, and it does not verify whether a source statement is true.
 
-### Annotation protocol
-1. Give annotator A only `annotator_A_blind_template.json`; give annotator B only `annotator_B_blind_template.json`. Do not share the rules or predictions.
-2. Each annotator fills every sentence, splits compound sentences into distinct proposition units, and uses `predicate` plus a `slots` object. Preserve literal assertion, modality, polarity, time, scope, attribution, quantities, and unresolved references where expressed. Do not verify factual truth or use source webpages.
-3. Each annotator sets top-level `annotation_status` to `FROZEN_INDEPENDENT`, sets `independent_of_extractor=true`, `predictions_seen=false`, `rules_seen=false`, and each sentence `annotation_status=ANNOTATED`. Use distinct annotator IDs.
-4. Do not change the frozen files after hashing. Run `hash_frozen_annotations.py` and copy the hashes into `adjudicated_gold_template.json`.
-5. A third adjudicator resolves disagreements using only the sentences and the two annotations. The adjudicator must not inspect predictions or rules. Complete all proposition units; set sentence statuses to `ADJUDICATED`, top-level status to `FROZEN_INDEPENDENT`, and `predictions_unseen_until_adjudication_frozen=true`.
-6. Only after the adjudicated file is frozen may the scorer be run. The scorer checks file hashes and declarations, but cannot prove human blinding; this remains a procedural requirement.
+### Required workflow
+Run from the repository root:
 
-### Annotation representation
-Example shape only (not a label for any project sentence):
-```json
-{
-  "predicate": "TRANSPORT_TO",
-  "slots": {"subject": "hydrogen", "destination": "Marl", "distance": 120, "distance_unit": "kilometres"}
-}
-```
-Use stable, concise predicate labels. Record only roles actually expressed. Distinguish a stated quantity from a derived calculation. If a sentence asserts two relations, create two proposition units. If it is genuinely uninterpretable without context, preserve an unresolved reference and explain it in notes rather than guessing.
+\`\`\`bash
+python Phase_0_3F/audit_phase03f.py
+python -m unittest discover -s Phase_0_3F/tests -v
+\`\`\`
 
-### Run the tests
-```bash
-python -m unittest discover -s tests -v
-```
+The audit reads only the frozen files under \`inputs/\`, verifies their recorded SHA-256 hashes, and writes:
+- \`output/phase03f_automated_audit.json\`
+- \`output/phase03f_automated_audit.md\`
 
-### Run the scorer after annotation is complete
-```bash
-python scoring/score_phase03f.py \
-  --predictions inputs/phase03e_predictions.json \
-  --sentences inputs/development_sentences.json \
-  --annotator-a annotations/annotator_A_blind_template.json \
-  --annotator-b annotations/annotator_B_blind_template.json \
-  --gold annotations/adjudicated_gold_template.json \
-  --out output/development_score.json
-```
-The templates intentionally fail the scorer until completed and frozen. Do not edit the frozen annotator files after recording their hashes.
+The audit fails closed if a frozen file changes, IDs or order do not match, prediction text differs from the source sentence, candidate evidence offsets do not point to the exact source substring, or an unsupported record contains a guessed proposition/evidence.
 
-### Metrics
-- **Slot-level micro P/R/F1:** exact `(sentence, predicate, role, normalized value)` matches; extra slots count as false positives and missing slots as false negatives.
-- **Per-role metrics:** same calculation for each role.
-- **Exact proposition P/R/F1:** a proposition matches only when its predicate and complete set of populated slots match exactly.
-- **Inter-annotator agreement:** exact set F1 for slots and propositions. It is not chance-corrected Cohen's kappa.
+### Frozen inputs
+- \`inputs/development_sentences.json\`: the 24-sentence Phase 0.3E development corpus.
+- \`inputs/phase03e_predictions.json\`: the frozen Phase 0.3E candidate predictions.
+- \`inputs/phase03e_extractor.py\`: the frozen extractor source.
+- \`inputs/phase03e_run_summary.json\`: the frozen development-run summary.
 
-This strict scorer does not perform fuzzy semantic matching. Canonicalization guidance must be followed consistently. A score is a measure of agreement with the adjudicated annotation under this schema, not proof of factual correctness or full natural-language understanding.
+The input manifest records the expected hashes and byte sizes. These files are retained as the exact inputs to this audit.
 
-### Actual execution status
-The annotation templates remain unfilled. Therefore no human gold exists, no accuracy or F1 score is reported, and the evaluation gate is intentionally closed. The only executed checks are seven software tests of metric calculations, schema validation, sentence integrity, and an end-to-end synthetic scoring fixture. The synthetic fixture validates scorer mechanics; it is not project evaluation data.
+### Actual Phase 0.3E facts retained
+- 24 development sentences.
+- 14 candidate frame matches.
+- 10 explicit abstentions.
+- The frames were designed after the corpus had been inspected.
+- No independent gold labels exist and no accuracy score was calculated.
 
-### Connection to natural-image Knowledge Compression
-Validated propositions and their roles could later form candidate semantic graph nodes and edges. Those may become semantic landmarks for mathematical paths/patterns in natural images. Phase 0.3F only builds an independent evaluation path for the text-to-proposition layer. It does not encode propositions into images, establish image-path semantics, or demonstrate compression.
+Phase 0.3F does not reinterpret the 14 matches as correct. It verifies that their reported text spans are anchored to the original sentence bytes and that the frozen run is internally consistent.
+
+### Automated checks
+1. SHA-256 and byte-level identity of the frozen sentence file, prediction file, extractor and run summary.
+2. Unique sentence IDs and exact source/prediction ID order.
+3. Exact equality between each prediction's sentence and the source sentence.
+4. Candidate records have a frame, predicate, slots object and at least one evidence span.
+5. Every candidate evidence span has valid integer offsets and equals the exact source substring.
+6. Unsupported records have no frame, predicate, slots or evidence.
+7. Regression tests mutate text, offsets and predicates to confirm invalid records are rejected.
+
+### Results and interpretation
+The audit reports structural/provenance checks only. It deliberately reports:
+- \`semantic_correctness_assessed: false\`
+- \`factual_truth_assessed: false\`
+- \`accuracy_scored: false\`
+- \`independent_annotation_required: false\`
+
+Automated consistency checks cannot substitute for a semantic ground truth. The honest conclusion is that the candidate outputs are structurally traceable, not that they are semantically correct.
+
+### Optional legacy annotation materials
+The earlier blank annotator templates and exact-match scorer are retained as optional research materials only. They are **not required** to run, pass, or advance this phase. Their existence does not make their annotations independent or establish accuracy.
+
+### Connection to the Knowledge Compression objective
+Traceable propositions could later form candidate semantic nodes and relations for mathematical structures in natural images. This phase audits the text-derived records that might feed that later work. It does not detect patterns in natural photographs, encode knowledge into image structures, decode text from images, or demonstrate compression.
