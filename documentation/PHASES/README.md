@@ -41,6 +41,7 @@ This page is the navigation index for implemented, historical, and planned phase
 | 1 | Architecture and canonical knowledge model | KC-KNOWLEDGE-CAPSULE 1.0.0; conservative 0.3S.1 migrations; 19/19 CI tests; 7/7 declared synthetic source-field mappings; external source fidelity not established | [README](../../Phase_1/README.md) · [manifest](../../Phase_1/phase.json) · [report](../../Phase_1/output/phase1_report.json) |
 | 2 | Source identity and field-level provenance | `KC-SOURCE-PROVENANCE` 1.0.0; GitHub Actions run 57 passed 14/14 tests; one synthetic snapshot and six field links verified; no external-source fidelity claim | [README](../../Phase_2/README.md) · [manifest](../../Phase_2/phase.json) · [verifier](../../Phase_2/provenance.py) · [report](../../Phase_2/output/phase2_report.json) |
 | 3 | Deterministic knowledge acquisition | GitHub Actions run 65 passed 29/29 tests; structured JSON: 3 entities/1 predicate/2 relations; literal text: 4 exact claims, 1 residual; both outputs structurally valid and provenance-verified; synthetic fixtures only | [README](../../Phase_3/README.md) · [manifest](../../Phase_3/phase.json) · [structured importer](../../Phase_3/structured_import.py) · [text rules](../../Phase_3/acquisition.py) · [report](../../Phase_3/output/phase3_report.json) |
+| 4 | Automatic pattern discovery and reusable knowledge structures | Run 66: 20/20 tests; exact reconstruction passed. Text track: 1/1 held-out reuse, but 1,174 B codec vs 557 B raw/360 B XZ. Structured track: 0/1 reuse, 829 B vs 589 B raw/388 B XZ. Proposed PATTERN records only; synthetic scope | [README](../../Phase_4/README.md) · [manifest](../../Phase_4/phase.json) · [learner](../../Phase_4/pattern_discovery.py) · [report](../../Phase_4/output/phase4_report.json) |
 
 For the evidence provenance of every row, see [Phase status](../../docs/PHASE_STATUS.md).
 
@@ -56,6 +57,10 @@ flowchart TD
 
 Q and R are sibling analyses of P. R does not use Q's report; it reads the P PBM directly. The existing R cap flag only indicates that selected count reached its configured maximum. The detector must count omitted unsuppressed candidates before claiming that truncation actually occurred.
 
+
+## Main Phases 1–4
+
+Main Phase 1 defines the canonical capsule; Phase 2 adds source identity/provenance; Phase 3 adds bounded deterministic acquisition; Phase 4 discovers recurring claim skeletons with explicit held-out tests and residual fallback. Phase 4 found one held-out recurrence in the text fixture but no storage win. Its structured fixture had no learned pattern. All patterns remain proposed. See the [Phase 4 report](../../Phase_4/output/phase4_report.json).
 
 ## Phase 0 closure and Main Phase 1
 
