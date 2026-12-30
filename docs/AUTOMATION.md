@@ -54,3 +54,5 @@ The workflow validates the phase manifest and rejects a declared implementation 
 ## Existing root-level phase folders
 
 The workflow supports both `phases/<Phase_ID>/` and existing root-level folders such as `Phase_0_3N/`. A root-level phase folder must contain `phase.json`; its manifest declares the exact `tests_dir` and `run_command`. Commit the manifest last so its push triggers the run only after the implementation and tests are present. The workflow runs only the selected phase's standard-library `unittest` suite.
+
+The workflow commits regenerated files under the selected phase's `output/` directory after its tests and implementation execution succeed. This keeps downstream phases consuming the latest verified output rather than a stale checked-in result. Run logs and metadata remain available in the Actions artifact.
