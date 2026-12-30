@@ -1,4 +1,4 @@
-# Phase 0.3B — Blind Sentence Interpretation (development benchmark)
+# Phase 0.3B — Sentence-only Development Set Execution Report
 
 ## Purpose
 
