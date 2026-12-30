@@ -8,6 +8,8 @@ Current stages establish text-derived propositions, evidence links, graph struct
 
 A binary raster such as PBM is only a direct binary carrier; it is not, by itself, semantic image representation.
 
+The foundational experiments (Phases 0 and 0.2) built source-linked knowledge capsules and demonstrated exact numeric/PBM bitstream round-trips. Their measured XZ results were larger than the comparable plain-language baselines, so they did not demonstrate a compression advantage. Phases 0.3–0.3F examine qualifier-aware matching, bounded sentence extraction, coverage limits, and automated structural/provenance auditing. Same-author annotations and development-set matches are not presented as independent accuracy.
+
 ## Automated phase workflow
 
 Each phase runs independently through GitHub Actions. The workflow supports both `phases/<ID>/` and root-level `Phase_<ID>/` folders. The workflow runs only that phase's unit tests and its declared implementation command. It records logs, outputs, hashes, and run metadata as an Actions artifact.
