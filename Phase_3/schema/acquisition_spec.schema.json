@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KC Deterministic Acquisition Specification 1.0.0",
+  "type": "object",
+  "required": ["spec_version", "source", "context_id", "entities", "rules"],
+  "properties": {
+    "spec_version": {"const": "1.0.0"},
+    "source": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "minLength": 1}, "identity": {"type": "object"}, "capture_kind": {"type": "string"}, "capture_scope": {"type": "string"}}},
+    "context_id": {"type": "string", "minLength": 1},
+    "entities": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "entity_type", "label", "aliases"], "properties": {"id": {"type": "string"}, "entity_type": {"type": "string"}, "label": {"type": "string"}, "aliases": {"type": "array", "items": {"type": "string", "minLength": 1}}}}},
+    "rules": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["rule_id", "predicate_id", "predicate_label", "ordered_roles", "subject_role", "object_role", "subject_entity_ids", "object_entity_ids", "infix", "polarity", "modality"], "properties": {"rule_id": {"type": "string"}, "predicate_id": {"type": "string"}, "predicate_label": {"type": "string"}, "ordered_roles": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}, "subject_role": {"type": "string"}, "object_role": {"type": "string"}, "subject_entity_ids": {"type": "array", "items": {"type": "string"}}, "object_entity_ids": {"type": "array", "items": {"type": "string"}}, "prefix": {"type": "string"}, "infix": {"type": "string"}, "suffix": {"type": "string"}, "polarity": {"enum": ["positive", "negative", "both", "unspecified"]}, "modality": {"enum": ["asserted", "possible", "probable", "necessary", "required", "planned", "intended", "conditional", "counterfactual", "unspecified"]}}}}
+  },
+  "additionalProperties": false
+}
