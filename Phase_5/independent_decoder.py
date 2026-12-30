@@ -1,0 +1,65 @@
+"""Independent PBM P4 decoder; does not import encoder implementation."""
+from __future__ import annotations
+import json, re
+from knowledge_capsule import validate_capsule
+MAGIC=b"KCVL5\x00\x00\x01"
+COLLECTIONS=(("sources","SOURCE"),("entities","ENTITY"),("predicates","PREDICATE"),("claims","CLAIM"),("evidence","EVIDENCE"),("excerpts","EXCERPT"),("contexts","CONTEXT"),("patterns","PATTERN"),("visual_bindings","VISUAL_BINDING"))
+class VisualDecodeError(ValueError): pass
+
+def _glyph(code):
+    if not 1<=code<=9: raise VisualDecodeError("UNKNOWN_SYMBOL_CODE")
+    rows=[0x7E]+[0x42]*6+[0x7E]
+    for i in range(9):
+        if code & (1 << (8-i)): rows[2+i//3] |= 1 << (7-(2+i%3))
+    return bytes(rows)
+
+def _u32(data,pos):
+    if pos+4>len(data): raise VisualDecodeError("TRUNCATED_LENGTH")
+    return int.from_bytes(data[pos:pos+4],"big"),pos+4
+
+def decode_pbm(data:bytes)->dict:
+    m=re.match(rb"P4\n8 ([1-9][0-9]*)\n",data)
+    if not m: raise VisualDecodeError("INVALID_PBM_HEADER")
+    height=int(m.group(1)); raster=data[m.end():]
+    if len(raster)!=height: raise VisualDecodeError("PBM_RASTER_LENGTH_MISMATCH")
+    pos=0
+    if raster[:len(MAGIC)]!=MAGIC: raise VisualDecodeError("INVALID_VISUAL_MAGIC")
+    pos=len(MAGIC)
+    glen,pos=_u32(raster,pos)
+    if pos+glen>len(raster): raise VisualDecodeError("TRUNCATED_GRAMMAR")
+    grammar=json.loads(raster[pos:pos+glen]); pos+=glen
+    if grammar.get("format")!="KC-VISUAL-LANGUAGE" or grammar.get("version")!="1.0.0" or grammar.get("glyph_size")!=[8,8]: raise VisualDecodeError("UNSUPPORTED_VISUAL_GRAMMAR")
+    symbols=grammar.get("symbols")
+    if not isinstance(symbols,list) or len(symbols)!=9: raise VisualDecodeError("INVALID_SYMBOL_TABLE")
+    sm={}
+    for item in symbols:
+        code=item.get("code"); pair=(item.get("collection"),item.get("record_type"))
+        if not isinstance(code,int) or not 1<=code<=9 or code in sm: raise VisualDecodeError("DUPLICATE_OR_INVALID_SYMBOL")
+        if pair not in COLLECTIONS: raise VisualDecodeError("INVALID_SYMBOL_TARGET")
+        sm[code]=pair
+    if len(set(sm.values()))!=9: raise VisualDecodeError("DUPLICATE_SYMBOL_TARGET")
+    elen,pos=_u32(raster,pos)
+    if pos+elen>len(raster): raise VisualDecodeError("TRUNCATED_ENVELOPE")
+    envelope=json.loads(raster[pos:pos+elen]); pos+=elen
+    count,pos=_u32(raster,pos)
+    if count>1000000: raise VisualDecodeError("RECORD_COUNT_LIMIT")
+    records={name:[] for name,_ in COLLECTIONS}
+    glyph_lookup={_glyph(code):(collection,kind) for code,(collection,kind) in sm.items()}
+    for _ in range(count):
+        if pos+8>len(raster): raise VisualDecodeError("TRUNCATED_GLYPH")
+        target=glyph_lookup.get(raster[pos:pos+8]); pos+=8
+        if target is None: raise VisualDecodeError("UNKNOWN_OR_CORRUPT_GLYPH")
+        length,pos=_u32(raster,pos)
+        if pos+length>len(raster): raise VisualDecodeError("TRUNCATED_RECORD")
+        record=json.loads(raster[pos:pos+length]); pos+=length
+        collection,kind=target
+        if not isinstance(record,dict) or record.get("record_type")!=kind: raise VisualDecodeError("GLYPH_RECORD_TYPE_MISMATCH")
+        records[collection].append(record)
+    if pos!=len(raster): raise VisualDecodeError("TRAILING_RASTER_DATA")
+    capsule={**envelope,"records":records}
+    validate_capsule(capsule)
+    return capsule
+
+def decode_file(path):
+    from pathlib import Path
+    return decode_pbm(Path(path).read_bytes())
