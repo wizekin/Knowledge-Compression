@@ -1,54 +1,52 @@
-# Planned Phases After Phase 0.3R
+# Planned Phase 0 Closure Work
 
-**Status:** design only. None of these phases has been implemented or activated.
+**Current implemented stage:** Phase 0.3R.  
+**Next research task:** E001 pattern-induction preflight.  
+**Status:** these pages specify work only; this update does not implement any planned phase.
 
-These packets finish the miniature Phase 0 foundation before the main Phase 1–7 programme. Their order follows the active roadmap's immediate actions: schema, source snapshots, mathematical paths, complete-cost pattern reuse, independent conformance, and integrated review.
+## Sequence
 
-| Phase | Title | Dependencies | Completion evidence |
+| Order | Work | Dependency | Reason |
 |---|---|---|---|
-| [0.3S](PHASE-0.3S-CANONICAL-SCHEMA.md) | Canonical capsule schema candidate | Phase 0/0.2 | Versioned schema, validator, fixtures, tests |
-| [0.3T](PHASE-0.3T-SOURCE-PROVENANCE.md) | Source snapshot and locator provenance | 0.3S | Recomputable snapshot manifests and evidence locators |
-| [0.3U](PHASE-0.3U-MATHEMATICAL-PATHS.md) | Mathematical pattern/path prototype | 0.3S, 0.3O, 0.3P, 0.3R | Grammar, encoder, independent decoder, exact fixtures, cost report |
-| [0.3V](PHASE-0.3V-PATTERN-REUSE.md) | Pattern reuse and MDL/bit-cost benchmark | 0.3S, 0.3T, 0.3U | Frozen corpus and fully accounted comparison |
-| [0.3W](PHASE-0.3W-DECODER-CONFORMANCE.md) | Independent decoder and cross-representation conformance | 0.3S–0.3V | Conformance vectors, corruption tests, exact equality report |
-| [0.3X](PHASE-0.3X-PHASE0-EXIT.md) | Integrated Phase 0 exit review | 0.3S–0.3W | Evidence-backed Phase 0 decision and Phase 1 go/no-go |
+| E001 | Automatic template-induction preflight (not a new Phase ID) | Frozen corpora and baseline manifest | Tests whether data-driven patterns reduce complete held-out cost |
+| 0.3S | Minimal canonical capsule schema + early parser/conformance vectors | Phase 0/0.2 records | Establishes the contract for knowledge patterns |
+| 0.3T | Source snapshots and locator provenance | 0.3S | Makes source/evidence byte scope reproducible |
+| 0.3V-K | Knowledge-pattern reuse benchmark | 0.3S, 0.3T | Tests claims/subgraphs/registries without geometry dependencies |
+| 0.3U-G | Optional geometry/path experiment | 0.3O/0.3P source-known geometry; 0.3R as hypotheses only | Tests mathematical geometry encoding only if justified |
+| 0.3W | Full independent decoder/conformance | 0.3S, 0.3T, 0.3V-K | Independent reconstruction and corruption rejection |
+| 0.3X | Integrated Phase 0 decision | S, T, V-K, W; U-G only if run | Separate go/no-go decisions by research track |
 
-## Dependency and branching diagram
+## Dependency graph
 
 ```mermaid
 flowchart TD
-  S["0.3S: schema"] --> T["0.3T: provenance"]
-  T --> U["0.3U: paths"]
-  O["0.3O: visual specification"] --> U
-  P["0.3P: synthetic PBM"] --> U
-  R["0.3R: capped Hough candidates"] --> U
-  Q["0.3Q: optional diagnostics"] -.-> U
-  U --> V["0.3V: pattern reuse"]
-  V --> W["0.3W: decoder conformance"]
-  S --> W
+  E["E001: template induction"] --> S["0.3S: schema + early parser"]
+  S --> T["0.3T: source snapshots"]
+  S --> V["0.3V-K: knowledge pattern benchmark"]
+  T --> V
+  O["0.3O: source-known visual specification"] -. "optional" .-> U["0.3U-G: geometry/path experiment"]
+  P["0.3P: synthetic PBM"] -. "optional carrier fixture" .-> U
+  R["0.3R: capped pixel hypotheses"] -. "optional residuals only" .-> U
+  S --> W["0.3W: independent decoder"]
   T --> W
-  W --> X["0.3X: Phase 0 gate"]
+  V --> W
+  U -. "only if selected" .-> W
+  W --> X["0.3X: Phase 0 exit gate"]
   V --> X
-  X --> M["Main Phase 1"]
+  X --> M["Main Phase 1 decision"]
 ```
 
-The source-schema/provenance branch and the visual-geometry branch converge at U. Phase 0.3Q is optional diagnostic input only. R's configured peak cap was reached, so no completeness claim is permitted.
+E001 is not a substitute for V-K. E001 tests exact text reconstruction from surface-pattern reuse; V-K tests canonical knowledge-record reuse. A positive result in one does not imply a positive result in the other.
 
 ## Activation policy
 
-Create a phase folder only when its implementation begins. It must contain source, tests, documentation, and declared inputs before its `phase.json` is committed. The manifest is committed last to prevent automation running against an incomplete folder.
+Use frozen inputs, checksums, train/held-out splits, executable tests, declared baselines, and complete cost accounting. A planned page does not imply a test count, result, or compression ratio. Do not add `phase.json` until implementation, tests, and documentation are ready.
 
-A planned document does not imply a test count, accuracy, compression ratio, natural-image capability, or generated output. These claims require an executed phase and inspected results.
+## Constraints
 
-## Main programme after Phase 0
+- No human annotation, adjudication, manual correction loop, LLM, embedding, or neural model is part of the active plan.
+- Machine-readable structured sources may provide deterministic field-level checks. This is not general prose understanding or source-truth validation.
+- 0.3Q/0.3R are frozen diagnostics, not prerequisites for V-K.
+- A repeated pattern is not automatically semantic equivalence or a storage saving.
 
-After 0.3X records the Phase 0 decision, proceed through the main roadmap:
-- **Phase 1:** architecture and canonical knowledge model.
-- **Phase 2:** source identity and provenance.
-- **Phase 3:** deterministic knowledge acquisition.
-- **Phase 4:** automatic pattern discovery and reuse.
-- **Phase 5:** mathematical visual language and PBM representation.
-- **Phase 6:** Knowledge Forest/natural-image integration, conditional on measured value.
-- **Phase 7:** Unique Number Formula codec and independent decoder.
-
-See the [full roadmap](../../ROADMAP.md).
+See [the roadmap](../../ROADMAP.md) and [review alignment](../../REVIEW-ALIGNMENT.md).

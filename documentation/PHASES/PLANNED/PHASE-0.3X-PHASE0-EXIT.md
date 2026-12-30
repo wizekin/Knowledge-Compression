@@ -1,39 +1,42 @@
-# Phase 0.3X — Integrated Phase 0 Exit Review
+# Phase 0.3X — Integrated Phase 0 Decision Gate
 
 **Status:** planned; not implemented.  
-**Dependencies:** accepted outputs from 0.3S–0.3W and the original Phase 0 source-linked capsule.
+**Dependencies:** 0.3S, 0.3T, 0.3V-K, and 0.3W. U-G is included only if it was selected and executed.
 
 ## Objective
 
-Run the miniature source-grounded knowledge system end to end and decide whether it meets the Phase 0 exit conditions. Report pass, partial, fail, or not-measured separately for each success dimension.
+Run the miniature source-grounded knowledge system from frozen inputs and make separate, evidence-based continuation decisions for representation, pattern reuse, storage compression, and visual research.
 
 ## Required checks
 
-- Canonical schema validation and exact reconstruction.
-- Source snapshot, hash scope, locator, and evidence-span verification.
-- Fixed query suite covering supported role, time, negation, uncertainty, units, and contradictions.
-- Independent numeric decoding.
-- PBM P4 pixel-to-byte extraction and canonical decode.
-- Mathematical path/primitive round-trip for the declared supported subset.
-- Pattern-reuse benchmark with all shared resources included.
+- Canonical schema validation and migration integrity.
+- Source snapshot, digest scope, locator, and evidence-span verification.
+- Fixed query functions that resolve answers from decoded data and compare actual values—not hard-coded record IDs.
+- Text-template and knowledge-pattern experiments with held-out splits and complete model/resource cost.
+- Independent numeric/pattern decoding and PBM P4 extraction.
 - Reproducibility from frozen inputs and manifests.
-- Explicit unresolved claims, ambiguous units, source overlaps, and review items.
+- Explicit unresolved/unsupported records, residual rates, and resource usage.
 
-## Four separate scorecards
+## Separate scorecards
 
 | Dimension | Exit question |
 |---|---|
-| Knowledge fidelity | Does the decoded capsule preserve all required fields and distinctions? |
-| Learning efficiency | Does reuse reduce later correction effort without increasing errors, and is there enough evidence to judge it? |
-| Visual usefulness | Does the visual representation improve a defined retrieval, comparison, or navigation task? |
-| Storage efficiency | Is the complete representation smaller than an equivalent baseline after shared resources and decoder costs are counted? |
+| Knowledge-field fidelity | Do selected machine-readable source fields map to and survive in the canonical records under the declared mapping? |
+| Exact decoding | Does an independent decoder reconstruct the encoded text or canonical object exactly? |
+| Automatic reuse efficiency | Does model growth amortize, held-out residual rate fall, or marginal cost per new record decrease? |
+| Storage efficiency | Does the complete representation beat the best applicable baseline after shared costs are counted? |
+| Visual usefulness | Has a defined task shown a measured advantage over simpler graph/ID/synthetic alternatives? |
+
+No human annotation, adjudication, manual correction, or LLM score is required or permitted as a substitute for these automated tests. If a property cannot be verified from a machine-readable source or exact program behavior, mark it not measured.
 
 ## Deliverables
 
-Integrated runner and frozen-input manifest; integrity report; query/conformance report; storage comparison; intervention/correction report where measured; risk register; Phase 1 go/no-go recommendation.
+Integrated runner and frozen-input manifest; schema/provenance report; query and conformance report; held-out pattern benchmark; full-cost storage report; output hashes; risk register; separate go/no-go decisions.
 
-## Acceptance criteria
+## Gate policy
 
-Mandatory structural, provenance, query, and carrier checks are reproducible. Independent decoding reconstructs the expected canonical object. Storage accounts for definitions, dictionaries, metadata, references, residuals, and decoder dependencies. Each scorecard receives an evidence-backed status. Phase 1 proceeds only with a written decision.
-
-A storage loss is not hidden or relabelled as a win; the decision should state whether a distinct visual/interaction benefit justifies continuation.
+- **Knowledge representation may proceed** only if the schema, provenance, and independent decoder gates pass on the declared structured fixtures.
+- **A compression claim may proceed** only if complete held-out cost beats the strongest applicable baseline under reproducible runs.
+- **Further visual-language work may proceed** only if there are validated patterns worth rendering and a reversible visual decoder.
+- **Natural-image/Knowledge Forest work may proceed** only if a specified task and controlled comparison show value over simpler alternatives.
+- A failed or unmeasured scorecard remains failed or unmeasured. It is never converted into a pass by success on another scorecard.

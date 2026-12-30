@@ -1,32 +1,49 @@
 # Knowledge Compression
 
-Research software for investigating whether structures and patterns in natural images can serve as carriers or representations for text and knowledge.
+**Knowledge Compression** is research into source-grounded knowledge structures, automatically discovered reusable patterns, and exact decoding. **A storage advantage has not yet been demonstrated.** The existing Phase 0 numeric formats are larger than their recorded compressed-text baselines; the later shared-registry figures in the Library review remain an unverified hypothesis.
+
+## What the project tests
+
+1. **Knowledge-field fidelity:** can selected fields from a machine-readable source be represented in a canonical Knowledge Capsule without silently losing distinctions?
+2. **Exact decoding:** can an independent decoder reconstruct the original text bytes or canonical object exactly?
+3. **Automatic pattern reuse:** can patterns be discovered from data and reused on held-out inputs?
+4. **Storage efficiency:** does the complete representation beat XZ, Zstandard, and applicable grammar-compressor baselines after model and dictionary costs?
+5. **Visual usefulness:** does a mathematical/visual representation improve a separate, defined task?
+
+These are separate outcomes. A successful round-trip is not semantic understanding, and a repeated pattern is not automatically a storage saving.
+
+## Current position
+
+The latest implemented stage is Phase 0.3R. The next research action is the planned E001 pattern-induction preflight, followed by the revised Phase 0.3S–0.3X closure sequence. No E001 or S–X result is claimed yet.
+
+Natural images and the Knowledge Forest remain conditional research directions. Phases 0.3P–R use a synthetic PBM image and do not demonstrate natural-image semantic decoding.
+
+The active technical path is deterministic and inspectable. Human annotation, manual adjudication/correction, LLMs, embeddings, and neural extractors are not part of the active plan. Machine-readable structured sources can support deterministic field-level checks; they do not establish general understanding of arbitrary prose.
 
 ## Documentation Hub
 
-The [Knowledge Compression Documentation Hub](documentation/README.md) is the central navigation point for the project. It includes the [latest revised roadmap](documentation/ROADMAP.md), [architecture](documentation/ARCHITECTURE.md), [phase index](documentation/PHASES/README.md), [planned phases after Phase 0.3R](documentation/PHASES/PLANNED/README.md), [research gates](documentation/RESEARCH-GATES.md), [development workflow](documentation/DEVELOPMENT-WORKFLOW.md), and [evidence ledger](documentation/EVIDENCE-AND-RESULTS.md).
+Start at the [Knowledge Compression Documentation Hub](documentation/README.md).
 
-## Research boundary
+- [Review alignment](documentation/REVIEW-ALIGNMENT.md) — the Library review reconciled against actual code, evidence, and roadmap.
+- [Authoritative roadmap](documentation/ROADMAP.md)
+- [Architecture](documentation/ARCHITECTURE.md)
+- [Phase index](documentation/PHASES/README.md)
+- [Planned phases after 0.3R](documentation/PHASES/PLANNED/README.md)
+- [Research gates](documentation/RESEARCH-GATES.md)
+- [Evidence and results](documentation/EVIDENCE-AND-RESULTS.md)
 
-Current stages establish text-derived propositions, evidence links, graph structure, spatial relationships, a synthetic one-bit PBM reference rendering (Phase 0.3P), pixel-only structural analysis of that raster (Phase 0.3Q), and pixel-only Hough line detection (Phase 0.3R). These are preparatory representations. The synthetic PBM is not a natural photograph and does **not** demonstrate natural-image feature detection, image-based encoding, lossless recovery from natural images, or compression.
+## Automation
 
-A binary raster such as PBM is only a direct binary carrier; it is not, by itself, semantic image representation.
-
-The foundational experiments (Phases 0 and 0.2) built source-linked knowledge capsules and demonstrated exact numeric/PBM bitstream round-trips. Their measured XZ results were larger than the comparable plain-language baselines, so they did not demonstrate a compression advantage. Phases 0.3–0.3F examine qualifier-aware matching, bounded sentence extraction, coverage limits, and automated structural/provenance auditing. Same-author annotations and development-set matches are not presented as independent accuracy.
-
-## Automated phase workflow
-
-Phases with a `phase.json` manifest run independently through GitHub Actions. The workflow supports both `phases/<ID>/` and root-level `Phase_<ID>/` folders. The original Phases 0 and 0.2 are retained as historical, manually reproducible baselines and are not currently wired into this manifest-driven workflow. The workflow runs only that phase's unit tests and its declared implementation command. It records logs, outputs, hashes, and run metadata as an Actions artifact.
-
-See [Automation](docs/AUTOMATION.md), [Phase status](docs/PHASE_STATUS.md), and the [Documentation Hub](documentation/README.md).
+The current GitHub Actions workflow is a selected-phase runner triggered by a phase-manifest change or manual dispatch. It is not a repository-wide pull-request test workflow. See [the actual workflow contract and current gaps](docs/AUTOMATION.md).
 
 ## Research integrity
 
-- Report only outputs actually produced by the implementation.
-- Distinguish structural validation from semantic correctness.
-- Preserve source provenance and input/output hashes.
-- Do not claim image mapping or compression until directly demonstrated.
-- Do not advance to the next phase until the current phase has been inspected and accepted.
+- Report source-to-capsule field preservation separately from capsule-to-bytes round-trips.
+- Count the complete learned model, dictionary, schema, references, residuals, and headers.
+- Compare equivalent information using declared XZ, Zstandard, and grammar baselines.
+- Distinguish synthetic raster analysis from natural-image understanding.
+- Preserve failed, negative, incomplete, and unmeasured results.
+- Do not create another visual-analysis phase without a defined question and stop condition.
 
 ## License
 

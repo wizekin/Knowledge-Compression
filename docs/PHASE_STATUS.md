@@ -127,3 +127,38 @@ The following packets are specified in the [Documentation Hub roadmap](../docume
 | 0.3X | Integrated Phase 0 exit review and Phase 1 go/no-go | Planned — not implemented |
 
 The visual-analysis branch is currently at Phase 0.3R. Phases 0.3Q and 0.3R are parallel analyses of the Phase 0.3P synthetic PBM. The recorded Hough peak cap was reached, so the Phase 0.3R candidate list is truncated. See the [phase index](../documentation/PHASES/README.md) for the dependency map.
+
+## Evidence grade and provenance snapshot
+
+| Evidence grade | Meaning |
+|---|---|
+| **CI-observed** | A phase-specific Actions run is identified in this ledger with run number or URL and outcome. It proves that the declared tests/command ran, not semantic correctness. |
+| **Repository artifact only** | Files/reports are present, but no verified CI run or complete execution record is linked here. |
+| **User-reported** | The result was reported by the project owner; this ledger does not cite an independently inspected Actions log. |
+| **Historical baseline** | A committed historical experiment/report exists but is not part of the current manifest-driven CI contract. |
+| **Not measured** | The relevant property has no valid measurement in the repository. |
+
+| Phase | Evidence grade | Source/semantic fidelity status |
+|---|---|---|
+| 0 | Historical baseline; committed report/scripts, not manifest-backed CI | Capsule was curated; exact decode does not verify source-to-capsule completeness |
+| 0.2 | Historical baseline; committed report/scripts, not manifest-backed CI | Incremental record integration; no general acquisition result |
+| 0.3 | CI-observed (run 21) | Manually structured pairs; not a prose fidelity test |
+| 0.3B | CI-observed (run 25) | Same-author development agreement only |
+| 0.3C | CI-observed (run 14) | Development-form rule coverage only |
+| 0.3D | CI-observed (run 17) | Negative coverage/generalization probe; 24 abstentions |
+| 0.3E | CI-observed (run 18) | Development coverage only; constant-mapping qualifier defect is documented in Review Alignment |
+| 0.3F | CI-observed (run 15) | Hash/alignment/substring-offset audit; no semantic accuracy |
+| 0.3G | Repository artifact only | Structural audit; CI/test status not recorded here |
+| 0.3H | User-reported | Historical refinement; no independent semantic reference |
+| 0.3I | User-reported | Historical structural audit |
+| 0.3J | Repository artifact only | Candidate graph; no test result located |
+| 0.3K | User-reported | Historical structural validator result |
+| 0.3L | User-reported | Decomposition artifact/test result as reported |
+| 0.3M | User-reported | Spatial-model artifact/test result as reported |
+| 0.3N | CI-observed (run 3) | Structural refinement/digest checks only |
+| 0.3O | CI-observed (run 5) | Abstract visual specification; not image semantics |
+| 0.3P | CI-observed (run 7) | Synthetic raster; not natural-image encoding |
+| 0.3Q | CI-observed (run 9) | Pixel measurements only |
+| 0.3R | CI-observed (run 11) | Geometric candidates; not semantic objects; cap accounting needs correction |
+
+See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code and automation findings. Evidence grades must be updated from the run logs and reports, not inferred from folder presence.

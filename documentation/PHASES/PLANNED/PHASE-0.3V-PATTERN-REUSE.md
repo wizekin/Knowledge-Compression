@@ -1,35 +1,62 @@
-# Phase 0.3V — Pattern Reuse and Minimum-Description-Cost Benchmark
+# Phase 0.3V-K — Knowledge Pattern Reuse and Full-Cost Benchmark
 
 **Status:** planned; not implemented.  
-**Dependencies:** 0.3S, 0.3T, 0.3U.
+**Dependencies:** 0.3S and 0.3T.  
+**Geometry dependency:** none. Geometry reuse is a separate optional experiment under 0.3U-G.
 
 ## Objective
 
-Determine when recurring knowledge structures or mathematical paths become cheaper when a reusable definition is stored once and instantiated many times. Include the full representation cost, not just instance payloads.
+Determine whether repeated canonical claim shapes, typed subgraphs, qualifier structures, provenance patterns, and registries can be stored once and reused across a growing corpus at lower total cost without changing the represented fields.
 
-## Benchmark design
+## Benchmark inputs
 
-Create frozen corpora with increasing repetition counts, including:
-- repeated claim shapes with different entity identifiers;
-- repeated typed relation subgraphs;
-- repeated visual path/primitive sequences;
-- near-matches with changed role order, qualifier, unit, scope, or evidence;
-- negated, uncertain, approximate, lower-bound, and contradictory cases.
+- Versioned 0.3S canonical records.
+- 0.3T source/snapshot/locator records.
+- Frozen machine-readable structured-source fixtures, with checksums and versioned field-selection rules.
+- Increasing corpus sizes and a held-out set not used to discover patterns.
 
-Compare at least two equivalent encodings: independent instance encodings and shared pattern definitions plus references/instances and residuals.
+## Encoding variants
 
-## Required accounting
+1. Independent record encoding.
+2. Shared registry with direct references.
+3. Automatically discovered structural patterns with variable slots and residuals.
+4. Baselines: compact canonical JSON, XZ, Zstandard, and relevant grammar induction/compression such as Re-Pair or Sequitur.
 
-Count pattern definitions, version IDs, schemas, code tables, dictionaries, registries, entity/claim IDs, references, evidence, provenance, qualifiers, residuals, and decoder resources. Report whether any component is assumed pre-shared. Include raw and conventionally compressed equivalents with equivalent information and declared settings.
+Include difficult near-matches: reversed predicate roles, changed entity IDs, polarity, approximate/lower-bound values, units, temporal scope, evidence source, and contradictions.
 
-## Deliverables
+## Full cost accounting
 
-Frozen benchmark corpus and manifest; deterministic runner; per-pattern and per-corpus cost tables; raw/bit/byte reports; pattern promotion/rejection decisions.
+Count:
+- Pattern definitions and identifiers.
+- Schema, field names, code tables, and version metadata.
+- Shared dictionaries and registries.
+- Claim/entity IDs and references.
+- Qualifiers, evidence, provenance, and residual data.
+- Indexes, headers, and format overhead.
+- Shared model cost, number of capsules/documents sharing it, and decoder-resource assumptions.
+
+Report raw, compressed, one-capsule total, multi-capsule total, and amortized per-capsule costs. Do not call payload-only cost total compression.
+
+## Required measurements
+
+- Exact canonical reconstruction.
+- Unique and reused pattern counts.
+- Held-out coverage and residual rate.
+- New model/registry bytes as the corpus grows.
+- Marginal bits per new record.
+- Break-even point for shared definitions.
+- Runtime and peak memory.
+- Cost vs XZ, Zstandard, and grammar baselines.
 
 ## Acceptance criteria
 
-Totals are reproducible; savings remain after all overhead is included; promotion uses exact bit cost or minimum description length; near-matches preserve required semantic distinctions; storage, fidelity, and visual utility are reported separately.
+- Repeated runs reproduce exact totals.
+- Exact decoding succeeds for all supported records.
+- Near-matches preserve distinctions and do not silently merge.
+- Any saving remains after all shared costs are included.
+- Any pattern failing to reduce complete cost is not promoted as a compression mechanism.
+- Source-to-record fidelity is measured only against deterministic source fields that the fixture can authoritatively expose; do not claim general semantic understanding.
 
 ## Decision rule
 
-A repeated pattern that does not reduce full cost is not promoted as a compression device. It may be retained as an organizational/visual abstraction only if that separate utility is tested.
+A repeated structure is not a compression result merely because it occurs more than once. The question is whether the full model plus held-out instances is cheaper than the best applicable baseline. If not, keep the result as a rejected compression hypothesis.

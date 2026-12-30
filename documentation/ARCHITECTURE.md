@@ -86,3 +86,19 @@ A passing validator is not factual verification. A passing round-trip proves fid
 ## External research boundaries
 
 USG and ORE are not dependencies. DWB is a separate literal-text codec track. No component inherits validation from another repository.
+
+
+## Pattern-learning path
+
+The main unresolved mechanism is automatic discovery and reuse of recurring structure. The current `templates.py` Library prototype is a small surface-line experiment, not part of the repository runtime and not a validated codec. Its current algorithm only clusters equal token-count lines and encodes single-token wildcard positions. It is retained as the baseline for E001, where variable-length spans, grammar induction, held-out coverage, and full model cost will be compared.
+
+Two experiments must remain separate:
+
+- **Text-pattern induction (E001):** exact line/text reconstruction with a learned reusable model. This tests whether the pattern model generalizes to unseen text and lowers total cost.
+- **Knowledge-pattern reuse (0.3V-K):** reuse of typed canonical claims/subgraphs/qualifier structures after schema and source provenance are stable. It must preserve type, role, polarity, units, scope, time, evidence, and contradictions.
+
+A text template that reconstructs a sentence exactly does not establish that it has learned the sentence's meaning. A knowledge pattern that reuses a typed object does not establish that it reduces storage. Each branch has separate acceptance tests.
+
+## Shared implementation package
+
+No shared `kc/` package currently exists. The next phase that needs common primitives should extract only stable, reusable code: canonical JSON, hashing, typed-value validation, P4 parsing, deterministic errors, and input/output manifest handling. Phase scripts remain experiment runners; schema and codec logic must not be copied or imported from unrelated phase folders. Do not build an empty package layer before a real consumer exists.

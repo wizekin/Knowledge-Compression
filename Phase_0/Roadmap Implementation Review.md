@@ -1,7 +1,7 @@
 # Knowledge Compression — Active Roadmap and Implementation Record
 
 **Updated:** 28 December 2026  
-**Roadmap status:** Revised roadmap is authoritative; Phase 0 is underway (partial pass). PBM correction: the primary `.pbm` file is a bitstream carrier, not a rendered graph diagram.  
+**Archive status:** Historical roadmap and implementation record. The active, sole roadmap is [documentation/ROADMAP.md](../documentation/ROADMAP.md); use [documentation/REVIEW-ALIGNMENT.md](../documentation/REVIEW-ALIGNMENT.md) for the current reconciliation. Older recommendations below remain for traceability and are not active instructions where they conflict. Phase 0 remains a partial pass. PBM correction: the primary `.pbm` file is a bitstream carrier, not a rendered graph diagram.  
 **Active experiment:** GET H2 Nukleus — Lingen to Marl, three overlapping sources.  
 
 > **Authority rule:** The roadmap in this opening section replaces all earlier roadmap sequences in the historical conversation below. The historical material is retained for traceability, but must not be interpreted as the active implementation order where it conflicts with this section.

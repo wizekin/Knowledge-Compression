@@ -1,58 +1,75 @@
-# Phase automation
+# GitHub Actions — Actual Phase Runner Contract
 
-## Trigger
+This file describes the current implementation of `.github/workflows/run-phase.yml`. It also records gaps that must be addressed before treating CI as repository-wide validation.
 
-The workflow is started by either:
-- a manual `workflow_dispatch` with a phase identifier; or
-- a commit that adds or updates `phases/<Phase_ID>/phase.json`.
+## 1. Triggers
 
-For automatic execution on push, commit all source, tests, and documentation first, then commit `phase.json` last. This manifest is the phase activation marker and prevents partial multi-file uploads from starting prematurely.
+The workflow currently runs for:
+- manual `workflow_dispatch` with one phase identifier; or
+- a push to `main` that changes a path matching `phases/**/phase.json` or `Phase_*/phase.json`.
 
-## Per-phase execution contract
+Ordinary source/test/documentation changes do **not** trigger the workflow unless a matching phase manifest also changes. There is no `pull_request` trigger in this workflow.
 
-Each phase directory contains:
-- `tests/`: tests for this phase only;
-- `run.py`: phase implementation entry point (unless another command is declared);
-- `phase.json`: execution manifest.
+On a push, the selector expects exactly one changed phase manifest in the commit. A commit that changes multiple manifests fails the selection step rather than running a matrix.
 
-The workflow runs:
+## 2. Supported directory layouts
 
-```bash
-python -m unittest discover -s "phases/<Phase_ID>/tests" -v
-```
+The selector supports both:
+- `phases/<ID>/phase.json`; and
+- root-level `Phase_<ID>/phase.json`.
 
-Only the selected phase's tests run. After tests pass, the workflow executes the command in `phase.json`. A test failure blocks execution.
+The current Knowledge-Compression repository uses the root-level `Phase_*` layout. A phase manifest declares:
+- `tests_dir`: exact tests folder;
+- `run_command`: a non-empty array of command tokens;
+- optional phase/revision metadata, which the current workflow does not include in run metadata.
 
-## Inputs and outputs
+The workflow validates that the tests directory exists and rejects commands containing `pytest` or `py.test`. The approved test runner is Python's standard-library `unittest`.
 
-Upstream outputs required by a phase must be versioned in the repository under `outputs/<Upstream_Phase_ID>/`. The manifest declares input paths and the implementation must validate their schema and SHA-256 digests. Generated files go under `outputs/<Phase_ID>/`.
+## 3. Execution
 
-The workflow uploads the test log, execution log, generated outputs/reports, and run metadata containing phase ID, commit SHA, Python version, input hashes, output hashes, and workflow run ID.
+For the selected phase the workflow:
+1. Sets up Python 3.12.
+2. Runs `python -m unittest discover -s <tests_dir> -v`.
+3. Creates `outputs/<Phase_ID>/` and stores test/execution logs there.
+4. Executes the command declared in `phase.json`.
+5. Uploads `outputs/<Phase_ID>/` and the selected phase's `output/` folder as a GitHub Actions artifact.
 
-Artifacts are evidence of execution, not proof of semantic correctness.
+The workflow does not currently perform a generic compile/lint/test pass over every phase folder.
 
-## Status gates
+## 4. Generated-output behavior
 
-A phase is not complete merely because its tests pass. Completion requires successful execution, output integrity checks, and inspection of actual outputs. Structural consistency and semantic correctness must be reported separately.
+The workflow has `contents: write`. After a successful phase command it stages `<phase_dir>/output/` and commits changed generated files directly to the checked-out branch. For runs on `main`, this means the automation bot can push generated outputs directly to `main`.
 
-## Public repository and Actions
+The run metadata file is written later under `outputs/<Phase_ID>/run_metadata.json` and is uploaded as an artifact. It is not part of the phase output commit. The current metadata hashes files in the run's `outputs/<Phase_ID>/` directory; it does not hash declared upstream input files or record the manifest revision/command as structured metadata.
 
-This public repository uses GitHub-hosted Ubuntu runners. Public repositories have free standard GitHub-hosted runner usage under GitHub's applicable limits and policies. Artifact retention and other platform limits still apply.
+## 5. Security and reproducibility gaps
 
+The following are known limitations of the current workflow, not intended features:
 
-## Test framework policy: pytest disabled
+- **No PR validation:** code and test changes alone do not run this workflow.
+- **Direct main writes:** `contents: write` and automatic output commits mix experiment execution with source-branch mutation.
+- **Single-manifest constraint:** a push touching multiple manifests is rejected.
+- **Dispatch input interpolation:** the selected phase is interpolated into a shell script before the later identifier validation. Pass it through an environment variable and validate before using it as a path.
+- **Input hashes missing:** the artifact metadata does not include hashes of all declared inputs.
+- **No manifest revision/command record:** the artifact metadata does not fully identify the contract that ran.
+- **No explicit undeclared-input/output mutation check:** the current workflow does not prove that an implementation left upstream files untouched.
 
-Pytest is not an approved test runner in this repository. GitHub Actions must not install, invoke, or auto-discover pytest tests. The phase workflow runs only Python's standard-library `unittest` command for the selected phase:
+These should be addressed in a separate workflow-hardening change. Until then, treat the Actions workflow as a convenient selected-phase execution runner, not as complete CI assurance.
 
-```bash
-python -m unittest discover -s "phases/<Phase_ID>/tests" -v
-```
+## 6. Current manifest coverage
 
-The workflow validates the phase manifest and rejects a declared implementation command that invokes `pytest` or `py.test`. Do not add pytest workflows, pytest dependencies, pytest configuration, or pytest-based test commands. This policy applies to automated repository execution; it cannot prevent a person with repository access from manually running arbitrary commands on their own machine.
+As of the review on 30 December 2026, there are 11 phase manifests:
+- `Phase_0_3/`
+- `Phase_0_3B/` through `Phase_0_3F/`
+- `Phase_0_3N/` through `Phase_0_3R/`
 
+Phases 0 and 0.2 are historical/manual baselines and are not manifest-backed. Phases 0.3G–0.3M have no current phase manifest. A missing manifest does not imply that a phase has no files or historical test result; it means this workflow does not automatically select it.
 
-## Existing root-level phase folders
+## 7. Safe future workflow split
 
-The workflow supports both `phases/<Phase_ID>/` and existing root-level folders such as `Phase_0_3N/`. A root-level phase folder must contain `phase.json`; its manifest declares the exact `tests_dir` and `run_command`. Commit the manifest last so its push triggers the run only after the implementation and tests are present. The workflow runs only the selected phase's standard-library `unittest` suite.
+The target should separate:
+1. read-only pull-request validation (changed code/manifests/tests, compile, tests, input immutability, and output validation);
+2. manual phase execution producing artifacts and complete run metadata;
+3. a reviewed promotion step for generated outputs that are intentionally frozen into the repository.
 
-The workflow commits regenerated files under the selected phase's `output/` directory after its tests and implementation execution succeed. This keeps downstream phases consuming the latest verified output rather than a stale checked-in result. Run logs and metadata remain available in the Actions artifact.
+Do not claim this separation is implemented until the workflow files and their actual run behavior have been changed and verified.

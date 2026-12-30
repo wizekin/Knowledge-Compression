@@ -11,11 +11,11 @@
 3. [Authoritative roadmap](ROADMAP.md) — revised seven-phase programme and planned phases 0.3S–0.3X after Phase 0.3R.
 4. [Architecture and data flow](ARCHITECTURE.md) — canonical knowledge objects, evidence, mathematical structures, PBM carrier, and decoder boundaries.
 5. [Phase index](PHASES/README.md) — completed/historical phase status and links to source artifacts.
-6. [Planned phase branch](PHASES/PLANNED/README.md) — detailed specifications for the next phases. These are plans, not implementations.
-7. [Research gates](RESEARCH-GATES.md) — acceptance rules and limits on claims.
-8. [Development workflow](DEVELOPMENT-WORKFLOW.md) — phase folders, tests, manifests, outputs, and GitHub Actions.
-9. [Evidence and results](EVIDENCE-AND-RESULTS.md) — actual measurements and their limitations.
-10. [Phase status ledger](../docs/PHASE_STATUS.md) · [Automation guide](../docs/AUTOMATION.md).
+7. [Planned phase branch](PHASES/PLANNED/README.md) — detailed specifications for the next phases. These are plans, not implementations.
+8. [Research gates](RESEARCH-GATES.md) — acceptance rules and limits on claims.
+9. [Development workflow](DEVELOPMENT-WORKFLOW.md) — phase folders, tests, manifests, outputs, and GitHub Actions.
+10. [Evidence and results](EVIDENCE-AND-RESULTS.md) — actual measurements and their limitations.
+11. [Phase status ledger](../docs/PHASE_STATUS.md) · [Automation guide](../docs/AUTOMATION.md).
 
 ## Navigation
 

@@ -5,36 +5,43 @@
 
 ## Objective
 
-Make source/evidence links reproducible by recording exactly which bytes were captured, what they represent, and how each evidence span is located. Prevent a hash of a note or excerpt from being reported as a hash of an entire document.
+Make source and evidence references reproducible by recording exactly which bytes were captured, what those bytes represent, and how evidence spans are located. A digest must never imply a larger byte scope than it actually covers.
 
 ## Inputs
 
-The 0.3S schema candidate; original Phase 0/0.2 sources; accessible source bytes or an explicitly bounded excerpt bundle; existing claim/evidence links.
+- The versioned schema and validator from 0.3S.
+- Phase 0/0.2 source records.
+- Actual accessible source bytes or explicitly bounded excerpt bundles.
+- Existing claim/evidence references.
 
 ## Scope
 
-1. Separate source work, edition, version, manifestation, captured snapshot, and locator.
-2. Record URI, publisher, publication/update date, capture timestamp, content type, encoding, and exact byte scope.
-3. Hash the actual captured bytes or a declared excerpt bundle; label digest scope precisely.
-4. Define locators for pages, sections, paragraphs, table rows, timestamps, or other source-specific positions.
-5. Preserve exact evidence text and offsets within the declared snapshot.
-6. Record source relationships and the basis for source-independence claims.
-7. Distinguish full-source, snapshot, excerpt-bundle, evidence-span, and canonical-record hashes.
-8. Preserve revisions as separate snapshots.
+1. Separate source work, edition, version, manifestation, captured snapshot, excerpt bundle, and locator.
+2. Record URI, publisher, publication/update date, capture date, media type, encoding, and byte scope.
+3. Hash the actual captured bytes; label whether a digest covers a full document, snapshot, excerpt bundle, evidence span, or canonical record.
+4. Define stable page, section, paragraph, table-row, and timestamp locators where applicable.
+5. Preserve exact evidence text and offsets within the declared byte snapshot; distinguish byte offsets from Unicode character offsets.
+6. Record source relationships and derivative/copy relationships deterministically.
+7. Preserve revisions as new snapshots instead of overwriting old identities.
+8. Provide reproducible fixtures using machine-readable or public source bytes with explicit licenses.
 
 ## Deliverables
 
-Source registry schema; snapshot manifest; locator model; frozen sample snapshots or bounded excerpt bundles; provenance validator; reproducibility tests and report.
+Source registry schema; snapshot manifest; locator model; frozen sample bytes/excerpt bundles; provenance validator; hash/offset and Unicode tests.
 
 ## Acceptance criteria
 
-- Every digest recomputes from its declared bytes.
-- Manifest declares digest scope and content type.
-- Every evidence span resolves within the declared snapshot.
-- Revisions create new snapshot identity.
-- Source overlap/independence is represented explicitly.
-- A title or URL alone cannot pass as proof of captured bytes.
+- Every digest recomputes from the exact declared bytes.
+- Every manifest declares digest scope, media type, and encoding.
+- Every evidence locator resolves within its declared snapshot.
+- Source revisions produce new snapshot identities.
+- Excerpt hashes cannot be mistaken for whole-document hashes.
+- A URL/title alone cannot pass as proof that bytes were captured.
+
+## Excluded methods
+
+No manual evidence adjudication or human correction loop is part of this phase. The validator checks byte and locator consistency; it does not certify source truth or independence.
 
 ## Integrity warning
 
-A matching SHA-256 proves byte identity of the hashed bytes. It does not prove source accuracy, logical entailment, or independence between publishers.
+SHA-256 establishes byte identity for the bytes hashed. It does not prove factual accuracy, logical entailment, or source independence.

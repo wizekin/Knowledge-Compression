@@ -1,14 +1,10 @@
-# Documentation entry point
+# Operator runbooks
 
-The full project documentation is maintained in the [Knowledge Compression Documentation Hub](../documentation/README.md).
+The [Knowledge Compression Documentation Hub](../documentation/README.md) is the single front door for project documentation, architecture, roadmap, and research decisions.
 
-Start with:
-- [Documentation Hub](../documentation/README.md)
-- [Authoritative roadmap](../documentation/ROADMAP.md)
-- [Architecture](../documentation/ARCHITECTURE.md)
-- [Phase index](../documentation/PHASES/README.md)
-- [Planned phases after 0.3R](../documentation/PHASES/PLANNED/README.md)
-- [Phase status ledger](PHASE_STATUS.md)
-- [Automation guide](AUTOMATION.md)
+This `docs/` folder contains operational runbooks and the phase-status ledger:
 
-The `docs/` directory retains concise operational records. Cross-project architecture, research gates, planned phases, and navigation are maintained in `documentation/`.
+- [Phase status](PHASE_STATUS.md)
+- [Actual phase automation contract](AUTOMATION.md)
+
+The source of roadmap authority is [documentation/ROADMAP.md](../documentation/ROADMAP.md). Do not treat the historical Phase 0 review archive as a second active roadmap.

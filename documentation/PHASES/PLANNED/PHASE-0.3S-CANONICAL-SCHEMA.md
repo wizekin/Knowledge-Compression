@@ -1,45 +1,47 @@
-# Phase 0.3S — Canonical Capsule Schema Candidate
+# Phase 0.3S — Minimal Canonical Capsule Schema and Early Conformance Parser
 
 **Status:** planned; not implemented.
 
 ## Objective
 
-Formalize the current miniature Knowledge Capsule as a versioned schema candidate with strict reference, type, and qualifier validation. This is a Phase 0 prototype contract, not proof that the full Phase 1 architecture is complete.
+Freeze the smallest versioned contract needed by the Phase 0/0.2 Knowledge Capsules and the next structured pattern experiment. This is a Phase 0 prototype contract, not the full main Phase 1 architecture.
 
 ## Inputs
 
-- Phase 0 and Phase 0.2 canonical capsule JSON and execution reports.
-- Existing encoder, decoder, and fixed-query fixtures.
-- Selected 0.3 cases covering qualifiers, uncertainty, approximate values, lower bounds, incomplete relations, and review items.
+- Phase 0 and Phase 0.2 canonical capsule JSON.
+- Existing independent encoder/decoder wire-format behavior.
+- Existing qualifier, approximate-value, lower-bound, unresolved, and incomplete-relationship examples.
 
 ## Scope
 
-1. Define versioned shapes for SOURCE, CONCEPT, ENTITY, PREDICATE, CLAIM, EVIDENCE, and CONTEXT.
-2. Define ID namespaces, uniqueness, reference resolution, and expected record types.
-3. Define ordered typed predicate roles, role counts, and argument validation.
-4. Represent negation, uncertainty, modality, time, units, approximate values, lower bounds, and scope explicitly.
-5. Keep contradictory claims separate and preserve their evidence independently.
-6. Represent unknown references, ambiguous roles, and incomplete relations as unresolved states; do not invent edges.
-7. Define canonical serialization, schema version, validation errors, and migration policy.
-8. Migrate current Phase 0/0.2 fixtures or document every field that cannot be carried forward.
+1. Define versioned SOURCE, CONCEPT, ENTITY, PREDICATE, CLAIM, EVIDENCE, and CONTEXT records.
+2. Define ID namespaces, uniqueness, typed reference resolution, ordered predicate roles, and role counts.
+3. Define typed canonical values for strings, integer/decimal quantities, units, dates/ranges, polarity, modality, uncertainty, and scope.
+4. Distinguish absent, explicitly empty, unknown, unresolved, and unsupported values.
+5. Keep contradictory claims separate; do not merge them through a canonical key.
+6. Define evidence stance and attribution separately from the claim itself.
+7. Define deterministic serialization, numeric precision/scale rules, version compatibility, and stable validation error codes.
+8. Migrate Phase 0/0.2 fixtures or record each migration loss explicitly.
+9. Produce a small parser/validator skeleton and positive/negative conformance vectors immediately. This is the early format reality check before U/V/W.
 
 ## Deliverables
 
-Human-readable specification; machine-readable validation schema; reference validator and canonicalizer; valid/invalid fixtures; migration notes; standard-library unit tests; execution report.
+Human-readable schema; machine-readable schema/validator; canonicalization module; validator and parser skeleton; valid/invalid fixtures; migration report; standard-library unittest tests.
 
 ## Acceptance criteria
 
-- Existing valid records validate or have an explicit migration record.
-- Duplicate IDs, missing references, wrong role types/counts, and illegal role order fail.
-- Negation, uncertainty, approximate/lower-bound qualifiers, and contradictions survive serialization unchanged.
-- Incomplete relations remain incomplete.
-- Repeated canonical serialization is byte-identical.
-- Structural validity is never labelled factual truth.
+- Valid Phase 0/0.2 records validate or have explicit migration records.
+- Duplicate IDs, missing/wrong-type references, invalid role order/count, and invalid qualifier/value shapes fail.
+- Negation, uncertainty, approximate values, lower bounds, time, and contradiction remain unchanged through canonical serialization.
+- Incomplete relationships remain incomplete.
+- Canonical serialization is byte-identical across repeat runs.
+- The parser rejects unsupported versions and malformed data using stable errors.
+- Passing schema validation is labelled structural validity, not truth.
 
-## Out of scope
+## Excluded methods
 
-General-purpose prose understanding, fact-checking, natural-image processing, codec optimization, or full Phase 1 completion.
+No human annotation or manual adjudication is required or used. No LLM, embedding, or neural extractor is part of this schema phase.
 
 ## Dependency
 
-Phase 0 and 0.2 provide primary fixtures. S becomes a required contract for T, U, and later main Phase 1 design.
+Phase 0/0.2 are the source fixtures. S is required by T and V-K, and the parser skeleton is strengthened into the independent decoder/conformance package in W.
