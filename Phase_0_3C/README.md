@@ -7,7 +7,7 @@ Convert the Phase 0.3B sentence-only input into traceable structured proposition
 This is a bounded pattern extractor, not a general language-understanding model. It does not verify facts against sources, reconcile propositions with a knowledge capsule, or establish semantic understanding. Unsupported inputs are reported without guessing.
 
 ## Blindness / leakage control
-`run_phase03c.py` reads only `Phase_0_3B/blind_sentences.json` (or the path passed with `--input`). It does not open `gold_annotations.json`, `interpretations.json`, or `evaluation.json`. The SHA-256 of the exact input bytes is written to `output/run_summary.json`.
+`run_phase03c.py` reads only the canonical sibling input `../Phase_0_3B/blind_sentences.json` (or the path passed with `--input`). The duplicate nested copy has been removed. It does not open `gold_annotations.json`, `interpretations.json`, or `evaluation.json`. The SHA-256 of the exact input bytes is written to `output/run_summary.json`.
 
 ## Run
 
