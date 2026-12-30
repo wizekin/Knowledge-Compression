@@ -1,0 +1,34 @@
+import json,sys,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]; REPO=ROOT.parent
+sys.path.insert(0,str(ROOT)); sys.path.insert(0,str(REPO/"Phase_1"))
+from visual_language import COLLECTIONS,CODES,encode_capsule,glyph
+from independent_decoder import VisualDecodeError,decode_pbm
+from knowledge_capsule import canonical_bytes
+INPUTS=[REPO/"Phase_4/output/pattern_registry/literal_surface_rules_capsule.json",REPO/"Phase_4/output/pattern_registry/structured_json_capsule.json"]
+class Phase5Tests(unittest.TestCase):
+ def setUp(self): self.capsules=[json.loads(p.read_bytes()) for p in INPUTS]
+ def test_all_nine_glyphs_are_unique(self): self.assertEqual(len({glyph(i) for i in range(1,10)}),9)
+ def test_codebook_covers_nine_collections(self): self.assertEqual((len(COLLECTIONS),len(CODES)),(9,9))
+ def test_both_capsules_roundtrip_exactly(self):
+  for c in self.capsules: self.assertEqual(canonical_bytes(decode_pbm(encode_capsule(c))),canonical_bytes(c))
+ def test_pbm_header_height_equals_raster_bytes(self):
+  p=encode_capsule(self.capsules[0]); head,raster=p.split(b"\n",2)[1:]
+  self.assertEqual(int(head.split()[1]),len(raster)); self.assertEqual(head.split()[0],b"8")
+ def test_no_sidecar_required(self):
+  p=encode_capsule(self.capsules[0]); self.assertEqual(canonical_bytes(decode_pbm(p)),canonical_bytes(self.capsules[0]))
+ def test_truncated_raster_rejected(self):
+  with self.assertRaisesRegex(VisualDecodeError,"PBM_RASTER_LENGTH_MISMATCH"): decode_pbm(encode_capsule(self.capsules[0])[:-1])
+ def test_invalid_header_rejected(self):
+  with self.assertRaisesRegex(VisualDecodeError,"INVALID_PBM_HEADER"): decode_pbm(b"P4\n7 2\nxx")
+ def test_unknown_glyph_rejected(self):
+  p=bytearray(encode_capsule(self.capsules[0])); pos=p.index(b"KCVL5\x00\x00\x01")+8
+  glen=int.from_bytes(p[pos:pos+4],"big"); pos+=4+glen
+  elen=int.from_bytes(p[pos:pos+4],"big"); pos+=4+elen+4
+  p[pos:pos+8]=b"\x00"*8
+  with self.assertRaisesRegex(VisualDecodeError,"UNKNOWN_OR_CORRUPT_GLYPH"): decode_pbm(bytes(p))
+ def test_patterns_remain_proposed(self):
+  for c in self.capsules: self.assertTrue(all(x["status"]=="proposed" for x in c["records"]["patterns"]))
+ def test_no_visual_bindings_fabricated(self):
+  for c in self.capsules: self.assertEqual(c["records"]["visual_bindings"],[])
+if __name__=="__main__": unittest.main()
