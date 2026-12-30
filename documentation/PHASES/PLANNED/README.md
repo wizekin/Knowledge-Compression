@@ -1,9 +1,9 @@
 # Planned Phase 0 Closure Work
 
 **Latest completed visual-analysis stage:** Phase 0.3R.  
-**Last completed packet:** Phase 0.3S (29/29 CI tests passed; migration runner passed).
-**Next implementation after S:** Phase 0.3T source snapshots and locator provenance.  
-**Status:** Phase 0.3S is complete for its bounded scope; later packets remain planned.
+**Last completed packet:** Phase 0.3T (18/18 CI tests passed; both provenance manifests verified).
+**Next implementation:** Phase 0.3V-K knowledge-pattern reuse benchmark.
+**Status:** Phase 0.3S and 0.3T are complete for their bounded scopes; later packets remain planned.
 
 ## Sequence
 
