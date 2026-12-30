@@ -288,7 +288,7 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 
 ## Main Phase 5 automated execution record
 
-- GitHub Actions run 70: https://github.com/wizekin/Knowledge-Compression/actions/runs/52810383448 — **success**, Python 3.12, **10/10 tests passed**, runner completed.
+- GitHub Actions run 71: https://github.com/wizekin/Knowledge-Compression/actions/runs/52811023846 — **success**, Python 3.12, **11/11 tests passed**, runner completed. The final test also rejects noncanonical or altered symbol tables.
 - Grammar: KC-VISUAL-LANGUAGE 1.0.0. Nine unique 8×8 monochrome glyphs identify the nine canonical capsule collections.
 - Carrier: PBM P4 width 8; one serialized stream byte per raster row; raster byte count is represented by PBM height. No external sidecar.
 - Independent decoder: separate module, does not import the encoder; both Phase 4 synthetic capsules reconstructed exactly and passed the Phase 1 validator.
@@ -297,4 +297,4 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Zstandard unavailable in runner. Exact canonical hashes and full PBM digests are in Phase_5/output/phase5_report.json.
 - No VISUAL_BINDING records were added. The Phase 4 candidate pattern remains proposed, not validated. The glyphs identify record collections only; record bodies remain canonical JSON bytes carried in the PBM raster.
 - Visual usefulness and natural-image semantics are not measured. No natural photographs, object recognition, semantic image decoding or task comparison was performed. Main Phase 6 remains conditional and is not authorized without a named task and evidence of advantage over IDs/graphs/synthetic alternatives.
-- Actions artifact: Phase_5-52810383448, ID 18264788542, 8,150 bytes, SHA-256 35e5116f3643c486eec88daf15e366005499dfe08e6a2d419a6571a7d886e9d3.
+- Actions artifact: Phase_5-52811023846, ID 18265981420, 8,172 bytes, SHA-256 9b0e43c4c664a6acbf4f378f1a88d89cd61a4ba06aa715d9e66376f68c325041.
