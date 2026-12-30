@@ -2,7 +2,7 @@
   "phase": "Phase_3",
   "title": "Deterministic knowledge acquisition",
   "schema_version": "1.0.0",
-  "phase_revision": 5,
+  "phase_revision": 6,
   "python_version": "3.12",
   "dependencies": [],
   "tests_dir": "Phase_3/tests",
