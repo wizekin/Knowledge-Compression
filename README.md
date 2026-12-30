@@ -12,7 +12,7 @@ The foundational experiments (Phases 0 and 0.2) built source-linked knowledge ca
 
 ## Automated phase workflow
 
-Each phase runs independently through GitHub Actions. The workflow supports both `phases/<ID>/` and root-level `Phase_<ID>/` folders. The workflow runs only that phase's unit tests and its declared implementation command. It records logs, outputs, hashes, and run metadata as an Actions artifact.
+Phases with a `phase.json` manifest run independently through GitHub Actions. The workflow supports both `phases/<ID>/` and root-level `Phase_<ID>/` folders. The original Phases 0 and 0.2 are retained as historical, manually reproducible baselines and are not currently wired into this manifest-driven workflow. The workflow runs only that phase's unit tests and its declared implementation command. It records logs, outputs, hashes, and run metadata as an Actions artifact.
 
 See [Automation](docs/AUTOMATION.md) and [Phase status](docs/PHASE_STATUS.md).
 
