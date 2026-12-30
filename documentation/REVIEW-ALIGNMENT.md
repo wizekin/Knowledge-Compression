@@ -7,6 +7,8 @@
 
 ## Executive decision
 
+> **Supersession note (30 December 2026):** This preliminary reconciliation treated E001 as the next critical-path experiment. That was too strong. The later comparative assessment weighs proposals against the actual implementation and project objective and selects a minimal 0.3S schema/validator before pattern benchmarking. See [RECOMMENDATION-ASSESSMENT.md](RECOMMENDATION-ASSESSMENT.md); it takes precedence wherever this preliminary note conflicts.
+
 The review correctly identifies the largest research gap: **the repository has not tested whether automatically discovered, reusable patterns reduce the cost of encoding unseen information.** Existing phases have primarily transformed manually prepared or bounded records, while the natural-image branch analyses a synthetic drawing.
 
 The recommended correction is not to replace the Knowledge Capsule idea with a log compressor, and not to discard every planned phase. It is to insert one tightly bounded, reproducible pattern-learning preflight and then make the remaining Phase 0 work earn its place.
