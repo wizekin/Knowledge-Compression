@@ -1,0 +1,146 @@
+name: Run one phase
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: Phase directory identifier (for example Phase_0_3N)
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - "phases/**/phase.json"
+      - ".github/workflows/run-phase.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-run-${{ github.event.inputs.phase || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  run-phase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Select phase
+        id: select
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            phase="${{ inputs.phase }}"
+          else
+            changed="$(git diff --name-only HEAD^ HEAD)"
+            mapfile -t manifests < <(printf '%s\n' "$changed" | grep -E '^phases/[^/]+/phase\.json$' || true)
+            if [[ "${#manifests[@]}" -ne 1 ]]; then
+              echo "Expected exactly one changed phase manifest; found ${#manifests[@]}."
+              printf '%s\n' "$changed"
+              exit 1
+            fi
+            phase="$(cut -d/ -f2 <<< "${manifests[0]}")"
+          fi
+          if [[ ! "$phase" =~ ^Phase_[A-Za-z0-9_]+$ ]]; then
+            echo "Invalid phase identifier: $phase"
+            exit 1
+          fi
+          if [[ ! -f "phases/$phase/phase.json" ]]; then
+            echo "Missing phases/$phase/phase.json"
+            exit 1
+          fi
+          echo "phase=$phase" >> "$GITHUB_OUTPUT"
+          echo "Selected phase: $phase"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate phase manifest
+        id: manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          phase="${{ steps.select.outputs.phase }}"
+          python - "$phase" <<'PY'
+          import json, pathlib, sys
+          phase = sys.argv[1]
+          path = pathlib.Path("phases") / phase / "phase.json"
+          data = json.loads(path.read_text(encoding="utf-8"))
+          required = ("tests_dir", "run_command")
+          missing = [key for key in required if not data.get(key)]
+          if missing:
+              raise SystemExit(f"Manifest missing required fields: {missing}")
+          tests = pathlib.Path(data["tests_dir"])
+          if not tests.is_dir():
+              raise SystemExit(f"Tests directory does not exist: {tests}")
+          if not isinstance(data["run_command"], list) or not all(isinstance(x, str) for x in data["run_command"]):
+              raise SystemExit("run_command must be a non-empty JSON array of strings")
+          if not data["run_command"]:
+              raise SystemExit("run_command cannot be empty")
+          print(f"Manifest valid for {phase}")
+          PY
+
+      - name: Run selected phase tests
+        shell: bash
+        run: |
+          set -o pipefail
+          phase="${{ steps.select.outputs.phase }}"
+          mkdir -p "outputs/$phase"
+          python -m unittest discover -s "phases/$phase/tests" -v 2>&1 | tee "outputs/$phase/test.log"
+
+      - name: Execute selected phase
+        shell: bash
+        run: |
+          set -euo pipefail
+          phase="${{ steps.select.outputs.phase }}"
+          python - "$phase" <<'PY' | tee "outputs/$phase/execution.log"
+          import json, pathlib, subprocess, sys
+          phase = sys.argv[1]
+          manifest = json.loads((pathlib.Path("phases") / phase / "phase.json").read_text(encoding="utf-8"))
+          command = manifest["run_command"]
+          print("Executing:", " ".join(command), flush=True)
+          subprocess.run(command, check=True)
+          PY
+
+      - name: Write run metadata
+        if: always()
+        shell: bash
+        run: |
+          phase="${{ steps.select.outputs.phase }}"
+          if [[ -n "$phase" && -d "outputs/$phase" ]]; then
+            PHASE="$phase" python - <<'PY'
+          import hashlib, json, os, pathlib, platform, subprocess
+          phase = os.environ["PHASE"]
+          root = pathlib.Path("outputs") / phase
+          files = {}
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.name != "run_metadata.json":
+                  files[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+          metadata = {
+              "phase": phase,
+              "commit_sha": os.environ.get("GITHUB_SHA"),
+              "run_id": os.environ.get("GITHUB_RUN_ID"),
+              "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+              "python_version": platform.python_version(),
+              "file_sha256": files,
+          }
+          (root / "run_metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+          PY
+          fi
+
+      - name: Upload phase logs and outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.select.outputs.phase || 'phase-run' }}-${{ github.run_id }}
+          path: outputs/${{ steps.select.outputs.phase }}/
+          if-no-files-found: warn
+          retention-days: 30
