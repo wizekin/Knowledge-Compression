@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
-**Revision:** updated after Main Phase 4 final integrity CI, 30 December 2026.  
-**Current implementation stage:** Main Phase 4 complete for bounded synthetic structural-pattern discovery; GitHub Actions run 69 passed 22/22 tests and the runner. Main Phases 1–4 are implemented within their declared scopes.  
+**Revision:** updated after Main Phase 5 PBM carrier CI, 30 December 2026.  
+**Current implementation stage:** Main Phase 5 complete for a bounded reversible visual-language/PBM carrier experiment; GitHub Actions run 70 passed 10/10 tests and the runner. Main Phases 1–5 are implemented within their declared scopes.  
 **Current research status:** one text-track structural pattern reused 1/1 held-out synthetic claim, but complete codec cost (1,338 B) exceeded raw (557 B) and XZ (360 B). The structured-JSON track had 0/1 held-out reuse and cost 911 B versus raw 589 B and XZ 388 B. External-source fidelity, semantic generalization, compression advantage and natural-image knowledge decoding remain unestablished.  
-**Next action:** Main Phase 5 is not yet authorized as an implementation phase: visual-language work remains gated on reusable patterns worth visualising and a defined task. Phase 0.3U-G and E001 remain optional.
+**Next action:** Main Phase 6 remains conditional and is not authorized without a named task showing that natural-image or Knowledge Forest navigation adds value over simpler alternatives. Phase 0.3U-G and E001 remain optional.
 
 ## 1. Authority and scope
 
@@ -181,8 +181,8 @@ The seven main phases remain the high-level programme. The Phase 0 packets above
 2. **Phase 2 — Source identity and provenance. COMPLETE FOR BOUNDED SCOPE.** `KC-SOURCE-PROVENANCE` 1.0.0 sidecar; GitHub Actions run 57 passed 14/14 tests and the runner. Work, edition, version, manifestation and capture completeness remain distinct; JSON Pointer field links carry scoped value hashes and explicit missing states. One synthetic structured-record snapshot and six field links verified. The Phase 1 capsule wire format and historical 0.3T.1 format are unchanged. External publisher fidelity is not established.
 3. **Phase 3 — Deterministic knowledge acquisition. COMPLETE FOR BOUNDED SCOPE.** Two independent adapters emit Phase 1 canonical capsules: (A) strict normalized-JSON entity/predicate/relation import with JSON Pointer provenance; (B) exact two-slot literal surface rules over one-statement-per-line UTF-8 text, with unmatched/ambiguous residuals and verified byte spans. GitHub Actions run 65 passed 29/29 tests. Synthetic results: structured track 3 entities/1 predicate/2 relations; text track 4 exact claims from 5 lines (1 unmatched, 0 ambiguous). Both capsules passed structural validation and provenance verification. No general NLP, external-source truth, compression or visual advantage is claimed.
 4. **Phase 4 — Automatic pattern discovery and reusable knowledge structures. COMPLETE FOR BOUNDED SYNTHETIC SCOPE.** Run 69 passed 22/22 tests and the runner. One text-track pattern was learned from two training claims and reused on the one held-out claim (1/1); exact canonical reconstruction passed. The structured-JSON track learned no pattern and reused 0/1 held-out claims. Complete held-out codec costs were 1,338 B (text) and 911 B (structured), both larger than raw (557 B/589 B) and XZ (360 B/388 B). Zstandard was unavailable in the runner; the custom byte-pair grammar baseline is Re-Pair-style, not reference Re-Pair. Candidate PATTERN records remain `proposed`, not validated. The final rerun also hashes the shared model and per-record slot maps, and mutation tests reject tampered model/slot values. No compression advantage, semantic generalization, external-source fidelity or visual usefulness is established.
-5. **Phase 5 — Mathematical visual language and PBM representation.** Design symbols for accepted canonical types and learned patterns. Keep the visual grammar separate from the PBM bitstream carrier; require an independent decoder.
-6. **Phase 6 — Knowledge Forest and natural-image integration (conditional).** Compare natural photos against synthetic canvases, random address spaces, graph navigation, and numeric identifiers on a named task. Do not start without measured usefulness.
+5. **Phase 5 — Mathematical visual language and PBM representation. COMPLETE FOR BOUNDED CARRIER SCOPE.** Run 70 passed 10/10 tests. Nine distinct 8×8 glyphs identify the nine canonical record collections; the envelope, in-band symbol table, record lengths and canonical JSON record payloads are carried in PBM P4 (width 8, one stream byte per raster row). A separate decoder reconstructed both Phase 4 capsules exactly with no sidecar. Text capsule: PBM 7,849 B vs canonical JSON 6,688 B and XZ 1,716 B. Structured capsule: PBM 4,702 B vs 3,663 B and XZ 1,236 B. The Phase 4 pattern remains proposed; no VISUAL_BINDING was added. This is a reversible raster carrier, not a compression win, semantic visual language, natural-image decoder or visual-usefulness result.
+6. **Phase 6 — Knowledge Forest and natural-image integration (conditional; not authorized).** Define a concrete task and compare natural photos against synthetic canvases, random address spaces, graph navigation, and numeric identifiers. Do not start without measured usefulness.
 7. **Phase 7 — Numerical/entropy codec and independent decoder.** Test injectivity, exact reconstruction, integer growth, field-aware coding, shared dictionaries, residuals, and full cost. A Unique Number Formula or bijection is not presumed compact; retain it only if measured against strong coding baselines.
 
 
@@ -234,3 +234,15 @@ Phase 1 establishes a carrier-independent canonical model with nine collections:
 - Pattern/grammar reuse must be compared with grammar-based compressors, not only a general-purpose compressor.
 - A mathematical bijection is not a compression gain unless code lengths improve under the tested distribution.
 - Natural images, visual symbols, and forest navigation are optional research branches and must earn their place through separate measurements.
+
+
+### Main Phase 5 completion record
+
+GitHub Actions run 70 (https://github.com/wizekin/Knowledge-Compression/actions/runs/52810383448) succeeded on Python 3.12: **10/10 tests passed** and the runner completed. The independent decoder does not import encoder code. Both Phase 4 synthetic capsules reconstructed exactly and passed the Phase 1 validator.
+
+- Nine distinct 8×8 monochrome glyphs identify SOURCE, ENTITY, PREDICATE, CLAIM, EVIDENCE, EXCERPT, CONTEXT, PATTERN and VISUAL_BINDING collections.
+- PBM P4 width is 8; each serialized byte becomes one raster row. The PBM height carries the exact raster byte count; no sidecar is required. The in-band grammar descriptor, envelope, record lengths, glyphs and PBM header are included in the measured cost.
+- Text fixture: PBM **7,849 B**, canonical JSON **6,688 B**, XZ **1,716 B**. Structured fixture: PBM **4,702 B**, canonical JSON **3,663 B**, XZ **1,236 B**. Zstandard was unavailable in the runner.
+- Exact decoded canonical hashes matched: text `3095d06063d8155bed75e8cb78fca97b88102da802945111f2cd8dc9ebcbdc5f`; structured `81e181b9f4b5b212fe4936391e645018ab926abdc85a4faaa84d561f50295282`.
+- PBM outputs: `Phase_5/output/literal_surface_rules.pbm` (7,849 B; SHA-256 `d9e93d9f8ead637563f158ee935c84336d7c1f08394ab5c1b1dec3c2af039320`) and `Phase_5/output/structured_json.pbm` (4,702 B; full digest in generated report).
+- No visual usefulness task was run. Glyphs identify record collections only; record bodies remain canonical JSON bytes carried as raster rows. No natural images, learned-pattern bindings, or semantic photograph decoding were implemented. The Phase 4 candidate remains proposed and no VISUAL_BINDING records were fabricated.
