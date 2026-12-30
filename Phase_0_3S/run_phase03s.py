@@ -15,7 +15,8 @@ def main():
     for source,fixture in cases:
         raw=(REPO/source).read_bytes()
         migrated=migrate(json.loads(raw.decode("utf-8")))
-        expected=(ROOT/"fixtures"/fixture).read_bytes().rstrip(b"\n")
+        expected_obj=json.loads((ROOT/"fixtures"/fixture).read_text(encoding="utf-8"))
+        expected=canonical_bytes(expected_obj)
         actual=canonical_bytes(migrated)
         if actual!=expected: raise RuntimeError(f"migration vector mismatch: {source}")
         results.append({"source":source,"source_sha256":hashlib.sha256(raw).hexdigest(),
