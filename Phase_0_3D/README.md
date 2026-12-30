@@ -1,5 +1,5 @@
 # Knowledge Compression — Phase 0.3D
-## Independent Evaluation and Generalization Probe
+## Held-out Generalization Probe (Coverage Only)
 
 ### Purpose
 Phase 0.3D tests the unchanged Phase 0.3C extractor on a held-out set of source sentences whose grammatical forms were not used to write the 0.3C rules. It separates three things that were previously easy to confuse:
@@ -38,7 +38,7 @@ Some inputs contain coordinated clauses or pronouns whose referents depend on su
 - The exact blind input bytes are SHA-256 hashed in `output/run_summary.json`.
 - Predictions are written separately to `output/predictions.json`.
 
-### Independent annotation protocol
+### Optional annotation extension (not required)
 1. Freeze `blind/heldout_sentences.json` and record its SHA-256.
 2. Give an annotator **only** the blind sentence file and `annotations/gold_annotations_template.json`. Do not show Phase 0.3C rules or Phase 0.3D predictions.
 3. Annotate every sentence literally. Capture actor, subject, predicate, objects, origin/destination/location, quantities/units, time, modality, polarity, attribution, scope and temporal status when expressed.
@@ -47,7 +47,7 @@ Some inputs contain coordinated clauses or pronouns whose referents depend on su
 6. Freeze the adjudicated file as `annotations/gold_annotations.json`, set top-level `annotation_status` to `FROZEN_INDEPENDENT`, and each completed sentence's status to `ANNOTATED`.
 7. Only then reveal the predictions and run the scorer.
 
-If independent annotators are not available, label annotations as **developer-authored** and do not call the result independent.
+Independent annotation is not a required project step. The primary automated follow-up is the Phase 0.3F structural/provenance audit; it does not calculate semantic accuracy. If a human annotation experiment is ever run separately, it must be labelled according to its actual provenance.
 
 ### Scoring
 Run:
@@ -58,7 +58,7 @@ python -m unittest -v
 python score_phase03d.py
 ```
 
-The scorer refuses to run unless the gold file is explicitly marked `FROZEN_INDEPENDENT` and every sentence is annotated. It checks IDs and computes exact field-value agreement for single-proposition sentences. Multi-proposition sentences are marked unscorable by the current exact-match scorer rather than being incorrectly compared with only the first proposition.
+The legacy optional scorer refuses to run unless the gold file is explicitly marked `FROZEN_INDEPENDENT` and every sentence is annotated. This scorer is not required for the phase's coverage result or for the current automated workflow. It checks IDs and computes exact field-value agreement for single-proposition sentences. Multi-proposition sentences are marked unscorable by the current exact-match scorer rather than being incorrectly compared with only the first proposition.
 
 The current scorer is deliberately conservative. It does not yet compute proposition-level precision/recall across multiple propositions, nor does it normalize semantically equivalent but differently represented values. Any normalization policy must be specified before inspecting model errors.
 
