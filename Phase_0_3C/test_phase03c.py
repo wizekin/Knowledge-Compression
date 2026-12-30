@@ -23,6 +23,10 @@ class ExtractorTests(unittest.TestCase):
         x=extract_one({'id':'T','text':'The committee met in Berlin on Tuesday.'})
         self.assertEqual(x['status'],'UNSUPPORTED')
         self.assertIsNone(x['proposition']['predicate'])
+    def test_default_input_uses_canonical_sibling_phase03b_dataset(self):
+        self.assertEqual(DEFAULT_INPUT, Path(__file__).resolve().parent.parent / 'Phase_0_3B' / 'blind_sentences.json')
+        self.assertTrue(DEFAULT_INPUT.is_file())
+
     def test_runner_does_not_read_gold(self):
         with tempfile.TemporaryDirectory() as td:
             s=run(DEFAULT_INPUT,Path(td))
