@@ -163,9 +163,9 @@ class Phase3Tests(unittest.TestCase):
         self.assertEqual(result["excerpt_spans_verified"], 1)
 
     def test_cr_only_line_endings_are_supported(self):
-        raw = b"Lingen is located in Germany.\\rNot mapped.\\r"
+        raw = b"Lingen is located in Germany.\rNot mapped.\r"
         capsule, manifest, residuals, _ = self.build(raw=raw)
-        self.assertEqual(residuals[0]["raw_text"], "Not mapped.\\r")
+        self.assertEqual(residuals[0]["raw_text"], "Not mapped.\r")
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
             write_outputs(capsule, manifest, residuals, {}, raw, out)
