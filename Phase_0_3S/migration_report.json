@@ -1,6 +1,6 @@
 {
   "phase": "0.3S",
-  "status": "IMPLEMENTATION_COMMITTED_CI_PENDING",
+  "status": "CI_PASS_STRUCTURAL_VALIDITY_ONLY",
   "input_fixtures": [
     {
       "path": "Phase_0_2/capsule.json",
@@ -33,5 +33,13 @@
     "Polarity, modality and uncertainty are unknown unless explicitly encoded in a new-format record."
   ],
   "validation_claim": "All results indicate structural validity only, not source truth or correctness of the historical interpretation.",
-  "conformance_tests": 29
+  "conformance_tests": 29,
+  "ci_run": {
+    "run_id": 52742336111,
+    "run_number": 33,
+    "tests_passed": 29,
+    "tests_failed": 0,
+    "output_commit": "386c6ff596b7dc83f24d381556af501223988fa2",
+    "artifact_id": 18238040385
+  }
 }
