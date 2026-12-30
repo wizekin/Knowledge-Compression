@@ -55,9 +55,10 @@ def field_delta(triples):
             out.append(zigzag(v-prev)); prev=v
     return out
 
-def artifact(values,codec):
+def artifact(values,codec,transform=0,arity=0):
     payload,bits=encode_values(values,codec)
-    return MAGIC+struct.pack(">BII",CODECS[codec],len(values),bits)+payload
+    if transform not in (0,1) or (transform==0 and arity!=0) or (transform==1 and arity<2): raise ValueError("INVALID_TRANSFORM_METADATA")
+    return MAGIC+struct.pack(">BBHII",CODECS[codec],transform,arity,len(values),bits)+payload
 
 def run(corpus=None):
     # Deterministic fixture is deliberately labelled synthetic; external corpus can be supplied as a capsule JSON.
@@ -86,7 +87,7 @@ def run(corpus=None):
     results=[]
     for label,seq in [("flat_unsigned",flat),("fieldwise_delta_zigzag",fieldwise)]:
         for codec in CODECS:
-            blob=artifact(seq,codec)
+            blob=artifact(seq,codec,transform=1,arity=3) if label=="fieldwise_delta_zigzag" else artifact(seq,codec)
             # Complete envelope includes magic, codec, count and exact bit length.
             results.append({"representation":label,"codec":codec,"bytes":len(blob),"payload_bits":struct.unpack(">I",blob[9:13])[0]})
     baselines={"canonical_json":raw,"zlib_9":zlib.compress(raw,9),"bz2_9":bz2.compress(raw,compresslevel=9),"xz_9":lzma.compress(raw,preset=9)}
