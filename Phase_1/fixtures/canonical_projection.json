@@ -1,0 +1,13 @@
+{
+  "project": {
+    "name": {"type": "string", "value": "Example industrial project"},
+    "capacity": {"type": "integer", "value": 120},
+    "operational": {"state": "present", "value": {"type": "boolean", "value": false}},
+    "target_year": {"type": "null"},
+    "missing_commissioning_date": {"state": "unknown"}
+  },
+  "registry": {
+    "publisher": "Example registry",
+    "record_id": {"type": "string", "value": "REG-001"}
+  }
+}
