@@ -1,7 +1,7 @@
 # Phase 0 Closure Archive and Next Main Phase
 
 **Latest completed visual-analysis stage:** Phase 0.3R.  
-**Last completed packet:** Main Phase 5 — Mathematical visual language and PBM representation (GitHub Actions run 70 passed; 10/10 tests; exact independent decoding of two synthetic capsules).  
+**Last completed packet:** Main Phase 5 — Mathematical visual language and PBM representation (GitHub Actions run 71 passed; 11/11 tests; exact independent decoding of two synthetic capsules).  
 **Previous packet:** Main Phase 2 — Source identity and field-level provenance (run 57 passed; 14/14 tests; one synthetic snapshot and six field links).  
 **Next implementation:** Main Phase 6 is conditional, not authorized: a named task must demonstrate that natural-image/Knowledge Forest navigation adds value over simpler alternatives. 0.3U-G and E001 remain optional.  
 **Status:** Phase 0.3S, 0.3T, 0.3V-K, 0.3W and 0.3X are complete for their bounded scopes. Main Phases 1–5 are complete for their declared bounded scopes. Phase 4 found only one within-fixture held-out recurrence and no storage win. Phase 5 established reversible PBM transport for canonical records, but PBM was larger than JSON and XZ; visual usefulness and natural-image semantics remain unmeasured.
