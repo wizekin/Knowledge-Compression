@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
-from phase03x_decision import assess_phase0
+from phase03x_decision import assess_phase0, evaluate_fixed_queries
 
 
 def evidence():
@@ -43,6 +43,14 @@ def evidence():
 
 
 class Phase03XDecisionTests(unittest.TestCase):
+    def test_legacy_fixed_queries_pass_on_both_capsules(self):
+        root = HERE.parent
+        for relative in ("Phase_0/capsule.json", "Phase_0_2/capsule_phase02.json"):
+            capsule = __import__("json").loads((root / relative).read_text(encoding="utf-8"))
+            result = evaluate_fixed_queries(capsule)
+            self.assertEqual(result["passed"], 10, relative)
+            self.assertEqual(result["total"], 10, relative)
+
     def test_structural_gates_allow_limited_phase_one(self):
         result = assess_phase0(*evidence())
         self.assertEqual(result["status"], "PASS")
