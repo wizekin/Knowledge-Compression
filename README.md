@@ -14,7 +14,7 @@ These are separate outcomes. A successful round-trip is not semantic understandi
 
 ## Current position
 
-Main Phase 1 is implemented as KC-KNOWLEDGE-CAPSULE 1.0.0. GitHub Actions run 56 passed 19/19 tests and the phase runner. Both frozen 0.3S.1 capsules migrated with all seven existing record collections and payloads preserved; the synthetic source-field contract passed 7/7 declared mappings. Main Phase 2 now adds versioned source identity, exact snapshot hashing and explicit field-level provenance links. Its local Python 3.13 run passed 14/14 tests and verified six synthetic field links; the GitHub Actions run is pending. Neither phase establishes fidelity to an external publisher source or the manually curated Phase 0 claims. Phase 0.3X's negative pattern/storage result and unmeasured visual usefulness remain binding.
+Main Phase 1 is implemented as KC-KNOWLEDGE-CAPSULE 1.0.0. GitHub Actions run 56 passed 19/19 tests and the phase runner. Both frozen 0.3S.1 capsules migrated with all seven existing record collections and payloads preserved; the synthetic source-field contract passed 7/7 declared mappings. Main Phase 2 now adds versioned source identity, exact snapshot hashing and explicit field-level provenance links. GitHub Actions run 57 passed 14/14 tests and the runner on Python 3.12. The synthetic fixture verified one structured-record snapshot and six field links. Neither phase establishes fidelity to an external publisher source or the manually curated Phase 0 claims. Phase 0.3X's negative pattern/storage result and unmeasured visual usefulness remain binding.
 
 Natural images and the Knowledge Forest remain conditional research directions. Phases 0.3P–R use a synthetic PBM image and do not demonstrate natural-image semantic decoding.
 
