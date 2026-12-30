@@ -1,12 +1,1 @@
-test_changed_sentence_text_rejected (test_phase03f.Phase03FTests.test_changed_sentence_text_rejected) ... ok
-test_end_to_end_score_with_frozen_fixture (test_phase03f.Phase03FTests.test_end_to_end_score_with_frozen_fixture) ... ok
-test_false_positive_and_negative (test_phase03f.Phase03FTests.test_false_positive_and_negative) ... ok
-test_incomplete_sentence_set_rejected (test_phase03f.Phase03FTests.test_incomplete_sentence_set_rejected) ... ok
-test_perfect_metrics (test_phase03f.Phase03FTests.test_perfect_metrics) ... ok
-test_slot_flattening_keeps_sentence_and_role (test_phase03f.Phase03FTests.test_slot_flattening_keeps_sentence_and_role) ... ok
-test_template_is_not_accepted_as_frozen (test_phase03f.Phase03FTests.test_template_is_not_accepted_as_frozen) ... ok
-
-----------------------------------------------------------------------
-Ran 7 tests in 0.006s
-
-OK
+Historical test transcript for the optional legacy manual-annotation scorer only (7 tests). It is not the Phase 0.3F automated-audit test result. The current automated audit has its own tests in `tests/test_phase03f_automated_audit.py`; see the GitHub Actions run linked from the phase status record.
