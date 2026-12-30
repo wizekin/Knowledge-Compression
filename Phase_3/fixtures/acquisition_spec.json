@@ -1,0 +1,32 @@
+{
+  "spec_version": "1.0.0",
+  "source": {
+    "id": "SRC-PHASE3-SYNTHETIC-TEXT",
+    "identity": {"state": "declared", "value": "Phase 3 synthetic text fixture"},
+    "capture_kind": "synthetic_fixture_text",
+    "capture_scope": "entire checked-in fixture file"
+  },
+  "context_id": "CTX-PHASE3-FIXTURE",
+  "entities": [
+    {"id": "ENT-LINGEN", "entity_type": "location", "label": "Lingen", "aliases": ["Lingen"]},
+    {"id": "ENT-MARL", "entity_type": "location", "label": "Marl", "aliases": ["Marl"]},
+    {"id": "ENT-MUENCHEN", "entity_type": "location", "label": "München", "aliases": ["München"]},
+    {"id": "ENT-GERMANY", "entity_type": "country", "label": "Germany", "aliases": ["Germany"]},
+    {"id": "ENT-RWE", "entity_type": "organisation", "label": "RWE", "aliases": ["RWE"]},
+    {"id": "ENT-FACILITY", "entity_type": "facility", "label": "hydrogen facility", "aliases": ["the hydrogen facility"]}
+  ],
+  "rules": [
+    {
+      "rule_id": "RULE-LOCATED-IN", "predicate_id": "PRED-LOCATED-IN", "predicate_label": "located in",
+      "ordered_roles": ["subject", "location"], "subject_role": "subject", "object_role": "location",
+      "subject_entity_ids": ["ENT-LINGEN", "ENT-MARL", "ENT-MUENCHEN"], "object_entity_ids": ["ENT-GERMANY"],
+      "prefix": "", "infix": " is located in ", "suffix": ".", "polarity": "positive", "modality": "asserted"
+    },
+    {
+      "rule_id": "RULE-OPERATES", "predicate_id": "PRED-OPERATES", "predicate_label": "operates",
+      "ordered_roles": ["operator", "asset"], "subject_role": "operator", "object_role": "asset",
+      "subject_entity_ids": ["ENT-RWE"], "object_entity_ids": ["ENT-FACILITY"],
+      "prefix": "", "infix": " operates ", "suffix": ".", "polarity": "positive", "modality": "asserted"
+    }
+  ]
+}
