@@ -1,11 +1,11 @@
-# Planned Phase 0 Closure Work
+# Phase 0 Closure Archive and Next Main Phase
 
 **Latest completed visual-analysis stage:** Phase 0.3R.  
-**Last completed packet:** Phase 0.3X — integrated Phase 0 decision (run 52 passed; 12/12 Phase X tests, 20/20 legacy fixed queries and all reproduced upstream suites/runners passed).  
-**Next implementation:** Main Phase 1 — Architecture and canonical knowledge model, limited to specification and explicit source-field fidelity contracts. 0.3U-G and E001 remain optional.  
-**Status:** Phase 0.3S, 0.3T, 0.3V-K, 0.3W and 0.3X are complete for their bounded scopes. The X decision records schema/provenance/decoder structural passes, but source-field fidelity is not established, pattern reuse/storage are negative on the tested corpus, and visual usefulness is unmeasured.
+**Last completed packet:** Main Phase 1 — Architecture and canonical knowledge model (run 56 passed; 19/19 tests; both legacy capsules migrated; 7/7 synthetic field mappings passed).  
+**Next implementation:** Main Phase 2 — Source identity and provenance. 0.3U-G and E001 remain optional.  
+**Status:** Phase 0.3S, 0.3T, 0.3V-K, 0.3W and 0.3X are complete for their bounded scopes. Main Phase 1 is complete for the 1.0.0 architecture and synthetic field-contract fixture. This does not establish fidelity to external sources or the manually curated Phase 0 claims; pattern reuse/storage remain negative on the tested corpus, and visual usefulness remains unmeasured.
 
-## Sequence
+## Archived Phase 0 sequence
 
 | Order | Work | Dependency | Reason |
 |---|---|---|---|
