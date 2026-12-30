@@ -19,10 +19,10 @@ def gamma(r):
 def delta(r):
     b=gamma(r); return (1<<(b-1))|r.get(b-1)
 def decode(blob):
-    if len(blob)<13 or blob[:4]!=MAGIC: raise ValueError("BAD_PHASE7_HEADER")
-    code,count,bits=struct.unpack(">BII",blob[4:13])
+    if len(blob)<16 or blob[:4]!=MAGIC: raise ValueError("BAD_PHASE7_HEADER")
+    code,transform,arity,count,bits=struct.unpack(">BBHII",blob[4:16])
     if code not in ID_TO_CODEC: raise ValueError("UNKNOWN_CODEC_ID")
-    payload=blob[13:]
+    payload=blob[16:]
     if bits>len(payload)*8 or len(payload)!=(bits+7)//8: raise ValueError("INVALID_PAYLOAD_LENGTH")
     name=ID_TO_CODEC[code]; out=[]
     if name=="varint":
@@ -45,4 +45,15 @@ def decode(blob):
         else: out=[delta(r)-1 for _ in range(count)]
         if r.pos!=bits: raise ValueError("TRAILING_CODE_BITS")
     if len(out)!=count: raise ValueError("COUNT_MISMATCH")
-    return out
+    if transform==0:
+        if arity!=0: raise ValueError("INVALID_RAW_TRANSFORM_ARITY")
+        return out
+    if transform!=1 or arity<2 or count%arity: raise ValueError("INVALID_FIELD_DELTA_METADATA")
+    cols=[]; offset=0
+    for _ in range(arity):
+        prev=0; col=[]
+        for value in out[offset:offset+count//arity]:
+            diff=value//2 if value%2==0 else -(value//2)-1
+            prev+=diff; col.append(prev)
+        cols.append(col); offset+=count//arity
+    return [cols[col][row] for row in range(count//arity) for col in range(arity)]
