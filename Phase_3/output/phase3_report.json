@@ -1,0 +1,49 @@
+{
+  "source_lines": 5,
+  "matched_statements": 4,
+  "unmatched_lines": 1,
+  "ambiguous_lines": 0,
+  "canonical_counts": {
+    "sources": 1,
+    "entities": 6,
+    "predicates": 2,
+    "claims": 4,
+    "evidence": 4,
+    "excerpts": 4,
+    "contexts": 1,
+    "patterns": 0,
+    "visual_bindings": 0
+  },
+  "source_sha256": "2e6ea16f94fcddce7992d1c26b063bb6c2090882b0d4457c5661eeb1d1f55685",
+  "classification": "DETERMINISTIC_RULE_EXTRACTION_NOT_GENERAL_NLP",
+  "canonical_validation": {
+    "valid": true,
+    "classification": "STRUCTURAL_VALIDITY_ONLY",
+    "schema_version": "1.0.0",
+    "counts": {
+      "sources": 1,
+      "entities": 6,
+      "predicates": 2,
+      "claims": 4,
+      "evidence": 4,
+      "excerpts": 4,
+      "contexts": 1,
+      "patterns": 0,
+      "visual_bindings": 0
+    }
+  },
+  "provenance_verification": {
+    "valid": true,
+    "snapshot_bytes_verified": 163,
+    "excerpt_spans_verified": 4,
+    "classification": "EXACT_SOURCE_SPAN_AND_DECLARED_LINKS_VERIFIED"
+  },
+  "limitations": [
+    "synthetic fixture only",
+    "exact literal templates; no general prose understanding",
+    "no external publisher source or source-truth validation",
+    "unmatched and ambiguous lines remain residuals",
+    "no compression or visual encoding measured"
+  ],
+  "visual_carrier_connection": "emits source-traceable typed entities and ordered relations as candidate units for a later mathematical visual grammar; no image encoding/decoding is implemented"
+}
