@@ -19,7 +19,7 @@ class BitWriter:
 
 def gamma_bits(w,n):
     if n < 1: raise ValueError("GAMMA_REQUIRES_POSITIVE")
-    b=n.bit_length(); w.put(0,b-1); w.put(n-(1<<(b-1)),b-1)
+    b=n.bit_length(); w.put(0,b-1); w.put(n,b)
 def delta_bits(w,n):
     if n < 1: raise ValueError("DELTA_REQUIRES_POSITIVE")
     b=n.bit_length(); gamma_bits(w,b); w.put(n,b)
