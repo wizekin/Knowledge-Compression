@@ -15,6 +15,12 @@ class Phase03PortabilityTests(unittest.TestCase):
         self.assertNotIn("/mnt/data/",source)
         self.assertIn("ROOT.parent / 'Phase_0_2' / 'capsule_phase02.json'",source)
 
+    def test_runner_writes_generated_files_to_output_directory(self):
+        source=SCRIPT.read_text(encoding='utf-8')
+        self.assertIn("OUT=ROOT/'output'",source)
+        self.assertIn("OUT/'phase03_report.json'",source)
+        self.assertIn("OUT/'phase03_test_cases.json'",source)
+
     def test_runner_records_relative_provenance_path(self):
         source=SCRIPT.read_text(encoding="utf-8")
         self.assertIn("'source_capsule':'Phase_0_2/capsule_phase02.json'",source)
