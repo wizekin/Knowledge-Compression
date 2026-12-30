@@ -248,8 +248,6 @@ def validate_capsule(obj: dict) -> dict:
             if len(refs)!=len(set(refs)): _fail("DUPLICATE_REFERENCE",p+"."+field,"duplicate context reference")
             for i,rid in enumerate(refs):
                 if rid not in indexes[ns]: _fail("UNRESOLVED_REFERENCE",f"{p}.{field}[{i}]",f"{ns} reference {rid!r} does not resolve")
-        if cid in indexes["CONTEXT"]:
-            pass
     for claim_id, claim in indexes["CLAIM"].items():
         context_id=claim["context_ref"]
         if claim_id not in indexes["CONTEXT"][context_id]["claim_refs"]:
