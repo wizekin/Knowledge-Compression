@@ -13,7 +13,7 @@ This page is the navigation index for implemented, historical, and planned phase
 
 | Phase | Scope | Recorded status | Entry |
 |---|---|---|---|
-| LS-0 | Baseline audit of the existing language-to-knowledge path | Implemented; awaiting CI execution; diagnostic only, not semantic accuracy | [README](../../Phase_LS0/README.md) · [manifest](../../Phase_LS0/phase.json) |
+| LS-0 | Baseline audit of the existing language-to-knowledge path | Complete for bounded baseline characterization; 12 probes, 2 exact matches and 10 residuals; not semantic accuracy | [README](../../Phase_LS0/README.md) · [manifest](../../Phase_LS0/phase.json) |
 
 The lexical-semantic track is now the active priority. Compression-first Phase 7.2 work is paused until the system's ability to interpret and structure meaning has been improved and evaluated.
 
