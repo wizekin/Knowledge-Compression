@@ -33,7 +33,7 @@ This page is the navigation index for implemented, historical, and planned phase
 | 0.3P | Synthetic PBM P4 reference rendering | 21/21 CI tests; 28 primitives rendered | [design](../../Phase_0_3P/docs/phase03p_design.md) · [report](../../Phase_0_3P/output/phase03p_report.md) |
 | 0.3Q | Pixel-only statistics and multi-scale occupancy | 19/19 CI tests; 595 connected components | [design](../../Phase_0_3Q/docs/phase03q_design.md) · [report](../../Phase_0_3Q/output/phase03q_report.md) |
 | 0.3R | Pixel-only Hough line candidates | 11/11 CI tests; configured cap selected 80 peaks; omitted-candidate count is not yet calculated | [design](../../Phase_0_3R/docs/phase03r_design.md) · [report](../../Phase_0_3R/output/phase03r_report.md) |
-| 0.3S | Canonical capsule schema and early conformance parser | Implementation committed; automated verification pending | [README](../../Phase_0_3S/README.md) · [manifest](../../Phase_0_3S/phase.json) |
+| 0.3S | Canonical capsule schema and early conformance parser | 29/29 CI tests passed; migration runner passed | [README](../../Phase_0_3S/README.md) · [manifest](../../Phase_0_3S/phase.json) |
 
 For the evidence provenance of every row, see [Phase status](../../docs/PHASE_STATUS.md).
 
