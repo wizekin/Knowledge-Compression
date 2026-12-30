@@ -106,7 +106,7 @@ class CanonicalCapsuleTests(unittest.TestCase):
         obj=copy.deepcopy(self.valid0); c=obj["records"]["claims"][0]
         c["polarity"]={"state":"present","value":{"type":"polarity","value":"negative"}}
         c["modality"]={"state":"present","value":{"type":"modality","value":"planned"}}
-        c["uncertainty"]={"state":"present","value":{"type":"uncertainty","kind":"qualitative","value":"low"}}
+        c["uncertainty"]={"state":"present","value":{"type":"uncertainty","kind":"qualitative","value":{"type":"string","value":"low"}}}
         c["qualifiers"].append({"key":"scope","state":"present","value":{"type":"scope","kind":"temporal","value":"at FID"}})
         self.assertTrue(validate_capsule(obj)["valid"])
 
@@ -128,6 +128,15 @@ class CanonicalCapsuleTests(unittest.TestCase):
         self.assertTrue(validate_capsule(obj)["valid"])
         self.assertEqual(len([c for c in obj["records"]["claims"] if c["predicate_ref"]==a["predicate_ref"]]),2)
 
+    def test_unknown_state_cannot_carry_value(self):
+        obj=copy.deepcopy(self.valid0)
+        obj["records"]["claims"][0]["qualifiers"].append({"key":"unknown_with_value","state":"unknown","value":{"type":"string","value":"x"}})
+        self.assertCode("UNEXPECTED_STATE_VALUE",obj)
+
+    def test_uncertainty_value_is_typed(self):
+        obj=copy.deepcopy(self.valid0)
+        obj["records"]["claims"][0]["uncertainty"]={"state":"present","value":{"type":"uncertainty","kind":"qualitative","value":"low"}}
+        self.assertCode("EXPECTED_OBJECT",obj)
     def test_noncanonical_float_rejected(self):
         with self.assertRaises(ValidationError) as cm: canonical_bytes({"value":1.25})
         self.assertEqual(cm.exception.code,"FLOAT_NOT_CANONICAL")
