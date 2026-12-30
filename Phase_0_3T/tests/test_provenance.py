@@ -101,7 +101,30 @@ class ProvenanceTests(unittest.TestCase):
             verify_provenance(self.capsule, bad, self.root)
         self.assertEqual(cm.exception.code, "INVALID_BYTE_RANGE")
 
-    def test_locator_must_match_canonical_excerpt_text_even_if_hash_is_rewritten(self):\n        bad = copy.deepcopy(self.manifest)\n        locator = next(x for x in bad["locators"] if x["kind"] == "capsule_excerpt_text")\n        locator["start_byte"] += 1\n        locator["text_sha256"] = sha256((self.root / next(s["path"] for s in bad["snapshots"] if s["snapshot_id"] == locator["snapshot_id"])).read_bytes()[locator["start_byte"]:locator["end_byte_exclusive"]])\n        with self.assertRaises(ProvenanceError) as cm:\n            verify_provenance(self.capsule, bad, self.root)\n        self.assertEqual(cm.exception.code, "LOCATOR_CAPSULE_TEXT_MISMATCH")\n\n    def test_evidence_span_must_match_canonical_evidence_link(self):\n        bad = copy.deepcopy(self.manifest)\n        bad["evidence_spans"][0]["excerpt_id"] = "S001_EX5"\n        with self.assertRaises(ProvenanceError) as cm:\n            verify_provenance(self.capsule, bad, self.root)\n        self.assertEqual(cm.exception.code, "EVIDENCE_RECORD_LINK_MISMATCH")\n\n    def test_opaque_legacy_evidence_hash_change_changes_snapshot_identity(self):\n        changed = copy.deepcopy(self.capsule)\n        changed["records"]["sources"][0]["evidence_notes_sha256"] = "0" * 64\n        changed_manifest, _ = build_provenance(changed)\n        old = self.manifest["snapshots"][0]["snapshot_id"]\n        new = next(x["snapshot_id"] for x in changed_manifest["snapshots"] if x["source_id"] == "S001")\n        self.assertNotEqual(old, new)\n    def test_evidence_span_cannot_be_repointed(self):
+    def test_locator_must_match_canonical_excerpt_text_even_if_hash_is_rewritten(self):
+        bad = copy.deepcopy(self.manifest)
+        locator = next(x for x in bad["locators"] if x["kind"] == "capsule_excerpt_text")
+        locator["start_byte"] += 1
+        locator["text_sha256"] = sha256((self.root / next(s["path"] for s in bad["snapshots"] if s["snapshot_id"] == locator["snapshot_id"])).read_bytes()[locator["start_byte"]:locator["end_byte_exclusive"]])
+        with self.assertRaises(ProvenanceError) as cm:
+            verify_provenance(self.capsule, bad, self.root)
+        self.assertEqual(cm.exception.code, "LOCATOR_CAPSULE_TEXT_MISMATCH")
+
+    def test_evidence_span_must_match_canonical_evidence_link(self):
+        bad = copy.deepcopy(self.manifest)
+        bad["evidence_spans"][0]["excerpt_id"] = "S001_EX5"
+        with self.assertRaises(ProvenanceError) as cm:
+            verify_provenance(self.capsule, bad, self.root)
+        self.assertEqual(cm.exception.code, "EVIDENCE_RECORD_LINK_MISMATCH")
+
+    def test_opaque_legacy_evidence_hash_change_changes_snapshot_identity(self):
+        changed = copy.deepcopy(self.capsule)
+        changed["records"]["sources"][0]["evidence_notes_sha256"] = "0" * 64
+        changed_manifest, _ = build_provenance(changed)
+        old = self.manifest["snapshots"][0]["snapshot_id"]
+        new = next(x["snapshot_id"] for x in changed_manifest["snapshots"] if x["source_id"] == "S001")
+        self.assertNotEqual(old, new)
+    def test_evidence_span_cannot_be_repointed(self):
         bad = copy.deepcopy(self.manifest)
         bad["evidence_spans"][0]["start_byte"] += 1
         with self.assertRaises(ProvenanceError) as cm:
