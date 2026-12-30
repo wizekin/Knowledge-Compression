@@ -1,0 +1,20 @@
+{
+  "phase": "Phase_4",
+  "title": "Automatic Pattern Discovery and Reusable Knowledge Structures",
+  "revision": "1.0.0",
+  "tests_dir": "Phase_4/tests",
+  "run_command": ["python", "Phase_4/run_phase4.py"],
+  "inputs": [
+    "Phase_3/output/capsule.json",
+    "Phase_3/output/structured/capsule.json"
+  ],
+  "outputs": [
+    "Phase_4/output/phase4_report.json",
+    "Phase_4/output/pattern_registry/"
+  ],
+  "limitations": [
+    "synthetic fixtures only",
+    "structural reuse is not semantic generalization",
+    "no image or PBM encoding/decoding or visual usefulness claim"
+  ]
+}
