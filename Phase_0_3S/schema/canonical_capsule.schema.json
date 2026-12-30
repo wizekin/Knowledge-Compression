@@ -644,7 +644,7 @@
             "qualifiers": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/stateful"
+                "$ref": "#/$defs/qualifier"
               }
             },
             "evidence_refs": {
@@ -748,6 +748,27 @@
                 "$ref": "#/$defs/id"
               },
               "uniqueItems": true
+            }
+          }
+        }
+      ]
+    },
+    "qualifier": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/stateful"
+        },
+        {
+          "required": [
+            "key"
+          ],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "origin": {
+              "type": "string"
             }
           }
         }
