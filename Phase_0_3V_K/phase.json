@@ -1,0 +1,12 @@
+{
+ "phase":"Phase_0_3V_K",
+ "title":"Knowledge-pattern reuse benchmark",
+ "tests_dir":"Phase_0_3V_K/tests",
+ "run_command":["bash","-lc","python -m pip install --disable-pip-version-check --quiet zstandard==0.23.0 && python Phase_0_3V_K/run_phase03vk.py"],
+ "inputs":["Phase_0_3S/fixtures/phase0_migrated.json","Phase_0_3S/fixtures/phase02_migrated.json"],
+ "outputs":["Phase_0_3V_K/output/phase03vk_report.json","Phase_0_3V_K/output/heldout_encoded.json"],
+ "python_version":"3.12",
+ "dependencies":["zstandard==0.23.0"],
+ "acceptance":["Train only on Phase 0; held-out set is new Phase 0.2 claim IDs only.","Preserve ordered roles, typed shapes, units, qualifier distinctions and epistemic state.","Promote repeated patterns only; raw fallback for unmatched claims.","Exact reconstruction of every held-out claim object.","Test role order, polarity, unit, malformed slots and unknown pattern IDs.","Count complete learned model, payload and framing.","Compare raw JSON, XZ, Zstandard and deterministic Re-Pair grammar baseline.","Report split, coverage, model/payload/full costs and baselines.","No human annotation, manual correction, LLM, embedding or neural extractor.","No natural-image encoding or visual-usefulness claim."],
+ "schema_version":"0.3V-K.1","validation_revision":1
+}
