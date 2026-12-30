@@ -1,9 +1,9 @@
 # Planned Phase 0 Closure Work
 
 **Latest completed visual-analysis stage:** Phase 0.3R.  
-**Last completed packet:** Phase 0.3T (19/19 CI tests passed; both provenance manifests verified).
-**Next implementation:** Phase 0.3V-K knowledge-pattern reuse benchmark.
-**Status:** Phase 0.3S and 0.3T are complete for their bounded scopes; later packets remain planned.
+**Last completed packet:** Phase 0.3V-K (10/10 CI tests passed; exact held-out reconstruction, but 0/13 pattern reuse and no compression advantage).
+**Next implementation:** Phase 0.3W independent decoder/conformance. 0.3U-G remains optional and conditional.
+**Status:** Phase 0.3S, 0.3T and 0.3V-K are complete for their bounded scopes; 0.3V-K produced a negative reuse/compression result on its limited corpus.
 
 ## Sequence
 
@@ -12,7 +12,7 @@
 | 0.3S | Minimal canonical capsule schema + early parser/conformance vectors | Phase 0/0.2 records | Establishes the versioned contract for knowledge patterns; complete for bounded scope, 29/29 CI tests passed |
 | E001 | Optional automatic template-induction preflight (not a new Phase ID) | Frozen corpora and baseline manifest | Independent text-only test; not a knowledge-schema dependency |
 | 0.3T | Source snapshots and locator provenance | 0.3S | Complete for excerpt-bundle scope; 19/19 CI tests passed; publisher document bytes remain unavailable |
-| 0.3V-K | Knowledge-pattern reuse benchmark | 0.3S, 0.3T | Tests claims/subgraphs/registries without geometry dependencies |
+| 0.3V-K | Knowledge-pattern reuse benchmark | 0.3S, 0.3T | Complete: 10/10 tests; exact recovery; 0/13 held-out reuse; full codec 15,015 B versus XZ 1,388 B and Zstandard 1,336 B |
 | 0.3U-G | Optional geometry/path experiment | 0.3O/0.3P source-known geometry; 0.3R as hypotheses only | Tests mathematical geometry encoding only if justified |
 | 0.3W | Full independent decoder/conformance | 0.3S, 0.3T, 0.3V-K | Independent reconstruction and corruption rejection |
 | 0.3X | Integrated Phase 0 decision | S, T, V-K, W; U-G only if run | Separate go/no-go decisions by research track |
