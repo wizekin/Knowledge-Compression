@@ -1,5 +1,8 @@
-import json, tempfile, hashlib, unittest
+import json, tempfile, hashlib, unittest, sys
 from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0,str(ROOT))
 from scoring.score_phase03f import metrics, flatten_gold, validate_annotation, score
 ROOT=Path(__file__).parent
 class Phase03FTests(unittest.TestCase):
