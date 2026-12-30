@@ -186,6 +186,9 @@ The visual-analysis branch is currently at Phase 0.3R. Phases 0.3Q and 0.3R are 
 | 0.3P | CI-observed (run 7) | Synthetic raster; not natural-image encoding |
 | 0.3Q | CI-observed (run 9) | Pixel measurements only |
 | 0.3R | CI-observed (run 11) | Geometric candidates; not semantic objects; cap accounting needs correction |
+| 0.3S | CI-observed (run 33) | Canonical structural validation and migration; not factual verification |
+| 0.3T | CI-observed (run 39) | Excerpt-bundle byte provenance; no full publisher-document snapshot |
+| 0.3V-K | CI-observed (run 43) | Exact held-out claim reconstruction; no pattern reuse or compression advantage on the bounded same-project corpus |
 
 See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code and automation findings. Evidence grades must be updated from the run logs and reports, not inferred from folder presence.
 
