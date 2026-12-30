@@ -11,7 +11,7 @@ Establish independently decodable integer-sequence codecs before attempting lear
 - field-wise delta transform with zigzag mapping for signed differences
 - raw canonical JSON, zlib level 9, bzip2 level 9 and XZ preset 9 baselines
 
-The binary artifact counts its magic/version, codec ID, integer count, exact bit length and payload. Compressed baselines are measured over the same canonical JSON triple sequence. The deterministic default triples are synthetic. Use `--capsule` to run the narrow numeric-suffix adapter over a supplied KC capsule; this is not a general identifier parser.
+The binary artifact counts its magic/version, codec ID, transform ID, tuple arity, integer count, exact bit length and payload. Field-delta mode is reversed by the independent decoder; it does not rely on an unstated external transform. Compressed baselines are measured over the same canonical JSON triple sequence. The deterministic default triples are synthetic. Use `--capsule` to run the narrow numeric-suffix adapter over a supplied KC capsule; this is not a general identifier parser.
 
 ## Run
 ```bash
