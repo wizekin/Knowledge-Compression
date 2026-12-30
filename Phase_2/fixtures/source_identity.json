@@ -1,0 +1,9 @@
+{
+  "id": "SRC-STRUCTURED-FIXTURE",
+  "work": {"state": "declared", "value": "Example Registry record"},
+  "edition": {"state": "unknown"},
+  "version": {"state": "declared", "value": "fixture-v1"},
+  "manifestation": {"state": "declared", "value": "local fixture"},
+  "capture_completeness": "structured_record",
+  "capture_scope": "one checked-in JSON record"
+}
