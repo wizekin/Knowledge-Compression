@@ -38,12 +38,17 @@ flowchart TD
   V --> X
   X --> M["Main Phase 1: canonical model"]
   M --> M2["Main Phase 2: source identity + provenance — complete"]
-  M2 --> M3["Main Phase 3: deterministic acquisition — complete"]\n  M3 --> M4["Main Phase 4: automatic pattern discovery"]
+  M2 --> M3["Main Phase 3: deterministic acquisition — complete"]
+  M3 --> M4["Main Phase 4: automatic pattern discovery"]
 ```
 
 E001 is independent of the S/T/V-K critical path and is not a prerequisite. It tests exact text reconstruction from surface-pattern reuse; V-K tests canonical knowledge-record reuse. A positive result in one does not imply a positive result in the other.
 
-## Phase 0 exit decision\n\nThe integrated gate is implemented in [Phase 0.3X](../../../Phase_0_3X/README.md). It re-runs S/T/V-K/W tests and runners and reports the five scorecards independently. Phase 1 is authorised only as knowledge-architecture specification with deterministic source-field fidelity contracts. Compression and natural-image work remain gated by positive evidence.\n\n## Activation policy
+## Phase 0 exit decision
+
+The integrated gate is implemented in [Phase 0.3X](../../../Phase_0_3X/README.md). It re-runs S/T/V-K/W tests and runners and reports the five scorecards independently. Phase 1 is authorised only as knowledge-architecture specification with deterministic source-field fidelity contracts. Compression and natural-image work remain gated by positive evidence.
+
+## Activation policy
 
 Use frozen inputs, checksums, train/held-out splits, executable tests, declared baselines, and complete cost accounting. Phase 0.3T is complete for the available excerpt bundles; it does not provide complete publisher-page/PDF snapshots. A planned page does not imply a test count, result, or compression ratio. Do not add `phase.json` until implementation, tests, and documentation are ready.
 
