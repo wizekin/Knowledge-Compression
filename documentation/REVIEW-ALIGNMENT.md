@@ -167,14 +167,16 @@ This is a separate Python implementation, not a second-language interoperability
 
 ### Phase 0.3X — Phase 0 exit decision
 
-X should make separate decisions for:
-- canonical field preservation on machine-readable reference fixtures;
-- exact independent decoding;
-- pattern-learning/held-out cost results;
-- storage efficiency against fair baselines;
-- visual usefulness (only if an actual defined task has been run).
+**Complete.** GitHub Actions run 49 passed 11/11 Phase X tests and re-ran the 0.3S, 0.3T, 0.3V-K and 0.3W test suites (84/84) plus all four upstream runners.
 
-A storage loss cannot be re-labelled as a win. A successful serializer cannot make source-to-capsule fidelity pass. Phase 1 may proceed as knowledge-representation work only after the mandatory schema/provenance/decoder gates pass; compression claims and further visual/natural-image work require their own positive evidence.
+The five scorecards resolve as follows:
+- **Knowledge-field fidelity: NOT ESTABLISHED.** The capsules are manually curated; no complete independent source-field-to-capsule comparison was run.
+- **Exact independent decoding: PASS, bounded.** Canonical objects, excerpt provenance, pattern stream, abstract geometry specification and synthetic PBM P4 raster/sidecar verify under an independent Python implementation, not a second-language implementation.
+- **Automatic pattern reuse: NEGATIVE on the tested corpus.** 0/13 held-out claims reused a learned pattern; exact reconstruction passed.
+- **Storage efficiency: NEGATIVE on the tested corpus.** The 15,015 B complete pattern codec is larger than raw (11,076 B), XZ (1,388 B), Zstandard (1,336 B) and Re-Pair (5,034 B).
+- **Visual usefulness: UNMEASURED.** The raster is synthetic; pixel-to-semantic-vector decoding and a task advantage have not been demonstrated.
+
+The decision authorises Main Phase 1 only as knowledge-architecture specification with explicit source-field fidelity contracts. It does not authorise compression claims or further visual/natural-image work. U-G is deferred unless a concrete geometry question emerges; E001 remains optional.
 
 ## 6. What is explicitly out of scope
 
