@@ -167,7 +167,7 @@ This is a separate Python implementation, not a second-language interoperability
 
 ### Phase 0.3X — Phase 0 exit decision
 
-**Complete.** GitHub Actions run 49 passed 11/11 Phase X tests and re-ran the 0.3S, 0.3T, 0.3V-K and 0.3W test suites (84/84) plus all four upstream runners.
+**Complete.** GitHub Actions run 52 passed 12/12 Phase X tests, re-ran all ten deterministic legacy lookups on both Phase 0 and Phase 0.2 capsules (20/20), and re-ran the 0.3S, 0.3T, 0.3V-K and 0.3W test suites (84/84) plus all four upstream runners.
 
 The five scorecards resolve as follows:
 - **Knowledge-field fidelity: NOT ESTABLISHED.** The capsules are manually curated; no complete independent source-field-to-capsule comparison was run.
