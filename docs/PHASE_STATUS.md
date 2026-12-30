@@ -245,7 +245,7 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 - Report: `Phase_1/output/phase1_report.json`, report SHA-256 `df6d7ed71f5a7bf08c82e25d3e9e58214badfaef`.
 - Actions artifact: `Phase_1-52777539482`, artifact ID `18252002827`, 3,557 bytes, ZIP SHA-256 `9c70e5cebc88781f335abf55c72977dd3f724f00feea7d34f77d1a45d89992f9`.
 - Scope limits: the source-field fixture is synthetic and tests only seven declared mappings. It does not verify external source truth or field fidelity of the manually curated Phase 0/0.2 claims. No compression, open-domain prose extraction, visual encoding, or natural-image semantic decoding was attempted.
-- **Next:** Main Phase 5 remains gated; visual-language work requires reusable patterns worth visualising and a defined evaluation task.
+- **Next:** Main Phase 6 is conditional and not authorized without a named task demonstrating advantage over simpler alternatives.
 
 ## Main Phase 2 automated execution record
 
@@ -259,7 +259,7 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 - Generated report: `Phase_2/output/phase2_report.json`. Provenance manifest and exact fixture snapshot are committed under `Phase_2/output/`.
 - Actions artifact: `Phase_2-52794141971`, artifact ID `18258374963`, 4,087 bytes, ZIP SHA-256 `75a765aff8d77b31c13487ec5c2f6c3b0cf189a61bdf64dfb93ac55352454683`.
 - Scope limits: synthetic fixture only; no external publisher document was captured. Field links verify declared source paths and value preservation, not semantic interpretation or source truth. No compression, natural-image encoding, or visual usefulness was measured.
-- **Next:** Main Phase 5 remains gated; visual-language work requires reusable patterns worth visualising and a defined evaluation task.
+- **Next:** Main Phase 6 is conditional and not authorized without a named task demonstrating advantage over simpler alternatives.
 
 ## Main Phase 3 automated execution record
 
