@@ -6,15 +6,26 @@ Historical user-reported test results are labelled as such; they are not represe
 |---|---|---|
 | 0.3L | Decomposition JSON and report inspected; user reported tests passed. | Historical baseline; not yet migrated into this repository |
 | 0.3M | Spatial model JSON and report inspected; user reported 12 tests passed. | Historical baseline; not yet migrated into this repository |
-| 0.3N | Refined model and report retrieved and inspected. Approximation handling corrected in source; regression tests added for D01 and D24. | **Awaiting automated test and execution run** |
+| 0.3N | Corrected implementation and two approximation regression tests. GitHub Actions run 3: 14/14 unittest tests passed; implementation execution succeeded; regenerated output committed and digest independently recomputed. | **Complete for the defined Phase 0.3N scope** |
 | 0.3O | Not yet implemented. | Not started |
 
 ## Phase 0.3N outstanding issue
 
-The previously generated N output labels approximate measurements D01 (~120 km) and D24 (~130 km) with `exact_value_asserted: true`, despite preserving an APPROX qualifier. The implementation now assigns these measurements the role `APPROXIMATE_SOURCE_VALUE`, sets `exact_value_asserted: false`, and records their approximation qualifier IDs. Regression tests were added for both cases. The old committed output remains historical until the automated run regenerates it and the result is inspected.
+The prior output incorrectly marked approximate measurements D01 (~120 km) and D24 (~130 km) as exact. The corrected output assigns both the role `APPROXIMATE_SOURCE_VALUE`, sets `exact_value_asserted: false`, and records the matching approximation qualifier IDs. Regression tests cover both cases. The `GT` threshold for D21 remains a lower-bound reference with `exact_value_asserted: false`.
 
 D21 (>50 km) is represented as a lower-bound threshold reference, not an exact assertion.
 
 ## Completion rule
 
 A phase becomes complete only after its phase-specific tests pass, its actual execution succeeds, output integrity and provenance are checked, and review items are honestly documented.
+
+
+## Phase 0.3N automated execution record
+
+- GitHub Actions run: `52680331308` (run number 3), conclusion `success`.
+- Tests: 14 passed, 0 failed; standard-library `unittest` only.
+- Phase implementation: executed successfully using the committed Phase 0.3L and 0.3M JSON inputs.
+- Regenerated output commit: `aa11bb6693c0da6530a0524455ad98f8fad72b19`.
+- Refined model SHA-256: `ba0f76fe481fd1b3ce105ee045240a0fd513323632be30846d16c390b29bbd72`; recomputation from canonical JSON matched.
+- Summary retained: 6 measurements, 1 single explicit unit binding, 5 ambiguous unit bindings, 3 qualifiers bound, 5 unresolved, 1 location label refined, 0 identity merges, 1 derived check, 4 context references, 10 context-only sentences, 25 review items.
+- Scope limit: this is structural refinement and provenance preservation. It does not demonstrate natural-image feature mapping, image encoding, compression, factual verification, or semantic accuracy.
