@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 sys.path.insert(0, str(ROOT))
-from retrieval_benchmark import decode_png_rgb, image_patch_features, load_claims, make_queries, run_benchmark
+from retrieval_benchmark import _build_knowledge_forest, _forest_lookup, decode_png_rgb, image_patch_features, load_claims, make_queries, run_benchmark
 
 
 def png_chunk(kind: bytes, payload: bytes) -> bytes:
@@ -63,7 +63,7 @@ class Phase6Tests(unittest.TestCase):
         self.assertEqual(report["natural_image"]["status"], "NOT_RUN_NO_NATURAL_IMAGE_INPUT")
         self.assertEqual(
             [x["strategy"] for x in report["strategies"]],
-            ["numeric_id", "knowledge_graph", "synthetic_canvas", "random_address"]
+            ["numeric_id", "knowledge_graph", "synthetic_canvas", "random_address", "synthetic_forest", "random_forest"]
         )
         for result in report["strategies"]:
             self.assertEqual(result["accuracy"], 1.0)
@@ -72,6 +72,10 @@ class Phase6Tests(unittest.TestCase):
             self.assertEqual(len(result["returned_evidence_ids"]), 12)
             self.assertGreaterEqual(result["index_construction_time_ns"], 0)
             self.assertGreaterEqual(result["layout_construction_time_ns"], 0)
+            if result["strategy"].endswith("_forest"):
+                self.assertIsNotNone(result["hierarchy"])
+                self.assertGreater(result["hierarchy"]["node_count"], 1)
+                self.assertGreaterEqual(result["hierarchy"]["depth"], 1)
 
     def test_image_arm_runs_on_synthetic_test_fixture_only(self):
         image_path = ROOT / "tests" / "_temporary_test_image.png"
@@ -84,7 +88,20 @@ class Phase6Tests(unittest.TestCase):
         natural = next(x for x in report["strategies"] if x["strategy"] == "natural_image")
         self.assertEqual(natural["accuracy"], 1.0)
         self.assertGreaterEqual(natural["serialized_index_bytes"], len(make_test_png()))
+        natural_forest = next(x for x in report["strategies"] if x["strategy"] == "natural_forest")
+        self.assertEqual(natural_forest["accuracy"], 1.0)
+        self.assertIsNotNone(natural_forest["hierarchy"])
+        self.assertGreater(natural_forest["serialized_index_bytes"], natural["serialized_index_bytes"])
         self.assertIn("no semantic image recognition", report["natural_image"]["metadata"]["mapping_policy"])
+
+    def test_quadtree_forest_paths_reach_each_entity(self):
+        positions = {"e0": (0, 0), "e1": (1, 0), "e2": (2, 1), "e3": (3, 3)}
+        forest, paths, depth, node_count, side = _build_knowledge_forest(positions)
+        self.assertEqual(depth, 2)
+        self.assertEqual(side, 4)
+        self.assertGreater(node_count, 1)
+        for entity_id, path in paths.items():
+            self.assertEqual(_forest_lookup(forest, path, entity_id), depth + 1)
 
     def test_rejects_corrupt_png(self):
         with self.assertRaises(ValueError):
