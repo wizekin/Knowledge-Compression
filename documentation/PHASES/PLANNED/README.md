@@ -1,10 +1,10 @@
 # Phase 0 Closure Archive and Next Main Phase
 
 **Latest completed visual-analysis stage:** Phase 0.3R.  
-**Last completed packet:** Main Phase 2 — Source identity and field-level provenance (local Python 3.13 tests 14/14; GitHub Actions pending).  
+**Last completed packet:** Main Phase 2 — Source identity and field-level provenance (GitHub Actions run 57 passed; 14/14 tests and runner; one synthetic snapshot and six field links).  
 **Previous packet:** Main Phase 1 — Architecture and canonical knowledge model (run 56 passed; 19/19 tests; both legacy capsules migrated; 7/7 synthetic field mappings passed).  
 **Next implementation:** Main Phase 3 — Deterministic knowledge acquisition. 0.3U-G and E001 remain optional.  
-**Status:** Phase 0.3S, 0.3T, 0.3V-K, 0.3W and 0.3X are complete for their bounded scopes. Main Phases 1 and 2 are implemented for their declared architecture/provenance conformance scopes. Phase 2 currently verifies one synthetic structured record and six declared field links only; it does not establish external source truth or fidelity of the manually curated Phase 0 claims. Pattern reuse/storage remain negative on the tested corpus, and visual usefulness remains unmeasured.
+**Status:** Phase 0.3S, 0.3T, 0.3V-K, 0.3W and 0.3X are complete for their bounded scopes. Main Phases 1 and 2 are complete for their declared architecture/provenance conformance scopes. Phase 2 currently verifies one synthetic structured record and six declared field links only; it does not establish external source truth or fidelity of the manually curated Phase 0 claims. Pattern reuse/storage remain negative on the tested corpus, and visual usefulness remains unmeasured.
 
 ## Archived Phase 0 sequence
 
@@ -36,7 +36,9 @@ flowchart TD
   U -. "only if selected" .-> W
   W --> X["0.3X: Phase 0 exit gate — complete"]
   V --> X
-  X --> M["Main Phase 1: architecture specification"]
+  X --> M["Main Phase 1: canonical model"]
+  M --> M2["Main Phase 2: source identity + provenance — complete"]
+  M2 --> M3["Main Phase 3: deterministic acquisition"]
 ```
 
 E001 is independent of the S/T/V-K critical path and is not a prerequisite. It tests exact text reconstruction from surface-pattern reuse; V-K tests canonical knowledge-record reuse. A positive result in one does not imply a positive result in the other.
