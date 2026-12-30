@@ -51,6 +51,15 @@ class Phase4Tests(unittest.TestCase):
  def test_missing_slot_fails(self):
   b=encode_claims([self.held],discover_patterns(self.train)); b["records"][0]["slots"].pop(next(iter(b["records"][0]["slots"])))
   with self.assertRaises(PatternError): decode_claims(b)
+ def test_changed_slot_value_fails_hash(self):
+  bundle=encode_claims([self.held],discover_patterns(self.train))
+  key=next(k for k in bundle["records"][0]["slots"] if k.endswith("target_id"))
+  bundle["records"][0]["slots"][key]="E-TAMPERED"
+  with self.assertRaisesRegex(PatternError,"SLOT_HASH_MISMATCH"): decode_claims(bundle)
+ def test_changed_model_template_fails_hash(self):
+  bundle=encode_claims([self.held],discover_patterns(self.train))
+  bundle["model"]["patterns"][0]["template"]["predicate_ref"]="P-TAMPERED"
+  with self.assertRaisesRegex(PatternError,"MODEL_HASH_MISMATCH"): decode_claims(bundle)
  def test_version_fails_closed(self):
   b=encode_claims([self.held],discover_patterns(self.train)); b["version"]="9"
   with self.assertRaisesRegex(PatternError,"UNSUPPORTED_CODEC_VERSION"): decode_claims(b)
