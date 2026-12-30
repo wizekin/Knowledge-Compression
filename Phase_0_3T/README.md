@@ -1,6 +1,6 @@
 # Phase 0.3T — Source Snapshots and Locator Provenance
 
-**Status:** implementation committed; automated verification pending.
+**Status:** complete for the defined excerpt-bundle provenance scope. GitHub Actions run 38 passed 18/18 tests and the runner; no full publisher-document capture is claimed.
 
 ## Purpose
 
