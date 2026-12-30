@@ -1,7 +1,7 @@
 {
   "phase": "Phase_4",
   "title": "Automatic Pattern Discovery and Reusable Knowledge Structures",
-  "revision": "1.0.1",
+  "revision": "1.0.2",
   "tests_dir": "Phase_4/tests",
   "run_command": ["python", "Phase_4/run_phase4.py"],
   "inputs": [
