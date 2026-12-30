@@ -35,7 +35,7 @@ This page is the navigation index for implemented, historical, and planned phase
 | 0.3R | Pixel-only Hough line candidates | 11/11 CI tests; configured cap selected 80 peaks; omitted-candidate count is not yet calculated | [design](../../Phase_0_3R/docs/phase03r_design.md) · [report](../../Phase_0_3R/output/phase03r_report.md) |
 | 0.3S | Canonical capsule schema and early conformance parser | 29/29 CI tests passed; migration runner passed | [README](../../Phase_0_3S/README.md) · [manifest](../../Phase_0_3S/phase.json) |
 | 0.3T | Source excerpt snapshots, byte locators, evidence spans and canonical-record hashes | 19/19 CI tests passed; both frozen capsules verified; no full publisher-document bytes claimed | [README](../../Phase_0_3T/README.md) · [manifest](../../Phase_0_3T/phase.json) · [report](../../Phase_0_3T/output/phase03t_report.json) |
-| 0.3V-K | Structural knowledge-pattern reuse benchmark | 10/10 CI tests; exact recovery; 0/13 held-out claims reused a learned pattern; complete codec 15,015 B, larger than raw/XZ/Zstandard/Re-Pair | [README](../../Phase_0_3V_K/README.md) · [report](../../Phase_0_3V_K/output/phase03vk_report.json) |
+| 0.3V-K | Structural knowledge-pattern reuse benchmark | 10/10 CI tests; exact recovery; 0/13 held-out claims reused a learned pattern; complete codec 15,015 B, larger than raw/XZ/Zstandard/Re-Pair | [README](../../Phase_0_3V_K/README.md) · [report](../../Phase_0_3V_K/output/phase03vk_report.json) |\n| 0.3W | Independent decoder and cross-representation conformance | 26/26 CI tests; 274 canonical-record hashes, 7 snapshots, 29 locators, 36 evidence spans, 13 pattern records, 28 geometry primitives and PBM P4/sidecar verified; Python-only independent implementation | [README](../../Phase_0_3W/README.md) · [manifest](../../Phase_0_3W/phase.json) · [report](../../Phase_0_3W/output/phase03w_report.json) |
 
 For the evidence provenance of every row, see [Phase status](../../docs/PHASE_STATUS.md).
 
@@ -52,15 +52,15 @@ flowchart TD
 Q and R are sibling analyses of P. R does not use Q's report; it reads the P PBM directly. The existing R cap flag only indicates that selected count reached its configured maximum. The detector must count omitted unsuppressed candidates before claiming that truncation actually occurred.
 
 
-## Next work after 0.3V-K
+## Next work after 0.3W
 
 The active sequence is [0.3S–0.3X](PLANNED/README.md). E001 is an optional, independent text-pattern experiment, not a prerequisite.
 1. 0.3S: minimal canonical schema and early conformance parser (29/29 CI tests passed).
 2. 0.3T: excerpt snapshots and locator provenance (19/19 CI tests passed).
 3. 0.3V-K: knowledge-pattern reuse benchmark (10/10 tests; exact recovery, but 0/13 held-out reuse and no compression advantage).
 4. 0.3U-G: optional geometry/path experiment; conditional and not required for W.
-5. 0.3W: full independent decoder and conformance — next implementation.
-6. 0.3X: integrated Phase 0 decision.
+5. 0.3W: independent Python decoder and cross-representation conformance (26/26 tests; complete for frozen inputs).
+6. 0.3X: integrated Phase 0 decision — next implementation.
 
 ## Inspecting a phase
 
