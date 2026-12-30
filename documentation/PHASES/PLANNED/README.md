@@ -1,9 +1,10 @@
 # Phase 0 Closure Archive and Next Main Phase
 
 **Latest completed visual-analysis stage:** Phase 0.3R.  
-**Last completed packet:** Main Phase 1 — Architecture and canonical knowledge model (run 56 passed; 19/19 tests; both legacy capsules migrated; 7/7 synthetic field mappings passed).  
-**Next implementation:** Main Phase 2 — Source identity and provenance. 0.3U-G and E001 remain optional.  
-**Status:** Phase 0.3S, 0.3T, 0.3V-K, 0.3W and 0.3X are complete for their bounded scopes. Main Phase 1 is complete for the 1.0.0 architecture and synthetic field-contract fixture. This does not establish fidelity to external sources or the manually curated Phase 0 claims; pattern reuse/storage remain negative on the tested corpus, and visual usefulness remains unmeasured.
+**Last completed packet:** Main Phase 2 — Source identity and field-level provenance (local Python 3.13 tests 14/14; GitHub Actions pending).  
+**Previous packet:** Main Phase 1 — Architecture and canonical knowledge model (run 56 passed; 19/19 tests; both legacy capsules migrated; 7/7 synthetic field mappings passed).  
+**Next implementation:** Main Phase 3 — Deterministic knowledge acquisition. 0.3U-G and E001 remain optional.  
+**Status:** Phase 0.3S, 0.3T, 0.3V-K, 0.3W and 0.3X are complete for their bounded scopes. Main Phases 1 and 2 are implemented for their declared architecture/provenance conformance scopes. Phase 2 currently verifies one synthetic structured record and six declared field links only; it does not establish external source truth or fidelity of the manually curated Phase 0 claims. Pattern reuse/storage remain negative on the tested corpus, and visual usefulness remains unmeasured.
 
 ## Archived Phase 0 sequence
 
