@@ -1,0 +1,14 @@
+{
+  "phase": "Phase_7.1",
+  "title": "External Wikidata held-out field-aware integer codec experiment",
+  "revision": "0.1.0",
+  "status": "implemented_pending_ci",
+  "dataset": "Fresh frozen Wikidata Query Service response for the Phase 6 four-property country query",
+  "split": "Deterministic SHA-256 triple hash modulo 5; bucket zero held out",
+  "representations": ["field-wise delta + zigzag with fixed-width", "field-wise delta + zigzag with varint", "field-wise delta + zigzag with Elias gamma", "field-wise delta + zigzag with Elias delta"],
+  "baselines": ["canonical JSON", "zlib level 9", "bzip2 level 9", "XZ preset 9"],
+  "decoder": "Independent Phase 7 decoder plus KC7W namespace metadata wrapper",
+  "accounting": "All envelope, schema/prefix metadata, payload and padding bytes included",
+  "not_encoded": ["evidence", "excerpts", "labels", "qualifiers", "provenance"],
+  "limitations": ["fresh snapshot is not asserted byte-identical to Phase 6 response", "no shared dictionary or residual model in this step", "exact reconstruction is not factual or semantic validation"]
+}
