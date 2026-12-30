@@ -39,7 +39,8 @@ Supported image input: non-interlaced 8-bit PNG, RGB, RGBA, grayscale, or graysc
 - Overall exact retrieval accuracy.
 - Navigation operations (candidate edges or spatial cells visited).
 - Mean per-query elapsed time over the declared repeats.
-- Serialized index/address-map bytes; the natural-image file bytes are added to its cost.
+- Per-strategy index construction time and spatial-layout construction time.
+- Serialized index/address-map bytes; the natural-image file bytes are added to its cost. Common source-capsule bytes are excluded from every strategy.
 
 Timing is descriptive and can vary by machine. Operation counts and correctness are deterministic. The checked-in Phase 3 fixtures are small synthetic inputs, not a representative corpus.
 
