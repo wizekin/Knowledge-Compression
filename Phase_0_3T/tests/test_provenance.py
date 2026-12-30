@@ -79,6 +79,12 @@ class ProvenanceTests(unittest.TestCase):
         new = next(x["snapshot_id"] for x in changed_manifest["snapshots"] if x["source_id"] == "S001")
         self.assertNotEqual(old, new)
 
+    def test_manifest_snapshot_path_traversal_is_rejected(self):
+        bad = copy.deepcopy(self.manifest)
+        bad["snapshots"][0]["path"] = "../../outside.txt"
+        with self.assertRaises(ProvenanceError) as cm:
+            verify_provenance(self.capsule, bad, self.root)
+        self.assertEqual(cm.exception.code, "UNSAFE_SNAPSHOT_PATH")
     def test_snapshot_tampering_is_rejected(self):
         entry = self.manifest["snapshots"][0]
         path = self.root / entry["path"]
