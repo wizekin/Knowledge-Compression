@@ -197,7 +197,8 @@ Learning efficiency is instead measured by automatic pattern reuse: held-out res
 5. **0.3V-K:** run the knowledge-pattern benchmark independently of geometry.
 6. **0.3W:** complete for the frozen cross-representation Python conformance scope (26/26 tests; no second-language or pixel-to-vector semantic decoding).
 7. **0.3U-G:** optional; run only if the geometry hypothesis still has a defined objective and a reason to run.
-8. **0.3X:** next — integrated gate and track-specific decisions.
-9. **Main Phases 1–7:** proceed only as authorised by the X decision; Phase 6 remains conditional.
+8. **0.3X:** complete — integrated gate and track-specific decisions.
+9. **Main Phase 1:** complete for architecture specification and synthetic declared-field contract conformance; no external-source fidelity claim.
+10. **Main Phase 2:** next — source identity and provenance. Main Phases 3–7 proceed only within their evidence gates; Phase 6 remains conditional.
 
-This alignment does not change historical phase results. Phase 0.3W passed its declared bounded scope and Phase 0.3X has now completed the integrated decision. The negative V-K reuse/storage result and unmeasured visual scorecard remain binding; the schema/decoder passes do not establish source-field fidelity.
+This alignment does not change historical phase results. Phase 0.3W passed its bounded scope, Phase 0.3X closed Phase 0, and Main Phase 1 has now implemented the 1.0.0 canonical architecture. Its 7/7 field checks use a synthetic fixture only; fidelity to external sources and manually curated Phase 0 claims remains unestablished. The negative V-K reuse/storage result and unmeasured visual scorecard remain binding.
