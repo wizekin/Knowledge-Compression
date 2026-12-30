@@ -191,10 +191,6 @@ GitHub Actions run 57 ([run log](https://github.com/wizekin/Knowledge-Compressio
 
 Scope limits: one synthetic structured JSON record only; no external publisher source or complete document was captured. The six links validate explicit paths and typed values, not the semantic correctness of the mappings. No compression or visual encoding was measured.
 
-### Main Phase 2 implementation record
-
-Phase 2 adds a versioned `KC-SOURCE-PROVENANCE` 1.0.0 manifest and independent verifier. It separates work, edition, version, manifestation, exact captured snapshot bytes and capture completeness; snapshot content and identity hashes have distinct scopes. Field-level JSON Pointer mappings link source fields to canonical target paths, hash selected source values, and represent missing fields only with explicit states. Duplicate mappings, altered bytes/values, source/snapshot mismatches and unsafe paths fail closed. The local Python 3.13 run passed 14/14 tests and the runner verified one synthetic structured-record snapshot with six field links (five present values plus one explicitly unknown field). GitHub Actions verification is pending. No external publisher source was captured; the fixture does not establish source truth or semantic correctness, and no compression or visual encoding was measured.
-
 ### Main Phase 1 completion record
 
 Phase 1 establishes a carrier-independent canonical model with nine collections: SOURCE, ENTITY, PREDICATE, CLAIM, EVIDENCE, EXCERPT, CONTEXT, PATTERN and VISUAL_BINDING. It migrates both frozen 0.3S.1 capsules without changing the existing seven record collections, payloads or IDs. A deterministic JSON Pointer contract compares seven declared fields in a synthetic machine-readable fixture; all seven passed. This validates the comparison mechanism, not source truth or fidelity of the manually curated Phase 0 capsules. PATTERN and VISUAL_BINDING remain optional interfaces, not evidence of pattern learning or a visual codec.
