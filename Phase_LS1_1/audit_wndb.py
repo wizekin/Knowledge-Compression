@@ -37,6 +37,11 @@ def parse_data_record(fields: list[str], file_pos: str) -> dict:
         raise ValueError("Invalid hexadecimal word count") from exc
     if word_count < 1:
         raise ValueError("A synset must contain at least one word")
+    member_lemmas = []
+    word_cursor = 4
+    for _ in range(word_count):
+        member_lemmas.append(_lemma_from_word(fields[word_cursor]))
+        word_cursor += 2
     cursor = 4 + word_count * 2
     if cursor >= len(fields):
         raise ValueError("Missing pointer count")
@@ -85,8 +90,9 @@ def parse_data_record(fields: list[str], file_pos: str) -> dict:
     elif trailing:
         raise ValueError("Unexpected trailing fields in WNDB data record")
 
-    return {"word_count": word_count, "pointer_count": pointer_count,
-            "pointer_symbols": symbols, "lexical_pointer_records": lexical_count,
+    return {"word_count": word_count, "member_lemmas": member_lemmas,
+            "pointer_count": pointer_count, "pointer_symbols": symbols,
+            "lexical_pointer_records": lexical_count,
             "synset_pointer_records": synset_count}
 
 
@@ -121,13 +127,17 @@ def source_counts(path: Path) -> dict:
                 if not raw or raw.startswith("  ") or "|" not in raw:
                     continue
                 parsed = parse_data_record(raw.split("|", 1)[0].split(), pos)
+                unique_members = len(set(parsed["member_lemmas"]))
                 result["synsets"] += 1
-                result["member_slots"] += parsed["word_count"]
+                result["raw_member_slots"] += parsed["word_count"]
+                result["member_slots"] += unique_members
+                result["duplicate_member_slots"] += parsed["word_count"] - unique_members
                 result["pointer_records"] += parsed["pointer_count"]
                 result["lexical_pointer_records"] += parsed["lexical_pointer_records"]
                 result["synset_pointer_records"] += parsed["synset_pointer_records"]
                 pos_rows["synsets"] += 1
-                pos_rows["member_slots"] += parsed["word_count"]
+                pos_rows["raw_member_slots"] += parsed["word_count"]
+                pos_rows["member_slots"] += unique_members
                 pos_rows["pointer_records"] += parsed["pointer_count"]
                 pointers.update(parsed["pointer_symbols"])
             result["by_pos"][pos] = pos_rows
