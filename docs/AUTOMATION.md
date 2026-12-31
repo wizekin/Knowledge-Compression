@@ -76,7 +76,7 @@ The target should separate:
 Do not claim this separation is implemented until the workflow files and their actual run behavior have been changed and verified.
 
 
-Additional workflows present in this repository include ls0.yml, ls1.yml, ls1_1.yml, phase6.yml, and phase7.yml; they are separate from the selected-phase runner described above.
+Additional workflows present in this repository include ls0.yml, ls1.yml, ls1_1.yml, phase6.yml, phase7.yml, repository-tests.yml, and phase03j-n.yml; they are separate from the selected-phase runner described above.
 
 
 ## 8. Repository-wide pull-request validation
@@ -89,6 +89,6 @@ It runs on every pull request, pushes to `main`, and manual dispatch. It perform
 2. Validates every present `phase.json`: JSON shape, in-repository tests directory, non-empty command, and the repository's unittest-only policy.
 3. Discovers every directory containing `test*.py` and runs each directory's tests in a separate Python process with `unittest discover`. Separate processes prevent same-named test modules in different phases from contaminating one another.
 
-The workflow uploads JSON and Markdown reports even when checks fail. Each suite has a 10-minute default timeout; the workflow has a 60-minute overall timeout. Reports are written to the ignored `output_test/repository-tests/` directory.
+The workflow uploads JSON and Markdown reports even when checks fail. Each suite has a 10-minute default timeout; the workflow has a 60-minute overall timeout. Reports are written to the ignored `output_test/repository-tests/` directory. A second CI step decodes the frozen user-supplied hard-test archive, applies only documented compatibility corrections to stale assertions/fixtures, regenerates the dependent Phase 0.2, 0.3J–0.3N and Phase 7 reports, and runs the full archive through `scripts/run_hard_tests.py`. The archive results are uploaded separately under `output_test/kc-hard-tests/`; expected failures are not used to suppress defects.
 
 This is software regression validation, not a semantic-accuracy evaluation. Network-dependent research experiments are deliberately not launched by this workflow; their deterministic unit tests are included, while live external-source availability remains in the phase-specific workflows. A suite failure, timeout, syntax error, or invalid manifest fails the repository-wide check. The workflow does not automatically fix or suppress failures.
