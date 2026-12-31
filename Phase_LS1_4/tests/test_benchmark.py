@@ -1,0 +1,106 @@
+import json
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+import sys
+sys.path.insert(0, str(ROOT / "Phase_LS1"))
+sys.path.insert(0, str(ROOT / "Phase_LS1_2"))
+sys.path.insert(0, str(ROOT / "Phase_LS1_3"))
+sys.path.insert(0, str(ROOT / "Phase_LS1_4"))
+
+from build_benchmark import build_dataset
+from evaluate_benchmark import _metrics, _decision
+
+
+def make_database(path: Path) -> None:
+    conn = sqlite3.connect(path)
+    conn.executescript("""
+    CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE synsets(synset_id TEXT PRIMARY KEY, pos TEXT, ss_type TEXT,
+                         lex_filenum INTEGER, gloss TEXT);
+    CREATE TABLE members(synset_id TEXT, lemma TEXT, PRIMARY KEY(synset_id,lemma));
+    CREATE TABLE relations(source_synset_id TEXT, symbol TEXT, target_synset_id TEXT,
+                           target_pos TEXT, source_target TEXT);
+    CREATE TABLE lexemes(lemma TEXT, pos TEXT, sense_order INTEGER, synset_id TEXT,
+                         PRIMARY KEY(lemma,pos,sense_order));
+    CREATE TABLE exceptions(pos TEXT, inflected TEXT, lemma TEXT, ordinal INTEGER,
+                            PRIMARY KEY(pos,inflected,lemma));
+    INSERT INTO metadata VALUES('source_sha256','fixture-sha');
+    INSERT INTO metadata VALUES('resource','synthetic test fixture');
+    INSERT INTO synsets VALUES('noun:00000001','n','n',0,
+      'a financial institution "She deposited money at the bank."');
+    INSERT INTO synsets VALUES('noun:00000002','n','n',0,
+      'sloping land beside water "They sat beside the river bank."');
+    INSERT INTO synsets VALUES('noun:00000003','n','n',0,
+      'a quantity of currency "She deposited money at the bank."');
+    INSERT INTO members VALUES('noun:00000001','bank');
+    INSERT INTO members VALUES('noun:00000002','bank');
+    INSERT INTO members VALUES('noun:00000003','money');
+    INSERT INTO lexemes VALUES('bank','n',1,'noun:00000001');
+    INSERT INTO lexemes VALUES('bank','n',2,'noun:00000002');
+    INSERT INTO lexemes VALUES('bank','n',3,'noun:00000003');
+    INSERT INTO lexemes VALUES('money','n',1,'noun:00000003');
+    """)
+    conn.commit()
+    conn.close()
+
+
+class BenchmarkBuilderTests(unittest.TestCase):
+    def test_machine_labels_are_parent_synset_and_reproducible(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            db = root / "lexicon.sqlite"
+            make_database(db)
+            first = build_dataset(db, root / "one.jsonl", require_official_source=False)
+            second = build_dataset(db, root / "two.jsonl", require_official_source=False)
+            self.assertGreater(first["instance_count"], 0)
+            self.assertEqual(first["dataset_sha256"], second["dataset_sha256"])
+            rows = [json.loads(x) for x in (root / "one.jsonl").read_text().splitlines()]
+            self.assertTrue(all(x["gold_synset_id"].startswith("noun:") for x in rows))
+            self.assertTrue(all(x["label_origin"] == "OEWN synset-attached gloss example" for x in rows))
+
+    def test_rejects_wrong_official_source_hash(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            db = root / "lexicon.sqlite"
+            make_database(db)
+            with self.assertRaises(ValueError):
+                build_dataset(db, root / "out.jsonl", require_official_source=True)
+
+    def test_empty_example_corpus_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            db = root / "lexicon.sqlite"
+            make_database(db)
+            conn = sqlite3.connect(db)
+            conn.execute("UPDATE synsets SET gloss='no quoted example'")
+            conn.commit()
+            conn.close()
+            with self.assertRaises(RuntimeError):
+                build_dataset(db, root / "out.jsonl", require_official_source=False)
+
+
+class EvaluationMetricTests(unittest.TestCase):
+    def test_abstentions_reduce_coverage_and_all_instance_accuracy(self):
+        rows = [
+            {"gold_synset_id":"s1","predicted_synset_id":"s1"},
+            {"gold_synset_id":"s2","predicted_synset_id":None},
+            {"gold_synset_id":"s3","predicted_synset_id":"wrong"},
+        ]
+        result = _metrics(rows)
+        self.assertEqual(result["instances"], 3)
+        self.assertEqual(result["selected"], 2)
+        self.assertAlmostEqual(result["coverage"], 2/3)
+        self.assertEqual(result["selective_accuracy"], 0.5)
+        self.assertAlmostEqual(result["accuracy_all_instances_abstentions_count_wrong"], 1/3)
+
+    def test_only_selected_status_yields_prediction(self):
+        result = {"status":"abstained_ambiguous_tie","ranked_senses":[{"synset_id":"s1"}]}
+        self.assertEqual(_decision(result, "selected_by_lexical_overlap"), (None, "abstained_ambiguous_tie"))
+
+
+if __name__ == "__main__":
+    unittest.main()
