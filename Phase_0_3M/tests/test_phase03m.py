@@ -104,6 +104,10 @@ def fixture():
         },
     ]
 
+    for proposition in propositions:
+        for component in proposition.get("components", []):
+            component.setdefault("slot_path", component["slot_key"])
+
     data = {
         "phase": "0.3L",
         "implementation": "test",
@@ -233,6 +237,7 @@ class Phase03MTests(unittest.TestCase):
         data = fixture()
         data["propositions"][0]["components"].append({
             "component_id": "c9",
+            "slot_path": "distance",
             "slot_key": "distance",
             "role_class": "QUANTITY_ATTRIBUTE",
             "value": 21,
