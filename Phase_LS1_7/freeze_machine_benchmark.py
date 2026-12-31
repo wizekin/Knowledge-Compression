@@ -31,7 +31,8 @@ def freeze(benchmark,manifest,registry,output):
       "sources":{s:reg["sources"][s] for s in sorted(sources)},
       "split_counts":dict(counts),"source_counts":dict(Counter(r["source"] for r in rows)),
       "label_counts":dict(Counter(str(r["label"]).lower() for r in rows)),
-      "split_policy":m["split_policy"],"duplicate_audit":m["duplicate_audit"],\n      "source_provenance":provenance,"source_provenance_sha256":m["source_provenance_sha256"],
+      "split_policy":m["split_policy"],"duplicate_audit":m["duplicate_audit"],
+      "source_provenance":provenance,"source_provenance_sha256":m["source_provenance_sha256"],
       "limitations":["Source-family distinction does not prove independence of underlying evidence.",
         "Exact and high-overlap cross-source sentence text is audited and removed; distinct source families still do not prove independent underlying evidence.",
         "Machine-derived labels reflect source sense inventories and example assignments, not independent human semantic judgments."]}
