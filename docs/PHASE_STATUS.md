@@ -373,9 +373,9 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Added `Phase_3/lexical_adapter.py` and an optional `--lexicon-db` mode to the Phase 3 runner. The sidecar records all lexicon-returned lemma/POS candidates and senses for each word token, with exact character and UTF-8 byte offsets.
 - The lexical sidecar is explicitly diagnostic: it does not alter canonical claims, residuals, source bytes or provenance; it does not select senses, parse sentences, or infer semantic relations.
 - Added exact-byte/line-ending adapter tests and WNDB parser tests, including verb frames, omitted empty frame sections, adjective satellite records, duplicate normalized members and phase-manifest arguments.
-- PR #10 remains merged to `main`. The audit/parser corrections and additional tests are carried in the open LS-1.2 pull-request branch.
-- GitHub Actions run 52908195501 completed successfully: Phase 3 29/29, LS-1.1 17/17, LS-1.2 7/7 and LS-1 14/14 tests; pinned full-resource import, WNDB source audit, real Phase 3 sidecar integration and artifact upload all passed.
-- The audit compares distinct normalized synset-member rows, matching the importer’s unique (synset_id, lemma) storage. It separately reports raw word slots and duplicate normalized slots. WNDB-to-SQLite counts match; publisher cross-format totals remain unreconciled by 680 words and 10,825 relations.
+- PR #10 remains merged to `main`. The audit/parser corrections and additional tests are carried in the open LS-1.2/LS-1.3 pull-request branches.
+- GitHub Actions runs 52908195501 (LS-1.2 branch) and 52908198693 (LS-1.3 branch) both completed successfully. The LS-1.3 run passed Phase 3 29/29, LS-1.1 18/18, LS-1.2 7/7, LS-1.3 7/7 and LS-1 14/14 tests, then completed the pinned full-resource import, WNDB source audit, real Phase 3 sidecar integration and artifact upload.
+- The audit now compares distinct normalized synset-member rows, matching the importer’s unique `(synset_id, lemma)` storage. It separately reports raw word slots and duplicate normalized slots. WNDB-to-SQLite counts match; publisher cross-format totals remain unreconciled by 680 words and 10,825 relations.
 - **Status: implementation and full-resource Actions validation passed; publisher cross-format count reconciliation remains open.**
 
 
@@ -386,6 +386,40 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Each token-level result records context tokens/terms, candidate sense IDs, scores, overlap evidence, thresholds and decision status.
 - Integrated the contextual result into the optional Phase 3 lexical sidecar. Canonical claims, residuals, source bytes and provenance are unchanged.
 - Added seven synthetic-fixture tests for financial/river senses of "bank", tie abstention, absent evidence, unknown words, sentence-boundary isolation and deterministic output.
-- The LS-1.1 GitHub Actions workflow includes LS-1.2 tests and full-resource Phase 3 integration. Run 52908195501 passed the LS-1.2 suite (7/7) and full-resource Phase 3 integration. This is conformance/integration evidence, not a real-corpus semantic accuracy result.
+- The LS-1.1 GitHub Actions workflow includes LS-1.2 tests and full-resource Phase 3 integration. Run 52908198693 passed LS-1.2 7/7 tests and completed the full-resource audit and Phase 3 integration. This is conformance/integration evidence, not a real-corpus semantic accuracy result.
 - Limitations: lexical-overlap baseline only; no syntax, compositional semantics, coreference, negation reasoning or factual verification. Scores are not calibrated confidence. Synthetic tests establish fixture behavior, not real-corpus semantic accuracy.
 - **Status: implementation and Actions validation passed; semantic accuracy improvement remains unproven.**
+
+
+## LS-1.3 — Grammatical roles and compositional context
+
+- Added `Phase_LS1_3/compositional_context.py`, a deterministic shallow analyzer using LS-1 lexical POS candidates and local word order.
+- It proposes subject, predicate, direct-object, prepositional-object, noun-modifier and simple copular-complement roles, preserving rule-level evidence and token indices.
+- Added a role-weighted sense scorer. Gloss/member overlaps receive heuristic weights: predicate 3; subject/direct object/prepositional object/complement 2; noun modifier/other context 1. Scores are not probabilities or learned parameters.
+- The optional Phase 3 lexical sidecar now carries the LS-1.3 analysis and summary alongside LS-1.2's unweighted baseline. Canonical claims, residuals, source bytes and provenance are unchanged.
+- Seven deterministic fixture tests cover basic roles, role-weighted sense ranking, abstention, offsets and determinism.
+- **Validation passed:** run 52908198693 passed the LS-1.3 suite (7/7), the other lexical/Phase 3 unit suites, the pinned full-resource WNDB import and source-to-SQLite audit, and the real Phase 3 lexical/compositional sidecar integration. This verifies execution and structural consistency, not semantic accuracy. A frozen, licensed machine-labelled benchmark comparison is still required to establish whether role-aware scoring improves over LS-1.2.
+- Limitations include weak handling of passive voice, coordination, relative/nested clauses and long-distance dependencies. The approach is not a dependency parser or full compositional semantic model.
+- **Status: implementation and Actions validation passed; benchmark-based semantic accuracy comparison remains pending.**
+
+
+## LS-1.5 — Candidate-contrastive lexical evidence
+
+- Added a separate candidate-contrastive scorer. A context term shared by every available candidate receives zero; a term unique to one candidate receives weight one; intermediate candidate frequencies receive proportional weight. Repeated context terms are deduplicated.
+- LS-1.3 role hypotheses are retained for diagnostic breakdowns but do not influence LS-1.5 scores. This isolates lexical discrimination from the shallow role-weight heuristic implicated by LS-1.4's coverage/selectivity trade-off.
+- The evaluator reuses LS-1.4's frozen benchmark and leakage-removing cached lexicon wrapper. It passes POS-specific candidate constraints per exact target span and asserts candidate counts match the frozen manifest records.
+- Seven standard-library unittest cases cover shared evidence, unique evidence, ties, single-candidate support, repeated terms, diagnostic-only roles and invalid input. Full benchmark result pending CI.
+- No broad semantic accuracy, external corpus validity, human agreement, compression gain or visual-carrier result is claimed.
+- **Status: implementation committed; full-resource benchmark execution pending Actions.**
+
+
+## LS-1.5 — Candidate-contrastive lexical evidence (verified)
+
+- Added a separate scorer that deduplicates context terms and weights each by how selectively it occurs across the target's available candidate signatures. Terms shared by every candidate contribute zero; unique terms contribute one. LS-1.3 role hypotheses are diagnostics only, not score weights.
+- Evaluator reuses LS-1.4's frozen 800-instance benchmark and leakage-removing cached lexicon wrapper, supplies exact POS-specific candidate sets and verifies candidate counts.
+- GitHub Actions run 52913033854 succeeded. Standard-library tests: Phase 3 29, LS-1.1 18, LS-1.2 7, LS-1.3 7, LS-1.4 7, LS-1.5 8, LS-1 14 — **90/90 passed; no pytest**. Pinned OEWN import, WNDB audit, frozen benchmark build, both prior-system evaluation, LS-1.5 evaluation, Phase 3 integration and artifact upload passed.
+- LS-1.5 overall: 86/800 selected (10.75%), 69 correct, 17 incorrect; selective accuracy 80.23%, all-instance accuracy 8.63%. The overall figure includes 51 single-sense selections whose only available candidate makes their correctness structurally forced.
+- Polysemous-only: 35/400 selected (8.75%), 18 correct, 17 incorrect; selective accuracy 51.43%, all-instance accuracy 4.50%. LS-1.2: 40/400, 16 correct, 24 incorrect, 40.00% selective accuracy. LS-1.3: 139/400, 42 correct, 97 incorrect, 30.22% selective accuracy. LS-1.5 is more conservative and has higher observed selective accuracy on this subset, but coverage is lower; Wilson intervals overlap and no paired significance test was run.
+- Adverb coverage is especially low (3/200, 1.50%). Predicate-target selection is 38/327 with 26 correct, 12 incorrect; roles are system-generated diagnostics, not independent gold.
+- Interpretation: retain LS-1.5 as a conservative candidate scorer/abstention policy for further testing, not as a proven general WSD improvement. OEWN source-derived benchmark limitations remain. No compression or visual-carrier claim.
+- **Status: implementation and full benchmark CI passed.** The final RESULTS.md and status/roadmap documentation updates after the run are documentation-only and were not separately rerun in CI.
