@@ -32,13 +32,13 @@ def capture(config,output):
         time.sleep(.2)
     if len(pages)<8: raise RuntimeError(f"only {len(pages)} pages resolved; need at least 8")
     out=Path(output); out.parent.mkdir(parents=True,exist_ok=True)
-    out.write_text("".join(json.dumps(x,ensure_ascii=False,sort_keys=True)+"\\n" for x in pages),encoding="utf-8")
+    out.write_text("".join(json.dumps(x,ensure_ascii=False,sort_keys=True)+"\n" for x in pages),encoding="utf-8")
     manifest={"status":"captured_revision_snapshot","captured_at_utc":datetime.now(timezone.utc).isoformat(),
       "config_sha256":hashlib.sha256(Path(config).read_bytes()).hexdigest(),"snapshot_file":out.name,
       "snapshot_sha256":hashlib.sha256(out.read_bytes()).hexdigest(),"page_count":len(pages),"skipped_pages":skipped,
       "pages":[{k:x[k] for k in ("title","page_id","revision_id","timestamp","domain","source_uri","revision_uri","license","attribution")} for x in pages],
       "label_limit":"Wikipedia links are inherited editorial link choices converted by code into weak machine labels."}
-    (out.parent/"capture_manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    (out.parent/"capture_manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     return manifest
 
 if __name__=="__main__":
