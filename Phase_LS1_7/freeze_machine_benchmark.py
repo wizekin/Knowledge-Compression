@@ -13,8 +13,10 @@ def freeze(benchmark,manifest,registry,output):
     provenance_sources=provenance.get("sources",{})
     if set(provenance_sources)!={"Wikidata-Lexemes","Simple-Wiktionary-Wiktextract"}:
         raise ValueError("Raw source archive hashes for both sources are required")
-    if not m.get("source_provenance_sha256"):\n        raise ValueError("Source provenance file hash is missing")
-    if provenance.get("normalized_sha256") is None:\n        raise ValueError("Normalized source hash is missing")
+    if not m.get("source_provenance_sha256"):
+        raise ValueError("Source provenance file hash is missing")
+    if provenance.get("normalized_sha256") is None:
+        raise ValueError("Normalized source hash is missing")
     sources={r["source"] for r in rows}
     if len(sources)<2 or not sources.issubset(reg["sources"]): raise ValueError("Two registered sources required")
     if any(not reg["sources"][s].get("machine_labelled") or not reg["sources"][s].get("license") for s in sources):
