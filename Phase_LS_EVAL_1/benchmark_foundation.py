@@ -5,13 +5,13 @@ from pathlib import Path
 
 FORMAT, VERSION = "KC-LEXSEM-EVALUATION-FOUNDATION", "1.0.0"
 LICENSES = {"CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "WordNet-3.0"}
-WORD = re.compile(r"[\\w]+(?:['’][\\w]+)?", re.UNICODE)
+WORD = re.compile(r"[\w]+(?:['’][\w]+)?", re.UNICODE)
 REQUIRED = {"id","source_id","source_doc_id","domain","text","target_surface","target_start","target_end","candidate_labels","gold_label","label_origin","label_method","license","source_uri","source_revision","attribution"}
 
 def digest(data): return hashlib.sha256(data).hexdigest()
 def file_hash(path): return digest(Path(path).read_bytes())
 def norm(text): return " ".join(text.casefold().split())
-def stable(*parts): return int.from_bytes(hashlib.sha256("\\0".join(map(str,parts)).encode()).digest()[:8],"big")
+def stable(*parts): return int.from_bytes(hashlib.sha256("\0".join(map(str,parts)).encode()).digest()[:8],"big")
 def bucket(text):
     n=len(WORD.findall(text))
     return "short_1_8" if n<=8 else "medium_9_20" if n<=20 else "long_21_plus"
@@ -44,12 +44,13 @@ def validate(row):
 
 def shingles(text):
     t=[x.casefold() for x in WORD.findall(text)]
-    return {tuple(t[i:i+5]) for i in range(max(1,len(t)-4))} if t else set()
+    if not t: return set()
+    return {tuple(t[i:i+5]) for i in range(max(1,len(t)-4))}
 
 def audit(rows):
-    texts=defaultdict(list); docs=defaultdict(set); inv=defaultdict(set); sh=[]
+    texts=defaultdict(list); text_splits=defaultdict(set); docs=defaultdict(set); inv=defaultdict(set); sh=[]
     for i,r in enumerate(rows):
-        texts[norm(r["text"])].append(r["id"])
+        n=norm(r["text"]); texts[n].append(r["id"]); text_splits[n].add(r["split"])
         docs[(r["source_id"],r["source_doc_id"])].add(r["split"])
         ss=shingles(r["text"]); sh.append(ss)
         for gram in ss: inv[gram].add(i)
@@ -62,15 +63,14 @@ def audit(rows):
     for a,b in sorted(pairs):
         union=len(sh[a]|sh[b]); score=len(sh[a]&sh[b])/union if union else 1
         if score>=.85 and norm(rows[a]["text"])!=norm(rows[b]["text"]):
-            p={"left_id":rows[a]["id"],"right_id":rows[b]["id"],"jaccard_5gram":round(score,6)}
-            near.append(p)
-            if rows[a]["split"]!=rows[b]["split"]: cross_near.append(p)
-    shared=sum(1 for v in texts.values() if len({r["split"] for r in rows if norm(r["text"]) in {k for k in texts if texts[k]==v}})>1)
+            pair={"left_id":rows[a]["id"],"right_id":rows[b]["id"],"jaccard_5gram":round(score,6)}
+            near.append(pair)
+            if rows[a]["split"]!=rows[b]["split"]: cross_near.append(pair)
     leaks=[{"source_id":k[0],"source_doc_id":k[1],"splits":sorted(v)} for k,v in docs.items() if len(v)>1]
     return {"exact_duplicate_groups":[v for v in texts.values() if len(v)>1],"near_duplicate_pairs":near,
             "near_duplicates_shared_across_splits":cross_near,"document_split_leaks":leaks,
-            "exact_texts_shared_across_splits":shared,"near_duplicate_threshold":.85,
-            "near_duplicate_method":"Jaccard over token 5-gram sets"}
+            "exact_texts_shared_across_splits":sum(len(v)>1 for v in text_splits.values()),
+            "near_duplicate_threshold":.85,"near_duplicate_method":"Jaccard over token 5-gram sets"}
 
 def build(inputs,out,seed=20261231,cap=None,prior=(),min_ambiguous=0,min_held=0,min_domains=0):
     rows=[]; ids=set(); input_meta=[]
@@ -80,7 +80,8 @@ def build(inputs,out,seed=20261231,cap=None,prior=(),min_ambiguous=0,min_held=0,
             validate(r)
             if r["id"] in ids: raise ValueError("duplicate instance id")
             ids.add(r["id"]); r=dict(r); r["split"]=split_for(seed,r["source_id"],r["source_doc_id"])
-            r["ambiguity"]="polysemous" if len(r["candidate_labels"])>1 else "single_candidate"; r["length_bucket"]=bucket(r["text"]); rows.append(r)
+            r["ambiguity"]="polysemous" if len(r["candidate_labels"])>1 else "single_candidate"
+            r["length_bucket"]=bucket(r["text"]); rows.append(r)
     groups=defaultdict(list)
     for r in rows: groups[(r["source_id"],r["domain"],r["split"],r["ambiguity"],r["length_bucket"])].append(r)
     chosen=[]
@@ -93,16 +94,23 @@ def build(inputs,out,seed=20261231,cap=None,prior=(),min_ambiguous=0,min_held=0,
     prior_report=[]
     for path in prior:
         prev=read_jsonl(path); old={norm(x.get("text","")):x.get("id") for x in prev}
-        overlap=[{"current_id":r["id"],"prior_id":old[norm(r["text"])]} for r in chosen if norm(r["text"]) in old]
-        if overlap: raise ValueError("cross-phase exact overlap: "+json.dumps(overlap))
-        prior_report.append({"file":Path(path).name,"exact_overlaps":0,"records":len(prev)})
+        exact=[{"current_id":r["id"],"prior_id":old[norm(r["text"])]} for r in chosen if norm(r["text"]) in old]
+        near=[]
+        prior_sets=[(x.get("id"),shingles(x.get("text","")),norm(x.get("text",""))) for x in prev]
+        for r in chosen:
+            cur=shingles(r["text"]); n=norm(r["text"])
+            for old_id,ss,old_text in prior_sets:
+                u=len(cur|ss); score=len(cur&ss)/u if u else 1
+                if score>=.85 and n!=old_text: near.append({"current_id":r["id"],"prior_id":old_id,"jaccard_5gram":round(score,6)})
+        if exact or near: raise ValueError("cross-phase overlap detected: "+json.dumps({"exact":exact,"near":near}))
+        prior_report.append({"file":Path(path).name,"exact_overlaps":0,"near_overlaps":0,"records":len(prev)})
     counts={k:dict(sorted(Counter(r[field] for r in chosen).items())) for k,field in
             [("by_source","source_id"),("by_domain","domain"),("by_split","split"),("by_ambiguity","ambiguity"),("by_length","length_bucket")]}
     ambiguous=sum(r["ambiguity"]=="polysemous" for r in chosen); held=counts["by_split"].get("held_out_test",0); domains=len(counts["by_domain"])
     adequacy={"ambiguous_minimum":min_ambiguous,"ambiguous_observed":ambiguous,"held_out_minimum":min_held,"held_out_observed":held,"domain_minimum":min_domains,"domain_observed":domains}
     if ambiguous<min_ambiguous or held<min_held or domains<min_domains: raise ValueError("benchmark adequacy gate failed: "+json.dumps(adequacy))
     out=Path(out); out.mkdir(parents=True,exist_ok=True); data=out/"benchmark.jsonl"
-    data.write_text("".join(json.dumps(r,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\\n" for r in chosen),encoding="utf-8")
+    data.write_text("".join(json.dumps(r,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n" for r in chosen),encoding="utf-8")
     sources=sorted({r["source_id"] for r in chosen})
     manifest={"format":FORMAT,"version":VERSION,"status":"frozen_reproducible_machine_labelled_benchmark","seed":seed,
       "split_policy":{"unit":"source document","percentages":{"development":70,"validation":15,"held_out_test":15},"assignment":"SHA-256(seed,source_id,source_doc_id) modulo 100"},
@@ -112,7 +120,7 @@ def build(inputs,out,seed=20261231,cap=None,prior=(),min_ambiguous=0,min_held=0,
       "duplicate_audit":report,"prior_dataset_checks":prior_report,
       "label_policy":"Machine-derived/inherited weak labels with per-record origin; no project human annotation/adjudication.",
       "limitations":["Labels inherit upstream editorial/structural choices; not independent human gold.","Cross-source folds are plans, not completed model evaluations.","Near-duplicate screen cannot prove absence of paraphrase leakage."]}
-    (out/"manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False,sort_keys=True)+"\\n",encoding="utf-8")
+    (out/"manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False,sort_keys=True)+"\n",encoding="utf-8")
     return manifest
 
 if __name__=="__main__":
