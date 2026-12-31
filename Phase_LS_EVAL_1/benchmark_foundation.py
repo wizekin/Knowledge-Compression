@@ -56,6 +56,7 @@ def audit(rows):
         for gram in ss: inv[gram].add(i)
     pairs=set()
     for ids in inv.values():
+        if len(ids)>200: continue  # suppress ubiquitous shingles to bound pair generation
         ordered=sorted(ids)
         for i,a in enumerate(ordered):
             for b in ordered[i+1:]: pairs.add((a,b))
@@ -70,7 +71,7 @@ def audit(rows):
     return {"exact_duplicate_groups":[v for v in texts.values() if len(v)>1],"near_duplicate_pairs":near,
             "near_duplicates_shared_across_splits":cross_near,"document_split_leaks":leaks,
             "exact_texts_shared_across_splits":sum(len(v)>1 for v in text_splits.values()),
-            "near_duplicate_threshold":.85,"near_duplicate_method":"Jaccard over token 5-gram sets"}
+            "near_duplicate_threshold":.85,"near_duplicate_method":"Jaccard over token 5-gram sets; candidate buckets with document frequency over 200 are skipped"}
 
 def build(inputs,out,seed=20261231,cap=None,prior=(),min_ambiguous=0,min_held=0,min_domains=0):
     rows=[]; ids=set(); input_meta=[]
