@@ -3,10 +3,27 @@ from __future__ import annotations
 import argparse,hashlib,json,time,urllib.parse,urllib.request
 from pathlib import Path
 
-QUERY='''SELECT ?lexeme ?lemma ?pos ?sense ?example WHERE {
- ?lexeme wikibase:lemma ?lemma; dct:language wd:Q1860; wikibase:lexicalCategory ?pos; ontolex:sense ?sense.
- ?sense p:P5831/ps:P5831 ?example.
- FILTER(LANG(?lemma)="en" && LANG(?example)="en")
+QUERY='''PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+SELECT ?lexeme ?lemma ?pos ?sense ?example WHERE {
+  ?lexeme dct:language wd:Q1860;
+          wikibase:lemma ?lemma;
+          wikibase:lexicalCategory ?pos;
+          ontolex:sense ?sense.
+  {
+    ?lexeme p:P5831 ?statement.
+    ?statement ps:P5831 ?example; pq:P6072 ?sense.
+  }
+  UNION
+  {
+    ?sense p:P5831/ps:P5831 ?example.
+  }
+  FILTER(LANG(?lemma)="en" && LANG(?example)="en")
 } ORDER BY ?lexeme ?sense ?example'''
 
 def acquire(output,limit=5000,max_pages=10):
