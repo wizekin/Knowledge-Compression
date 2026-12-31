@@ -34,7 +34,10 @@ class WiCImportTests(unittest.TestCase):
             self.assertIn('"target1_start": 4', lines[0])
             self.assertIn('"label": false', lines[0])
 
-    def test_import_fails_closed_on_target_index_mismatch(self):
+    def test_inflected_target_surface_is_accepted(self):
+        self.assertEqual(_target_span("the worker carries boxes", 2, "carry"), (12, 19))
+
+    def test_import_fails_closed_on_out_of_range_target_index(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             archive = root / "bad.zip"
