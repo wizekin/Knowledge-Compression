@@ -20,7 +20,7 @@ MIN_MARGIN=1
 
 def _sentence_ranges(text:str):
     ranges=[]; start=0
-    for m in re.finditer(r"[.!?]+(?=\\s|$)",text):
+    for m in re.finditer(r"[.!?]+(?=\s|$)",text):
         if text[start:m.end()].strip(): ranges.append((start,m.end()))
         start=m.end()
     if text[start:].strip(): ranges.append((start,len(text)))
