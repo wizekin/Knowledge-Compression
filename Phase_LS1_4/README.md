@@ -24,7 +24,7 @@ This benchmark uses **machine-assigned, source-derived weak labels**, not human 
 3. Keep an occurrence only if LS-1's lexicon lookup for the surface token includes the parent synset.
 4. Assign that parent synset ID as the gold label.
 5. Generate a stable instance ID from the source synset, exact example, target lemma and target character offset; sort by that ID.
-6. Keep up to 200 instances in each part-of-speech × ambiguity stratum (single-sense/polysemous), selected by ascending stable ID, to bound evaluation cost while preserving deterministic balance. The manifest records both the eligible pre-sampling count and the final frozen count.
+6. Keep up to 100 instances in each part-of-speech × ambiguity stratum (single-sense/polysemous), selected by ascending stable ID, to bound evaluation cost while preserving deterministic balance. The manifest records both the eligible pre-sampling count and the final frozen count.
 
 Thus, the example-to-sense relationship is inherited from the resource's own example-to-synset association. It is not independently adjudicated. The builder writes a JSONL dataset and a manifest containing the exact dataset SHA-256, source digest, counts and selection rules. Re-running against the same pinned source and code produces the same frozen dataset.
 
@@ -39,7 +39,7 @@ No human annotation, correction, adjudication or LLM-generated labels are used.
 - Include up to 100 error/abstention records per system for diagnosis.
 - Use the same source database and gold labels for both systems.
 
-The role breakdown is a diagnostic stratum based on LS-1.3's own hypotheses; it is not independent grammatical gold. The final sample is capped at 200 instances per POS × ambiguity stratum (at most 1,600 total), selected deterministically by instance ID.
+The role breakdown is a diagnostic stratum based on LS-1.3's own hypotheses; it is not independent grammatical gold. The final sample is capped at 100 instances per POS × ambiguity stratum (at most 800 total), selected deterministically by instance ID.
 
 ## Important limitations
 
