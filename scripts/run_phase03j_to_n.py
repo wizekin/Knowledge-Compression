@@ -16,6 +16,19 @@ def run_step(label: str, *args: str) -> None:
 
 def main() -> int:
     run_step(
+        "Phase 0.3H — regenerate contextual refinements from frozen Phase 0.3E inputs",
+        "Phase_0_3H/phase03h_refine.py",
+        "--input-dir", "Phase_0_3H/inputs/Phase_0_3G/Phase_0_3E",
+        "--output-dir", "Phase_0_3H/output",
+    )
+    run_step(
+        "Phase 0.3I — regenerate content-audited traceability report",
+        "Phase_0_3I/phase03i_audit.py",
+        "--h-report", "Phase_0_3H/output/phase03h_refinements.json",
+        "--source-dir", "Phase_0_3I/inputs/Phase_0_3G/Phase_0_3E",
+        "--output-dir", "Phase_0_3I/output",
+    )
+    run_step(
         "Phase 0.3J — rebuild graph from current H/I evidence",
         "Phase_0_3J/phase03j_graph.py",
         "--h-report", "Phase_0_3H/output/phase03h_refinements.json",
