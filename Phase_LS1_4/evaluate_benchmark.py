@@ -29,6 +29,29 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+class CachedLexicon:
+    """Memoize exact lexical lookups during evaluation without changing outputs."""
+    def __init__(self, lexicon):
+        self._lexicon = lexicon
+        self._lookup_cache = {}
+        self._lemma_cache = {}
+
+    def lookup(self, surface: str, pos: str | None = None) -> dict:
+        key = (surface, pos)
+        if key not in self._lookup_cache:
+            self._lookup_cache[key] = self._lexicon.lookup(surface, pos=pos)
+        return self._lookup_cache[key]
+
+    def lemmatize(self, surface: str, pos: str | None = None) -> list[dict]:
+        key = (surface, pos)
+        if key not in self._lemma_cache:
+            self._lemma_cache[key] = self._lexicon.lemmatize(surface, pos=pos)
+        return self._lemma_cache[key]
+
+    def metadata(self) -> dict:
+        return self._lexicon.metadata()
+
+
 def _load_jsonl(path: Path) -> list[dict]:
     rows = []
     with path.open("r", encoding="utf-8") as stream:
@@ -94,7 +117,8 @@ def evaluate(database_path: str | Path, benchmark_path: str | Path,
     analysis_cache: dict[str, tuple[dict, dict]] = {}
     sense_cache: dict[tuple[str, str], list] = {}
 
-    with Lexicon(database_path) as lexicon:
+    with Lexicon(database_path) as base_lexicon:
+        lexicon = CachedLexicon(base_lexicon)
         for item in instances:
             text = item["text"]
             start, end = item["target_char_start"], item["target_char_end"]
