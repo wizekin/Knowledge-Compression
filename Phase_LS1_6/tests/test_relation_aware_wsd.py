@@ -16,13 +16,13 @@ class RelationAwareTests(unittest.TestCase):
         lex=FakeLexicon({"bank":[sense("a","financial institution"),sense("b","river shore")]})
         row=analyze_relation_aware("bank financial",lex)["results"][0]
         self.assertEqual(row["selected_sense_id"],"a")
-    def test_relation_only_evidence_can_support_selection(self):
+    def test_relation_only_evidence_is_below_fixed_threshold(self):
         lex=FakeLexicon({"bank":[sense("a","institution"),sense("b","shore")]})
         rel={"a":[{"relation":"@","terms":["finance"]}],"b":[{"relation":"@","terms":["water"]}]}
         row=analyze_relation_aware("bank finance",lex,rel)["results"][0]
-        self.assertEqual(row["selected_sense_id"],"a")
+        self.assertIsNone(row["selected_sense_id"])
         self.assertEqual(row["ranked_senses"][0]["score"],RELATION_WEIGHT)
-        # Minimum score is 1, so half-weight relation evidence alone abstains.
+        self.assertEqual(row["status"],"abstained_no_discriminative_evidence")
     def test_relation_evidence_is_discounted_and_reported(self):
         lex=FakeLexicon({"bank":[sense("a","institution finance"),sense("b","shore water")]})
         rel={"a":[{"relation":"@","terms":["capital"]}],"b":[{"relation":"@","terms":["lake"]}]}
