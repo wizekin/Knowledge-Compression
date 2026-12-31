@@ -173,8 +173,10 @@ def build_dataset(database_path: str | Path, output_path: str | Path,
         "labeling": {
             "type": "machine-assigned, source-derived weak labels",
             "method": "synset-attached example + occurring single-word synset member + parent synset ID",
-            "human_annotation": False,
-            "human_adjudication": False,
+            "human_annotation_by_this_project": False,
+            "human_adjudication_by_this_project": False,
+            "upstream_resource_is_editorially_curated": True,
+            "upstream_example_to_synset_links": "inherited from OEWN; not generated or independently checked by this project",
             "independent_semantic_validation": False,
         },
         "selection": {
