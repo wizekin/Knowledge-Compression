@@ -24,3 +24,7 @@ python Phase_LS1_6/evaluate_ls16.py --database Phase_LS1_1/output/lexicon.sqlite
 
 ## Limits
 OEWN relations are lexical-network links, not contextual entailments. A related concept may be topically associated but irrelevant in a particular sentence. Relation neighbourhoods can introduce noise; this is why evidence is discounted and must remain discriminative. Results are intrinsic to an OEWN-derived benchmark, not independent real-world WSD. No human annotation, LLM labels, embeddings or compression/visual-carrier claims.
+
+## Results
+
+The full-resource evaluation and comparative results are recorded in [RESULTS.md](RESULTS.md). On the 400 polysemous LS-1.4 cases, LS-1.6 selected 34 (20 correct, 14 incorrect), giving 58.82% selective accuracy at 8.50% coverage. The difference from LS-1.5 is descriptive, confidence intervals overlap, and coverage remains low.
