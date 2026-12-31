@@ -401,3 +401,25 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - **Validation passed:** run 52908198693 passed the LS-1.3 suite (7/7), the other lexical/Phase 3 unit suites, the pinned full-resource WNDB import and source-to-SQLite audit, and the real Phase 3 lexical/compositional sidecar integration. This verifies execution and structural consistency, not semantic accuracy. A frozen, licensed machine-labelled benchmark comparison is still required to establish whether role-aware scoring improves over LS-1.2.
 - Limitations include weak handling of passive voice, coordination, relative/nested clauses and long-distance dependencies. The approach is not a dependency parser or full compositional semantic model.
 - **Status: implementation and Actions validation passed; benchmark-based semantic accuracy comparison remains pending.**
+
+
+## LS-1.5 — Candidate-contrastive lexical evidence
+
+- Added a separate candidate-contrastive scorer. A context term shared by every available candidate receives zero; a term unique to one candidate receives weight one; intermediate candidate frequencies receive proportional weight. Repeated context terms are deduplicated.
+- LS-1.3 role hypotheses are retained for diagnostic breakdowns but do not influence LS-1.5 scores. This isolates lexical discrimination from the shallow role-weight heuristic implicated by LS-1.4's coverage/selectivity trade-off.
+- The evaluator reuses LS-1.4's frozen benchmark and leakage-removing cached lexicon wrapper. It passes POS-specific candidate constraints per exact target span and asserts candidate counts match the frozen manifest records.
+- Seven standard-library unittest cases cover shared evidence, unique evidence, ties, single-candidate support, repeated terms, diagnostic-only roles and invalid input. Full benchmark result pending CI.
+- No broad semantic accuracy, external corpus validity, human agreement, compression gain or visual-carrier result is claimed.
+- **Status: implementation committed; full-resource benchmark execution pending Actions.**
+
+
+## LS-1.5 — Candidate-contrastive lexical evidence (verified)
+
+- Added a separate scorer that deduplicates context terms and weights each by how selectively it occurs across the target's available candidate signatures. Terms shared by every candidate contribute zero; unique terms contribute one. LS-1.3 role hypotheses are diagnostics only, not score weights.
+- Evaluator reuses LS-1.4's frozen 800-instance benchmark and leakage-removing cached lexicon wrapper, supplies exact POS-specific candidate sets and verifies candidate counts.
+- GitHub Actions run 52913033854 succeeded. Standard-library tests: Phase 3 29, LS-1.1 18, LS-1.2 7, LS-1.3 7, LS-1.4 7, LS-1.5 8, LS-1 14 — **90/90 passed; no pytest**. Pinned OEWN import, WNDB audit, frozen benchmark build, both prior-system evaluation, LS-1.5 evaluation, Phase 3 integration and artifact upload passed.
+- LS-1.5 overall: 86/800 selected (10.75%), 69 correct, 17 incorrect; selective accuracy 80.23%, all-instance accuracy 8.63%. The overall figure includes 51 single-sense selections whose only available candidate makes their correctness structurally forced.
+- Polysemous-only: 35/400 selected (8.75%), 18 correct, 17 incorrect; selective accuracy 51.43%, all-instance accuracy 4.50%. LS-1.2: 40/400, 16 correct, 24 incorrect, 40.00% selective accuracy. LS-1.3: 139/400, 42 correct, 97 incorrect, 30.22% selective accuracy. LS-1.5 is more conservative and has higher observed selective accuracy on this subset, but coverage is lower; Wilson intervals overlap and no paired significance test was run.
+- Adverb coverage is especially low (3/200, 1.50%). Predicate-target selection is 38/327 with 26 correct, 12 incorrect; roles are system-generated diagnostics, not independent gold.
+- Interpretation: retain LS-1.5 as a conservative candidate scorer/abstention policy for further testing, not as a proven general WSD improvement. OEWN source-derived benchmark limitations remain. No compression or visual-carrier claim.
+- **Status: implementation and full benchmark CI passed.** The final RESULTS.md and status/roadmap documentation updates after the run are documentation-only and were not separately rerun in CI.
