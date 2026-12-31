@@ -81,6 +81,28 @@ class Phase4Tests(unittest.TestCase):
   rows=make_pattern_records(discover_patterns(self.train),self.train,1,True)
   self.assertEqual(rows[0]["record_type"],"PATTERN"); self.assertEqual(rows[0]["status"],"proposed")
   self.assertEqual(rows[0]["member_claim_refs"],["C1","C2"])
+ def test_pattern_codec_preserves_literal_slot_marker_extension(self):
+  rows=copy.deepcopy(self.train)
+  rows[0]["annotation"]={"$slot":"S0000"}
+  rows[1]["annotation"]={"$slot":"S0000"}
+  model=discover_patterns(rows)
+  bundle=encode_claims(rows,model)
+  self.assertEqual([canonical_bytes(x) for x in decode_claims(bundle)],[canonical_bytes(x) for x in rows])
+ def test_malformed_pattern_table_fails_with_pattern_error(self):
+  bundle=encode_claims([self.held],discover_patterns(self.train))
+  bundle["model"]["patterns"]=None
+  bundle["model_sha256"]=__import__("hashlib").sha256(canonical_bytes(bundle["model"])).hexdigest()
+  with self.assertRaisesRegex(PatternError,"INVALID_PATTERN_TABLE"): decode_claims(bundle)
+ def test_noncanonical_grammar_varint_rejected(self):
+  with self.assertRaisesRegex(PatternError,"NONCANONICAL_VARINT"):
+   from pattern_discovery import _read_varints
+   _read_varints(b"\\x81\\x00")
+ def test_raw_grammar_fallback_is_not_reported_as_compression(self):
+  raw=bytes(range(256))
+  model,payload=byte_pair_grammar(raw)
+  self.assertEqual(byte_pair_grammar_decode(model,payload),raw)
+  self.assertEqual(len(payload),len(raw))
+  self.assertEqual(__import__("json").loads(model)["encoding"],"raw")
  def test_model_deterministic_under_training_order(self):
   self.assertEqual(canonical_bytes(discover_patterns(self.train)),canonical_bytes(discover_patterns(list(reversed(self.train)))))
 
