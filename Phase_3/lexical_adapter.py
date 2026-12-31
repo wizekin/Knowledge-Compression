@@ -10,6 +10,7 @@ import hashlib
 from typing import Any
 
 from lexicon import tokenize
+from contextual_wsd import analyze_contextual_senses
 
 
 FORMAT = "KC-PHASE3-LEXICAL-ANNOTATIONS"
@@ -30,6 +31,8 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
     found_count = 0
     for line_number, raw_line in enumerate(source_text.splitlines(keepends=True), start=1):
         content = raw_line[:-2] if raw_line.endswith("\r\n") else raw_line[:-1] if raw_line.endswith(("\n", "\r")) else raw_line
+        contextual = analyze_contextual_senses(content, lexicon)
+        contextual_by_span = {(x["char_start"], x["char_end"]): x for x in contextual["results"]}
         rows = []
         for token in tokenize(content):
             if token["kind"] != "word":
@@ -55,6 +58,7 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
                 "byte_end": byte_offset + prefix_bytes + token_bytes,
                 "lexical_status": lookup["ambiguity_status"],
                 "lemmas": lemmas, "senses": senses,
+                "contextual_sense_analysis": contextual_by_span.get((token["start"], token["end"])),
             })
             token_count += 1
             found_count += bool(lemmas)
@@ -70,13 +74,14 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
         "source_sha256": hashlib.sha256(source_bytes).hexdigest(),
         "source_bytes": len(source_bytes),
         "lexicon_metadata": lexicon.metadata(),
-        "scope": "token-level lexical candidates and all available senses; no contextual interpretation",
+        "scope": "token-level lexical candidates, all available senses, and deterministic context-sensitive lexical-overlap ranking",
         "counts": {"lines": len(lines), "word_tokens": token_count,
                    "tokens_with_lexical_candidates": found_count,
                    "tokens_without_lexical_candidates": token_count - found_count},
         "lines": lines,
+        "contextual_wsd_method": "Lesk-style gloss/member overlap; scores are not probabilities; ties/weak evidence abstain",
         "limitations": [
-            "No grammatical POS tagging or contextual word-sense disambiguation.",
+            "Contextual ranking is a lexical-overlap baseline, not syntactic or compositional semantic understanding.",
             "No sentence parsing, compositional semantics, coreference or factual verification.",
             "Lexical matches do not establish entity identity, synonymy in context, or claim meaning.",
             "Annotations do not alter Phase 3 claims, residuals, source bytes or provenance.",
