@@ -77,7 +77,7 @@ def main():
     args = parser.parse_args()
     report = import_wic(args.archive, args.output)
     provenance_path = args.output.with_suffix(args.output.suffix + ".provenance.json")
-    provenance_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n",
+    provenance_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
                                encoding="utf-8")
     report["provenance_file"] = provenance_path.name
     print(json.dumps(report, indent=2))
