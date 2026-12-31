@@ -27,3 +27,7 @@ After the LS-1.4 workflow has built the pinned lexical database and benchmark:
 ## Limits
 
 This remains an intrinsic experiment on OEWN-derived examples and inherited synset labels, not an independent natural-language evaluation. It does not establish general semantic understanding, broad real-world WSD accuracy, compositional correctness, factual truth, compression benefit or visual-carrier usefulness. No human annotation, correction, adjudication, LLM labels or embeddings are used. Tests use standard-library unittest only.
+
+## Results
+
+The full-resource evaluation and comparative results are recorded in [RESULTS.md](RESULTS.md). On the 400 polysemous LS-1.4 cases, LS-1.5 selected 35 (18 correct, 17 incorrect), giving 51.43% selective accuracy at 8.75% coverage. This is a conservative result on an intrinsic OEWN-derived benchmark, not an independent general-WSD result.

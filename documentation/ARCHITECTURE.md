@@ -44,30 +44,44 @@ Main Phase 3 implements two separate bounded acquisition paths, both emitting KC
 
 Both paths create SOURCE, ENTITY, PREDICATE, CLAIM, EVIDENCE, EXCERPT and CONTEXT records. Evidence stance is `mentions`, not proof of truth. Phase 3 initially leaves PATTERN and VISUAL_BINDING empty. The checked-in fixtures are synthetic; tests establish deterministic mapping and structural/provenance conformance, not semantic correctness or external-source fidelity. GitHub Actions run 65 passed 29/29 tests. No compression or visual encoding was measured.
 
-## Lexical-semantic capability boundary and LS track
+## Lexical-semantic capability and processing layers
 
-### LS-1 lexical foundation
+The LS subsystem is an optional upstream capability layer around the deterministic Phase 3 acquisition paths. It does not change the canonical Knowledge Capsule schema and does not automatically promote a lexical decision into a CLAIM.
 
-The LS-1 subsystem imports the pinned Open English WordNet 2026 WNDB release into a local SQLite index. It separates normalized lexical keys from original surface input, exposes lemma candidates using exact lookup, OEWN exception lists and WordNet-style suffix detachment, and returns all available POS/sense entries without selecting a contextual reading. Synset members are sense-bound alternatives; relation pointers preserve their source symbol, target synset/POS and source-target index. The source release digest and attribution are retained in database metadata.
+### Lexical resource — LS-1 and LS-1.1
 
-This is a lexical resource/query layer. It does not perform grammatical POS tagging, sentence parsing, contextual word-sense disambiguation, compositional semantics, coreference or fact inference. LS-2 must add and evaluate contextual interpretation rather than treating LS-1's list of senses as a disambiguated meaning.
+LS-1 imports the pinned Open English WordNet 2026 WNDB release into SQLite. It provides normalized lookup, validated lemma candidates, possible lexical POS, all recorded senses, sense-bound members, definitions and typed relation pointers. LS-1.1 independently recounts WNDB source records and checks the SQLite import, then exposes an optional Phase 3 sidecar with token candidates and exact character/UTF-8 byte offsets.
 
-## Lexical-semantic capability boundary and LS track
+The WNDB-to-SQLite audit verifies import integrity for the audited measures. It does not reconcile publisher cross-format totals: observed counts remain 680 words and 10,825 relations below the publisher-reported figures. Zero dangling relation targets does not establish complete publisher coverage.
 
-The current Main Phase 3 text acquisition path is a deliberately bounded exact surface-rule adapter. It matches full lines against explicitly configured literal prefixes, connectors, suffixes and entity aliases; it emits a claim only when exactly one rule matches. The structured JSON importer maps explicitly declared source fields and relationships. Neither path performs general lexical or semantic interpretation.
+### Context and role hypotheses — LS-1.2 and LS-1.3
 
-The canonical capsule has representational capacity for typed entities, predicates, ordered roles, claims, qualifiers, polarity, modality, evidence and provenance. That schema capacity must not be confused with the ability to infer those structures from arbitrary language.
+- **LS-1.2** ranks candidate senses using unique normalized overlap between sentence context and each sense's definition/member signature. It selects only with nonzero evidence and a strict one-point lead; otherwise it abstains. Scores are counts, not probabilities.
+- **LS-1.3** proposes shallow subject, predicate, object, prepositional-object, noun-modifier and simple copular-complement roles from lexical POS candidates and local word order. It weights context overlap by these hypotheses. These rules are not a dependency parser and do not robustly handle complex syntax, passive voice, coordination or long-distance dependencies.
 
-The new LS track prioritizes language-to-knowledge capability before further carrier optimization:
-- **LS-0:** characterize the existing lexical-semantic boundary with deterministic, machine-only probes and a capability inventory.
-- **LS-1:** establish lexical resources and normalization only after LS-0 identifies the exact requirements and dependencies.
-- Subsequent stages may address word senses, compositional meaning, semantic relations, coreference and generalization, each with explicit held-out evaluation and provenance.
+Both are diagnostic sidecars. They do not establish sentence truth, infer complete predicate semantics, resolve coreference or directly create canonical claims.
 
-LS-0's synthetic probes are diagnostics of current exact-rule coverage, not semantic gold labels or a general benchmark. Residual status is not evidence that a sentence is semantically unrelated. No human annotation, human adjudication, LLM, embedding or neural extractor is required for LS-0.
+### Frozen intrinsic WSD evaluation — LS-1.4 through LS-1.6
 
-### Connection to the visual-carrier objective
+LS-1.4 builds a frozen 800-instance benchmark from OEWN's own gloss examples and example-to-synset attachments. Quoted example spans are removed from candidate glosses to prevent direct text leakage. Labels remain inherited weak labels from the same lexical resource, so this is intrinsic evaluation rather than independent external validation.
 
-The carrier remains downstream of knowledge acquisition. A visual grammar can only preserve distinctions that the upstream representation has correctly identified. Better lexical-semantic processing should therefore precede claims that a natural-image structure carries or communicates meaning. LS-0 changes no PBM or image code.
+LS-1.5 adds candidate-contrastive weighting: terms shared by all candidates contribute zero; candidate-discriminative terms contribute more. LS-1.6 adds direct typed OEWN relation-neighbour terms at a fixed 0.5 multiplier, with candidate discrimination and unchanged LS-1.5 thresholds. Relation links are lexical-network associations, not contextual entailments.
+
+On the 400 polysemous cases, LS-1.5 selected 35 (18 correct) and LS-1.6 selected 34 (20 correct). Selective accuracy was 51.43% and 58.82%, respectively, at 8.75% and 8.50% coverage. The observed difference is descriptive: confidence intervals overlap, no paired significance test was run, and coverage remains very low. The benchmark was reused across phases, so these results do not demonstrate untouched-test generalization.
+
+### Diversified evaluation foundation — LS-EVAL-1
+
+LS-EVAL-1 adds document-level seeded development/validation/held-out splits, stratified sampling, provenance and license metadata, duplicate/leakage audits, source/domain/ambiguity/length breakdowns, Wilson intervals, a deterministic random-candidate baseline and paired McNemar comparison.
+
+Its first external capture is English Wikipedia article revisions with internal-link destinations. The frozen benchmark has 2,897 examples from 26 revision-pinned pages, 447 ambiguous candidate sets, 204 held-out examples and 10 domains. These weak link labels define **entity disambiguation**, not WordNet WSD. No LS model has yet been evaluated on this benchmark; it cannot be used to directly re-score LS-1.2–LS-1.6. The registered Wikidata track is not yet implemented.
+
+### Capability boundary and next gate
+
+The lexical-semantic track prioritizes interpretation and knowledge representation before further carrier optimization. Human annotation/adjudication, LLM labels, embeddings and neural extractors are not required. Machine labels must retain their source and limitations.
+
+Before LS-1.7, obtain an independent licensed WSD-compatible source, build a provenance-preserving adapter, freeze source-separated splits, and compare existing systems without tuning on held-out data. If no suitable corpus is available, do not claim cross-source generalization.
+
+The PBM/natural-image carrier remains downstream. No LS phase demonstrates semantic decoding of natural photographs, visual usefulness, or a compression advantage. See the [consolidated LS track](LEXICAL-SEMANTIC-TRACK.md) for phase links and detailed results.
 
 ## Automatic structural pattern discovery — Main Phase 4
 

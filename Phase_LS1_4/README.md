@@ -47,7 +47,7 @@ The role breakdown is a diagnostic stratum based on LS-1.3's own hypotheses; it 
 
 This is an intrinsic benchmark derived from OEWN itself, not an independently authored natural-language corpus. The gloss definitions used by the systems and the examples/labels come from the same resource, so source overlap and construction bias are expected. A quoted example may be short, artificial, dated or unrepresentative. The labels only express the source's synset attachment, not an independently established interpretation of the example in all contexts.
 
-The benchmark therefore tests controlled behavior against machine-inherited lexical-resource labels, with direct quoted-example leakage removed from candidate gloss signatures. It cannot establish broad real-world WSD accuracy, semantic understanding, compositional correctness or human agreement. A stronger external evaluation would require a separately licensed corpus with machine-generated labels of known provenance; none is silently substituted here.
+The benchmark therefore tests controlled behavior against machine-inherited lexical-resource labels, with direct quoted-example leakage removed from candidate gloss signatures. It cannot establish broad real-world WSD accuracy, semantic understanding, compositional correctness or human agreement. A separate Wikipedia entity-disambiguation benchmark was later frozen in [LS-EVAL-1](../Phase_LS_EVAL_1/README.md), but it is a different task and is not substituted for WSD. A stronger external WSD evaluation still requires a separately licensed, WSD-compatible corpus with machine labels of known provenance.
 
 ## Run
 

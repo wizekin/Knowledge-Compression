@@ -85,3 +85,25 @@ For 0.3R, the current cap flag must be corrected to count omitted unsuppressed c
 ## 9. Stop/go discipline
 
 Before implementation, state the question, baseline, inputs, outputs, tests, cost accounting, and abandonment condition. Keep O–R frozen unless a new geometry experiment has a specific, predeclared objective. If the expected advantage is absent, preserve the negative result and stop or narrow the claim.
+
+## 9. Lexical-semantic evaluation diversification
+
+The LS evaluation protocol separates dataset construction from model development and keeps task definitions explicit.
+
+- Maintain distinct development, validation and held-out test partitions. Assign whole source documents—not individual sentences or mentions—to splits using a recorded deterministic seed/hash rule.
+- Randomize examples reproducibly within declared source, domain, ambiguity, length and other relevant strata. Record seeds, source revision IDs, licences, attributions, dataset hashes and sampling rules.
+- Audit exact duplicates, near-duplicate contexts, document leakage and overlap with earlier phase datasets. A detector's zero findings do not prove that semantic/paraphrase leakage is impossible; report the detector and its limitations.
+- Use independent sources where possible. Cross-source evaluation is stronger evidence than repeatedly reusing one source, but source differences and label definitions must be retained rather than collapsed.
+- Keep task types separate. Word-sense disambiguation (WSD) and entity disambiguation are not interchangeable; a Wikipedia link target is not a WordNet synset label.
+- Machine-inherited labels must identify their upstream editorial or structured-source origin. They are weak labels unless the source contract supports a stronger claim. No human annotation/adjudication, LLM labels, embeddings or neural extractors are required.
+- Report coverage, abstention, selective and all-instance accuracy, source/domain/ambiguity/length breakdowns, confidence intervals, baselines and paired comparisons where the prediction design supports them.
+- Do not tune thresholds or features against the held-out set. Preserve historical benchmarks as development evidence once repeatedly consulted; do not call them untouched final tests.
+
+### LS-1.4 and LS-EVAL-1 application
+
+The 800-example OEWN benchmark is intrinsic WSD evidence derived from the same lexical resource used by LS-1.2–LS-1.6. Its quoted example spans are removed from candidate glosses, but broader source overlap and construction bias remain.
+
+The 2,897-example Wikipedia benchmark is a separate weakly labelled entity-disambiguation task. It has 26 revision-pinned pages, 447 ambiguous candidate sets, 204 held-out examples and 10 domains. It has not yet been used to score a model and cannot directly re-score the OEWN WSD systems.
+
+Before LS-1.7, obtain an independent licensed WSD-compatible source, freeze document-level splits and evaluate the existing systems without tuning on the held-out set. If no suitable source is available, report the limitation rather than substituting an incompatible task.
+

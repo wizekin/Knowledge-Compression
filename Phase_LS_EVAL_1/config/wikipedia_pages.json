@@ -1,0 +1,20 @@
+{
+  "source":"English Wikipedia","license":"CC BY-SA 4.0",
+  "capture_policy":"Resolve titles once, record exact revision IDs and wikitext, then reuse that snapshot for all reproductions.",
+  "pages":[
+    {"title":"Bank","domain":"economics"},{"title":"Mercury","domain":"astronomy"},
+    {"title":"Mercury (planet)","domain":"astronomy"},{"title":"Mercury (element)","domain":"chemistry"},
+    {"title":"Java","domain":"geography"},{"title":"Java (programming language)","domain":"computer_science"},
+    {"title":"Java (island)","domain":"geography"},{"title":"Python","domain":"computer_science"},
+    {"title":"Python (programming language)","domain":"computer_science"},{"title":"Python (genus)","domain":"biology"},
+    {"title":"Bass (fish)","domain":"biology"},{"title":"Bass (sound)","domain":"music"},
+    {"title":"Crane (bird)","domain":"biology"},{"title":"Crane (machine)","domain":"engineering"},
+    {"title":"Apple","domain":"technology"},{"title":"Apple Inc.","domain":"technology"},
+    {"title":"Apple (fruit)","domain":"biology"},{"title":"Jaguar","domain":"biology"},
+    {"title":"Jaguar Cars","domain":"technology"},{"title":"Mouse","domain":"biology"},
+    {"title":"Computer mouse","domain":"computer_science"},{"title":"Cell (biology)","domain":"biology"},
+    {"title":"Rock music","domain":"music"},{"title":"Rock (geology)","domain":"geology"},
+    {"title":"Seal","domain":"biology"},{"title":"Seal (animal)","domain":"biology"},
+    {"title":"Mole (animal)","domain":"biology"},{"title":"Mole (unit)","domain":"chemistry"}
+  ]
+}

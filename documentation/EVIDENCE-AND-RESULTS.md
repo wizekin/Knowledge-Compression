@@ -53,3 +53,77 @@ Phases 0.3Q and 0.3R analyse the same 0.3P raster along parallel branches. The 0
 - No semantic decoding from natural photographs or end-to-end natural-image compression is demonstrated.
 
 Update this ledger only from actual generated reports, verified tests, and run metadata. Do not turn a planned criterion into a result.
+
+## Lexical-semantic track — LS-0 through LS-EVAL-1
+
+The LS work is a distinct capability track. LS-1.2–LS-1.6 use the same frozen OEWN-derived 800-example benchmark; LS-EVAL-1 adds a separate Wikipedia entity-disambiguation benchmark. Do not combine their task scores.
+
+### Frozen OEWN WSD benchmark — LS-1.4
+
+- 800 examples: 400 polysemous and 400 single-sense targets, balanced across four POS categories.
+- Dataset SHA-256: `4fdfa28e1ef83a9ef26c08ae47c5165d26dbd73d2a2eced9c9e4cc6a2c0a1f24`.
+- Labels are inherited from OEWN's own example-to-synset attachments. Quoted examples are removed from candidate glosses before scoring to prevent direct example-text leakage.
+- The source and labels still come from OEWN itself. This is intrinsic machine-labelled evaluation, not independent external WSD validation.
+
+### System comparison on the same 800 instances
+
+| System | Selected | Correct | Incorrect | Selective accuracy | All-instance accuracy |
+|---|---:|---:|---:|---:|---:|
+| LS-1.2 | 100 | 64 | 36 | 64.00% | 8.00% |
+| LS-1.3 | 298 | 168 | 130 | 56.38% | 21.00% |
+| LS-1.5 | 86 | 69 | 17 | 80.23% | 8.63% |
+| LS-1.6 | 86 | 72 | 14 | 83.72% | 9.00% |
+
+Overall scores include single-sense examples, where only one candidate may exist. They are not pure contextual WSD measures.
+
+### Polysemous-only comparison
+
+| System | Selected / 400 | Correct | Incorrect | Coverage | Selective accuracy | All-instance accuracy |
+|---|---:|---:|---:|---:|---:|---:|
+| LS-1.2 | 40 | 16 | 24 | 10.00% | 40.00% | 4.00% |
+| LS-1.3 | 139 | 42 | 97 | 34.75% | 30.22% | 10.50% |
+| LS-1.5 | 35 | 18 | 17 | 8.75% | 51.43% | 4.50% |
+| LS-1.6 | 34 | 20 | 14 | 8.50% | 58.82% | 5.00% |
+
+Interpretation:
+- LS-1.3 trades selectivity for higher coverage; its polysemous selective accuracy is lower than LS-1.2's.
+- LS-1.5 is conservative and has a higher observed selective accuracy on the selected polysemous cases, but selects fewer than 9% of them.
+- LS-1.6 has two more correct and three fewer incorrect polysemous selections than LS-1.5, while selecting one fewer case. The Wilson intervals overlap and no paired significance test was run.
+- LS-1.6 does not solve the low-coverage problem. These results do not prove general WSD improvement or source-independent generalization.
+
+### LS-EVAL-1 — first external frozen benchmark
+
+**Task:** English Wikipedia entity disambiguation from internal-link destinations. This is not WordNet WSD.
+
+| Measure | Result |
+|---|---:|
+| Revision-pinned pages | 26 |
+| Link mentions extracted | 6,529 |
+| Non-prose/markup contexts filtered | 965 |
+| Prose candidate records before sampling | 5,564 |
+| Frozen examples | 2,897 |
+| Ambiguous candidate sets | 447 |
+| Single-candidate cases | 2,450 |
+| Held-out examples | 204 |
+| Domains | 10 |
+
+Document splits: 2,226 development / 467 validation / 204 held-out. Integrity audit found zero document-split leaks, zero exact normalized contexts shared across splits, zero near-duplicate pairs at Jaccard ≥0.85, and zero duplicate target instances in the final sample.
+
+- Source snapshot SHA-256: `b923e72aed856eeed60b3e5a6eac32402dc15b328d6c506b4c8227c9c7c0a075`.
+- Benchmark SHA-256: `da499bd8d2211deae192e02c0045d72c16525da5a3a6c1145932177537ba76d2`.
+- Source licence: CC BY-SA 4.0; revision IDs, URLs and attribution retained.
+- GitHub Actions run 52919562889: compileall and 19/19 standard-library tests passed; capture, adapter, freeze and artifact upload succeeded.
+- Artifact ID 18310418635; ZIP SHA-256 `f22b73eb1564893a6048066680c664f9f5a0c60bfd1ea6734f4182fb7ab239fe`; retention through 31 March 2027.
+
+Labels inherit editorial Wikipedia internal-link choices. The benchmark is a bounded seed corpus, not representative of all English. No model prediction file has been evaluated on it, so no model accuracy or improvement is claimed. One external source does not establish cross-source generalization.
+
+### Consolidated regression evidence
+
+GitHub Actions run [52919801897](https://github.com/wizekin/Knowledge-Compression/actions/runs/52919801897) passed **115 standard-library tests** across Phase 3, LS-1.1–LS-1.6, LS-EVAL-1 and LS-1. It also completed pinned OEWN download/import/audit, frozen WSD benchmark rebuild, LS-1.2/1.3/1.5/1.6 evaluations and Phase 3 lexical/compositional sidecar integration.
+
+No pytest, human annotation/adjudication, LLM labels, embeddings or neural extractors were used. These are machine-only results and provide no human usability evidence.
+
+### Current evidence gate
+
+An independent, licensed, machine-labelled WSD-compatible source is still required before LS-1.7. The Wikipedia entity-disambiguation benchmark cannot replace the OEWN WSD benchmark or be used to directly re-score LS-1.2–LS-1.6. Preserve the OEWN results as historical intrinsic evidence and do not claim general semantic understanding, natural-image semantic decoding, visual usefulness or compression advantage.
+

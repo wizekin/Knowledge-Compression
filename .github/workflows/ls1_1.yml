@@ -9,6 +9,8 @@ on:
       - "Phase_LS1_3/**"
       - "Phase_LS1_4/**"
       - "Phase_LS1_5/**"
+      - "Phase_LS1_6/**"
+      - "Phase_LS_EVAL_1/**"
       - "Phase_3/**"
       - ".github/workflows/ls1_1.yml"
   pull_request:
@@ -18,6 +20,9 @@ on:
       - "Phase_LS1_2/**"
       - "Phase_LS1_3/**"
       - "Phase_LS1_4/**"
+      - "Phase_LS1_5/**"
+      - "Phase_LS1_6/**"
+      - "Phase_LS_EVAL_1/**"
       - "Phase_3/**"
       - ".github/workflows/ls1_1.yml"
   workflow_dispatch:
@@ -46,6 +51,11 @@ jobs:
       - name: Run LS-1.5 contrastive evidence tests
         if: hashFiles('Phase_LS1_5/**') != ''
         run: python -m unittest discover -s Phase_LS1_5/tests -v
+      - name: Run LS-1.6 relation-aware evidence tests
+        if: hashFiles('Phase_LS1_6/**') != ''
+        run: python -m unittest discover -s Phase_LS1_6/tests -v
+      - name: Run LS evaluation-foundation tests
+        run: python -m compileall -q Phase_LS_EVAL_1 && python -m unittest discover -s Phase_LS_EVAL_1/tests -v
       - name: Run LS-1 lexical foundation tests
         run: python -m unittest discover -s Phase_LS1/tests -v
       - name: Download pinned OEWN 2026 WNDB
@@ -65,6 +75,9 @@ jobs:
       - name: Evaluate LS-1.5 on unchanged frozen benchmark
         if: hashFiles('Phase_LS1_5/**') != ''
         run: python Phase_LS1_5/evaluate_ls15.py --database Phase_LS1_1/output/lexicon.sqlite --benchmark Phase_LS1_4/output/benchmark.jsonl --output Phase_LS1_5/output/evaluation.json
+      - name: Evaluate LS-1.6 on exact frozen benchmark
+        if: hashFiles('Phase_LS1_6/**') != ''
+        run: python Phase_LS1_6/evaluate_ls16.py --database Phase_LS1_1/output/lexicon.sqlite --benchmark Phase_LS1_4/output/benchmark.jsonl --output Phase_LS1_6/output/evaluation.json
       - name: Run Phase 3 with lexical and compositional sidecars
         run: python Phase_3/run_phase3.py --lexicon-db Phase_LS1_1/output/lexicon.sqlite
       - name: Upload reports, frozen benchmark and database
@@ -79,6 +92,7 @@ jobs:
             Phase_LS1_4/output/manifest.json
             Phase_LS1_4/output/evaluation.json
             Phase_LS1_5/output/evaluation.json
+            Phase_LS1_6/output/evaluation.json
             Phase_3/output/lexical_analysis.json
             Phase_3/output/phase3_report.json
           if-no-files-found: error

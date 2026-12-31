@@ -8,7 +8,8 @@
 
 1. [Main repository README](../README.md) — project purpose, current status, and research boundaries.
 2. [Project overview](PROJECT-OVERVIEW.md) — objectives, non-goals, reconstruction targets, and success dimensions.
-3. [Comparative recommendation assessment](RECOMMENDATION-ASSESSMENT.md) — optional proposals weighed against actual code and roadmap.\n4. [Preliminary review alignment](REVIEW-ALIGNMENT.md) — earlier reconciliation; where it conflicts, the comparative assessment takes precedence.
+3. [Comparative recommendation assessment](RECOMMENDATION-ASSESSMENT.md) — optional proposals weighed against actual code and roadmap.
+4. [Preliminary review alignment](REVIEW-ALIGNMENT.md) — earlier reconciliation; where it conflicts, the comparative assessment takes precedence.
 5. [Authoritative roadmap](ROADMAP.md) — the revised seven-phase programme, E001, and the aligned 0.3S–0.3X closure sequence.
 6. [Architecture and data flow](ARCHITECTURE.md) — canonical knowledge objects, pattern learning, provenance, PBM carrier, and decoder boundaries.
 7. [Phase index](PHASES/README.md) — implemented and historical phases, evidence grades, and source links.
@@ -17,6 +18,7 @@
 10. [Development workflow](DEVELOPMENT-WORKFLOW.md) — phase folders, tests, manifests, outputs, and GitHub Actions.
 11. [Evidence and results](EVIDENCE-AND-RESULTS.md) — actual measurements and their limitations.
 12. [Phase status ledger](../docs/PHASE_STATUS.md) · [Automation runbook](../docs/AUTOMATION.md).
+13. [Current lexical-semantic track](LEXICAL-SEMANTIC-TRACK.md) — LS-0 through LS-1.6, benchmark evidence, limitations, and the gate before LS-1.7.
 
 ## Navigation
 
@@ -26,11 +28,16 @@
 | [Review alignment](REVIEW-ALIGNMENT.md) | Confirmed defects, unverified hypotheses, rejected recommendations, and reconciled next steps |
 | [Architecture](ARCHITECTURE.md) | Knowledge Capsule, automatic patterns, PBM P4, visual representation, and independent decoding |
 | [Roadmap](ROADMAP.md) | Current evidence, E001, 0.3S–0.3X, and the seven main phases |
-| [Implemented phases](PHASES/README.md) | Phase 0 through Phase 0.3R, recorded evidence, and implementation links |
+| [Implemented phases](PHASES/README.md) | Main Phases 0–7, Phase 0.3 closure work, and the active LS lexical-semantic subtrack |
 | [Planned phases](PHASES/PLANNED/README.md) | E001 and the dependencies, scope, and gates for 0.3S–0.3X |
 | [Governance](RESEARCH-GATES.md) | Field fidelity, exact decoding, automatic reuse, storage, visual usefulness, and stop/go rules |
 | [Execution](DEVELOPMENT-WORKFLOW.md) | Local/GitHub Actions execution contract and manifest lifecycle |
 | [Evidence](EVIDENCE-AND-RESULTS.md) | Measured results, run records, and outstanding evidence gaps |
+| [Lexical-semantic track](LEXICAL-SEMANTIC-TRACK.md) | LS-0, LS-1.1–LS-1.6, LS-EVAL-1, benchmark results and next gate |
+
+## Current repository state — 31 December 2026
+
+The consolidated branch `phase-ls-eval-foundation` contains LS-1.2, LS-1.3, LS-1.4, LS-1.5, LS-1.6 and LS-EVAL-1. Their stacked PRs #11–#16 are open and unmerged. These changes are documented as implemented and validated on that branch, not as already merged into `main`. LS-EVAL-1 has frozen a 2,897-example Wikipedia **entity-disambiguation** benchmark; it is not a WordNet WSD benchmark, and no model score has been produced on it. An independent WSD-compatible source remains the next gate before LS-1.7.
 
 ## Project progression and branches
 
@@ -91,6 +98,7 @@ flowchart TD
 ### Phase documentation
 
 - [Phase index](PHASES/README.md)
+- [Lexical-semantic track](LEXICAL-SEMANTIC-TRACK.md)
 - [Planned E001 and 0.3S–0.3X work](PHASES/PLANNED/README.md)
 - [Phase 0 README and execution report](../Phase_0/README_PHASE0.md) · [report](../Phase_0/Phase%200%20Execution%20Report.md)
 - [Phase 0.2](../Phase_0_2/README.md) · [Phase 0.3](../Phase_0_3/README.md)
