@@ -38,14 +38,15 @@ class Phase03ITests(unittest.TestCase):
     def test_qualifier_mismatch_is_error(self):
         checks = []
         row = {"id": "D99", "source_sentence": "The route is more than 50 km."}
-        audit.audit_qualifier(row, "distance", {"source_phrase": "more than 50", "operator": "LTE"}, checks)
+        audit.audit_qualifier(row, "distance", {"source_phrase": "more than 50", "operator": "LTE"},
+                              [{"text": "more than 50", "start": 14, "end": 26}], checks)
         self.assertEqual(checks[0]["severity"], "ERROR")
         self.assertEqual(checks[0]["code"], "QUALIFIER_OPERATOR_MISMATCH")
 
     def test_qualifier_phrase_must_be_anchored(self):
         checks = []
         row = {"id": "D99", "source_sentence": "The route is 50 km."}
-        audit.audit_qualifier(row, "distance", {"source_phrase": "more than 50", "operator": "GT"}, checks)
+        audit.audit_qualifier(row, "distance", {"source_phrase": "more than 50", "operator": "GT"}, [], checks)
         self.assertEqual(checks[0]["code"], "QUALIFIER_SOURCE_ANCHOR")
         self.assertEqual(checks[0]["severity"], "ERROR")
 
