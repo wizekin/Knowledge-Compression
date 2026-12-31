@@ -44,10 +44,10 @@ def build(snapshot_path,output_path):
         for link in links:
             key=" ".join(link["anchor"].casefold().split()); target=link["target"].replace("_"," ")
             candidates[key].add(target); context,a,b=sentence(text,link["start"],link["end"])
-            if context and context[a:b]==link["anchor"]: prepared.append((page,context,a,b,link["anchor"],target,key))
+            if context and context[a:b]==link["anchor"]: prepared.append((page,context,a,b,link["anchor"],target,key,link["start"]))
     rows=[]
-    for page,context,a,b,anchor,target,key in prepared:
-        choices=sorted(candidates[key]); raw="\0".join(map(str,(page["page_id"],page["revision_id"],a,target,context)))
+    for page,context,a,b,anchor,target,key,global_start in prepared:
+        choices=sorted(candidates[key]); raw="\0".join(map(str,(page["page_id"],page["revision_id"],global_start,a,target,context)))
         rows.append({"id":hashlib.sha256(raw.encode()).hexdigest(),"source_id":"wikipedia-en-revision-links",
           "source_doc_id":str(page["page_id"]),"domain":page["domain"],"text":context,"target_surface":anchor,
           "target_start":a,"target_end":b,"candidate_labels":choices,"gold_label":target,
