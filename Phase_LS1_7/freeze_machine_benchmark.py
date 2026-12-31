@@ -17,6 +17,12 @@ def freeze(benchmark,manifest,registry,output):
         raise ValueError("Source provenance file hash is missing")
     if provenance.get("normalized_sha256") is None:
         raise ValueError("Normalized source hash is missing")
+    expected_provenance_hash=hashlib.sha256((json.dumps(provenance,indent=2,sort_keys=True)+"\n").encode("utf-8")).hexdigest()
+    if m["source_provenance_sha256"] != expected_provenance_hash:
+        raise ValueError("Source provenance content hash mismatch")
+    for source_name,record in provenance_sources.items():
+        if len(record.get("sha256","")) != 64 or record.get("bytes",0) <= 0:
+            raise ValueError(f"Missing/invalid raw archive hash or byte count for {source_name}")
     sources={r["source"] for r in rows}
     if len(sources)<2 or not sources.issubset(reg["sources"]): raise ValueError("Two registered sources required")
     if any(not reg["sources"][s].get("machine_labelled") or not reg["sources"][s].get("license") for s in sources):
