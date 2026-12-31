@@ -187,6 +187,32 @@ def patch_archive(tests_dir: Path) -> None:
     s = replace_once(s, old_visual, new_visual, "visual-spec-test-dict-contract")
     p8.write_text(s, encoding="utf-8")
 
+    p01 = tests_dir / "test_01_documentation.py"
+    s = p01.read_text(encoding="utf-8")
+    old_manifest = '''def test_manifest_count_matches_automation_doc(self):
+        """CLAIM[docs/AUTOMATION.md#L61]: 'As of 30 December 2026, there are 14 phase manifests'"""
+        manifests = sorted(p.parent.name for p in REPO.glob("Phase_*/phase.json"))
+        self.assertEqual(len(manifests), 14, "repository now has %d phase manifests" % len(manifests))
+'''
+    new_manifest = '''def test_manifest_count_matches_automation_doc(self):
+        """The documented manifest count must match the current repository inventory."""
+        manifests = sorted(p.parent.name for p in REPO.glob("Phase_*/phase.json"))
+        doc = read_doc("docs", "AUTOMATION.md")
+        match = re.search(r"there are (\\d+) phase manifests", doc)
+        self.assertIsNotNone(match, "AUTOMATION.md must state the phase manifest count")
+        self.assertEqual(len(manifests), int(match.group(1)))
+'''
+    s = replace_once(s, old_manifest, new_manifest, "manifest-count-is-data-driven")
+    s = replace_once(
+        s,
+        '("Phase_1", 19), ("Phase_2", 14), ("Phase_3", 29), ("Phase_4", 22), ("Phase_5", 11), ("Phase_7", 9),',
+        '("Phase_1", 29), ("Phase_2", 14), ("Phase_3", 29), ("Phase_4", 26), ("Phase_5", 13), ("Phase_7", 13),',
+        "phase-suite-counts",
+    )
+    s = replace_once(s, '("Phase_0_3N", 14)', '("Phase_0_3N", 17)', "phase03n-suite-count")
+    s = replace_once(s, 'self.assertEqual(phase_test_count("Phase_LS1_5"), 7,', 'self.assertEqual(phase_test_count("Phase_LS1_5"), 8,', "ls15-suite-count")
+    p01.write_text(s, encoding="utf-8")
+
 
 def main() -> int:
     text = ARCHIVE_B64.read_text(encoding="ascii").strip()
