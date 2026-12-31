@@ -94,3 +94,5 @@ For every implemented phase, inspect its design/README, manifest when present, t
 
 
 | LS-1.5 | Candidate-contrastive lexical evidence | Separate scorer suppresses terms shared by all candidate senses, deduplicates repeated context terms and retains LS-1.3 roles as diagnostics only; frozen LS-1.4 evaluation pending CI | [README](../../Phase_LS1_5/README.md) · [scorer](../../Phase_LS1_5/contrastive_wsd.py) · [evaluator](../../Phase_LS1_5/evaluate_ls15.py) · [tests](../../Phase_LS1_5/tests/test_contrastive_wsd.py) |
+
+| LS-1.5 | Candidate-contrastive lexical evidence | CI run 52912637305: 89/89 standard-library tests; 800 unchanged frozen cases. Polysemous: 35 selected, 18 correct (51.43% selective accuracy; 8.75% coverage); conservative policy, not general WSD proof | [README](../../Phase_LS1_5/README.md) · [results](../../Phase_LS1_5/RESULTS.md) · [scorer](../../Phase_LS1_5/contrastive_wsd.py) · [evaluator](../../Phase_LS1_5/evaluate_ls15.py) |
