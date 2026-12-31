@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from build_lexicon import SOURCE_SHA256, SOURCE_URL, SOURCE_RELEASE, build_database
 from lexicon import Lexicon, tokenize
 
-MINIMUM_COUNTS = {"lexeme_pos_entries": 130_000, "synsets": 100_000, "relations": 300_000}
+MINIMUM_COUNTS = {"distinct_lemma_pos_entries": 130_000, "synsets": 100_000, "relations": 300_000}
 
 
 def download_source(destination: Path) -> None:
@@ -78,7 +78,18 @@ def run(source_zip: Path | None = None, output_dir: Path | None = None) -> dict:
             "status": "completed",
             "method": "deterministic import of a checksum-pinned Open English WordNet 2026 WNDB release into SQLite",
             "source": build["source"],
+            "publisher_reported_core_coverage": {
+                "words": 136018, "synsets": 107535, "relations": 348517,
+                "citation": "Open English WordNet 2026 repository README"
+            },
             "counts": build["counts"],
+            "coverage_reconciliation": {
+                "observed_distinct_lemma_pos_entries": build["counts"]["distinct_lemma_pos_entries"],
+                "publisher_reported_words": 136018,
+                "observed_wn_db_pointer_records": build["counts"]["relations"],
+                "publisher_reported_relations": 348517,
+                "note": "Synset count matches the publisher's core figure, but the WNDB import's lexical-entry and pointer counts do not. The WNDB export does not yet reconcile to all publisher-reported totals; this discrepancy is disclosed and no full-source completeness claim is made."
+            },
             "database": {
                 "path": "lexicon.sqlite",
                 "size_bytes": database_path.stat().st_size,
