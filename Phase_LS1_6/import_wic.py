@@ -9,7 +9,7 @@ from benchmark_core import canonicalize
 
 
 def _target_span(sentence: str, token_index: int, target: str) -> tuple[int, int]:
-    matches = list(re.finditer(r"\\S+", sentence))
+    matches = list(re.finditer(r"\S+", sentence))
     if token_index < 0 or token_index >= len(matches):
         raise ValueError(f"WiC target token index {token_index} outside sentence")
     match = matches[token_index]
