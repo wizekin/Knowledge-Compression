@@ -8,7 +8,7 @@ from audit_wndb import parse_data_record
 
 class WNDBRecordParserTests(unittest.TestCase):
     def test_phase_manifest_supplies_all_required_audit_arguments(self):
-        manifest = json.loads((ROOT / "phase.json").read_text(encoding="utf-8"))
+        manifest = json.loads((ROOT / "Phase_LS1_1" / "phase.json").read_text(encoding="utf-8"))
         command = manifest["run_command"]
         for argument in ("--source-zip", "--database", "--output"):
             self.assertIn(argument, command)
