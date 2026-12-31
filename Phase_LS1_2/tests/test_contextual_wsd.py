@@ -11,8 +11,8 @@ class FakeLexicon:
         forms={"deposited":"deposit","deposits":"deposit","banks":"bank","rivers":"river"}
         lemma=forms.get(word.casefold(),word.casefold())
         return [{"lemma":lemma,"pos":"n","method":"fixture"}]
-    def lookup(self, word):
-        if word.casefold()!="bank": return {"senses":[]}
+    def lookup(self, word, pos=None):
+        if word.casefold()!="bank" or pos not in (None,"n"): return {"senses":[]}
         return {"senses":[
             {"sense_id":"bank-financial","synset_id":"s-fin","lemma":"bank","pos":"n",
              "definition_gloss":"a financial institution that accepts deposits and lends money",
