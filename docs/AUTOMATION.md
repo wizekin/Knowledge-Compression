@@ -77,3 +77,18 @@ Do not claim this separation is implemented until the workflow files and their a
 
 
 Additional workflows present in this repository include ls0.yml, ls1.yml, ls1_1.yml, phase6.yml, and phase7.yml; they are separate from the selected-phase runner described above.
+
+
+## 8. Repository-wide pull-request validation
+
+The repository-wide workflow is implemented in `.github/workflows/repository-tests.yml` and its standard-library runner is `scripts/run_repository_tests.py`.
+
+It runs on every pull request, pushes to `main`, and manual dispatch. It performs three independent checks:
+
+1. Compiles every repository Python source file in memory (no bytecode output).
+2. Validates every present `phase.json`: JSON shape, in-repository tests directory, non-empty command, and the repository's unittest-only policy.
+3. Discovers every directory containing `test*.py` and runs each directory's tests in a separate Python process with `unittest discover`. Separate processes prevent same-named test modules in different phases from contaminating one another.
+
+The workflow uploads JSON and Markdown reports even when checks fail. Each suite has a 10-minute default timeout; the workflow has a 60-minute overall timeout. Reports are written to the ignored `output_test/repository-tests/` directory.
+
+This is software regression validation, not a semantic-accuracy evaluation. Network-dependent research experiments are deliberately not launched by this workflow; their deterministic unit tests are included, while live external-source availability remains in the phase-specific workflows. A suite failure, timeout, syntax error, or invalid manifest fails the repository-wide check. The workflow does not automatically fix or suppress failures.
