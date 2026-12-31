@@ -1,8 +1,8 @@
-"""Lossless lexical diagnostics for Phase 3 text.
+"""Lossless lexical diagnostics plus bounded contextual sense ranking.
 
-This layer annotates tokens with every lexicon-supported lemma/POS/sense.
-It deliberately does not choose a sense, parse a sentence, expand entity
-aliases, or emit knowledge claims.
+All lexicon candidates and senses are preserved. A separate Lesk-style
+lexical-overlap baseline ranks senses and abstains on weak/tied evidence.
+No sentence claims are generated or modified.
 """
 from __future__ import annotations
 
@@ -78,6 +78,7 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
         "counts": {"lines": len(lines), "word_tokens": token_count,
                    "tokens_with_lexical_candidates": found_count,
                    "tokens_without_lexical_candidates": token_count - found_count},
+        "contextual_wsd_summary": _contextual_summary(lines),
         "lines": lines,
         "contextual_wsd_method": "Lesk-style gloss/member overlap; scores are not probabilities; ties/weak evidence abstain",
         "limitations": [
@@ -87,3 +88,13 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
             "Annotations do not alter Phase 3 claims, residuals, source bytes or provenance.",
         ],
     }
+
+
+def _contextual_summary(lines: list[dict]) -> dict:
+    statuses = {}
+    for line in lines:
+        for token in line["tokens"]:
+            analysis = token.get("contextual_sense_analysis") or {}
+            status = analysis.get("status", "missing")
+            statuses[status] = statuses.get(status, 0) + 1
+    return {"token_decisions": sum(statuses.values()), "by_status": dict(sorted(statuses.items()))}
