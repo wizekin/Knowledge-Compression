@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from retrieval_benchmark import run_benchmark, decode_png_rgb
+from retrieval_benchmark import run_benchmark, decode_image_rgb
 
 WIKIDATA_ENDPOINT = "https://query-next.wikidata.org/sparql"
 SPARQL = """
@@ -26,11 +26,11 @@ SELECT ?subject ?subjectLabel ?property ?propertyLabel ?object ?objectLabel WHER
 ORDER BY ?subject ?p ?object
 LIMIT 1200
 """
-IMAGE_URL = "https://upload.wikimedia.org/wikipedia/commons/3/37/Earthrise_-_Apollo_8_%2839292646471%29.png"
-IMAGE_PAGE = "https://commons.wikimedia.org/wiki/File:Earthrise_-_Apollo_8_(39292646471).png"
-IMAGE_LICENSE = "CC BY 2.0"
-IMAGE_ATTRIBUTION = "Justin Cowart, Earthrise - Apollo 8 (39292646471).png, via Wikimedia Commons; cropped/colorized derivative based on NASA Apollo 8 imagery."
-IMAGE_LICENSE_URL = "https://creativecommons.org/licenses/by/2.0/"
+IMAGE_URL = "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/a/as08-14-2383-1.jpg"
+IMAGE_PAGE = "https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/"
+IMAGE_LICENSE = "NASA media usage policy; NASA content generally not copyrighted (verify page-specific third-party notices)"
+IMAGE_ATTRIBUTION = "NASA/Bill Anders, Apollo 8 Earthrise (AS08-14-2383), December 24, 1968."
+IMAGE_LICENSE_URL = "https://www.nasa.gov/nasa-brand-center/images-and-media/"
 
 
 EXTERNAL_CACHE = Path(__file__).resolve().parent / ".external_cache"
@@ -176,7 +176,7 @@ def build_capsule(sparql_document: bytes) -> tuple[dict, dict]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run Phase 6 with a sourced Wikidata corpus and licensed Commons photograph.")
+    parser = argparse.ArgumentParser(description="Run Phase 6 with a sourced Wikidata corpus and NASA-credited natural photograph.")
     parser.add_argument("--repeats", type=int, default=25)
     args = parser.parse_args()
     if args.repeats < 1:
@@ -188,8 +188,8 @@ def main() -> None:
         capsule, corpus_meta = build_capsule(source_bytes)
         if corpus_meta["unique_claims"] < 100:
             raise SystemExit(f"CORPUS_TOO_SMALL_FOR_FOLLOWUP:{corpus_meta['unique_claims']}<100")
-        print("Fetching CC BY 2.0 Earthrise PNG from Wikimedia Commons...")
-        image_bytes = fetch_bytes(IMAGE_URL, "image/png")
+        print("Fetching NASA Apollo 8 Earthrise JPEG from the official NASA Science asset host...")
+        image_bytes = fetch_bytes(IMAGE_URL, "image/jpeg")
     except HTTPError as error:
         # A public source outage/rate limit is an incomplete external experiment,
         # not a defect in the local retrieval implementation. Report it explicitly.
@@ -217,19 +217,19 @@ def main() -> None:
         out.write_text(json.dumps(unavailable, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(json.dumps(unavailable, indent=2, ensure_ascii=False))
         return
-    decode_png_rgb(image_bytes)
+    decode_image_rgb(image_bytes)
     image_hash = hashlib.sha256(image_bytes).hexdigest()
     with tempfile.TemporaryDirectory(prefix="kc-phase6-external-") as tmp:
         root = Path(tmp)
         capsule_path = root / "wikidata_capsule.json"
-        image_path = root / "earthrise.png"
+        image_path = root / "earthrise.jpg"
         capsule_path.write_text(json.dumps(capsule, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         image_path.write_bytes(image_bytes)
         report = run_benchmark([capsule_path], image_path, args.repeats)
     report["experiment"] = "PHASE6_EXTERNAL_WIKIDATA_AND_LICENSED_NATURAL_IMAGE"
     report["external_corpus"] = corpus_meta
     report["natural_image"].update({
-        "source_page": IMAGE_PAGE, "download_url": IMAGE_URL,
+        "source_page": IMAGE_PAGE, "download_url": IMAGE_URL, "media_format": "JPEG",
         "license": IMAGE_LICENSE, "license_url": IMAGE_LICENSE_URL,
         "attribution": IMAGE_ATTRIBUTION, "image_bytes": len(image_bytes),
         "image_sha256": image_hash, "image_dimensions": list(decode_png_rgb(image_bytes)[:2])
@@ -243,7 +243,7 @@ def main() -> None:
     )
     report["provenance_warning"] = (
         "Wikidata is one structured knowledge source, not independent multi-source corroboration. "
-        "The Commons photograph is CC BY 2.0; attribution and license URL are included above."
+        "The NASA photograph is credited to NASA/Bill Anders. NASA media usage guidance applies; any page-specific third-party notices take precedence."
     )
     out = Path("Phase_6/output/phase6_external_report.json")
     out.parent.mkdir(parents=True, exist_ok=True)
