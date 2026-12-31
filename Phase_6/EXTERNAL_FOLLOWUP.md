@@ -1,21 +1,22 @@
 # Phase 6 external-source follow-up
 
-This follow-up runs the existing retrieval comparison on a larger corpus fetched directly from the Wikidata Query Service and a natural photograph fetched from Wikimedia Commons.
+This follow-up runs the existing retrieval comparison on a larger corpus fetched directly from the Wikidata Query Service and the official NASA Apollo 8 Earthrise photograph.
 
 ## Run
 
-\`\`\`bash
+```bash
+python -m pip install Pillow==11.1.0
 python -m unittest discover -s Phase_6/tests -v
 python Phase_6/external_retrieval_experiment.py --repeats 25
-\`\`\`
+```
 
-The runner requires network access to Wikidata and Wikimedia Commons. It fails closed if fewer than 100 unique triples are returned or the image is not a supported PNG. It writes \`Phase_6/output/phase6_external_report.json\`.
+The runner requires network access to Wikidata and NASA. It fails closed if fewer than 100 unique triples are returned or the image is not a supported JPEG. It writes `Phase_6/output/phase6_external_report.json`.
 
 ## Independent inputs and rights
 
 - Knowledge source: Wikidata Query Service, query of country statements for direct properties P36 (capital), P30 (continent), P37 (official language), and P38 (currency), capped at 1,200 result rows. Exact query-response bytes are retained in the generated capsule snapshot hash and size.
-- Image: [Earthrise - Apollo 8 (39292646471).png](https://commons.wikimedia.org/wiki/File:Earthrise_-_Apollo_8_(39292646471).png), by Justin Cowart, via Wikimedia Commons, licensed CC BY 2.0. [License](https://creativecommons.org/licenses/by/2.0/). Attribution is emitted in the report. The image is a colorized/cropped derivative; it is not described as an unmodified NASA original.
-- The image is downloaded at runtime and its byte length and SHA-256 are recorded. No image binary is committed to this repository.
+- Image: [Apollo 8’s Iconic Earthrise](https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/), credit NASA/Bill Anders, historical date December 24, 1968. The runtime asset is hosted by NASA at `https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/a/as08-14-2383-1.jpg`. NASA provides original and highest-resolution JPEG downloads on the source page. General NASA media-use guidance is [here](https://www.nasa.gov/nasa-brand-center/images-and-media/); page-specific third-party notices, if any, take precedence. No NASA endorsement is implied.
+- The image is downloaded at runtime and its byte length, dimensions, and SHA-256 are recorded. No image binary is committed to this repository.
 
 ## Interpretation
 
