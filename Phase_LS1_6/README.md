@@ -37,7 +37,8 @@ Download the official WiC v1.0 package and MCL-WiC `all-datasets` and `test-gold
 python -m unittest discover -s Phase_LS1_6/tests -v
 python Phase_LS1_6/import_wic.py --archive data/WiC_dataset.zip --output data/WiC.normalized.jsonl
 python Phase_LS1_6/import_mcl_wic.py --data-archive data/MCL-WiC_all-datasets.zip --gold-archive data/MCL-WiC_test-gold-data.zip --output data/MCL-WiC.en-en.normalized.jsonl
-python Phase_LS1_6/build_benchmark.py --input data/WiC.normalized.jsonl --input data/MCL-WiC.en-en.normalized.jsonl --output Phase_LS1_6/output/benchmark.jsonl --manifest Phase_LS1_6/output/manifest.json
+python Phase_LS1_6/build_benchmark.py --input data/WiC.normalized.jsonl --input data/MCL-WiC.en-en.normalized.jsonl --source-registry Phase_LS1_6/source_registry.json --source-provenance data/WiC.normalized.jsonl.provenance.json --source-provenance data/MCL-WiC.en-en.normalized.jsonl.provenance.json --output Phase_LS1_6/output/benchmark.jsonl --manifest Phase_LS1_6/output/manifest.json
+python Phase_LS1_6/freeze_benchmark.py --benchmark Phase_LS1_6/output/benchmark.jsonl --manifest Phase_LS1_6/output/manifest.json --source-registry Phase_LS1_6/source_registry.json --output Phase_LS1_6/output/frozen_manifest.json
 python Phase_LS1_6/evaluate_predictions.py --benchmark Phase_LS1_6/output/benchmark.jsonl --predictions Phase_LS1_6/output/ls12.jsonl --predictions Phase_LS1_6/output/ls13.jsonl --predictions Phase_LS1_6/output/ls15.jsonl --output Phase_LS1_6/output/evaluation.json
 ```
 
