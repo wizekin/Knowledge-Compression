@@ -76,9 +76,12 @@ add('CL040','P028',{'project':'E001','amount':'E050','deadline':'E051'},
     'FNB Gas states that the overall GET H2 project has potential to reduce CO2 emissions by up to 16 million tonnes by 2030.',
     {'epistemic_status':'potential, not measured outcome','scope':'overall GET H2 project, not solely the Lingen-to-Marl segment'})
 # Deterministic candidate dedup: compare predicate + canonical argument mapping, ignoring evidence/wording.
-def key(c): return (c['predicate'], tuple(sorted(c['arguments'].items())))
+def key(c):
+ # Include the semantic scope qualifier that distinguishes the 300 MW total
+ # capacity claim from the time-qualified 2027 project claim.
+ return (c['predicate'], tuple(sorted(c['arguments'].items())), c.get('qualifiers', {}).get('capacity_scope'))
 existing={key(c):c for c in base['claims']}
-overlap_candidate={'id':'CANDIDATE_300MW','predicate':'P016','arguments':{'capacity':'E032','project':'E001'},'human_gloss':'GET H2 Nukleus has a total planned capacity of 300 MW.'}
+overlap_candidate={'id':'CANDIDATE_300MW','predicate':'P016','arguments':{'capacity':'E032','project':'E001'},'qualifiers':{'capacity_scope':'total planned plant capacity'},'human_gloss':'GET H2 Nukleus has a total planned capacity of 300 MW.'}
 matched=[]
 if key(overlap_candidate) in existing:
  matched.append({'candidate_id':overlap_candidate['id'],'existing_claim_id':existing[key(overlap_candidate)]['id']})
