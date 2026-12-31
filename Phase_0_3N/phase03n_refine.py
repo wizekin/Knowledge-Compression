@@ -118,6 +118,23 @@ def validate_inputs(l_model: dict, m_model: dict) -> list[str]:
     if not isinstance(m_model.get("measurements"), list):
         errors.append("Phase 0.3M measurements must be a list.")
 
+    if isinstance(l_model.get("propositions"), list) and isinstance(m_model.get("measurements"), list):
+        props = proposition_index(l_model)
+        for measurement in m_model["measurements"]:
+            if not isinstance(measurement, dict):
+                errors.append("Measurement entries must be objects.")
+                continue
+            sid = measurement.get("sentence_id")
+            proposition = props.get(sid)
+            if proposition is None:
+                errors.append(f"Measurement references unknown sentence {sid!r}.")
+                continue
+            field = measurement.get("field")
+            candidates = [c for c in proposition.get("components", []) if c.get("slot_path") == field]
+            if candidates:
+                expected_values = {c.get("value") for c in candidates if isinstance(c.get("value"), (int, float)) and not isinstance(c.get("value"), bool)}
+                if expected_values and measurement.get("value") not in expected_values:
+                    errors.append(f"Measurement {measurement.get('measurement_id')} value differs from decomposition component.")
     return errors
 
 
@@ -271,7 +288,7 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
             "qualifier_bindings": qualifier_bindings,
             "numeric_interpretation": {
                 "role": measurement_role,
-                "exact_value_asserted": not bool(threshold_ids or approximate_ids),
+                "exact_value_asserted": not bool(threshold_ids or approximate_ids or any(q.get("operator") in {"GT", "GTE", "LT", "LTE", "APPROX", "STARTING_FROM", "END_OF_YEAR", "MID_YEAR"} for q in proposition.get("qualifiers", []) if q.get("path") == field)),
                 "threshold_qualifier_ids": threshold_ids,
                 "approximation_qualifier_ids": approximate_ids,
             },
@@ -406,12 +423,12 @@ def build_model(l_model: dict, m_model: dict) -> dict:
     summary = {
         "input_measurements": len(measurements),
         "single_unit_bindings": sum(
-            item["unit_binding"]["status"]
+            item.get("unit_binding", {}).get("status")
             == "BOUND_SINGLE_EXPLICIT_UNIT_CANDIDATE"
             for item in measurements
         ),
         "ambiguous_unit_bindings": sum(
-            item["unit_binding"]["status"]
+            item.get("unit_binding", {}).get("status")
             == "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION"
             for item in measurements
         ),

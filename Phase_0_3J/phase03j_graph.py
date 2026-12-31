@@ -115,6 +115,13 @@ def validate_inputs(h: dict, audit: dict) -> None:
             "Phase 0.3I did not produce an accepted structural result."
         )
 
+    saved_audit_hash = audit.get("audit_content_sha256")
+    audit_body = dict(audit)
+    audit_body.pop("audit_content_sha256", None)
+    actual_audit_hash = hashlib.sha256(json.dumps(audit_body, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    if not isinstance(saved_audit_hash, str) or saved_audit_hash != actual_audit_hash:
+        raise InputError("Phase 0.3I audit content digest is missing or invalid.")
+
     if audit.get("error_count") != 0:
         raise InputError(
             "Phase 0.3I reports structural errors. "

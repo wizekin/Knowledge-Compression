@@ -23,6 +23,7 @@ def make_fixture():
         "phase":"0.3P", "schema_version":"0.3P-1",
         "pbm_sha256":sha256(pbm),
         "pbm_dimensions":{"width":width,"height":height},
+        "pbm_row_stride_bytes":(width+7)//8,
         "source_visual_spec_snapshot":spec,
         "sidecar_sha256":""
     }

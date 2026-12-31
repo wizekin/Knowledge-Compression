@@ -105,8 +105,9 @@ def _manhattan_path(start: tuple[int, int], end: tuple[int, int]) -> list[tuple[
 
 def _png_chunks(data: bytes):
     if not data.startswith(b"\x89PNG\r\n\x1a\n"):
-        raise ValueError("NATURAL_IMAGE_NOT_PNG")
+        raise ValueError("PNG_INVALID_SIGNATURE")
     pos = 8
+    saw_iend = False
     while pos < len(data):
         if pos + 12 > len(data):
             raise ValueError("PNG_TRUNCATED_CHUNK")
@@ -119,10 +120,20 @@ def _png_chunks(data: bytes):
         crc = struct.unpack(">I", data[end:end + 4])[0]
         if zlib.crc32(kind + payload) & 0xffffffff != crc:
             raise ValueError("PNG_CRC_MISMATCH")
-        yield kind, payload
         pos = end + 4
+        if saw_iend:
+            raise ValueError("PNG_TRAILING_DATA")
         if kind == b"IEND":
+            if length != 0:
+                raise ValueError("PNG_INVALID_IEND")
+            saw_iend = True
+            if pos != len(data):
+                raise ValueError("PNG_TRAILING_DATA")
+            yield kind, payload
             break
+        yield kind, payload
+    if not saw_iend:
+        raise ValueError("PNG_MISSING_IEND")
 
 
 def decode_png_rgb(data: bytes) -> tuple[int, int, list[tuple[int, int, int]]]:
@@ -131,6 +142,8 @@ def decode_png_rgb(data: bytes) -> tuple[int, int, list[tuple[int, int, int]]]:
     compressed = bytearray()
     for kind, payload in _png_chunks(data):
         if kind == b"IHDR":
+            if len(payload) != 13:
+                raise ValueError("PNG_INVALID_IHDR")
             width, height, bit_depth, color_type, compression, filtering, interlace = struct.unpack(">IIBBBBB", payload)
             if compression != 0 or filtering != 0 or bit_depth != 8 or interlace != 0:
                 raise ValueError("PNG_UNSUPPORTED_FORMAT")
@@ -142,7 +155,12 @@ def decode_png_rgb(data: bytes) -> tuple[int, int, list[tuple[int, int, int]]]:
         raise ValueError("PNG_MISSING_IHDR")
     channels = {0: 1, 2: 3, 4: 2, 6: 4}[color_type]
     stride = width * channels
-    raw = zlib.decompress(bytes(compressed))
+    if not compressed:
+        raise ValueError("PNG_MISSING_IDAT")
+    try:
+        raw = zlib.decompress(bytes(compressed))
+    except zlib.error as exc:
+        raise ValueError("PNG_DECOMPRESSION_FAILED") from exc
     if len(raw) != height * (stride + 1):
         raise ValueError("PNG_DECOMPRESSED_SIZE_MISMATCH")
     rows: list[bytearray] = []
@@ -287,11 +305,15 @@ def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], m
     adjacency = None
     if strategy in ("numeric_id", "synthetic_canvas", "random_address", "natural_image",
                     "synthetic_forest", "random_forest", "natural_forest"):
-        index = {(c["source_entity"], c["predicate_id"], c["target_entity"]): c["claim_id"] for c in claims}
+        index = defaultdict(list)
+        for claim in claims:
+            key = (claim["source_entity"], claim["predicate_id"], claim["target_entity"])
+            index[key].append(claim["claim_id"])
     if strategy == "knowledge_graph":
         adjacency = defaultdict(list)
         for claim in claims:
             adjacency[claim["source_entity"]].append(claim)
+    spatial_index = None
     positions = {
         "synthetic_canvas": maps["synthetic"], "random_address": maps["random"],
         "natural_image": maps["natural"], "synthetic_forest": maps["synthetic"],
@@ -301,6 +323,13 @@ def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], m
     if strategy.endswith("_forest"):
         forest, paths, depth, node_count, side = _build_knowledge_forest(positions)
         forest_meta = {"depth": depth, "node_count": node_count, "side_length": side}
+    if positions is not None and strategy not in ("numeric_id",):
+        spatial_index = defaultdict(list)
+        for claim in claims:
+            source_pos = positions.get(claim["source_entity"])
+            target_pos = positions.get(claim["target_entity"])
+            if source_pos is not None and target_pos is not None:
+                spatial_index[(source_pos, claim["predicate_id"], target_pos)].append(claim)
     index_build_ns = time.perf_counter_ns() - build_started
     width, height = _grid_shape(len(maps["synthetic"]))
     storage_obj = {
@@ -328,37 +357,58 @@ def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], m
         for query in queries:
             source, predicate, target = query["key"]
             if strategy == "numeric_id":
-                found, operations = index.get((source, predicate, target)), 1
+                candidates = index.get((source, predicate, target), [])
+                found, operations = (candidates[0] if len(candidates) == 1 else candidates or None), 1
             elif strategy == "knowledge_graph":
                 found, operations = None, 0
                 for edge in adjacency.get(source, []):
                     operations += 1
                     if edge["predicate_id"] == predicate and edge["target_entity"] == target:
-                        found = edge["claim_id"]
-                        break
+                        if found is None:
+                            found = []
+                        found.append(edge["claim_id"])
+                if isinstance(found, list) and len(found) == 1:
+                    found = found[0]
             elif strategy.endswith("_forest"):
                 found, operations = None, 0
                 if source in paths and target in paths:
                     operations = _forest_lookup(forest, paths[source], source)
                     operations += _forest_lookup(forest, paths[target], target)
-                    found = index.get((source, predicate, target))
+                    candidates = spatial_index.get((positions[source], predicate, positions[target]), [])
+                    pairs = {(c["source_entity"], c["target_entity"]) for c in candidates}
+                    if len(pairs) == 1 and pairs == {(source, target)}:
+                        found = [c["claim_id"] for c in candidates]
+                        if len(found) == 1: found = found[0]
             else:
                 found, operations = None, 0
                 if source in positions and target in positions:
                     operations = len(_manhattan_path(positions[source], positions[target]))
-                    found = index.get((source, predicate, target))
-            evidence_ids = [e["evidence_id"] for e in claims_by_id[found]["evidence"]] if found in claims_by_id else []
+                    candidates = spatial_index.get((positions[source], predicate, positions[target]), [])
+                    pairs = {(c["source_entity"], c["target_entity"]) for c in candidates}
+                    if len(pairs) == 1 and pairs == {(source, target)}:
+                        found = [c["claim_id"] for c in candidates]
+                        if len(found) == 1: found = found[0]
+            if isinstance(found, list):
+                evidence_ids = {claim_id: [e["evidence_id"] for e in claims_by_id[claim_id]["evidence"]]
+                                for claim_id in found if claim_id in claims_by_id}
+            else:
+                evidence_ids = [e["evidence_id"] for e in claims_by_id[found]["evidence"]] if found in claims_by_id else []
             run_results.append((query, found, evidence_ids, operations))
         elapsed_samples.append(time.perf_counter_ns() - started)
         results = run_results
-    correct = sum(found == q["expected_claim_id"] and evidence == q["expected_evidence_ids"] for q, found, evidence, _ in results)
+    def matches_expected(query, found, evidence):
+        expected_id = query["expected_claim_id"]
+        if isinstance(found, list):
+            return expected_id in found and evidence.get(expected_id) == query["expected_evidence_ids"]
+        return found == expected_id and evidence == query["expected_evidence_ids"]
+    correct = sum(matches_expected(q, found, evidence) for q, found, evidence, _ in results)
     positives = [x for x in results if x[0]["kind"] == "positive"]
     negatives = [x for x in results if x[0]["kind"] == "negative"]
     return {
         "strategy": strategy, "query_count": len(queries), "correct": correct,
         "accuracy": correct / len(queries) if queries else None,
-        "positive_recall": sum(f == q["expected_claim_id"] and e == q["expected_evidence_ids"] for q, f, e, _ in positives) / len(positives) if positives else None,
-        "negative_specificity": sum(f is None for _, f, _, _ in negatives) / len(negatives) if negatives else None,
+        "positive_recall": sum(matches_expected(q, f, e) for q, f, e, _ in positives) / len(positives) if positives else None,
+        "negative_specificity": sum(f is None or f == [] for _, f, _, _ in negatives) / len(negatives) if negatives else None,
         "mean_navigation_operations": statistics.mean(x[3] for x in results) if results else 0,
         "median_navigation_operations": statistics.median(x[3] for x in results) if results else 0,
         "mean_query_time_ns": statistics.mean(elapsed_samples) / max(1, len(queries)) if elapsed_samples else None,
@@ -366,8 +416,10 @@ def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], m
         "index_construction_time_ns": index_build_ns,
         "layout_construction_time_ns": layout_times.get(strategy, 0),
         "hierarchy": forest_meta,
-        "returned_claim_ids": [f for _, f, _, _ in results],
-        "returned_evidence_ids": [e for _, _, e, _ in results]
+        "returned_claim_ids": [claim_id for _, found, _, _ in results
+                               for claim_id in (found if isinstance(found, list) else [found])],
+        "returned_evidence_ids": [sum(evidence.values(), []) if isinstance(evidence, dict) else evidence
+                                  for _, _, evidence, _ in results]
     }
 
 def run_benchmark(capsule_paths: list[Path], natural_image_path: Path | None = None, repeats: int = 25) -> dict:

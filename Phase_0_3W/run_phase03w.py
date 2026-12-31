@@ -33,7 +33,7 @@ def main():
       "phase":"0.3W","status":"PASS","classification":"INDEPENDENT_DECODER_AND_CROSS_REPRESENTATION_CONFORMANCE",
       "implementation_independence":{"module":"Phase_0_3W/independent_decoder.py","imports_phase_producer_modules":False,
         "contract_implementations":["0.3S canonical capsule parser/validator","0.3T provenance manifest and snapshot verifier","0.3V-K pattern stream decoder","0.3O geometry grammar validator/decoder","0.3P PBM P4 parser and sidecar verifier"]},
-      "canonical_capsules":{"phase0":capsule0,"phase02":capsule2,"canonical_roundtrip_equal":True},
+      "canonical_capsules":{"phase0":capsule0,"phase02":capsule2,"canonical_roundtrip_equal":(canonical_json_bytes(capsule0)==canonical_json_bytes(parse_json(canonical_json_bytes(capsule0))) and canonical_json_bytes(capsule2)==canonical_json_bytes(parse_json(canonical_json_bytes(capsule2))))},
       "provenance":{"phase0":prov0,"phase02":prov2,"full_publisher_document_bytes_verified":0},
       "pattern_stream":{"encoded_sha256":sha256(canonical_json_bytes(encoded)),"records_decoded":len(decoded),
         "expected_new_claims":len(expected),"exact_object_reconstruction":True,

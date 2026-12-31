@@ -39,7 +39,7 @@ All codec totals include KC7W wrapper/version, metadata length, Q/P namespace pr
 | **bzip2-9** | **1,030** |
 | XZ-9 | 1,176 |
 
-The best tested numerical codec is 7 bytes (0.61%) smaller than zlib-9, but 118 bytes (11.46%) larger than bzip2-9. It is also larger than XZ-9. Therefore, this experiment does **not** demonstrate an advantage over the strongest tested general-purpose baseline.
+The best tested numerical codec is 7 bytes (0.61%) smaller than zlib-9, but 118 bytes (11.46%) larger than bzip2-9. It is also smaller than XZ-9. Therefore, this experiment does **not** demonstrate an advantage over the strongest tested general-purpose baseline.
 
 ## Training-partition diagnostic
 

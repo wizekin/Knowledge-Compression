@@ -18,6 +18,7 @@ on:
       - "Phase_LS1_2/**"
       - "Phase_LS1_3/**"
       - "Phase_LS1_4/**"
+      - "Phase_LS1_5/**"
       - "Phase_3/**"
       - ".github/workflows/ls1_1.yml"
   workflow_dispatch:

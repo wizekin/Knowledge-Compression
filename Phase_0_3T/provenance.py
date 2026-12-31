@@ -248,7 +248,12 @@ def verify_provenance(capsule: dict, manifest: dict, snapshot_root: Path) -> dic
     capsule_excerpts = {_record_id(x): x for x in capsule.get("records", {}).get("excerpts", [])}
     capsule_evidence = {_record_id(x): x for x in capsule.get("records", {}).get("evidence", [])}
     locator_by_item = {}
+    locator_ids = set()
     for locator in manifest.get("locators", []):
+        locator_id = locator.get("locator_id")
+        if not isinstance(locator_id, str) or not locator_id or locator_id in locator_ids:
+            raise ProvenanceError("DUPLICATE_OR_INVALID_LOCATOR_ID", str(locator_id))
+        locator_ids.add(locator_id)
         snapshot_id = locator.get("snapshot_id")
         if snapshot_id not in loaded:
             raise ProvenanceError("LOCATOR_SNAPSHOT_MISSING", str(snapshot_id))
@@ -269,13 +274,24 @@ def verify_provenance(capsule: dict, manifest: dict, snapshot_root: Path) -> dic
                 raise ProvenanceError("LOCATOR_CAPSULE_TEXT_MISMATCH", locator.get("locator_id", "?"))
             if excerpt.get("locator") != locator.get("publisher_locator"):
                 raise ProvenanceError("PUBLISHER_LOCATOR_MISMATCH", locator.get("locator_id", "?"))
-            locator_by_item[locator["item_id"]] = locator
+            item_id = locator.get("item_id")
+            if item_id in locator_by_item:
+                raise ProvenanceError("DUPLICATE_EXCERPT_LOCATOR", str(item_id))
+            locator_by_item[item_id] = locator
         elif locator.get("kind") == "captured_source_excerpt":
             source = capsule_sources.get(locator.get("source_id"))
             if source is None or source.get("captured_excerpt") != selected_text:
                 raise ProvenanceError("CAPTURED_SOURCE_TEXT_MISMATCH", locator.get("locator_id", "?"))
         else:
             raise ProvenanceError("UNKNOWN_LOCATOR_KIND", str(locator.get("kind")))
+
+    if set(locator_by_item) != set(capsule_excerpts):
+        raise ProvenanceError("EXCERPT_LOCATOR_COVERAGE_MISMATCH", "every capsule excerpt must have exactly one verified locator")
+
+    evidence_span_rows = manifest.get("evidence_spans", [])
+    evidence_span_ids = [row.get("evidence_id") for row in evidence_span_rows]
+    if len(evidence_span_ids) != len(set(evidence_span_ids)) or set(evidence_span_ids) != set(capsule_evidence):
+        raise ProvenanceError("EVIDENCE_SPAN_COVERAGE_MISMATCH", "every evidence record must have exactly one verified source span")
 
     for span in manifest.get("evidence_spans", []):
         locator = locator_by_item.get(span.get("excerpt_id"))

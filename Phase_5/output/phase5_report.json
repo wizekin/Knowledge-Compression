@@ -23,18 +23,18 @@
       "pbm": {
         "path": "Phase_5/output/literal_surface_rules.pbm",
         "width": 8,
-        "height": 7839,
-        "file_bytes": 7849,
-        "sha256": "d9e93d9f8ead637563f158ee935c84336d7c1f08394ab5c1b1dec3c2af039320"
+        "height": 7945,
+        "file_bytes": 7955,
+        "sha256": "ac62ecba75822294ddbb0df32224246089ca77f2f1adde4cd7567db508e14499"
       },
       "baselines": {
-        "canonical_json_bytes": 6688,
-        "xz_preset_9_bytes": 1716,
+        "canonical_json_bytes": 6794,
+        "xz_preset_9_bytes": 1740,
         "zstandard_level_19_bytes": null,
         "zstandard_status": "NOT_AVAILABLE_IN_STANDARD_LIBRARY_RUNNER"
       },
       "pbm_minus_raw_bytes": 1161,
-      "pbm_minus_xz_bytes": 6133,
+      "pbm_minus_xz_bytes": 6215,
       "proposed_patterns_not_promoted": true,
       "visual_bindings_added": 0
     },
@@ -57,18 +57,18 @@
       "pbm": {
         "path": "Phase_5/output/structured_json.pbm",
         "width": 8,
-        "height": 4692,
-        "file_bytes": 4702,
-        "sha256": "ebaa01a2a37458fa850437ac29766769781b60b11b564cd46a654cb7cdc86d7e"
+        "height": 4744,
+        "file_bytes": 4754,
+        "sha256": "14b80ee13f90faf42dc7623f08f275728ac97256d124281c2514b998cd866206"
       },
       "baselines": {
-        "canonical_json_bytes": 3663,
-        "xz_preset_9_bytes": 1236,
+        "canonical_json_bytes": 3715,
+        "xz_preset_9_bytes": 1248,
         "zstandard_level_19_bytes": null,
         "zstandard_status": "NOT_AVAILABLE_IN_STANDARD_LIBRARY_RUNNER"
       },
       "pbm_minus_raw_bytes": 1039,
-      "pbm_minus_xz_bytes": 3466,
+      "pbm_minus_xz_bytes": 3506,
       "proposed_patterns_not_promoted": true,
       "visual_bindings_added": 0
     }

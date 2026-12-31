@@ -76,7 +76,8 @@ def enrich_sentence(src, pred, prior_by_id, manifest_by_id):
     # Safe contextual candidate: D08 follows D07 in the same source and exact source locator.
     if sid == 'D08':
         prior = prior_by_id.get('D07')
-        same = manifest_by_id.get('D08', {}).get('source') == manifest_by_id.get('D07', {}).get('source') and manifest_by_id.get('D08', {}).get('locator') == manifest_by_id.get('D07', {}).get('locator')
+        m_current, m_prior = manifest_by_id.get('D08', {}), manifest_by_id.get('D07', {})
+        same = bool(m_current.get('source') and m_prior.get('source') and m_current.get('locator') and m_prior.get('locator') and m_current.get('source') == m_prior.get('source') and m_current.get('locator') == m_prior.get('locator'))
         if prior and same:
             antecedent = 'first commercial cavern storage facility for hydrogen in Europe'
             result['context_references'].append(context_link(sid, 'The facility', 'D07', prior['text'], antecedent, 'nominal_anaphora_same_source_locator', 'RESOLVED_CONTEXTUAL_CANDIDATE'))
@@ -149,13 +150,21 @@ def enrich_sentence(src, pred, prior_by_id, manifest_by_id):
             add_refinement('QUALIFIER_PRESERVATION', {field:value}, [ev], 'Retains the source qualifier as an operator; the numeric value is not treated as an exact equality.')
 
     if sid == 'D21':
-        c1 = add_ev(find_first(sentence, r'41\s+kilometers', 'converted_pipeline_distance'))
-        c2 = add_ev(find_first(sentence, r'13\s+kilometers', 'newly_constructed_distance'))
-        add_refinement('ROUTE_COMPONENT_RELATION', {
-            'converted_component_km':41, 'newly_constructed_component_km':13,
-            'component_sum_km':54, 'reported_total_operator':'GT', 'reported_total_threshold_km':50,
-            'arithmetic_status':'54 km is consistent with a statement that the route is more than 50 km; equality is not asserted.'
-        }, [c1,c2], 'Arithmetic is a derived consistency check, not a replacement for the source statement.')
+        c1 = add_ev(find_first(sentence, r'([0-9]+)\s+kilometers', 'converted_pipeline_distance'))
+        c2 = add_ev(find_first(sentence, r'([0-9]+)\s+kilometers', 'newly_constructed_distance'))
+        def numeric_span(ev):
+            if not ev or not ev.get('text'):
+                return None
+            match = re.search(r'[0-9]+', ev['text'])
+            return int(match.group()) if match else None
+        v1, v2 = numeric_span(c1), numeric_span(c2)
+        if v1 is not None and v2 is not None:
+            total = v1 + v2
+            add_refinement('ROUTE_COMPONENT_RELATION', {
+                'converted_component_km':v1, 'newly_constructed_component_km':v2,
+                'component_sum_km':total, 'reported_total_operator':'GT', 'reported_total_threshold_km':50,
+                'arithmetic_status':f'{total} km is a derived component sum; compare it with the source threshold without asserting equality.'
+            }, [c1,c2], 'Arithmetic is a derived consistency check, not a replacement for the source statement.')
 
     # Generic compound/relative-clause prompts retained as prompts, not automatic splits.
     if sid in {'D01','D09','D16','D18','D21','D22','D24'}:

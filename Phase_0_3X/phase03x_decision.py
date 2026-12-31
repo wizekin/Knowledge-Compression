@@ -175,7 +175,13 @@ def assess_phase0(schema: dict, provenance: dict, patterns: dict, decoder: dict)
             "main_phase_1_knowledge_architecture": (
                 "PROCEED_WITH_LIMITS" if architecture_go else "HOLD"
             ),
-            "compression_claim": "DO_NOT_CLAIM_COMPRESSION; tested pattern codec loses to every measured baseline",
+            "compression_claim": (
+                "TESTED_ADVANTAGE_ONLY_ON_THIS_CORPUS; no general compression claim"
+                if storage_status == "ADVANTAGE_ON_TESTED_CORPUS"
+                else "DO_NOT_CLAIM_COMPRESSION; tested pattern codec loses to measured baselines"
+                if storage_status == "NEGATIVE_ON_TESTED_CORPUS"
+                else "NO_COMPRESSION_CONCLUSION; results are mixed or incomplete"
+            ),
             "new_visual_language_or_natural_image_work": "HOLD; no demonstrated visual task advantage or pixel-to-semantic decoder",
             "phase_0_3U_G": "DEFER; no specific unresolved geometry question justifies making it a prerequisite",
             "E001": "OPTIONAL; not required to close Phase 0 and not run in this decision",

@@ -93,6 +93,7 @@ The active sequence is [0.3S–0.3X](PLANNED/README.md). E001 is an optional, in
 For every implemented phase, inspect its design/README, manifest when present, tests, generated outputs, and run report. Do not infer success from a folder existing. User-reported outcomes and repository artifacts without CI records remain labelled as such.
 
 
-| LS-1.5 | Candidate-contrastive lexical evidence | Separate scorer suppresses terms shared by all candidate senses, deduplicates repeated context terms and retains LS-1.3 roles as diagnostics only; frozen LS-1.4 evaluation pending CI | [README](../../Phase_LS1_5/README.md) · [scorer](../../Phase_LS1_5/contrastive_wsd.py) · [evaluator](../../Phase_LS1_5/evaluate_ls15.py) · [tests](../../Phase_LS1_5/tests/test_contrastive_wsd.py) |
-
+| LS-1.4 | Contrastive lexical evidence | Implemented; frozen evaluation and phase tests recorded | [README](../../Phase_LS1_4/README.md) |
 | LS-1.5 | Candidate-contrastive lexical evidence | CI run 52913033854: 90/90 standard-library tests; 800 unchanged frozen cases. Polysemous: 35 selected, 18 correct (51.43% selective accuracy; 8.75% coverage); conservative policy, not general WSD proof | [README](../../Phase_LS1_5/README.md) · [results](../../Phase_LS1_5/RESULTS.md) · [scorer](../../Phase_LS1_5/contrastive_wsd.py) · [evaluator](../../Phase_LS1_5/evaluate_ls15.py) |
+
+| 7 | Experimental integer/frame carrier | Experimental; bounded frame codec and decoder tests; no compression claim | [README](../../Phase_7/README.md) |

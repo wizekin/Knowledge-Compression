@@ -618,6 +618,9 @@ class GraphValidator:
                 }
             ]
 
+            if status == "RESOLVED_CONTEXTUAL_CANDIDATE" and len(antecedent_edges) != 1:
+                self.error("CONTEXT_ANTECEDENT_EDGE_REQUIRED", "Resolved context reference must have exactly one antecedent edge.", context_id=cid, edge_count=len(antecedent_edges))
+
             for edge in antecedent_edges:
 
                 target = self.node_map.get(edge.get("to"))

@@ -7,15 +7,29 @@ COLLECTIONS=(("sources","SOURCE"),("entities","ENTITY"),("predicates","PREDICATE
 class VisualDecodeError(ValueError): pass
 
 def _glyph(code):
-    if not 1<=code<=9: raise VisualDecodeError("UNKNOWN_SYMBOL_CODE")
-    rows=[0x7E]+[0x42]*6+[0x7E]
-    for i in range(9):
-        if code & (1 << (8-i)): rows[2+i//3] |= 1 << (7-(2+i%3))
-    return bytes(rows)
+    if type(code) is not int or not 1 <= code <= 9:
+        raise VisualDecodeError("UNKNOWN_SYMBOL_CODE")
+    cells = format(code, "09b")
+    raster = bytearray([0x7E, 0x42, 0x42, 0x42, 0x42, 0x42, 0x42, 0x7E])
+    for cell, bit in enumerate(cells):
+        if bit == "1":
+            row, col = divmod(cell, 3)
+            raster[row + 2] |= 1 << (7 - (col + 2))
+    return bytes(raster)
+
 
 def _u32(data,pos):
     if pos+4>len(data): raise VisualDecodeError("TRUNCATED_LENGTH")
     return int.from_bytes(data[pos:pos+4],"big"),pos+4
+
+
+def _json_no_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise VisualDecodeError("DUPLICATE_JSON_KEY")
+        result[key] = value
+    return result
 
 def decode_pbm(data:bytes)->dict:
     m=re.match(rb"P4\n8 ([1-9][0-9]*)\n",data)
@@ -27,7 +41,7 @@ def decode_pbm(data:bytes)->dict:
     pos=len(MAGIC)
     glen,pos=_u32(raster,pos)
     if pos+glen>len(raster): raise VisualDecodeError("TRUNCATED_GRAMMAR")
-    grammar=json.loads(raster[pos:pos+glen]); pos+=glen
+    grammar=json.loads(raster[pos:pos+glen], object_pairs_hook=_json_no_duplicate_keys); pos+=glen
     if grammar.get("format")!="KC-VISUAL-LANGUAGE" or grammar.get("version")!="1.0.0" or grammar.get("glyph_size")!=[8,8]: raise VisualDecodeError("UNSUPPORTED_VISUAL_GRAMMAR")
     symbols=grammar.get("symbols")
     expected=[{"code":i+1,"collection":name,"record_type":kind} for i,(name,kind) in enumerate(COLLECTIONS)]
@@ -46,7 +60,7 @@ def decode_pbm(data:bytes)->dict:
     if len(set(sm.values()))!=9: raise VisualDecodeError("DUPLICATE_SYMBOL_TARGET")
     elen,pos=_u32(raster,pos)
     if pos+elen>len(raster): raise VisualDecodeError("TRUNCATED_ENVELOPE")
-    envelope=json.loads(raster[pos:pos+elen]); pos+=elen
+    envelope=json.loads(raster[pos:pos+elen], object_pairs_hook=_json_no_duplicate_keys); pos+=elen
     count,pos=_u32(raster,pos)
     if count>1000000: raise VisualDecodeError("RECORD_COUNT_LIMIT")
     records={name:[] for name,_ in COLLECTIONS}
@@ -57,7 +71,11 @@ def decode_pbm(data:bytes)->dict:
         if target is None: raise VisualDecodeError("UNKNOWN_OR_CORRUPT_GLYPH")
         length,pos=_u32(raster,pos)
         if pos+length>len(raster): raise VisualDecodeError("TRUNCATED_RECORD")
-        record=json.loads(raster[pos:pos+length]); pos+=length
+        record_bytes = raster[pos:pos+length]
+        record=json.loads(record_bytes, object_pairs_hook=_json_no_duplicate_keys); pos+=length
+        canonical = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+        if canonical != record_bytes:
+            raise VisualDecodeError("NONCANONICAL_RECORD_JSON")
         collection,kind=target
         if not isinstance(record,dict) or record.get("record_type")!=kind: raise VisualDecodeError("GLYPH_RECORD_TYPE_MISMATCH")
         records[collection].append(record)

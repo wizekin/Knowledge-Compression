@@ -81,7 +81,7 @@
         "capture_note": "The page does not expose a publication date; ©2021 footer is not treated as a publication date. Its planned milestones are preserved as plans, not asserted as completed. The page may be maintained; access date is recorded.",
         "capture_scope": "selected_evidence_excerpt_and_claim_locators_only",
         "captured_excerpt": "FNB Gas describes GET H2 as a joint project of bp, Evonik, Nowega, OGE, Thyssengas and RWE. It describes a 300 MW electrolysis plant connected to industrial customers over an approximately 130 km network from Lingen to Gelsenkirchen, with a cavern storage facility at Gronau-Epe. It also describes planned network extensions: Dorsten-Marl, Dorsten-Hamborn for Duisburg steelworks, conversion of a Thyssengas pipeline to Vlieghuis and the Dutch HYNETWORK, and a later connection to Salzgitter. The page states that the overall project has potential to reduce CO2 emissions by up to 16 million tonnes by 2030.",
-        "evidence_notes_sha256": "ba0a28803c34a5719581ca124327b7639669b0380b204bb384724230a810bdb2",
+        "evidence_notes_sha256": "61679aede94a139271fb17f421f3d6733fbb09f383847ca6d5b0b436676cafa4",
         "id": "S004",
         "locator_scope": "web_page_line_ranges",
         "publication_date": null,

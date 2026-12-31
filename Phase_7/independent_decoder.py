@@ -26,6 +26,8 @@ def decode(blob):
     if bits>len(payload)*8 or len(payload)!=(bits+7)//8: raise ValueError("INVALID_PAYLOAD_LENGTH")
     name=ID_TO_CODEC[code]; out=[]
     if name=="varint":
+        if bits != len(payload) * 8:
+            raise ValueError("INVALID_VARINT_BIT_LENGTH")
         i=0
         while i<len(payload):
             n=0; shift=0

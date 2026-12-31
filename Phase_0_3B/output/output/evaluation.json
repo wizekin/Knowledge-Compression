@@ -1,0 +1,121 @@
+{
+  "sentence_count": 15,
+  "exact_sentence_agreements": 15,
+  "slot_matches": 114,
+  "slot_total": 114,
+  "slot_agreement": 1.0,
+  "per_sentence": [
+    {
+      "id": "B01",
+      "matched_slots": 8,
+      "total_slots": 8,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B02",
+      "matched_slots": 9,
+      "total_slots": 9,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B03",
+      "matched_slots": 8,
+      "total_slots": 8,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B04",
+      "matched_slots": 7,
+      "total_slots": 7,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B05",
+      "matched_slots": 9,
+      "total_slots": 9,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B06",
+      "matched_slots": 6,
+      "total_slots": 6,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B07",
+      "matched_slots": 7,
+      "total_slots": 7,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B08",
+      "matched_slots": 6,
+      "total_slots": 6,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B09",
+      "matched_slots": 8,
+      "total_slots": 8,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B10",
+      "matched_slots": 7,
+      "total_slots": 7,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B11",
+      "matched_slots": 7,
+      "total_slots": 7,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B12",
+      "matched_slots": 9,
+      "total_slots": 9,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B13",
+      "matched_slots": 6,
+      "total_slots": 6,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B14",
+      "matched_slots": 9,
+      "total_slots": 9,
+      "mismatches": [],
+      "exact_agreement": true
+    },
+    {
+      "id": "B15",
+      "matched_slots": 8,
+      "total_slots": 8,
+      "mismatches": [],
+      "exact_agreement": true
+    }
+  ],
+  "interpretation_status": "same-author development annotation; not an independent accuracy estimate",
+  "limitations": [
+    "This runner scores supplied interpretations; it does not perform NLP or extract meaning.",
+    "Predictions and gold labels were authored in one development exercise, not independently.",
+    "Exact slot scoring is brittle for legitimate paraphrases of entity labels.",
+    "Source truth and sentence meaning are separate: a sentence can be interpreted correctly yet be false or unsupported."
+  ]
+}

@@ -41,12 +41,30 @@ def _pairs_no_duplicates(pairs):
     return out
 
 def parse_json(data: str | bytes) -> dict:
+    raw = data.decode("utf-8") if isinstance(data, bytes) else data
+    if not isinstance(raw, str):
+        _fail("JSON_INVALID", "$", "input must be UTF-8 text or bytes")
+    if len(raw.encode("utf-8")) > 10_000_000:
+        _fail("JSON_SIZE_LIMIT", "$", "JSON input exceeds 10 MB")
+    depth = 0
+    in_string = escaped = False
+    for char in raw:
+        if in_string:
+            if escaped: escaped = False
+            elif char == "\\": escaped = True
+            elif char == '"': in_string = False
+        elif char == '"': in_string = True
+        elif char in "[{":
+            depth += 1
+            if depth > 128: _fail("JSON_DEPTH_LIMIT", "$", "maximum nesting depth is 128")
+        elif char in "]}":
+            depth -= 1
     try:
-        obj = json.loads(data, object_pairs_hook=_pairs_no_duplicates,
+        obj = json.loads(raw, object_pairs_hook=_pairs_no_duplicates,
                          parse_constant=lambda x: _fail("JSON_INVALID_NUMBER", "$", x))
     except ValidationError:
         raise
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+    except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RecursionError) as exc:
         _fail("JSON_INVALID", "$", str(exc))
     if not isinstance(obj, dict):
         _fail("ROOT_NOT_OBJECT", "$", "capsule root must be an object")
@@ -102,6 +120,7 @@ def _unique_records(records, collection, namespace):
 def _validate_value(value, path, indexes):
     _object(value, path)
     kind = value.get("type")
+    _nonempty_string(kind, path + ".type")
     allowed={
       "reference":{"type","target_namespace","target_id"},
       "string":{"type","value"},"integer":{"type","value"},"decimal":{"type","value"},
@@ -229,6 +248,7 @@ def validate_capsule(obj: dict) -> dict:
     for cid,c in indexes["CLAIM"].items():
         p=f"$.records.claims[{cid}]"
         pred=c.get("predicate_ref")
+        _nonempty_string(pred, p+".predicate_ref")
         if pred not in indexes["PREDICATE"]: _fail("UNRESOLVED_REFERENCE",p+".predicate_ref",f"predicate {pred!r} does not resolve")
         roles=indexes["PREDICATE"][pred]["ordered_roles"]
         args=c.get("arguments"); _array(args,p+".arguments")
@@ -242,8 +262,10 @@ def validate_capsule(obj: dict) -> dict:
             _validate_value(arg["value"],ap+".value",indexes)
         if got != roles: _fail("INVALID_ROLE_ORDER",p+".arguments",f"expected roles {roles!r}, got {got!r}")
         ctx=c.get("context_ref")
+        _nonempty_string(ctx, p+".context_ref")
         if ctx not in indexes["CONTEXT"]: _fail("UNRESOLVED_REFERENCE",p+".context_ref",f"context {ctx!r} does not resolve")
         evs=c.get("evidence_refs"); _array(evs,p+".evidence_refs")
+        for i,eid in enumerate(evs): _nonempty_string(eid, f"{p}.evidence_refs[{i}]")
         if len(evs)!=len(set(evs)): _fail("DUPLICATE_REFERENCE",p+".evidence_refs","duplicate evidence reference")
         for i,eid in enumerate(evs):
             if eid not in indexes["EVIDENCE"]: _fail("UNRESOLVED_REFERENCE",f"{p}.evidence_refs[{i}]",f"evidence {eid!r} does not resolve")

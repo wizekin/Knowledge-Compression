@@ -44,7 +44,9 @@ class Phase4Tests(unittest.TestCase):
   self.assertEqual([canonical_bytes(x) for x in decode_claims(b)],[canonical_bytes(x) for x in rows])
  def test_residual_mutation_detectable(self):
   x=claim("C5","E-Z","V5",predicate="P-UNKNOWN"); b=encode_claims([x],discover_patterns(self.train))
-  b["records"][0]["claim"]["id"]="CHANGED"; self.assertNotEqual(canonical_bytes(decode_claims(b)[0]),canonical_bytes(x))
+  b["records"][0]["claim"]["id"]="CHANGED"
+  with self.assertRaisesRegex(PatternError, "RESIDUAL_HASH_MISMATCH"):
+   decode_claims(b)
  def test_unknown_pattern_id_fails(self):
   b=encode_claims([self.held],discover_patterns(self.train)); b["records"][0]["pattern_id"]="PAT-MISSING"
   with self.assertRaisesRegex(PatternError,"UNKNOWN_PATTERN_ID"): decode_claims(b)

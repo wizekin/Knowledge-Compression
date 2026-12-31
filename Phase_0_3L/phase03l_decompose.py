@@ -166,6 +166,9 @@ def validate_inputs(
 
     if not graph_digest_is_valid(graph):
         errors.append("Phase 0.3J graph digest is missing or invalid.")
+    validated_graph_hash = validation.get("graph_sha256") or validation.get("input_graph_sha256")
+    if not isinstance(validated_graph_hash, str) or validated_graph_hash != graph.get("graph_sha256"):
+        errors.append("Phase 0.3K report does not bind this exact Phase 0.3J graph digest.")
 
     nodes = graph.get("nodes")
     if not isinstance(nodes, list):
@@ -544,11 +547,11 @@ def main() -> int:
     )
     parser.add_argument(
         "--graph",
-        default=r"..\Phase_0_3J\output\phase03j_candidate_graph.json",
+        default=str(Path(__file__).resolve().parents[1] / "Phase_0_3J" / "output" / "phase03j_candidate_graph.json"),
     )
     parser.add_argument(
         "--validation",
-        default=r"..\Phase_0_3K\output\phase03k_validation.json",
+        default=str(Path(__file__).resolve().parents[1] / "Phase_0_3K" / "output" / "phase03k_validation.json"),
     )
     parser.add_argument("--output-dir", default="output")
     args = parser.parse_args()

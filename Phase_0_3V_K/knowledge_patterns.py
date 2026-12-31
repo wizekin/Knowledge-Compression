@@ -26,7 +26,7 @@ def claim_signature(c,label,roles):
     return canonical_bytes(shape).decode()
 
 def _slotify(v,slots,field=None):
-    if field in {"id","predicate_ref","context_ref","evidence_refs","human_gloss"}:
+    if field in {"id","predicate_ref","context_ref","evidence_refs","human_gloss","rank"}:
         i=len(slots);slots.append(v);return {SLOT:i}
     if isinstance(v,dict):
         if field=="value":
@@ -39,7 +39,7 @@ def _fill(t,slots):
     if isinstance(t,dict):
         if set(t)=={SLOT}:
             i=t[SLOT]
-            if not isinstance(i,int) or i<0 or i>=len(slots): raise ValueError("invalid slot reference")
+            if type(i) is not int or i<0 or i>=len(slots): raise ValueError("invalid slot reference")
             return slots[i]
         return {k:_fill(v,slots) for k,v in t.items()}
     if isinstance(t,list): return [_fill(v,slots) for v in t]

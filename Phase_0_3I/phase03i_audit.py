@@ -80,7 +80,7 @@ def expected_operator(phrase: str) -> str | None:
     return None
 
 
-def audit_qualifier(row: dict, path: str, item: dict, checks: list[dict]) -> None:
+def audit_qualifier(row: dict, path: str, item: dict, evidence: list[dict], checks: list[dict]) -> None:
     sid = str(row.get("id"))
     sentence = row.get("source_sentence", "")
     phrase = item.get("source_phrase")
@@ -88,6 +88,11 @@ def audit_qualifier(row: dict, path: str, item: dict, checks: list[dict]) -> Non
     if not isinstance(phrase, str) or phrase not in sentence:
         add_check(checks, "QUALIFIER_SOURCE_ANCHOR", "ERROR", "FAIL", sid,
                   "Qualifier phrase is not an exact substring of its sentence.", {"path": path, "phrase": phrase})
+        return
+    phrase_spans = [ev for ev in evidence if isinstance(ev, dict) and ev.get("text") == phrase and exact_span(sentence, ev)]
+    if not phrase_spans:
+        add_check(checks, "QUALIFIER_EVIDENCE_SPAN", "ERROR", "FAIL", sid,
+                  "Qualifier phrase is not bound to an exact evidence span.", {"path": path, "phrase": phrase, "evidence": evidence})
         return
     expected = expected_operator(phrase)
     if expected is None:
@@ -318,7 +323,7 @@ def run_audit(h_report: dict, source_records: list, predictions: list, manifest:
                               "Refinement evidence span is invalid or not exactly anchored.",
                               {"refinement_type": refinement.get("type"), "evidence": ev})
             for path, qualifier in walk_qualifiers(refinement.get("fields", {})):
-                audit_qualifier(row, path, qualifier, checks)
+                audit_qualifier(row, path, qualifier, refinement.get("evidence", []), checks)
 
         audit_route_arithmetic(row, checks)
         audit_context(row, source_by_id, manifest_by_id, order, checks)
@@ -333,7 +338,7 @@ def run_audit(h_report: dict, source_records: list, predictions: list, manifest:
     errors = [c for c in checks if c["severity"] == "ERROR"]
     warnings = [c for c in checks if c["severity"] == "WARNING"]
     infos = [c for c in checks if c["severity"] == "INFO"]
-    return {
+    report = {
         "phase": "0.3I",
         "implementation": "deterministic_semantic_consistency_audit",
         "input_phase": "0.3H",
@@ -364,6 +369,8 @@ def run_audit(h_report: dict, source_records: list, predictions: list, manifest:
             "relations and qualifiers only; it does not map them into image structures."
         )
     }
+    report["audit_content_sha256"] = sha256(json.dumps(report, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+    return report
 
 
 def render_markdown(report: dict) -> str:

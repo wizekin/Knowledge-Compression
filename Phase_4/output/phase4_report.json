@@ -29,7 +29,7 @@
         "heldout_xz_preset_9": 360,
         "heldout_zstandard_level_19": null,
         "zstandard_status": "NOT_AVAILABLE_IN_STANDARD_LIBRARY_RUNNER",
-        "heldout_byte_pair_grammar_model_plus_payload": 1276,
+        "heldout_byte_pair_grammar_model_plus_payload": 1296,
         "complete_pattern_codec_heldout_including_shared_model": 1338,
         "complete_pattern_codec_all_records": 2554
       },
@@ -69,8 +69,8 @@
         "heldout_xz_preset_9": 388,
         "heldout_zstandard_level_19": null,
         "zstandard_status": "NOT_AVAILABLE_IN_STANDARD_LIBRARY_RUNNER",
-        "heldout_byte_pair_grammar_model_plus_payload": 1383,
-        "complete_pattern_codec_heldout_including_shared_model": 911,
+        "heldout_byte_pair_grammar_model_plus_payload": 1403,
+        "complete_pattern_codec_heldout_including_shared_model": 993,
         "complete_pattern_codec_all_records": 1740
       },
       "byte_pair_grammar_decode_verified": true,

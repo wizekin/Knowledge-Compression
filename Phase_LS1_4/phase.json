@@ -1,0 +1,17 @@
+{
+  "phase_id": "LS-1.4",
+  "title": "Grammatical Roles and Compositional Context",
+  "tests_dir": "Phase_LS1_4/tests",
+  "run_command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Phase_LS1_3/tests",
+    "-v"
+  ],
+  "phase": "LS-1.4",
+  "name": "Relation-aware lexical evidence",
+  "implementation_entrypoint": "Phase_LS1_4/README.md"
+}

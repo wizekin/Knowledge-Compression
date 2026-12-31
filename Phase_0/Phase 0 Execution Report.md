@@ -129,7 +129,7 @@ All byte counts below include the capsule's internal string table and structure 
 | Representation | Raw bytes | XZ-9 bytes |
 |---|---:|---:|
 | Plain-language baseline | 15,353 | 4,244 |
-| Canonical JSON capsule | 28,600 | 5,152 |
+| Canonical JSON capsule | 20,373 | 5,152 |
 | KC-P0-NUMERIC string-table + tagged-value serializer | 13,796 | 5,388 |
 | PBM P4 data file (numeric raster + header) | 13,807 | Not separately relevant |
 | Optional graph-preview PBM | 182,013 | Not included |

@@ -49,6 +49,10 @@ def parse_number(value: Any) -> float | None:
 def scalar_values(value: Any) -> list[Any]:
     if isinstance(value, (str, int, float, bool)) or value is None:
         return [value]
+    if isinstance(value, dict):
+        return [leaf for key, child in value.items() if key in {"text", "value", "normalized", "raw"} for leaf in scalar_values(child)]
+    if isinstance(value, list):
+        return [leaf for child in value for leaf in scalar_values(child)]
     return []
 
 

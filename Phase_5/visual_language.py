@@ -1,5 +1,6 @@
 """Experimental fixed glyph grammar over a self-contained PBM P4 byte-row carrier."""
 from __future__ import annotations
+import re
 import hashlib, json
 from pathlib import Path
 from knowledge_capsule import canonical_bytes, validate_capsule

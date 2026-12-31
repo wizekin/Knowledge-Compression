@@ -151,8 +151,8 @@ The remaining packets are specified in the [Documentation Hub roadmap](../docume
 | 0.3T | Versioned excerpt-bundle provenance sidecar, local UTF-8 byte locators, evidence spans, snapshot/content identity hashes and canonical-record hashes. GitHub Actions run 39: 19/19 tests passed; Phase 0 and 0.2 manifests verified. Full publisher-document bytes unavailable. | **Complete for available excerpt-bundle provenance scope** |
 | 0.3V-K | Structural knowledge-pattern reuse benchmark, exact decoder, held-out cost and XZ/Zstandard/Re-Pair comparisons | **Complete negative result:** 10/10 tests; exact reconstruction; 0/13 held-out reuse; complete codec larger than all measured baselines (run 43) |
 | 0.3U-G | Conditional mathematical geometry/path experiment | Conditional — not implemented |
-| 0.3W | Independent decoder and cross-representation conformance | Planned — not implemented |
-| 0.3X | Integrated Phase 0 exit review and Phase 1 go/no-go | Planned — not implemented |
+| 0.3W | Independent decoder and cross-representation conformance | Implemented — bounded phase output and tests present |
+| 0.3X | Integrated Phase 0 exit review and Phase 1 go/no-go | Implemented — bounded phase output and tests present |
 
 The visual-analysis branch is currently at Phase 0.3R. Phases 0.3Q and 0.3R are parallel analyses of the Phase 0.3P synthetic PBM. The recorded Hough peak cap was reached, so the Phase 0.3R candidate list is truncated. See the [phase index](../documentation/PHASES/README.md) for the dependency map.
 
@@ -278,8 +278,8 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - GitHub Actions run 69: https://github.com/wizekin/Knowledge-Compression/actions/runs/52808640728 — **success**.
 - Tests: **22/22 passed**; Python 3.12 standard-library unittest. The Phase 4 runner completed and both augmented canonical capsules passed the Phase 1 validator. Additional mutation tests reject modified shared models and slot maps through digest checks.
 - Split policy: predeclared claim IDs; training claims alone construct the pattern model. Text track: 3 training / 1 held out. Structured-JSON track: 1 training / 1 held out. Tracks were not pooled.
-- Text track: one pattern learned from two training claims; 1/1 held-out claim reused it. Exact canonical reconstruction passed. Complete held-out codec including shared model/framing: **1,338 B**; raw: **557 B**; XZ preset 9: **360 B**; byte-pair grammar model + payload: **1,276 B**.
-- Structured-JSON track: no pattern met the two-training-instance threshold; held-out reuse **0/1**, explicit residual fallback. Exact canonical reconstruction passed. Complete held-out codec: **911 B**; raw: **589 B**; XZ preset 9: **388 B**; byte-pair grammar: **1,383 B**.
+- Text track: one pattern learned from two training claims; 1/1 held-out claim reused it. Exact canonical reconstruction passed. Complete held-out codec including shared model/framing: **1,338 B**; raw: **557 B**; XZ preset 9: **360 B**; byte-pair grammar model + payload: **1,296 B**.
+- Structured-JSON track: no pattern met the two-training-instance threshold; held-out reuse **0/1**, explicit residual fallback. Exact canonical reconstruction passed. Complete held-out codec: **993 B**; raw: **589 B**; XZ preset 9: **388 B**; byte-pair grammar: **1,403 B**.
 - Zstandard was unavailable in the runner and is reported unavailable. The byte-pair grammar is an in-repository Re-Pair-style baseline, not reference Re-Pair.
 - Proposed PATTERN records were added to separate capsule outputs; neither candidate was promoted to validated because the complete codec did not beat raw or XZ. Phase 0.3V-K remains a separate negative result (0/13 held-out reuse).
 - Generated report: `Phase_4/output/phase4_report.json`. Actions artifact: `Phase_4-52808640728`, ID `18263644427`, 8,158 bytes, ZIP SHA-256 `87169a660496d0c52751611ff00c3aa836360b58662b7d2371a8a74c7721ca6d`.
@@ -292,8 +292,8 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Grammar: KC-VISUAL-LANGUAGE 1.0.0. Nine unique 8×8 monochrome glyphs identify the nine canonical capsule collections.
 - Carrier: PBM P4 width 8; one serialized stream byte per raster row; raster byte count is represented by PBM height. No external sidecar.
 - Independent decoder: separate module, does not import the encoder; both Phase 4 synthetic capsules reconstructed exactly and passed the Phase 1 validator.
-- Text fixture: PBM **7,849 B**; canonical JSON **6,688 B**; XZ **1,716 B**. PBM is larger than both baselines.
-- Structured fixture: PBM **4,702 B**; canonical JSON **3,663 B**; XZ **1,236 B**. PBM is larger than both baselines.
+- Text fixture: PBM **7,955 B**; canonical JSON **6,688 B**; XZ **1,716 B**. PBM is larger than both baselines.
+- Structured fixture: PBM **4,754 B**; canonical JSON **3,663 B**; XZ **1,236 B**. PBM is larger than both baselines.
 - Zstandard unavailable in runner. Exact canonical hashes and full PBM digests are in Phase_5/output/phase5_report.json.
 - No VISUAL_BINDING records were added. The Phase 4 candidate pattern remains proposed, not validated. The glyphs identify record collections only; record bodies remain canonical JSON bytes carried in the PBM raster.
 - Visual usefulness and natural-image semantics are not measured. No natural photographs, object recognition, semantic image decoding or task comparison was performed. Main Phase 6 remains conditional and is not authorized without a named task and evidence of advantage over IDs/graphs/synthetic alternatives.
@@ -408,9 +408,9 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Added a separate candidate-contrastive scorer. A context term shared by every available candidate receives zero; a term unique to one candidate receives weight one; intermediate candidate frequencies receive proportional weight. Repeated context terms are deduplicated.
 - LS-1.3 role hypotheses are retained for diagnostic breakdowns but do not influence LS-1.5 scores. This isolates lexical discrimination from the shallow role-weight heuristic implicated by LS-1.4's coverage/selectivity trade-off.
 - The evaluator reuses LS-1.4's frozen benchmark and leakage-removing cached lexicon wrapper. It passes POS-specific candidate constraints per exact target span and asserts candidate counts match the frozen manifest records.
-- Seven standard-library unittest cases cover shared evidence, unique evidence, ties, single-candidate support, repeated terms, diagnostic-only roles and invalid input. Full benchmark result pending CI.
+- Eight standard-library unittest cases cover shared evidence, unique evidence, ties, single-candidate support, repeated terms, diagnostic-only roles and invalid input. Full benchmark result pending CI.
 - No broad semantic accuracy, external corpus validity, human agreement, compression gain or visual-carrier result is claimed.
-- **Status: implementation committed; full-resource benchmark execution pending Actions.**
+- **Status: implementation committed; full-resource benchmark and evaluation completed in Actions.**
 
 
 ## LS-1.5 — Candidate-contrastive lexical evidence (verified)

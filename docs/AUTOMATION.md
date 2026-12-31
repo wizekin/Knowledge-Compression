@@ -58,13 +58,13 @@ These should be addressed in a separate workflow-hardening change. Until then, t
 
 ## 6. Current manifest coverage
 
-As of 30 December 2026, there are 14 phase manifests:
+As of 31 December 2026, there are 30 phase manifests:
 - `Phase_0_3/`
 - `Phase_0_3B/` through `Phase_0_3F/`
 - `Phase_0_3N/` through `Phase_0_3R/`
 - `Phase_1/`, `Phase_2/`, and `Phase_3/`
 
-Phases 0 and 0.2 are historical/manual baselines and are not manifest-backed. Phases 0.3G–0.3M have no current phase manifest. A missing manifest does not imply that a phase has no files or historical test result; it means this workflow does not automatically select it.
+Phases 0 and 0.2 are historical/manual baselines and are not manifest-backed. Phases 0.3G–0.3M retain historical phase-local runners without activation manifests. A missing manifest does not imply that a phase has no files or historical test result; it means this workflow does not automatically select it.
 
 ## 7. Safe future workflow split
 
@@ -74,3 +74,6 @@ The target should separate:
 3. a reviewed promotion step for generated outputs that are intentionally frozen into the repository.
 
 Do not claim this separation is implemented until the workflow files and their actual run behavior have been changed and verified.
+
+
+Additional workflows present in this repository include ls0.yml, ls1.yml, ls1_1.yml, phase6.yml, and phase7.yml; they are separate from the selected-phase runner described above.

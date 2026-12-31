@@ -589,7 +589,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--input",
-        default=r"..\Phase_0_3L\output\phase03l_decomposition.json",
+        default=str(Path(__file__).resolve().parents[1] / "Phase_0_3L" / "output" / "phase03l_decomposition.json"),
     )
     parser.add_argument("--output-dir", default="output")
     args = parser.parse_args()

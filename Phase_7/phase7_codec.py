@@ -57,7 +57,7 @@ def field_delta(triples):
 
 def artifact(values,codec,transform=0,arity=0):
     payload,bits=encode_values(values,codec)
-    if transform not in (0,1) or (transform==0 and arity!=0) or (transform==1 and arity<2): raise ValueError("INVALID_TRANSFORM_METADATA")
+    if transform not in (0,1) or (transform==0 and arity!=0) or (transform==1 and (arity<2 or len(values)%arity != 0)): raise ValueError("INVALID_TRANSFORM_METADATA")
     return MAGIC+struct.pack(">BBHII",CODECS[codec],transform,arity,len(values),bits)+payload
 
 def run(corpus=None):

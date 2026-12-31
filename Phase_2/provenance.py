@@ -6,6 +6,7 @@ publisher authenticity, source truth, or completeness.
 from __future__ import annotations
 import hashlib
 import json
+import re
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -57,7 +58,7 @@ def pointer_get(document: Any, pointer: str) -> Any:
         try:
             if isinstance(current, dict):
                 current = current[token]
-            elif isinstance(current, list) and token.isdigit() and (token == "0" or not token.startswith("0")):
+            elif isinstance(current, list) and re.fullmatch(r"[0-9]+", token, flags=re.ASCII) and (token == "0" or not token.startswith("0")):
                 current = current[int(token)]
             else:
                 raise KeyError(token)
@@ -80,6 +81,15 @@ def _stateful(value: Any) -> dict:
     if isinstance(value, dict):
         return {"state": "present", "value": {"type": "object", "entries": [{"key": k, "value": _stateful(value[k])["value"]} for k in sorted(value)]}}
     raise ProvenanceError("UNSUPPORTED_SOURCE_VALUE", type(value).__name__)
+
+
+def _json_no_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ProvenanceError("JSON_DUPLICATE_KEY", key)
+        result[key] = value
+    return result
 
 
 def _identity_digest(identity: dict, content: bytes) -> str:
@@ -206,9 +216,12 @@ def verify_provenance(manifest: dict, snapshot_root: Path, source_documents_expe
         except OSError as exc:
             raise ProvenanceError("SNAPSHOT_MISSING", sid) from exc
         _need(len(data) == row.get("content_size_bytes") and sha256(data) == row.get("content_sha256"), "SNAPSHOT_CONTENT_MISMATCH", sid)
-        _need(_identity_digest(row.get("identity"), data) == row.get("identity_sha256"), "SNAPSHOT_IDENTITY_MISMATCH", sid)
+        identity = row.get("identity")
+        _need(isinstance(identity, dict), "INVALID_SNAPSHOT_IDENTITY", sid)
+        _need(identity.get("source_id") == row.get("source_id"), "SNAPSHOT_IDENTITY_SOURCE_MISMATCH", sid)
+        _need(_identity_digest(identity, data) == row.get("identity_sha256"), "SNAPSHOT_IDENTITY_MISMATCH", sid)
         _need(sid == "SNAP-" + row["identity_sha256"], "SNAPSHOT_ID_MISMATCH", sid)
-        _need(row.get("capture_completeness") == row.get("identity", {}).get("capture_completeness"), "CAPTURE_SCOPE_MISMATCH", sid)
+        _need(row.get("capture_completeness") == identity.get("capture_completeness"), "CAPTURE_SCOPE_MISMATCH", sid)
         _need(row.get("publisher_document_bytes_included") is (row.get("capture_completeness") == "complete_document"), "COMPLETENESS_FLAG_MISMATCH", sid)
         loaded[sid] = data
     verified_fields = 0
@@ -229,7 +242,7 @@ def verify_provenance(manifest: dict, snapshot_root: Path, source_documents_expe
         if source_documents_expected is not None:
             _need(source_documents_expected.get(row.get("source_id")) == data, "SOURCE_BYTES_DIFFER", sid)
         try:
-            source_obj = json.loads(data.decode("utf-8"))
+            source_obj = json.loads(data.decode("utf-8"), object_pairs_hook=_json_no_duplicate_keys)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise ProvenanceError("FIELD_SOURCE_NOT_JSON", row.get("mapping_id", "?")) from exc
         loc, target = row.get("source_locator", {}), row.get("canonical_target", {})

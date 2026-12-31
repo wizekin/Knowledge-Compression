@@ -60,5 +60,6 @@
     "No external source verification is performed.",
     "No natural-image pattern mapping or compression is performed."
   ],
-  "natural_image_connection": "This phase tests whether the text-side graph is a reliable structured input for a later experiment that may map semantic relationships to landmarks and paths in natural-image patterns. It does not perform that mapping."
+  "natural_image_connection": "This phase tests whether the text-side graph is a reliable structured input for a later experiment that may map semantic relationships to landmarks and paths in natural-image patterns. It does not perform that mapping.",
+  "graph_sha256": "6eec16fc68ca0ce7f8ef5a5b024e1c34d0af093866e9452380ad8718e3e5ba8c"
 }

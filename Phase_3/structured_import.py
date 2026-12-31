@@ -105,7 +105,7 @@ def acquire_structured(source_bytes: bytes):
         _need(isinstance(row["label"], str) and row["label"] and isinstance(roles, list) and len(roles) >= 2
               and all(isinstance(x, str) and x for x in roles) and len(roles) == len(set(roles)),
               "INVALID_PREDICATE", pid)
-        predicates[pid] = {"id": pid, "record_type": "PREDICATE", "label": row["label"], "ordered_roles": list(roles)}
+        predicates[pid] = {"id": pid, "record_type": "PREDICATE", "label": row["label"], "ordered_roles": list(roles), "role_types": {role: "ENTITY" for role in roles}}
     claims, evidence, excerpts, locators = [], [], [], []
     relation_ids = set()
     for index, row in enumerate(relation_rows):
@@ -125,6 +125,7 @@ def acquire_structured(source_bytes: bytes):
             _need(isinstance(args[role], str) and args[role] in entities, "UNKNOWN_RELATION_ENTITY", f"{rid}:{role}")
         qualifiers = row.get("qualifiers", {})
         _need(isinstance(qualifiers, dict), "INVALID_RELATION_QUALIFIERS", rid)
+        _need(all(isinstance(key, str) and key.strip() for key in qualifiers), "INVALID_RELATION_QUALIFIER_KEY", rid)
         typed_qualifiers = [{"key": key, "state": "present", "value": _typed(qualifiers[key])} for key in sorted(qualifiers)]
         for dimension, allowed_values in (
             ("polarity", {"positive", "negative", "both", "unspecified"}),
@@ -190,7 +191,10 @@ def verify_structured_provenance(manifest: dict, root: Path, capsule: dict):
     base = root.resolve()
     path = (base / Path(*rel.parts)).resolve()
     _need(path.is_relative_to(base), "UNSAFE_STRUCTURED_SNAPSHOT_PATH", str(rel))
-    raw = path.read_bytes()
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise StructuredImportError("STRUCTURED_SNAPSHOT_UNAVAILABLE", str(rel)) from exc
     snap = manifest["snapshot"]
     _need(len(raw) == snap["byte_length"] and hashlib.sha256(raw).hexdigest() == snap["content_sha256"],
           "STRUCTURED_SNAPSHOT_MISMATCH", str(rel))
@@ -203,6 +207,18 @@ def verify_structured_provenance(manifest: dict, root: Path, capsule: dict):
           "STRUCTURED_SOURCE_LINK_MISMATCH", manifest["source_id"])
     entities = {x["id"]: x for x in capsule["records"]["entities"]}
     predicates = {x["id"]: x for x in capsule["records"]["predicates"]}
+    source_entities = {x["id"]: x for x in doc.get("entities", []) if isinstance(x, dict) and isinstance(x.get("id"), str)}
+    source_predicates = {x["id"]: x for x in doc.get("predicates", []) if isinstance(x, dict) and isinstance(x.get("id"), str)}
+    _need(set(entities) == set(source_entities), "STRUCTURED_ENTITY_COVERAGE_MISMATCH", "entity IDs differ from source snapshot")
+    _need(set(predicates) == set(source_predicates), "STRUCTURED_PREDICATE_COVERAGE_MISMATCH", "predicate IDs differ from source snapshot")
+    for entity_id, source_entity in source_entities.items():
+        entity = entities[entity_id]
+        _need(entity.get("label") == source_entity.get("label") and entity.get("entity_type") == source_entity.get("entity_type"),
+              "STRUCTURED_ENTITY_MISMATCH", entity_id)
+    for predicate_id, source_predicate in source_predicates.items():
+        predicate = predicates[predicate_id]
+        _need(predicate.get("label") == source_predicate.get("label") and predicate.get("ordered_roles") == source_predicate.get("ordered_roles"),
+              "STRUCTURED_PREDICATE_DEFINITION_MISMATCH", predicate_id)
     claims = {x["id"]: x for x in capsule["records"]["claims"]}
     evidence = {x["id"]: x for x in capsule["records"]["evidence"]}
     excerpts = {x["id"]: x for x in capsule["records"]["excerpts"]}

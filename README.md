@@ -36,7 +36,7 @@ Start at the [Knowledge Compression Documentation Hub](documentation/README.md).
 
 ## Automation
 
-The current GitHub Actions workflow is a selected-phase runner triggered by a phase-manifest change or manual dispatch. It is not a repository-wide pull-request test workflow. See [the actual workflow contract and current gaps](docs/AUTOMATION.md).
+The repository contains separate selected-phase, LS, Phase 6, and Phase 7 GitHub Actions workflows (run-phase.yml, ls0.yml, ls1.yml, ls1_1.yml, phase6.yml, and phase7.yml). They run different scoped checks; none should be mistaken for a single repository-wide pull-request test workflow. See [the actual workflow contract and current gaps](docs/AUTOMATION.md).
 
 ## Research integrity
 
