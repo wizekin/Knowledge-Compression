@@ -147,6 +147,12 @@ def validate_inputs(
     if validation.get("phase") != "0.3K":
         errors.append("Validation report phase must be 0.3K.")
 
+    saved_report_hash = validation.get("report_sha256")
+    validation_body = dict(validation)
+    validation_body.pop("report_sha256", None)
+    if not isinstance(saved_report_hash, str) or canonical_hash(validation_body) != saved_report_hash:
+        errors.append("Phase 0.3K validation report digest is missing or invalid.")
+
     if validation.get("validation_result") != "STRUCTURAL_VALIDATION_PASS":
         errors.append(
             "Phase 0.3K validation_result must equal "
