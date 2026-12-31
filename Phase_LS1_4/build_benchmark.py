@@ -24,7 +24,7 @@ from lexicon import Lexicon, normalize_lemma, tokenize
 from build_lexicon import SOURCE_SHA256, SOURCE_RELEASE
 
 FORMAT = "KC-OEWN-MACHINE-WSD-BENCHMARK"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 EXAMPLE_RE = re.compile(r'"([^"]{8,})"')
 MIN_EXAMPLE_CHARS = 8
 MAX_EXAMPLE_CHARS = 1000
@@ -226,6 +226,7 @@ def build_dataset(database_path: str | Path, output_path: str | Path,
             "ordering": "ascending instance SHA-256",
             "sampling": "up to 100 instances per POS x ambiguity stratum, selected by ascending instance SHA-256",
             "maximum_per_pos_ambiguity_stratum": MAX_PER_POS_AMBIGUITY,
+            "evaluation_sense_signature_policy": "remove all double-quoted example spans from candidate glosses; retain definition text and same-synset members to prevent direct target-example leakage",
             "split": "single frozen evaluation set; no tuning split and no training",
         },
         "limitations": [
