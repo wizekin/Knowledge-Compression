@@ -36,7 +36,7 @@ Start at the [Knowledge Compression Documentation Hub](documentation/README.md).
 
 ## Automation
 
-The repository contains separate selected-phase, LS, Phase 6, and Phase 7 GitHub Actions workflows (run-phase.yml, ls0.yml, ls1.yml, ls1_1.yml, phase6.yml, and phase7.yml). They run different scoped checks; none should be mistaken for a single repository-wide pull-request test workflow. See [the actual workflow contract and current gaps](docs/AUTOMATION.md).
+The repository contains a repository-wide pull-request test workflow (`repository-tests.yml`) in addition to the selected-phase, LS, Phase 6, and Phase 7 workflows. The repository-wide runner compiles Python sources, validates phase manifests, and runs every discovered standard-library `unittest` suite in isolated processes. It uploads JSON and Markdown reports. Run it locally with `python scripts/run_repository_tests.py`. Live network research experiments remain separate. See [the actual workflow contract and test scope](docs/AUTOMATION.md).
 
 ## Research integrity
 
