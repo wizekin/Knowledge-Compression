@@ -49,7 +49,7 @@ def read_wikidata_tsv(path):
     with Path(path).open("r",encoding="utf-8",newline="") as stream:
         reader=csv.DictReader(stream,delimiter="\t")
         required={"lexeme","lemma","pos","sense","example"}
-        if not reader.fieldnames or not required.issubset(reader.fieldnames):
+        if not reader.fieldnames or not required.issubset({name.lstrip("?") for name in reader.fieldnames}):
             raise ValueError("Wikidata TSV must contain lexeme, lemma, pos, sense, example columns")
         for row in reader:
             emit("Wikidata-Lexemes",row["sense"],row["lemma"],row["pos"],row["example"],
