@@ -1,6 +1,9 @@
 from __future__ import annotations
+import copy
+import json
 import struct
 import sys
+import tempfile
 import unittest
 import zlib
 from pathlib import Path
@@ -8,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 sys.path.insert(0, str(ROOT))
-from retrieval_benchmark import _build_knowledge_forest, _forest_lookup, decode_png_rgb, image_patch_features, load_claims, make_queries, run_benchmark
+from retrieval_benchmark import _build_knowledge_forest, _forest_lookup, _evaluate_strategy, decode_png_rgb, image_patch_features, load_claims, make_queries, run_benchmark
 
 
 def png_chunk(kind: bytes, payload: bytes) -> bytes:
@@ -102,6 +105,30 @@ class Phase6Tests(unittest.TestCase):
         self.assertGreater(node_count, 1)
         for entity_id, path in paths.items():
             self.assertEqual(_forest_lookup(forest, path, entity_id), depth + 1)
+
+    def test_degenerate_spatial_layout_cannot_claim_perfect_retrieval(self):
+        import retrieval_benchmark as rb
+        original = rb._layout_maps
+        rb._layout_maps = lambda ids, img, seed=6042026: (
+            {entity: (0, 0) for entity in ids},
+            {entity: (0, 0) for entity in ids},
+            None, None, {"synthetic_canvas": 0, "random_address": 0, "natural_image": 0}
+        )
+        try:
+            report = rb.run_benchmark(self.capsules, repeats=1)
+        finally:
+            rb._layout_maps = original
+        spatial = next(row for row in report["strategies"] if row["strategy"] == "synthetic_canvas")
+        self.assertFalse(spatial["accuracy"] == 1.0 and spatial["positive_recall"] == 1.0)
+
+    def test_missing_evidence_reference_is_not_silently_dropped(self):
+        source = json.loads(self.capsules[0].read_text(encoding="utf-8"))
+        source["records"]["claims"][0]["evidence_refs"] = ["EVIDENCE_DOES_NOT_EXIST"]
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "capsule.json"
+            path.write_text(json.dumps(source), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "MISSING_EVIDENCE_REFERENCE"):
+                load_claims([path])
 
     def test_rejects_corrupt_png(self):
         with self.assertRaises(ValueError):
