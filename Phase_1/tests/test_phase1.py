@@ -120,6 +120,24 @@ class PhaseOneTests(unittest.TestCase):
             validate_capsule(obj)
         self.assertEqual(caught.exception.code, "ROLE_VALUE_TYPE_MISMATCH")
 
+    def test_each_predicate_uses_its_own_role_type_map(self):
+        obj = migrate_03s_capsule(self.old0)
+        original = obj["records"]["predicates"][0]
+        claim = copy.deepcopy(obj["records"]["claims"][0])
+        predicate = copy.deepcopy(original)
+        predicate["id"] = "PRED-STRING-TEST"
+        predicate["ordered_roles"] = ["subject", "object"]
+        predicate["role_types"] = {"subject": "string", "object": "string"}
+        claim["id"] = "CLAIM-STRING-TEST"
+        claim["predicate_ref"] = predicate["id"]
+        claim["arguments"] = [
+            {"role": "subject", "ordinal": 0, "value": {"type": "string", "value": "alpha"}},
+            {"role": "object", "ordinal": 1, "value": {"type": "string", "value": "beta"}},
+        ]
+        obj["records"]["predicates"].append(predicate)
+        obj["records"]["claims"].append(claim)
+        validate_capsule(obj)
+
     def test_role_reversal_rejected(self):
         obj = migrate_03s_capsule(self.old0)
         obj["records"]["claims"][0]["arguments"].reverse()
