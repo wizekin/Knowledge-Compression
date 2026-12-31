@@ -19,12 +19,13 @@ def group(rows,key):
     return {k:metric(v) for k,v in sorted(d.items())}
 def mcnemar(a,b):
     if [x["id"] for x in a]!=[x["id"] for x in b]: raise ValueError("paired IDs differ")
-    l=r=0
+    left=right=0
     for x,y in zip(a,b):
         xc=x["prediction"]==x["gold_label"]; yc=y["prediction"]==y["gold_label"]
-        l+=xc and not yc; r+=yc and not xc
-    n=l+r; p=1.0 if not n else min(1.0,2*sum(math.comb(n,k) for k in range(min(l,r)+1)/(2**n))
-    return {"system_only_correct":l,"baseline_only_correct":r,"discordant":n,"exact_two_sided_p":p}
+        left+=xc and not yc; right+=yc and not xc
+    n=left+right
+    p=1.0 if not n else min(1.0,2*sum(math.comb(n,k) for k in range(min(left,right)+1))/(2**n))
+    return {"system_only_correct":left,"baseline_only_correct":right,"discordant":n,"exact_two_sided_p":p}
 def evaluate(benchmark,predictions,output,seed):
     b=[json.loads(x) for x in Path(benchmark).read_text().splitlines() if x.strip()]
     ps=[json.loads(x) for x in Path(predictions).read_text().splitlines() if x.strip()]
@@ -35,7 +36,7 @@ def evaluate(benchmark,predictions,output,seed):
         pred=by[x["id"]].get("prediction")
         if pred is not None and pred not in x["candidate_labels"]: raise ValueError("prediction outside candidate set")
         system.append({**x,"prediction":pred})
-        idx=int.from_bytes(hashlib.sha256(f"{seed}\\0{x['id']}".encode()).digest()[:8],"big")%len(x["candidate_labels"])
+        idx=int.from_bytes(hashlib.sha256(f"{seed}\0{x['id']}".encode()).digest()[:8],"big")%len(x["candidate_labels"])
         random.append({**x,"prediction":x["candidate_labels"][idx]})
     report={"format":"KC-LEXSEM-EVALUATION-REPORT","version":"1.0.0","seed":seed,
       "benchmark_sha256":hashlib.sha256(Path(benchmark).read_bytes()).hexdigest(),
@@ -44,7 +45,7 @@ def evaluate(benchmark,predictions,output,seed):
       "random_candidate_baseline":{"overall":metric(random),**{f"by_{k}":group(random,k) for k in ("source_id","domain","ambiguity","length_bucket","split")}},
       "paired_system_vs_random":mcnemar(system,random),
       "limitations":["Random baseline is uniform over the supplied candidate set.","Weak labels are not independent human gold.","Paired p-value is unadjusted and does not correct for multiple comparisons."]}
-    out=Path(output); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(report,indent=2,sort_keys=True)+"\\n")
+    out=Path(output); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
     return report
 if __name__=="__main__":
     p=argparse.ArgumentParser(); p.add_argument("--benchmark",required=True); p.add_argument("--predictions",required=True); p.add_argument("--output",required=True); p.add_argument("--seed",type=int,default=20261231); a=p.parse_args()
