@@ -1,7 +1,7 @@
 """Candidate-contrastive lexical evidence scorer for LS-1.5."""
 from __future__ import annotations
 from typing import Any
-from lexicon import tokenize, normalize_lemma
+from lexicon import tokenize, normalize_lemma, strip_gloss_examples
 from contextual_wsd import STOPWORDS
 from compositional_context import analyze_compositional_context, _sentence_ranges
 
@@ -20,7 +20,7 @@ def _lemma_options(word: str, lexicon: Any) -> set[str]:
 
 def _signature(sense: dict, lexicon: Any) -> set[str]:
     terms = set()
-    for piece in [sense.get("definition_gloss", "")] + sense.get("members_same_sense", []):
+    for piece in [strip_gloss_examples(sense.get("definition_gloss", ""))] + sense.get("members_same_sense", []):
         for token in tokenize(piece):
             if token["kind"] == "word":
                 terms.update(_lemma_options(token["text"], lexicon))
