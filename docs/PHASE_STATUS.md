@@ -398,9 +398,11 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Added a role-weighted sense scorer. Gloss/member overlaps receive heuristic weights: predicate 3; subject/direct object/prepositional object/complement 2; noun modifier/other context 1. Scores are not probabilities or learned parameters.
 - The optional Phase 3 lexical sidecar now carries the LS-1.3 analysis and summary alongside LS-1.2's unweighted baseline. Canonical claims, residuals, source bytes and provenance are unchanged.
 - Seven deterministic fixture tests cover basic roles, role-weighted sense ranking, abstention, offsets and determinism.
-- **Validation passed:** run 52908198693 passed the LS-1.3 suite (7/7), the other lexical/Phase 3 unit suites, the pinned full-resource WNDB import and source-to-SQLite audit, and the real Phase 3 lexical/compositional sidecar integration. This verifies execution and structural consistency, not semantic accuracy. A frozen, licensed machine-labelled benchmark comparison is still required to establish whether role-aware scoring improves over LS-1.2.
+- **Validation passed:** run 52908198693 passed the LS-1.3 suite (7/7), the other lexical/Phase 3 unit suites, the pinned full-resource WNDB import and source-to-SQLite audit, and the real Phase 3 lexical/compositional sidecar integration.
+- **Frozen LS-1.4 benchmark comparison (all POS strata):** LS-1.3 emitted role-weighted selections on 298 instances; 168/298 (56.38%) matched the machine gold label. The most-frequent-sense baseline matched 202/298 (67.79%) on those same selected instances. The role-weighted heuristic underperformed by 11.41 percentage points; it does not beat this baseline.
+- This all-strata comparison is distinct from the polysemous-only LS-1.4 result below (139/400 selected; 42 correct; 30.22% selective accuracy). Neither result establishes general semantic understanding or independent-domain accuracy.
 - Limitations include weak handling of passive voice, coordination, relative/nested clauses and long-distance dependencies. The approach is not a dependency parser or full compositional semantic model.
-- **Status: implementation and Actions validation passed; benchmark-based semantic accuracy comparison remains pending.**
+- **Status: implementation and Actions validation passed; the current role-weighted scorer has a documented negative result against the MFS baseline.**
 
 
 ## LS-1.5 — Candidate-contrastive lexical evidence
