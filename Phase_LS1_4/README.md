@@ -35,7 +35,8 @@ No human annotation, correction, adjudication or LLM-generated labels are used.
 - Run LS-1.2 and LS-1.3 on the same instance text and exact target character span.
 - **Prevent direct example leakage:** before scoring, remove all double-quoted example spans from every candidate sense gloss. Retain the definition text and same-synset members. The benchmark targets are extracted from those quoted spans, so leaving them in the candidate gloss would expose the test sentence verbatim to the gold sense. This is a benchmark-only input wrapper; the LS-1.2 and LS-1.3 scoring rules, weights and thresholds remain unchanged.
 - Keep both systems' current thresholds and weights unchanged; no tuning on this benchmark.
-- Report total examples, selected decisions, coverage, abstention count, selective accuracy and accuracy with abstentions counted wrong.
+- Report total examples, selected decisions, coverage, abstention count, selective accuracy and accuracy with abstentions counted wrong, with Wilson 95% intervals.
+- Report paired selection/decision counts and prediction agreement between LS-1.2 and LS-1.3; no significance test is claimed.
 - Break down by POS, single-sense/polysemous target and LS-1.3's predicted target-role hypotheses.
 - Include up to 100 error/abstention records per system for diagnosis.
 - Use the same source database and gold labels for both systems.
