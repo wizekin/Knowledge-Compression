@@ -30,7 +30,7 @@ def clean(text):
     text=re.sub(r"<[^>]+>"," ",text); text=re.sub(r"'{2,5}","",text)
     text=text.replace("&nbsp;"," ").replace("&amp;","&")
     text=re.sub(r"(?m)^\s*[*#;:]+\s*","",text)
-    return " ".join(text.split())
+    return re.sub(r"\s+"," ",text)
 
 def render(wikitext):
     wikitext=preprocess(wikitext)
@@ -39,14 +39,17 @@ def render(wikitext):
         before=clean(wikitext[pos:m.start()])
         if before: parts.append(before)
         target=m.group(1).strip().replace("_"," ")
-        anchor=clean(m.group(2) if m.group(2) is not None else target)
+        anchor=clean(m.group(2) if m.group(2) is not None else target).strip()
         marker=f"ZXQMARKER{i}QXZ"
         if anchor and not target.casefold().startswith(("file:","image:","category:","template:","special:","help:")):
             parts.append(marker); marks.append((marker,target,anchor))
         pos=m.end()
     tail=clean(wikitext[pos:])
     if tail: parts.append(tail)
-    text=" ".join(" ".join(parts).split()); links=[]
+    text=re.sub(r"\s+"," ","".join(parts)).strip()
+    text=re.sub(r"\s+([,.;:!?])",r"\1",text)
+    text=re.sub(r"([(])\s+",r"\1",text); text=re.sub(r"\s+([)])",r"\1",text)
+    links=[]
     for marker,target,anchor in marks:
         start=text.find(marker)
         if start>=0:
