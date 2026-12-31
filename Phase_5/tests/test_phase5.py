@@ -41,6 +41,20 @@ class Phase5Tests(unittest.TestCase):
   changed=json.dumps(g,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
   self.assertEqual(len(changed),glen); raster[pos:pos+glen]=changed
   with self.assertRaisesRegex(VisualDecodeError,"NONCANONICAL_SYMBOL_TABLE"): decode_pbm(self.reseal(bytes(p[:m.end()]+raster)))
+ def test_legacy_v1_pbm_remains_decodable(self):
+  import json
+  encoded=encode_capsule(self.capsules[0])
+  header_end=encoded.index(b"\\n",3)+1
+  raster=encoded[header_end:-32]
+  pos=8
+  glen=int.from_bytes(raster[pos:pos+4],"big"); pos+=4
+  grammar=json.loads(raster[pos:pos+glen]); pos+=glen
+  grammar["version"]="1.0.0"
+  grammar["envelope_layout"]="magic; grammar length+JSON; envelope length+JSON; record count; records"
+  grammar_bytes=json.dumps(grammar,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+  legacy=b"KCVL5\\x00\\x00\\x01"+len(grammar_bytes).to_bytes(4,"big")+grammar_bytes+raster[pos:]
+  old=b"P4\\n8 "+str(len(legacy)).encode()+b"\\n"+legacy
+  self.assertEqual(canonical_bytes(decode_pbm(old)),canonical_bytes(self.capsules[0]))
  def test_single_bit_payload_corruption_is_detected(self):
   p=bytearray(encode_capsule(self.capsules[0])); p[-33]^=1
   with self.assertRaisesRegex(VisualDecodeError,"STREAM_INTEGRITY_MISMATCH"): decode_pbm(bytes(p))
