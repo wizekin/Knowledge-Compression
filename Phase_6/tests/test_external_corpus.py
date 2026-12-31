@@ -67,6 +67,19 @@ class ExternalCorpusTests(unittest.TestCase):
             self.assertEqual(opener.call_count, 2)
             sleep.assert_called_once_with(0.0)
 
+    def test_jpeg_image_is_decoded_into_deterministic_patch_features(self):
+        from io import BytesIO
+        from PIL import Image
+        from retrieval_benchmark import decode_image_rgb, image_patch_features
+        stream = BytesIO()
+        Image.new("RGB", (64, 48), (20, 80, 140)).save(stream, format="JPEG", quality=90)
+        payload = stream.getvalue()
+        width, height, pixels = decode_image_rgb(payload)
+        self.assertEqual((width, height), (64, 48))
+        self.assertEqual(len(pixels), 64 * 48)
+        self.assertEqual(len(image_patch_features(payload)[2]), 12)
+        self.assertEqual(image_patch_features(payload), image_patch_features(payload))
+
     def test_fetch_raises_after_bounded_retries(self):
         throttled = HTTPError("https://example.test/data", 429, "Too Many Requests",
                               {"Retry-After": "0"}, None)
