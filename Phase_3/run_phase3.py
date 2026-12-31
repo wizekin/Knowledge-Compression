@@ -71,6 +71,7 @@ report = {
     "lexical_analysis": ({
         "status": "completed_diagnostic_sidecar",
         "counts": lexical_report["counts"],
+        "contextual_wsd_summary": lexical_report["contextual_wsd_summary"],
         "source_sha256": lexical_report["source_sha256"],
         "claim_generation": "disabled",
         "sense_selection": "none; all lexicon-returned senses preserved"
