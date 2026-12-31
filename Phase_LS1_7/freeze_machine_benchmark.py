@@ -11,7 +11,8 @@ def freeze(benchmark,manifest,registry,output):
     if m.get("status")!="candidate_not_frozen" or m.get("benchmark_sha256")!=digest: raise ValueError("Candidate status/hash mismatch")
     provenance=m.get("source_provenance",{})
     provenance_sources=provenance.get("sources",{})
-    if set(provenance_sources)!={"Wikidata-Lexemes","Simple-Wiktionary-Wiktextract"}:\n        raise ValueError("Raw source archive hashes for both sources are required")\n    if not m.get("source_provenance_sha256"):\n        raise ValueError("Source provenance file hash is missing")\n    if provenance.get("normalized_sha256") is None:\n        raise ValueError("Normalized source hash is missing")\n    sources={r["source"] for r in rows}
+    if set(provenance_sources)!={"Wikidata-Lexemes","Simple-Wiktionary-Wiktextract"}:\n        raise ValueError("Raw source archive hashes for both sources are required")
+    if not m.get("source_provenance_sha256"):\n        raise ValueError("Source provenance file hash is missing")\n    if provenance.get("normalized_sha256") is None:\n        raise ValueError("Normalized source hash is missing")\n    sources={r["source"] for r in rows}
     if len(sources)<2 or not sources.issubset(reg["sources"]): raise ValueError("Two registered sources required")
     if any(not reg["sources"][s].get("machine_labelled") or not reg["sources"][s].get("license") for s in sources):
         raise ValueError("All sources must be licensed and machine-labelled")
