@@ -120,21 +120,40 @@ def validate_inputs(l_model: dict, m_model: dict) -> list[str]:
 
     if isinstance(l_model.get("propositions"), list) and isinstance(m_model.get("measurements"), list):
         props = proposition_index(l_model)
+        seen_measurement_ids = set()
         for measurement in m_model["measurements"]:
             if not isinstance(measurement, dict):
                 errors.append("Measurement entries must be objects.")
                 continue
+            measurement_id = measurement.get("measurement_id")
+            if not isinstance(measurement_id, str) or not measurement_id:
+                errors.append("Every measurement requires a non-empty measurement_id.")
+            elif measurement_id in seen_measurement_ids:
+                errors.append(f"Duplicate measurement ID: {measurement_id}")
+            else:
+                seen_measurement_ids.add(measurement_id)
             sid = measurement.get("sentence_id")
             proposition = props.get(sid)
             if proposition is None:
                 errors.append(f"Measurement references unknown sentence {sid!r}.")
                 continue
-            field = measurement.get("field")
-            candidates = [c for c in proposition.get("components", []) if c.get("slot_path") == field]
-            if candidates:
-                expected_values = {c.get("value") for c in candidates if isinstance(c.get("value"), (int, float)) and not isinstance(c.get("value"), bool)}
-                if expected_values and measurement.get("value") not in expected_values:
-                    errors.append(f"Measurement {measurement.get('measurement_id')} value differs from decomposition component.")
+            components = proposition.get("components", [])
+            if not isinstance(components, list):
+                errors.append(f"Proposition {sid!r} components must be a list.")
+                continue
+            component_id = measurement.get("component_id")
+            matches = [item for item in components if isinstance(item, dict) and item.get("component_id") == component_id]
+            if len(matches) != 1:
+                errors.append(f"Measurement {measurement_id!r} must bind to exactly one source component.")
+                continue
+            component = matches[0]
+            if measurement.get("slot_path") != component.get("slot_path") or measurement.get("field") != component.get("slot_key"):
+                errors.append(f"Measurement {measurement_id!r} field/path does not match its component.")
+            value = component.get("value")
+            if type(measurement.get("value")) is not type(value) or measurement.get("value") != value:
+                errors.append(f"Measurement {measurement_id!r} value differs from its exact decomposition component.")
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                errors.append(f"Measurement {measurement_id!r} source component is not a numeric scalar.")
     return errors
 
 
