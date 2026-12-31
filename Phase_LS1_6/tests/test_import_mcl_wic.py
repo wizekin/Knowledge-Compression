@@ -12,7 +12,7 @@ from import_mcl_wic import import_mcl_wic
 def data_row(identifier, sentence1, sentence2, start1, end1, start2, end2):
     return {"id": identifier, "lemma": "leave", "pos": "VERB",
             "sentence1": sentence1, "sentence2": sentence2,
-            "start1": start1, "end1": end1, "start2": start2, "end2": end2}
+            "start1": str(start1), "end1": str(end1), "start2": str(start2), "end2": str(end2)}
 
 
 class MCLWiCImportTests(unittest.TestCase):
