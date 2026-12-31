@@ -232,7 +232,7 @@ def main() -> None:
         "source_page": IMAGE_PAGE, "download_url": IMAGE_URL, "media_format": "JPEG",
         "license": IMAGE_LICENSE, "license_url": IMAGE_LICENSE_URL,
         "attribution": IMAGE_ATTRIBUTION, "image_bytes": len(image_bytes),
-        "image_sha256": image_hash, "image_dimensions": list(decode_png_rgb(image_bytes)[:2])
+        "image_sha256": image_hash, "image_dimensions": list(decode_image_rgb(image_bytes)[:2])
     })
     report["interpretation"] = (
         "Machine-only exact structured-ID retrieval over a larger externally sourced Wikidata snapshot. "
