@@ -1,0 +1,6 @@
+{
+  "phase_id":"Phase_LS1_2",
+  "title":"Context-Sensitive Word-Sense Analysis",
+  "tests_dir":"Phase_LS1_2/tests",
+  "run_command":["python","-m","unittest","discover","-s","Phase_LS1_2/tests","-v"]
+}
