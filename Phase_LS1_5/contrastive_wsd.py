@@ -1,12 +1,13 @@
 """Candidate-contrastive lexical evidence scorer for LS-1.5."""
 from __future__ import annotations
 from typing import Any
+from fractions import Fraction
 from lexicon import tokenize, normalize_lemma, strip_gloss_examples
 from contextual_wsd import STOPWORDS
 from compositional_context import analyze_compositional_context, _sentence_ranges
 
 FORMAT = "KC-CONTRASTIVE-WSD"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 MIN_SCORE = 1.0
 MIN_MARGIN = 1.0
 
@@ -45,25 +46,29 @@ def analyze_contrastive_senses(text: str, lexicon: Any, target_pos_by_span: dict
             ranked = []
             for sense, signature in zip(senses, signatures):
                 matched = sorted(context_terms & signature)
-                score, evidence = 0.0, []
+                score_exact, evidence = Fraction(0, 1), []
                 for term in matched:
                     frequency = sum(term in other for other in signatures)
-                    weight = 1.0 if count == 1 else (count - frequency) / (count - 1)
-                    score += weight
+                    weight_exact = Fraction(1, 1) if count == 1 else Fraction(count - frequency, count - 1)
+                    score_exact += weight_exact
                     evidence.append({"term": term, "candidate_frequency": frequency,
-                                     "candidate_count": count, "discriminative_weight": weight})
+                                     "candidate_count": count,
+                                     "discriminative_weight": float(weight_exact),
+                                     "discriminative_weight_fraction": f"{weight_exact.numerator}/{weight_exact.denominator}"})
                 ranked.append({"sense_id": sense["sense_id"], "synset_id": sense["synset_id"],
-                               "pos": sense["pos"], "score": score, "matched_terms": matched,
-                               "evidence_contributions": evidence})
+                               "pos": sense["pos"], "score": float(score_exact),
+                               "score_fraction": [score_exact.numerator, score_exact.denominator],
+                               "matched_terms": matched, "evidence_contributions": evidence})
             ranked.sort(key=lambda r: (-r["score"], r["sense_id"]))
-            top = ranked[0]["score"] if ranked else 0.0
-            second = ranked[1]["score"] if len(ranked) > 1 else 0.0
-            margin = top - second
+            top_exact = Fraction(*ranked[0]["score_fraction"]) if ranked else Fraction(0, 1)
+            second_exact = Fraction(*ranked[1]["score_fraction"]) if len(ranked) > 1 else Fraction(0, 1)
+            margin_exact = top_exact - second_exact
+            top, margin = float(top_exact), float(margin_exact)
             if not ranked:
                 status, selected = "no_lexical_sense", None
-            elif top < MIN_SCORE:
+            elif top_exact < Fraction(str(MIN_SCORE)):
                 status, selected = "abstained_no_discriminative_evidence", None
-            elif margin < MIN_MARGIN:
+            elif margin_exact < Fraction(str(MIN_MARGIN)):
                 status, selected = "abstained_ambiguous_tie", None
             else:
                 status, selected = "selected_by_contrastive_evidence", ranked[0]["sense_id"]
