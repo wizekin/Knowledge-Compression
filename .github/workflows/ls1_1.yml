@@ -1,0 +1,55 @@
+name: LS-1.1 — Lexical Coverage and Phase 3 Integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Phase_LS1/**"
+      - "Phase_LS1_1/**"
+      - "Phase_3/**"
+      - ".github/workflows/ls1_1.yml"
+  pull_request:
+    paths:
+      - "Phase_LS1/**"
+      - "Phase_LS1_1/**"
+      - "Phase_3/**"
+      - ".github/workflows/ls1_1.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lexical-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run existing Phase 3 tests
+        run: python -m unittest discover -s Phase_3/tests -v
+      - name: Run LS-1.1 lexical adapter tests
+        run: python -m unittest discover -s Phase_LS1_1/tests -v
+      - name: Run LS-1 lexical foundation tests
+        run: python -m unittest discover -s Phase_LS1/tests -v
+      - name: Download pinned OEWN 2026 WNDB
+        run: |
+          mkdir -p Phase_LS1_1/output
+          curl --fail --location --retry 3 https://github.com/globalwordnet/english-wordnet/releases/download/2026-edition/english-wordnet-2026.zip --output Phase_LS1_1/output/english-wordnet-2026.zip
+      - name: Build lexical database
+        run: python Phase_LS1/run_ls1.py --source-zip Phase_LS1_1/output/english-wordnet-2026.zip --output-dir Phase_LS1_1/output
+      - name: Audit WNDB source against SQLite import
+        run: python Phase_LS1_1/audit_wndb.py --source-zip Phase_LS1_1/output/english-wordnet-2026.zip --database Phase_LS1_1/output/lexicon.sqlite --output Phase_LS1_1/output/wndb_coverage_audit.json
+      - name: Run Phase 3 with lexical sidecar
+        run: python Phase_3/run_phase3.py --lexicon-db Phase_LS1_1/output/lexicon.sqlite
+      - name: Upload reports and database
+        uses: actions/upload-artifact@v4
+        with:
+          name: Phase_LS1_1-lexical-integration
+          path: |
+            Phase_LS1_1/output/ls1_report.json
+            Phase_LS1_1/output/wndb_coverage_audit.json
+            Phase_LS1_1/output/lexicon.sqlite
+            Phase_3/output/lexical_analysis.json
+            Phase_3/output/phase3_report.json
+          if-no-files-found: error
+          retention-days: 30

@@ -47,8 +47,10 @@ From repository root:
 
     python -m unittest discover -s Phase_3/tests -v
     python Phase_3/run_phase3.py
+    # Optional lexical sidecar (requires the LS-1 SQLite database):
+    python Phase_3/run_phase3.py --lexicon-db Phase_LS1/output/lexicon.sqlite
 
-Python 3.12 standard library only.
+Python 3.12 standard library only. With the optional database, Phase 3 writes `output/lexical_analysis.json`: token-level candidate lemmas, POS categories, all available senses and exact source offsets. This sidecar does not modify claims, residuals, capsules or provenance; see [LS-1.1](../Phase_LS1_1/README.md).
 
 ## Connection to the visual-carrier objective
 
@@ -58,5 +60,5 @@ Both acquisition tracks supply source-traceable, typed entities and ordered rela
 
 - Both conformance fixtures are synthetic and intentionally small.
 - Structured import requires a normalized, explicitly mapped JSON representation.
-- Text extraction supports one candidate statement per line and explicit literal two-slot rules only.
+- Text extraction supports one candidate statement per line and explicit literal two-slot rules only. Optional LS-1 diagnostics annotate tokens but do not parse or interpret sentences.
 - No external publisher content, general prose understanding, semantic correctness, source truth, compression advantage, or visual usefulness is established.

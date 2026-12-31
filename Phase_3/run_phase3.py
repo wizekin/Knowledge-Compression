@@ -1,16 +1,24 @@
 from __future__ import annotations
+import argparse
 import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parent
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT.parent / "Phase_1"))
+sys.path.insert(0, str(REPO / "Phase_1"))
+sys.path.insert(0, str(REPO / "Phase_LS1"))
 from acquisition import acquire, verify_text_provenance, write_outputs
 from structured_import import acquire_structured, verify_structured_provenance, write_structured_outputs
 from knowledge_capsule import validate_capsule
 
+parser = argparse.ArgumentParser(description="Run bounded Phase 3 acquisition.")
+parser.add_argument("--lexicon-db", type=Path, help="Optional LS-1 SQLite database for token-level lexical diagnostics.")
+args = parser.parse_args()
+
 out = ROOT / "output"
+out.mkdir(parents=True, exist_ok=True)
 
 # Track A: literal surface/relationship rules over supplied UTF-8 text.
 text_bytes = (ROOT / "fixtures/source.txt").read_bytes()
@@ -37,6 +45,16 @@ structured_report["limitations"] = [
 ]
 (structured_out / "report.json").write_text(json.dumps(structured_report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+lexical_report = None
+if args.lexicon_db:
+    from lexicon import Lexicon
+    from lexical_adapter import analyze_source
+    with Lexicon(args.lexicon_db) as lexicon:
+        lexical_report = analyze_source(text_bytes, lexicon)
+    (out / "lexical_analysis.json").write_text(
+        json.dumps(lexical_report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
 report = {
     "phase": "Phase_3", "status": "PASS",
     "surface_rule_acquisition": {
@@ -49,10 +67,19 @@ report = {
         ]
     },
     "structured_json_acquisition": structured_report,
-    "visual_carrier_connection": "both acquisition tracks emit source-traceable typed entities and ordered relations as candidate units for a later mathematical visual grammar; no image encoding/decoding is implemented",
+    "lexical_analysis": ({
+        "status": "completed_diagnostic_sidecar",
+        "counts": lexical_report["counts"],
+        "source_sha256": lexical_report["source_sha256"],
+        "claim_generation": "disabled",
+        "sense_selection": "none; all lexicon-returned senses preserved"
+    } if lexical_report else {
+        "status": "not_requested", "claim_generation": "not_applicable"
+    }),
+    "visual_carrier_connection": "lexical annotations preserve candidate lemmas, distinct senses and source offsets as upstream units for a future mathematical visual grammar; no image encoding/decoding is implemented",
     "overall_limitations": [
-        "both fixtures are synthetic and small",
-        "no general natural-language understanding",
+        "both acquisition fixtures are synthetic and small",
+        "no general natural-language understanding or contextual word-sense disambiguation",
         "no external-source fidelity or semantic truth is established",
         "no compression advantage or visual usefulness was measured"
     ]
