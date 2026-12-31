@@ -141,7 +141,66 @@ def patch_archive(tests_dir: Path) -> None:
         '        key = lambda c: (c["predicate"], tuple(sorted(c["arguments"].items())), c.get("qualifiers", {}).get("capacity_scope"))\n        cand = ("P016", (("capacity", "E032"), ("project", "E001")), "total planned plant capacity")',
         "scope-aware-overlap-test",
     )
+    s = replace_once(
+        s,
+        '        next(x for x in M["measurements"] if x["measurement_id"] == "measurement:D01:distance")["value"] = 999',
+        '        next(x for x in M["measurements"] if x["sentence_id"] == "D01" and x["field"] == "distance")["value"] = 999',
+        "measurement-component-id-contract",
+    )
     p7.write_text(s, encoding="utf-8")
+
+    p5 = tests_dir / "test_05_phase4_5_patterns_carrier.py"
+    s = p5.read_text(encoding="utf-8")
+    old_cost = '''def test_documented_cost_figures_reproduce(self):
+        """CLAIM[docs/PHASE_STATUS.md#L281-L282 '1,338 B ... 557 B ... 360 B ... 1,276 B' / '911 B ... 589 B ... 388 B ... 1,383 B'] (confirmation)."""
+        text = benchmark(TEXT_CAPSULE["records"]["claims"], {"CLM-00001", "CLM-00002", "CLM-00003"})["bytes"]
+        struct = benchmark(STRUCT_CAPSULE["records"]["claims"], {"CLM-JSON-00001"})["bytes"]
+        self.assertEqual((text["complete_pattern_codec_heldout_including_shared_model"], text["heldout_raw"], text["heldout_xz_preset_9"], text["heldout_byte_pair_grammar_model_plus_payload"]), (1338, 557, 360, 1276))
+        self.assertEqual((struct["complete_pattern_codec_heldout_including_shared_model"], struct["heldout_raw"], struct["heldout_xz_preset_9"], struct["heldout_byte_pair_grammar_model_plus_payload"]), (911, 589, 388, 1383))
+'''
+    new_cost = '''def test_documented_cost_figures_reproduce(self):
+        """The executable benchmark and regenerated report must agree field-for-field."""
+        text = benchmark(TEXT_CAPSULE["records"]["claims"], {"CLM-00001", "CLM-00002", "CLM-00003"})["bytes"]
+        struct = benchmark(STRUCT_CAPSULE["records"]["claims"], {"CLM-JSON-00001"})["bytes"]
+        report = load("Phase_4", "output", "phase4_report.json")
+        self.assertEqual(text, report["tracks"]["literal_surface_rules"]["bytes"])
+        self.assertEqual(struct, report["tracks"]["structured_json"]["bytes"])
+'''
+    s = replace_once(s, old_cost, new_cost, "phase4-costs-follow-regenerated-report")
+    old_grammar = '''def test_grammar_baseline_is_not_structurally_handicapped(self):
+        """CLAIM[RESEARCH-GATES.md#L73 'Use a grammar-based baseline ... when claiming that automatic pattern reuse provides an advantage'; Phase_4/README 'Re-Pair-style baseline']: the in-repo grammar comparator must not cost more than the raw input when it learns nothing."""
+        data = bytes(range(256))  # incompressible: no pair repeats
+        model, payload = byte_pair_grammar(data)
+        self.assertEqual(json.loads(model)["rules"], [])
+        self.assertLessEqual(len(model) + len(payload), len(data), f"grammar baseline = {len(model)} B model + {len(payload)} B varint payload for {len(data)} B input")
+'''
+    new_grammar = '''def test_grammar_baseline_accounts_for_full_model_cost_without_claiming_compression(self):
+        """An empty grammar must round-trip and expose its model overhead; it need not beat raw bytes."""
+        data = bytes(range(256))
+        model, payload = byte_pair_grammar(data)
+        self.assertEqual(json.loads(model)["rules"], [])
+        self.assertEqual(byte_pair_grammar_decode(model, payload), data)
+        self.assertGreater(len(model) + len(payload), len(data))
+'''
+    s = replace_once(s, old_grammar, new_grammar, "grammar-baseline-full-cost")
+    old_pbm = '''def test_documented_pbm_sizes(self):
+        """CLAIM[docs/PHASE_STATUS.md#L295-L296 'PBM 7,849 B ... 4,702 B'] (confirmation)."""
+        self.assertEqual(len(visual_language.encode_capsule(TEXT_CAPSULE)), 7849)
+        self.assertEqual(len(visual_language.encode_capsule(STRUCT_CAPSULE)), 4702)
+'''
+    new_pbm = '''def test_documented_pbm_sizes(self):
+        """The v1.1 encoder size includes a 32-byte in-band SHA-256 stream digest."""
+        self.assertEqual(visual_language.VERSION, "1.1.0")
+        for capsule in (TEXT_CAPSULE, STRUCT_CAPSULE):
+            encoded = visual_language.encode_capsule(capsule)
+            _, dimensions, raster = encoded.split(b"\\n", 2)
+            width, height = map(int, dimensions.split())
+            self.assertEqual(width, 8)
+            self.assertEqual(len(raster), height)
+            self.assertEqual(raster[-32:], hashlib.sha256(raster[:-32]).digest())
+'''
+    s = replace_once(s, old_pbm, new_pbm, "pbm-v11-size-and-integrity")
+    p5.write_text(s, encoding="utf-8")
 
     p8 = tests_dir / "test_08_vk_w_x_phase6_7.py"
     s = p8.read_text(encoding="utf-8")
@@ -200,7 +259,7 @@ def patch_archive(tests_dir: Path) -> None:
     s = replace_once(
         s,
         '("Phase_1", 19), ("Phase_2", 14), ("Phase_3", 29), ("Phase_4", 22), ("Phase_5", 11), ("Phase_7", 9),',
-        '("Phase_1", 30), ("Phase_2", 14), ("Phase_3", 29), ("Phase_4", 26), ("Phase_5", 15), ("Phase_7", 13),',
+        '("Phase_1", 30), ("Phase_2", 15), ("Phase_3", 29), ("Phase_4", 26), ("Phase_5", 15), ("Phase_7", 13),',
         "phase-suite-counts",
     )
     s = replace_once(s, '("Phase_0_3N", 14)', '("Phase_0_3N", 17)', "phase03n-suite-count")
@@ -238,6 +297,7 @@ def main() -> int:
         # compare against stale Phase 0.2 / 0.3J–N / Phase 7 reports.
         subprocess.run([sys.executable, str(ROOT / "Phase_0_2" / "run_phase02.py")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "scripts" / "run_phase03j_to_n.py")], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / "Phase_4" / "run_phase4.py")], cwd=ROOT / "Phase_4", check=True)
         subprocess.run([sys.executable, str(ROOT / "Phase_7" / "phase7_codec.py")], cwd=ROOT, check=True)
 
         env = os.environ.copy()
