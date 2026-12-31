@@ -25,6 +25,9 @@ def parse_data_record(fields:list[str],file_pos:str)->dict:
     try: word_count=int(fields[3],16)
     except ValueError as exc: raise ValueError("Invalid hexadecimal word count") from exc
     if word_count<1: raise ValueError("A synset must contain at least one word")
+    member_lemmas=[]; word_cursor=4
+    for _ in range(word_count):
+        member_lemmas.append(_lemma_from_word(fields[word_cursor])); word_cursor+=2
     cursor=4+word_count*2
     if cursor>=len(fields): raise ValueError("Missing pointer count")
     try: pointer_count=int(fields[cursor],10)
@@ -53,18 +56,25 @@ def parse_data_record(fields:list[str],file_pos:str)->dict:
                 marker,frame_number,word_number=trailing[1+index*3:4+index*3]
                 if marker!="+" or not frame_number.isdigit() or len(word_number)!=2: raise ValueError("Malformed verb frame record")
     elif trailing: raise ValueError("Unexpected trailing fields in WNDB data record")
-    return {"word_count":word_count,"pointer_count":pointer_count,"pointer_symbols":symbols,
+    return {"word_count":word_count,"member_lemmas":member_lemmas,
+            "pointer_count":pointer_count,"pointer_symbols":symbols,
             "lexical_pointer_records":lexical_count,"synset_pointer_records":synset_count}
+
+def _lemma_from_word(word:str)->str:
+    if len(word)>3 and word[-3:] in ("(p)","(a)"): word=word[:-3]
+    return word.casefold()
 
 def source_counts(path:Path)->dict:
     result={"index_rows":0,"distinct_lemma_pos":0,"distinct_lemmas":0,"lemma_sense_links":0,
-            "synsets":0,"member_slots":0,"pointer_records":0,"lexical_pointer_records":0,
+            "synsets":0,"raw_member_slots":0,"member_slots":0,"duplicate_member_slots":0,
+            "pointer_records":0,"lexical_pointer_records":0,
             "synset_pointer_records":0,"by_pos":{},"pointer_symbols":{}}
     all_lemmas,all_lemma_pos,pointers=set(),set(),Counter()
     with zipfile.ZipFile(path) as archive:
         for filename,pos in DATA_FILES.items():
             idx=member(archive,f"index.{filename}")
-            pos_rows={"index_rows":0,"lemma_sense_links":0,"synsets":0,"member_slots":0,"pointer_records":0}
+            pos_rows={"index_rows":0,"lemma_sense_links":0,"synsets":0,
+                      "raw_member_slots":0,"member_slots":0,"pointer_records":0}
             for raw in archive.read(idx).decode("utf-8").splitlines():
                 if not raw or raw.startswith("  "): continue
                 fields=raw.split()
@@ -79,11 +89,15 @@ def source_counts(path:Path)->dict:
             for raw in archive.read(data).decode("utf-8").splitlines():
                 if not raw or raw.startswith("  ") or "|" not in raw: continue
                 parsed=parse_data_record(raw.split("|",1)[0].split(),pos)
-                result["synsets"]+=1; result["member_slots"]+=parsed["word_count"]
+                unique_members=len(set(parsed["member_lemmas"]))
+                result["synsets"]+=1; result["raw_member_slots"]+=parsed["word_count"]
+                result["member_slots"]+=unique_members
+                result["duplicate_member_slots"]+=parsed["word_count"]-unique_members
                 result["pointer_records"]+=parsed["pointer_count"]
                 result["lexical_pointer_records"]+=parsed["lexical_pointer_records"]
                 result["synset_pointer_records"]+=parsed["synset_pointer_records"]
-                pos_rows["synsets"]+=1; pos_rows["member_slots"]+=parsed["word_count"]
+                pos_rows["synsets"]+=1; pos_rows["raw_member_slots"]+=parsed["word_count"]
+                pos_rows["member_slots"]+=unique_members
                 pos_rows["pointer_records"]+=parsed["pointer_count"]
                 pointers.update(parsed["pointer_symbols"])
             result["by_pos"][pos]=pos_rows
