@@ -1,0 +1,6 @@
+{
+ "phase_id":"Phase_LS1_3",
+ "title":"Grammatical Roles and Compositional Context",
+ "tests_dir":"Phase_LS1_3/tests",
+ "run_command":["python","-m","unittest","discover","-s","Phase_LS1_3/tests","-v"]
+}
