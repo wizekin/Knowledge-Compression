@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, re
 from knowledge_capsule import validate_capsule
-MAGIC=b"KCVL5\x00\x00\x01"
+MAGIC=b"KCVL5\x00\x00\x02"
 COLLECTIONS=(("sources","SOURCE"),("entities","ENTITY"),("predicates","PREDICATE"),("claims","CLAIM"),("evidence","EVIDENCE"),("excerpts","EXCERPT"),("contexts","CONTEXT"),("patterns","PATTERN"),("visual_bindings","VISUAL_BINDING"))
 class VisualDecodeError(ValueError): pass
 
@@ -47,7 +47,7 @@ def decode_pbm(data:bytes)->dict:
     glen,pos=_u32(raster,pos)
     if pos+glen>len(raster): raise VisualDecodeError("TRUNCATED_GRAMMAR")
     grammar=json.loads(raster[pos:pos+glen], object_pairs_hook=_json_no_duplicate_keys); pos+=glen
-    if grammar.get("format")!="KC-VISUAL-LANGUAGE" or grammar.get("version")!="1.0.0" or grammar.get("glyph_size")!=[8,8]: raise VisualDecodeError("UNSUPPORTED_VISUAL_GRAMMAR")
+    if grammar.get("format")!="KC-VISUAL-LANGUAGE" or grammar.get("version")!="1.1.0" or grammar.get("glyph_size")!=[8,8]: raise VisualDecodeError("UNSUPPORTED_VISUAL_GRAMMAR")
     symbols=grammar.get("symbols")
     expected=[{"code":i+1,"collection":name,"record_type":kind} for i,(name,kind) in enumerate(COLLECTIONS)]
     if symbols!=expected or grammar.get("collection_order")!=[name for name,_ in COLLECTIONS]:
