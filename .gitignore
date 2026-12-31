@@ -8,3 +8,6 @@ output_test/
 # Local virtual environments
 .venv/
 venv/
+
+# Cached external Phase 6 source responses
+Phase_6/.external_cache/
