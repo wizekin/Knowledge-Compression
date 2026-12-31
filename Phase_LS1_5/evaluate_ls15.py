@@ -9,6 +9,13 @@ from lexicon import Lexicon
 from evaluate_benchmark import CachedLexicon, _load_jsonl, _metrics, _group_metrics
 from contrastive_wsd import analyze_contrastive_senses
 FORMAT, VERSION = "KC-LS15-FROZEN-BENCHMARK-RESULT", "1.0.0"
+EXPECTED_BENCHMARK_SHA256 = "4fdfa28e1ef83a9ef26c08ae47c5165d26dbd73d2a2eced9c9e4cc6a2c0a1f24"
+
+def validate_frozen_benchmark(path):
+    actual = _sha256(path)
+    if actual != EXPECTED_BENCHMARK_SHA256:
+        raise ValueError("Frozen LS-1.4 benchmark digest mismatch: " + actual)
+    return actual
 
 def _sha256(path):
     digest = hashlib.sha256()
@@ -19,6 +26,7 @@ def _sha256(path):
 
 def evaluate(database, benchmark, output):
     database, benchmark, output = Path(database), Path(benchmark), Path(output)
+    validate_frozen_benchmark(benchmark)
     instances = _load_jsonl(benchmark)
     predictions, errors, cache, pos_hints = [], [], {}, {}
     for item in instances:
