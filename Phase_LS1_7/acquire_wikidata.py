@@ -50,7 +50,9 @@ def acquire(output,limit=15000,max_pages=1):
             chunks.extend(lines[1:] if lines else [])
         line_count=max(0,len(data.splitlines())-1); total+=line_count
         if line_count<limit: break
-        time.sleep(1)
+        if page+1==max_pages:
+            raise ValueError("Wikidata query reached the page limit; increase --limit or enable pagination after WDQS rate limits permit it.")
+        time.sleep(65)
     payload=b"".join(chunks)
     output.write_bytes(payload)
     report={"source":"Wikidata-Lexemes","query":QUERY,"endpoint":endpoint,"pages":page+1,
