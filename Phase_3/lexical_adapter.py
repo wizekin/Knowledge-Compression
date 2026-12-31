@@ -31,7 +31,9 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
     token_count = 0
     found_count = 0
     for line_number, raw_line in enumerate(source_text.splitlines(keepends=True), start=1):
-        content = raw_line[:-2] if raw_line.endswith("\r\n") else raw_line[:-1] if raw_line.endswith(("\n", "\r")) else raw_line
+        content = raw_line[:-2] if raw_line.endswith("\r
+") else raw_line[:-1] if raw_line.endswith(("
+", "\r")) else raw_line
         contextual = analyze_contextual_senses(content, lexicon)
         contextual_by_span = {(x["char_start"], x["char_end"]): x for x in contextual["results"]}
         compositional = analyze_compositional_context(content, lexicon)
@@ -105,4 +107,18 @@ def _contextual_summary(lines: list[dict]) -> dict:
             status = analysis.get("status", "missing")
             statuses[status] = statuses.get(status, 0) + 1
     return {"token_decisions": sum(statuses.values()), "by_status": dict(sorted(statuses.items()))}
-\n\ndef _compositional_summary(lines: list[dict]) -> dict:\n    statuses = {}\n    role_counts = {}\n    for line in lines:\n        for token in line["tokens"]:\n            analysis = token.get("grammatical_context_analysis") or {}\n            status = analysis.get("status", "missing")\n            statuses[status] = statuses.get(status, 0) + 1\n            for role in analysis.get("grammatical_roles", []):\n                name = role["role"]\n                role_counts[name] = role_counts.get(name, 0) + 1\n    return {"token_decisions": sum(statuses.values()), "by_status": dict(sorted(statuses.items())),\n            "role_hypotheses": dict(sorted(role_counts.items()))}\n
+
+
+def _compositional_summary(lines: list[dict]) -> dict:
+    statuses = {}
+    role_counts = {}
+    for line in lines:
+        for token in line["tokens"]:
+            analysis = token.get("grammatical_context_analysis") or {}
+            status = analysis.get("status", "missing")
+            statuses[status] = statuses.get(status, 0) + 1
+            for role in analysis.get("grammatical_roles", []):
+                name = role["role"]
+                role_counts[name] = role_counts.get(name, 0) + 1
+    return {"token_decisions": sum(statuses.values()), "by_status": dict(sorted(statuses.items())),
+            "role_hypotheses": dict(sorted(role_counts.items()))}
