@@ -26,7 +26,7 @@ def _signature(sense: dict, lexicon: Any) -> set[str]:
                 terms.update(_lemma_options(token["text"], lexicon))
     return terms
 
-def analyze_contrastive_senses(text: str, lexicon: Any) -> dict:
+def analyze_contrastive_senses(text: str, lexicon: Any, target_pos_by_span: dict | None = None) -> dict:
     if not isinstance(text, str):
         raise TypeError("text must be str")
     role_analysis = analyze_compositional_context(text, lexicon)
@@ -36,7 +36,9 @@ def analyze_contrastive_senses(text: str, lexicon: Any) -> dict:
         tokens = [t for t in tokenize(text[start:end]) if t["kind"] == "word"]
         token_terms = [_lemma_options(t["text"], lexicon) for t in tokens]
         for target_index, target in enumerate(tokens):
-            senses = lexicon.lookup(target["text"]).get("senses", [])
+            absolute_start, absolute_end = start + target["start"], start + target["end"]
+            pos_hint = (target_pos_by_span or {}).get((absolute_start, absolute_end))
+            senses = lexicon.lookup(target["text"], pos=pos_hint).get("senses", [])
             signatures = [_signature(s, lexicon) for s in senses]
             count = len(signatures)
             context_terms = set().union(*(v for i, v in enumerate(token_terms) if i != target_index)) if len(tokens) > 1 else set()
@@ -65,7 +67,6 @@ def analyze_contrastive_senses(text: str, lexicon: Any) -> dict:
                 status, selected = "abstained_ambiguous_tie", None
             else:
                 status, selected = "selected_by_contrastive_evidence", ranked[0]["sense_id"]
-            absolute_start, absolute_end = start + target["start"], start + target["end"]
             role = role_by_span.get((absolute_start, absolute_end), {})
             output.append({"surface": target["text"], "char_start": absolute_start,
                            "char_end": absolute_end, "sentence_index": sentence_no,
