@@ -51,8 +51,9 @@ def _span(sentence: str, start, end, identifier: str, side: str):
         raise ValueError(f"{identifier}: {side} offsets must be integers")
     if start < 0 or end <= start or end > len(sentence):
         raise ValueError(f"{identifier}: {side} offsets outside sentence")
-    if not sentence[start:end].strip():
-        raise ValueError(f"{identifier}: {side} target span is whitespace")
+    surface = sentence[start:end]
+    if not surface.strip() or not any(char.isalpha() for char in surface):
+        raise ValueError(f"{identifier}: {side} target span is not a lexical token")
     return start, end
 
 
@@ -118,7 +119,9 @@ def import_mcl_wic(data_archive: Path, gold_archive: Path, output_path: Path) ->
                              "lemma": lemma, "pos": pos, "sentence1": sentence1,
                              "sentence2": sentence2, "target1_start": start1,
                              "target1_end": end1, "target2_start": start2,
-                             "target2_end": end2, "label": gold[identifier]})
+                             "target2_end": end2, "target1_surface": sentence1[start1:end1],
+                             "target2_surface": sentence2[start2:end2],
+                             "label": gold[identifier]})
     finally:
         data_zip.close()
         gold_zip.close()
