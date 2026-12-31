@@ -2,7 +2,8 @@
 from __future__ import annotations
 import hashlib, json, re
 from knowledge_capsule import validate_capsule
-MAGIC=b"KCVL5\x00\x00\x02"\nLEGACY_MAGIC=b"KCVL5\x00\x00\x01"
+MAGIC=b"KCVL5\x00\x00\x02"
+LEGACY_MAGIC=b"KCVL5\x00\x00\x01"
 COLLECTIONS=(("sources","SOURCE"),("entities","ENTITY"),("predicates","PREDICATE"),("claims","CLAIM"),("evidence","EVIDENCE"),("excerpts","EXCERPT"),("contexts","CONTEXT"),("patterns","PATTERN"),("visual_bindings","VISUAL_BINDING"))
 class VisualDecodeError(ValueError): pass
 
