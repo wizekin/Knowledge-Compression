@@ -96,6 +96,23 @@ def _identity_digest(identity: dict, content: bytes) -> str:
     return sha256(canonical_json_bytes(identity) + b"\x00" + content)
 
 
+def _manifest_digest(manifest: dict) -> str:
+    unsigned = dict(manifest)
+    unsigned.pop("manifest_sha256", None)
+    return sha256(canonical_json_bytes(unsigned))
+
+
+def _exact_equal(left: Any, right: Any) -> bool:
+    """JSON structural equality without Python's bool/int equivalence."""
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(_exact_equal(left[k], right[k]) for k in left)
+    if isinstance(left, list):
+        return len(left) == len(right) and all(_exact_equal(a, b) for a, b in zip(left, right))
+    return left == right
+
+
 def build_provenance(source_records: list[dict], source_documents: dict[str, bytes], field_mappings: list[dict]) -> tuple[dict, dict[str, bytes]]:
     """Build snapshots and explicit source-field-to-capsule mappings."""
     _need(isinstance(source_records, list), "INVALID_SOURCES", "source_records must be an array")
@@ -105,6 +122,7 @@ def build_provenance(source_records: list[dict], source_documents: dict[str, byt
     snapshots: dict[str, bytes] = {}
     snapshot_rows = []
     for source in source_records:
+        _need(isinstance(source, dict), "INVALID_SOURCE_RECORD", repr(source))
         sid = source.get("id")
         _need(isinstance(sid, str) and sid and sid not in source_by_id, "DUPLICATE_OR_INVALID_SOURCE", repr(sid))
         source_by_id[sid] = source
@@ -112,7 +130,7 @@ def build_provenance(source_records: list[dict], source_documents: dict[str, byt
         raw = source_documents[sid]
         _need(isinstance(raw, bytes), "SOURCE_BYTES_NOT_BYTES", sid)
         completeness = source.get("capture_completeness", "unknown")
-        _need(completeness in ALLOWED_COMPLETENESS, "INVALID_CAPTURE_COMPLETENESS", sid)
+        _need(isinstance(completeness, str) and completeness in ALLOWED_COMPLETENESS, "INVALID_CAPTURE_COMPLETENESS", sid)
         identity = {
             "source_id": sid,
             "work": source.get("work", {"state": "unknown"}),
@@ -140,14 +158,15 @@ def build_provenance(source_records: list[dict], source_documents: dict[str, byt
 
     mapping_ids, field_rows = [], []
     for i, mapping in enumerate(field_mappings):
+        _need(isinstance(mapping, dict), "INVALID_MAPPING", str(i))
         mid = mapping.get("mapping_id")
         _need(isinstance(mid, str) and mid, "INVALID_MAPPING_ID", str(i))
         mapping_ids.append(mid)
         sid = mapping.get("source_id")
-        _need(sid in source_by_id, "UNKNOWN_MAPPING_SOURCE", mid)
+        _need(isinstance(sid, str) and sid in source_by_id, "UNKNOWN_MAPPING_SOURCE", mid)
         snapshot = next(row for row in snapshot_rows if row["source_id"] == sid)
         try:
-            source_obj = json.loads(snapshots[snapshot["path"]].decode("utf-8"))
+            source_obj = json.loads(snapshots[snapshot["path"]].decode("utf-8"), object_pairs_hook=_json_no_duplicate_keys)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise ProvenanceError("FIELD_SOURCE_NOT_JSON", mid) from exc
         source_pointer = mapping.get("source_pointer")
@@ -161,7 +180,7 @@ def build_provenance(source_records: list[dict], source_documents: dict[str, byt
                 raise
             source_value, present = None, False
         target_state = mapping.get("target_state", "present")
-        _need(target_state in ALLOWED_STATES, "INVALID_TARGET_STATE", mid)
+        _need(isinstance(target_state, str) and target_state in ALLOWED_STATES, "INVALID_TARGET_STATE", mid)
         if present:
             _need(target_state == "present", "PRESENT_SOURCE_NONPRESENT_TARGET", mid)
             expected = _stateful(source_value)
@@ -192,7 +211,10 @@ def build_provenance(source_records: list[dict], source_documents: dict[str, byt
         "snapshot_policy": "hash_only_exact_captured_bytes; never infer complete-document capture",
         "snapshots": snapshot_rows, "field_provenance": field_rows,
         "uncomputed_hashes": [{"scope": "complete_publisher_document", "reason": "not captured unless explicitly supplied as complete_document bytes"}],
+        "declared_snapshot_count": len(snapshot_rows),
+        "declared_field_mapping_count": len(field_rows),
     }
+    manifest["manifest_sha256"] = _manifest_digest(manifest)
     return manifest, snapshots
 
 
@@ -200,8 +222,13 @@ def verify_provenance(manifest: dict, snapshot_root: Path, source_documents_expe
                       canonical_projection: dict | None = None) -> dict:
     _need(manifest.get("format") == FORMAT and manifest.get("version") == VERSION, "UNSUPPORTED_PROVENANCE_VERSION", "format/version mismatch")
     _need(manifest.get("digest_algorithm") == DIGEST, "UNSUPPORTED_DIGEST", "only sha256 is supported")
+    _need(isinstance(manifest, dict), "INVALID_MANIFEST", "manifest must be an object")
+    _need(isinstance(manifest.get("manifest_sha256"), str) and manifest.get("manifest_sha256") == _manifest_digest(manifest),
+          "MANIFEST_INTEGRITY_MISMATCH", "manifest contents do not match their declared digest")
     snapshot_rows = manifest.get("snapshots")
     _need(isinstance(snapshot_rows, list), "INVALID_SNAPSHOTS", "snapshots must be an array")
+    _need(manifest.get("declared_snapshot_count") == len(snapshot_rows), "SNAPSHOT_COUNT_MISMATCH", "declared snapshot count differs")
+    _need(all(isinstance(row, dict) for row in snapshot_rows), "INVALID_SNAPSHOT_ROW", "snapshot rows must be objects")
     by_id = {row.get("snapshot_id"): row for row in snapshot_rows}
     _need(None not in by_id and len(by_id) == len(snapshot_rows), "DUPLICATE_SNAPSHOT_ID", "snapshot IDs must be unique")
     loaded = {}
@@ -227,6 +254,8 @@ def verify_provenance(manifest: dict, snapshot_root: Path, source_documents_expe
     verified_fields = 0
     field_rows = manifest.get("field_provenance", [])
     _need(isinstance(field_rows, list), "INVALID_FIELD_PROVENANCE", "field_provenance must be an array")
+    _need(manifest.get("declared_field_mapping_count") == len(field_rows), "FIELD_MAPPING_COUNT_MISMATCH", "declared field mapping count differs")
+    _need(all(isinstance(row, dict) for row in field_rows), "INVALID_FIELD_ROW", "field provenance rows must be objects")
     mapping_ids = [r.get("mapping_id") for r in field_rows]
     _need(None not in mapping_ids and len(mapping_ids) == len(set(mapping_ids)), "DUPLICATE_MAPPING_ID", "mapping IDs must be unique")
     source_keys = [(r.get("source_id"), r.get("source_locator", {}).get("pointer")) for r in field_rows]
@@ -262,12 +291,12 @@ def verify_provenance(manifest: dict, snapshot_root: Path, source_documents_expe
             state = loc.get("missing_state")
             _need(state in {"unknown", "unresolved", "unsupported", "explicit_empty"} and target.get("state") == state, "FIELD_MISSING_STATE_MISMATCH", row.get("mapping_id", "?"))
             expected = {"state": state}
-            _need(target.get("expected_stateful_value") == expected, "FIELD_EXPECTED_VALUE_MISMATCH", row.get("mapping_id", "?"))
+            _need(_exact_equal(target.get("expected_stateful_value"), expected), "FIELD_EXPECTED_VALUE_MISMATCH", row.get("mapping_id", "?"))
         else:
             raise ProvenanceError("INVALID_FIELD_RESOLUTION", row.get("mapping_id", "?"))
         if canonical_projection is not None:
             actual = pointer_get(canonical_projection, target.get("pointer"))
-            _need(actual == expected, "CANONICAL_FIELD_MISMATCH", row.get("mapping_id", "?"))
+            _need(_exact_equal(actual, expected), "CANONICAL_FIELD_MISMATCH", row.get("mapping_id", "?"))
         verified_fields += 1
     return {"valid": True, "classification": "BYTE_AND_DECLARED_FIELD_PROVENANCE_VERIFIED",
             "snapshots_verified": len(loaded), "field_links_verified": verified_fields,
