@@ -4,6 +4,8 @@ ROOT = Path(__file__).resolve().parents[2]
 for folder in ("Phase_LS1", "Phase_LS1_2", "Phase_LS1_3", "Phase_LS1_5"):
     sys.path.insert(0, str(ROOT / folder))
 from contrastive_wsd import analyze_contrastive_senses
+from evaluate_ls15 import validate_frozen_benchmark, EXPECTED_BENCHMARK_SHA256
+import tempfile
 
 class FakeLexicon:
     def __init__(self, senses): self.senses = senses
@@ -48,6 +50,14 @@ class ContrastiveScoringTests(unittest.TestCase):
         row = next(r for r in analyze_contrastive_senses("financial bank", lex)["results"] if r["surface"] == "bank")
         self.assertIn("grammatical_roles", row)
         self.assertEqual(row["ranked_senses"][0]["score"], 1.0)
+
+    def test_frozen_benchmark_digest_is_pinned(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "benchmark.jsonl"
+            path.write_text("fixture", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                validate_frozen_benchmark(path)
+            self.assertEqual(len(EXPECTED_BENCHMARK_SHA256), 64)
 
     def test_non_string_rejected(self):
         with self.assertRaises(TypeError): analyze_contrastive_senses(None, FakeLexicon({}))
