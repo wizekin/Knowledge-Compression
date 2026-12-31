@@ -10,7 +10,7 @@ import re
 from collections import Counter
 from typing import Any
 
-from lexicon import tokenize, normalize_lemma
+from lexicon import tokenize, normalize_lemma, strip_gloss_examples
 
 FORMAT = "KC-CONTEXTUAL-WSD"
 VERSION = "1.0.0"
@@ -55,7 +55,7 @@ def _sentence_ranges(text: str) -> list[tuple[int, int]]:
 
 
 def _sense_signature(sense: dict, lexicon: Any) -> set[str]:
-    pieces = [sense.get("definition_gloss", "")]
+    pieces = [strip_gloss_examples(sense.get("definition_gloss", ""))]
     pieces.extend(sense.get("members_same_sense", []))
     signature: set[str] = set()
     for piece in pieces:
