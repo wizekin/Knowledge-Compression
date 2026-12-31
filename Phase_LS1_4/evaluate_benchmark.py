@@ -174,8 +174,9 @@ def evaluate(database_path: str | Path, benchmark_path: str | Path,
         },
         "comparison": {
             "same_instances_and_gold_labels": True,
-            "human_annotation": False,
-            "human_adjudication": False,
+            "human_annotation_by_this_project": False,
+            "human_adjudication_by_this_project": False,
+            "upstream_resource_is_editorially_curated": True,
             "statistical_significance_test": False,
             "interpretation": (
                 "Intrinsic performance on source-derived OEWN examples only. "
@@ -185,7 +186,8 @@ def evaluate(database_path: str | Path, benchmark_path: str | Path,
         "limitations": [
             "The benchmark examples and gold labels come from OEWN itself, not an independent corpus.",
             "Labels are inherited from the synset to which the source attaches each quoted example.",
-            "No human annotation, adjudication or independent semantic validation was performed.",
+            "No human annotation or adjudication was performed by this project; OEWN's source example-to-synset links are inherited from an editorially curated resource.",
+            "No independent semantic validation was performed.",
             "Accuracy is conditional on this benchmark's construction and candidate-sense availability.",
             "Role strata are the LS-1.3 system's own hypotheses, not independently labelled grammatical gold.",
             "No confidence calibration or statistical significance test is performed.",
