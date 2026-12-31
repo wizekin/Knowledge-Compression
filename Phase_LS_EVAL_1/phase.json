@@ -1,0 +1,8 @@
+{
+  "phase":"LS-EVAL-1","version":"1.0.0",
+  "purpose":"Diversified, reproducible, machine-labelled lexical-semantic evaluation foundation",
+  "tests_dir":"Phase_LS_EVAL_1/tests",
+  "run_command":["python","Phase_LS_EVAL_1/benchmark_foundation.py","--help"],
+  "test_runner":"python -m unittest","pytest_allowed":false,
+  "external_capture":"manual workflow only; exact revision snapshots are preserved as frozen inputs"
+}
