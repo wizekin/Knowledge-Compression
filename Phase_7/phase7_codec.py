@@ -8,7 +8,7 @@ CODECS={"fixed":1,"varint":2,"gamma":3,"delta":4}
 class BitWriter:
     def __init__(self): self.bits=[]
     def put(self, value, width):
-        if width < 0 or value < 0 or value >= (1 << width) if width else value != 0:
+        if width < 0 or value < 0 or (value >= (1 << width) if width else value != 0):
             raise ValueError("BIT_VALUE_OUT_OF_RANGE")
         self.bits.extend((value >> i) & 1 for i in range(width-1,-1,-1))
     def finish(self):
@@ -56,6 +56,8 @@ def field_delta(triples):
     return out
 
 def artifact(values,codec,transform=0,arity=0):
+    if codec not in CODECS:
+        raise ValueError("UNKNOWN_CODEC")
     payload,bits=encode_values(values,codec)
     if transform not in (0,1) or (transform==0 and arity!=0) or (transform==1 and (arity<2 or len(values)%arity != 0)): raise ValueError("INVALID_TRANSFORM_METADATA")
     return MAGIC+struct.pack(">BBHII",CODECS[codec],transform,arity,len(values),bits)+payload
