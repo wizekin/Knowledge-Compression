@@ -97,4 +97,24 @@ class BenchmarkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 freeze(benchmark,mp,rp,root/"frozen.json")
 
+    def test_valid_benchmark_freezes_with_full_source_provenance(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); rows,overlap=build(examples(),REGISTRY)
+            benchmark=root/"benchmark.jsonl"
+            benchmark.write_text("".join(json.dumps(r,sort_keys=True,separators=(",",":"))+"\n" for r in rows),encoding="utf-8")
+            import hashlib
+            provenance={"sources":{
+              "Wikidata-Lexemes":{"sha256":"a"*64,"bytes":10},
+              "Simple-Wiktionary-Wiktextract":{"sha256":"b"*64,"bytes":20}},
+              "normalized_sha256":"c"*64}
+            provenance_hash=hashlib.sha256((json.dumps(provenance,indent=2,sort_keys=True)+"\n").encode("utf-8")).hexdigest()
+            manifest={"status":"candidate_not_frozen","benchmark_sha256":hashlib.sha256(benchmark.read_bytes()).hexdigest(),
+                      "split_policy":"fixed","duplicate_audit":overlap,"source_provenance":provenance,
+                      "source_provenance_sha256":provenance_hash}
+            mp=root/"manifest.json"; mp.write_text(json.dumps(manifest),encoding="utf-8")
+            rp=root/"registry.json"; rp.write_text(json.dumps(REGISTRY),encoding="utf-8")
+            frozen=freeze(benchmark,mp,rp,root/"frozen.json")
+            self.assertEqual(frozen["status"],"frozen")
+            self.assertEqual(set(frozen["source_counts"]),{"Wikidata-Lexemes","Simple-Wiktionary-Wiktextract"})
+
 if __name__=="__main__": unittest.main()
