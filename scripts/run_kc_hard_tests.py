@@ -300,6 +300,24 @@ def main() -> int:
         subprocess.run([sys.executable, str(ROOT / "Phase_4" / "run_phase4.py")], cwd=ROOT / "Phase_4", check=True)
         subprocess.run([sys.executable, str(ROOT / "Phase_7" / "phase7_codec.py")], cwd=ROOT, check=True)
 
+        # The lexical track is machine-only and reproducible from the pinned
+        # licensed OEWN 2026 release plus its frozen source-derived benchmark.
+        lexicon_db = ROOT / "output_test" / "lexicon.sqlite"
+        benchmark_path = ROOT / "output_test" / "benchmark" / "benchmark.jsonl"
+        if not lexicon_db.is_file():
+            source_zip = ROOT / "output_test" / "english-wordnet-2026.zip"
+            command = [sys.executable, str(ROOT / "Phase_LS1" / "run_ls1.py"),
+                       "--output-dir", str(ROOT / "output_test")]
+            if source_zip.is_file():
+                command.extend(["--source-zip", str(source_zip)])
+            subprocess.run(command, cwd=ROOT, check=True)
+        if not benchmark_path.is_file():
+            subprocess.run([
+                sys.executable, str(ROOT / "Phase_LS1_4" / "build_benchmark.py"),
+                "--database", str(lexicon_db),
+                "--output-dir", str(benchmark_path.parent),
+            ], cwd=ROOT, check=True)
+
         env = os.environ.copy()
         env["KC_REPO"] = str(ROOT)
         env.setdefault("KC_LEXICON_DB", str(ROOT / "output_test" / "lexicon.sqlite"))
