@@ -7,7 +7,7 @@ gloss/member overlap is a diagnostic baseline, not full semantic parsing.
 from __future__ import annotations
 import re
 from typing import Any
-from lexicon import tokenize, normalize_lemma
+from lexicon import tokenize, normalize_lemma, strip_gloss_examples
 
 FORMAT="KC-COMPOSITIONAL-CONTEXT"
 VERSION="1.0.0"
@@ -90,7 +90,7 @@ def _frames(tokens:list[dict], infos:list[dict])->list[dict]:
     return [{"token_index":i,"roles":sorted(r,key=lambda x:(x["role"],-1 if x["predicate_token_index"] is None else x["predicate_token_index"]))} for i,r in enumerate(roles)],frames
 
 def _signature(sense:dict,lexicon:Any)->set[str]:
-    text=" ".join([sense.get("definition_gloss","")]+sense.get("members_same_sense",[]))
+    text=" ".join([strip_gloss_examples(sense.get("definition_gloss",""))]+sense.get("members_same_sense",[]))
     return {lemma for tok in tokenize(text) if tok["kind"]=="word" for lemma in _lemma_options(tok["text"],lexicon)}
 
 def analyze_compositional_context(text:str,lexicon:Any)->dict:
