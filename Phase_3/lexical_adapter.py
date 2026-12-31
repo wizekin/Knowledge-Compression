@@ -1,7 +1,7 @@
-"""Lossless lexical diagnostics plus bounded contextual sense ranking.
+"""Lossless lexical, contextual and shallow compositional diagnostics.
 
-All lexicon candidates and senses are preserved. Contextual rankings are a
-separate lexical-overlap baseline; no sentence claims are generated or modified.
+All lexical candidates and senses are preserved. Contextual and role-aware
+rankings are diagnostic heuristics; no sentence claims are generated.
 """
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from typing import Any
 
 from lexicon import tokenize
 from contextual_wsd import analyze_contextual_senses
+from compositional_context import analyze_compositional_context
 
 FORMAT = "KC-PHASE3-LEXICAL-ANNOTATIONS"
 VERSION = "1.0.0"
@@ -41,6 +42,12 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
             (item["char_start"], item["char_end"]): item
             for item in contextual["results"]
         }
+        compositional = analyze_compositional_context(content, lexicon)
+        compositional_by_span = {
+            (token["char_start"], token["char_end"]): token
+            for sentence in compositional["sentences"]
+            for token in sentence["tokens"]
+        }
         rows = []
         for token in tokenize(content):
             if token["kind"] != "word":
@@ -69,6 +76,9 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
                 "contextual_sense_analysis": contextual_by_span.get(
                     (token["start"], token["end"])
                 ),
+                "grammatical_context_analysis": compositional_by_span.get(
+                    (token["start"], token["end"])
+                ),
             })
             token_count += 1
             found_count += bool(lemmas)
@@ -88,17 +98,19 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
         "source_sha256": hashlib.sha256(source_bytes).hexdigest(),
         "source_bytes": len(source_bytes),
         "lexicon_metadata": lexicon.metadata(),
-        "scope": "token-level lexical candidates, all available senses, and deterministic context-sensitive lexical-overlap ranking",
+        "scope": "token-level lexical candidates, all available senses, contextual overlap ranking and shallow role hypotheses",
         "counts": {"lines": len(lines), "word_tokens": token_count,
                    "tokens_with_lexical_candidates": found_count,
                    "tokens_without_lexical_candidates": token_count - found_count},
         "contextual_wsd_summary": _contextual_summary(lines),
+        "compositional_context_summary": _compositional_summary(lines),
         "lines": lines,
-        "contextual_wsd_method": "Lesk-style gloss/member overlap; scores are not probabilities; ties/weak evidence abstain",
+        "contextual_wsd_method": "LS-1.2 Lesk-style gloss/member overlap; scores are not probabilities; ties/weak evidence abstain",
+        "compositional_context_method": "LS-1.3 shallow POS-guided role hypotheses and role-weighted gloss/member overlap; heuristic only",
         "limitations": [
-            "Contextual ranking is a lexical-overlap baseline, not syntactic or compositional semantic understanding.",
-            "No sentence parsing, compositional semantics, coreference or factual verification.",
-            "Lexical matches do not establish entity identity, synonymy in context, or claim meaning.",
+            "LS-1.2 contextual ranking is lexical-overlap only; LS-1.3 roles are shallow heuristics, not a dependency parse or compositional semantic model.",
+            "No coreference, factual verification or verified semantic composition.",
+            "Lexical matches and role hypotheses do not establish claim meaning.",
             "Annotations do not alter Phase 3 claims, residuals, source bytes or provenance.",
         ],
     }
@@ -113,3 +125,18 @@ def _contextual_summary(lines: list[dict]) -> dict:
             statuses[status] = statuses.get(status, 0) + 1
     return {"token_decisions": sum(statuses.values()),
             "by_status": dict(sorted(statuses.items()))}
+
+
+def _compositional_summary(lines: list[dict]) -> dict:
+    statuses, role_counts = {}, {}
+    for line in lines:
+        for token in line["tokens"]:
+            analysis = token.get("grammatical_context_analysis") or {}
+            status = analysis.get("status", "missing")
+            statuses[status] = statuses.get(status, 0) + 1
+            for role in analysis.get("grammatical_roles", []):
+                name = role["role"]
+                role_counts[name] = role_counts.get(name, 0) + 1
+    return {"token_decisions": sum(statuses.values()),
+            "by_status": dict(sorted(statuses.items())),
+            "role_hypotheses": dict(sorted(role_counts.items()))}
