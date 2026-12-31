@@ -99,3 +99,107 @@ def main():
     report=run(a.capsule); path=Path(a.output); path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))
 if __name__=="__main__": main()
+
+
+def decode_artifact(blob: bytes) -> list[int]:
+    """Decode and strictly validate a KC7 frame produced by artifact()."""
+    if not isinstance(blob, (bytes, bytearray)) or len(blob) < 16:
+        raise ValueError("TRUNCATED_FRAME_HEADER")
+    blob = bytes(blob)
+    if blob[:4] != MAGIC:
+        raise ValueError("INVALID_FRAME_MAGIC")
+    codec_id, transform, arity, count, bit_length = struct.unpack(">BBHII", blob[4:16])
+    codec_by_id = {value: key for key, value in CODECS.items()}
+    codec = codec_by_id.get(codec_id)
+    if codec is None:
+        raise ValueError("UNKNOWN_CODEC_ID")
+    if transform not in (0, 1):
+        raise ValueError("INVALID_TRANSFORM")
+    if transform == 0 and arity != 0:
+        raise ValueError("INVALID_TRANSFORM_METADATA")
+    if transform == 1 and (arity < 2 or count % arity):
+        raise ValueError("INVALID_TRANSFORM_METADATA")
+    payload = blob[16:]
+    if bit_length > len(payload) * 8 or (bit_length + 7) // 8 != len(payload):
+        raise ValueError("BIT_LENGTH_PAYLOAD_SIZE_MISMATCH")
+    if bit_length % 8 and payload and (payload[-1] & ((1 << (8 - bit_length % 8)) - 1)):
+        raise ValueError("NONZERO_PADDING_BITS")
+    values = []
+    if codec == "varint":
+        if bit_length % 8:
+            raise ValueError("VARINT_BIT_LENGTH_NOT_BYTE_ALIGNED")
+        pos = 0
+        while pos < len(payload):
+            value = shift = 0
+            while True:
+                if pos >= len(payload):
+                    raise ValueError("TRUNCATED_VARINT")
+                byte = payload[pos]; pos += 1
+                value |= (byte & 0x7f) << shift
+                if not byte & 0x80:
+                    break
+                shift += 7
+                if shift > 4096:
+                    raise ValueError("VARINT_TOO_LARGE")
+            if values and value == 0:
+                raise ValueError("NONCANONICAL_VARINT")
+            values.append(value)
+    else:
+        bit_pos = 0
+        def read_bit():
+            nonlocal bit_pos
+            if bit_pos >= bit_length:
+                raise ValueError("TRUNCATED_BITSTREAM")
+            bit = (payload[bit_pos // 8] >> (7 - bit_pos % 8)) & 1
+            bit_pos += 1
+            return bit
+        def read_bits(width):
+            value = 0
+            for _ in range(width):
+                value = (value << 1) | read_bit()
+            return value
+        def read_gamma():
+            zeros = 0
+            while read_bit() == 0:
+                zeros += 1
+                if zeros > 4096:
+                    raise ValueError("GAMMA_PREFIX_TOO_LONG")
+            return (1 << zeros) | read_bits(zeros)
+        def read_delta():
+            width = read_gamma()
+            if width < 1 or width > 4097:
+                raise ValueError("DELTA_WIDTH_OUT_OF_RANGE")
+            return (1 << (width - 1)) | read_bits(width - 1)
+        if codec == "fixed":
+            width = (max(1, (max((0,), default=0)).bit_length())) if count == 0 else None
+            # Fixed-width frames do not carry width explicitly; infer it from bit length/count.
+            if count == 0:
+                if bit_length != 0: raise ValueError("FIXED_EMPTY_FRAME_HAS_BITS")
+                values = []
+            else:
+                if bit_length % count:
+                    raise ValueError("FIXED_WIDTH_NOT_INFERABLE")
+                width = bit_length // count
+                if width < 1: raise ValueError("INVALID_FIXED_WIDTH")
+                values = [read_bits(width) for _ in range(count)]
+        elif codec == "gamma":
+            values = [read_gamma() - 1 for _ in range(count)]
+        elif codec == "delta":
+            values = [read_delta() - 1 for _ in range(count)]
+    if len(values) != count:
+        raise ValueError("VALUE_COUNT_MISMATCH")
+    if bit_pos if codec in ("fixed", "gamma", "delta") else bit_length != bit_length:
+        raise ValueError("INTERNAL_BIT_POSITION_ERROR")
+    if codec in ("fixed", "gamma", "delta") and bit_pos != bit_length:
+        raise ValueError("TRAILING_BITSTREAM_DATA")
+    if transform == 1:
+        # Field-wise zigzag deltas are reversible in column-major order.
+        cols = [[] for _ in range(arity)]
+        for i, value in enumerate(values):
+            delta = -(value // 2) - 1 if value % 2 else value // 2
+            col = i % arity
+            previous = cols[col][-1] if cols[col] else 0
+            cols[col].append(previous + delta)
+        rows = count // arity
+        values = [cols[col][row] for row in range(rows) for col in range(arity)]
+    return values
