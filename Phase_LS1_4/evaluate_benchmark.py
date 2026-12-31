@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -18,7 +19,8 @@ from contextual_wsd import analyze_contextual_senses
 from compositional_context import analyze_compositional_context
 
 FORMAT = "KC-LS12-LS13-BENCHMARK-RESULT"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
+EXAMPLE_SPAN_RE = re.compile(r'"[^"]*"')
 
 
 def _sha256(path: Path) -> str:
@@ -30,7 +32,12 @@ def _sha256(path: Path) -> str:
 
 
 class CachedLexicon:
-    """Memoize exact lexical lookups during evaluation without changing outputs."""
+    """Memoize lexical lookups and remove source examples from sense glosses.
+
+    The target examples are quoted inside their parent synset gloss. Removing
+    all quoted spans from candidate gloss signatures prevents direct test-text
+    leakage while preserving the definition and same-synset member terms.
+    """
     def __init__(self, lexicon):
         self._lexicon = lexicon
         self._lookup_cache = {}
@@ -39,7 +46,17 @@ class CachedLexicon:
     def lookup(self, surface: str, pos: str | None = None) -> dict:
         key = (surface, pos)
         if key not in self._lookup_cache:
-            self._lookup_cache[key] = self._lexicon.lookup(surface, pos=pos)
+            raw = self._lexicon.lookup(surface, pos=pos)
+            result = dict(raw)
+            senses = []
+            for sense in raw.get("senses", []):
+                item = dict(sense)
+                item["definition_gloss"] = EXAMPLE_SPAN_RE.sub(
+                    " ", item.get("definition_gloss", "")
+                ).strip()
+                senses.append(item)
+            result["senses"] = senses
+            self._lookup_cache[key] = result
         return self._lookup_cache[key]
 
     def lemmatize(self, surface: str, pos: str | None = None) -> list[dict]:
@@ -193,6 +210,10 @@ def evaluate(database_path: str | Path, benchmark_path: str | Path,
             "instances": len(instances),
         },
         "lexicon_database_sha256": _sha256(database_path),
+        "sense_signature_policy": (
+            "All double-quoted example spans are removed from candidate sense glosses "
+            "before either system scores them; definition text and same-synset members remain."
+        ),
         "systems": {
             "ls_1_2": {
                 "method": "unweighted Lesk-style sentence-context gloss/member overlap",
