@@ -2,7 +2,10 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+import sys
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 from audit_phase03g import build_report
 
 
