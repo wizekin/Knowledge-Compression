@@ -15,8 +15,9 @@ This page is the navigation index for implemented, historical, and planned phase
 |---|---|---|---|
 | LS-0 | Baseline audit of the existing language-to-knowledge path | Complete for bounded baseline characterization; 12 probes, 2 exact matches and 10 residuals; not semantic accuracy | [README](../../Phase_LS0/README.md) · [manifest](../../Phase_LS0/phase.json) |
 | LS-1 | Versioned lexical foundation from Open English WordNet 2026; normalization, morphology candidates, POS inventory, senses and lexical relations | Complete for verified WNDB lexical-index scope (14/14 tests); publisher lexical-entry/relation count discrepancy remains open | [README](../../Phase_LS1/README.md) · [source attribution](../../Phase_LS1/SOURCES.md) · [manifest](../../Phase_LS1/phase.json) |
-| LS-1.1 | WNDB source-to-SQLite integrity audit and Phase 3 token-level lexical diagnostics | Actions validated (run 52908195501); WNDB-to-SQLite counts match. Publisher cross-format discrepancy remains open. | [README](../../Phase_LS1_1/README.md) · [audit](../../Phase_LS1_1/audit_wndb.py) · [manifest](../../Phase_LS1_1/phase.json) |
-| LS-1.2 | Context-sensitive word-sense ranking with traceable overlap evidence and abstention | Implementation delivered; deterministic tests and full-resource integration validation pending. Lexical-overlap baseline only, not general semantic understanding. | [README](../../Phase_LS1_2/README.md) · [implementation](../../Phase_LS1_2/contextual_wsd.py) · [manifest](../../Phase_LS1_2/phase.json) |
+| LS-1.1 | WNDB source-to-SQLite integrity audit and Phase 3 token-level lexical diagnostics | Actions validated (run 52908198693); WNDB-to-SQLite counts match. Publisher cross-format discrepancy remains open. | [README](../../Phase_LS1_1/README.md) · [audit](../../Phase_LS1_1/audit_wndb.py) · [manifest](../../Phase_LS1_1/phase.json) |
+| LS-1.2 | Context-sensitive word-sense ranking with traceable overlap evidence and abstention | Actions validated (run 52908198693; 7/7 tests). Lexical-overlap baseline only; no accuracy claim. | [README](../../Phase_LS1_2/README.md) · [implementation](../../Phase_LS1_2/contextual_wsd.py) · [manifest](../../Phase_LS1_2/phase.json) |
+| LS-1.3 | Shallow grammatical-role hypotheses and role-weighted compositional context | Actions validated (run 52908198693; 7/7 tests and full-resource integration). Heuristic role analysis, not a dependency parser or compositional semantic model. | [README](../../Phase_LS1_3/README.md) · [implementation](../../Phase_LS1_3/compositional_context.py) · [manifest](../../Phase_LS1_3/phase.json) |
 
 The lexical-semantic track is now the active priority. Compression-first Phase 7.2 work is paused until the system's ability to interpret and structure meaning has been improved and evaluated.
 
@@ -90,3 +91,8 @@ The active sequence is [0.3S–0.3X](PLANNED/README.md). E001 is an optional, in
 ## Inspecting a phase
 
 For every implemented phase, inspect its design/README, manifest when present, tests, generated outputs, and run report. Do not infer success from a folder existing. User-reported outcomes and repository artifacts without CI records remain labelled as such.
+
+
+| LS-1.5 | Candidate-contrastive lexical evidence | Separate scorer suppresses terms shared by all candidate senses, deduplicates repeated context terms and retains LS-1.3 roles as diagnostics only; frozen LS-1.4 evaluation pending CI | [README](../../Phase_LS1_5/README.md) · [scorer](../../Phase_LS1_5/contrastive_wsd.py) · [evaluator](../../Phase_LS1_5/evaluate_ls15.py) · [tests](../../Phase_LS1_5/tests/test_contrastive_wsd.py) |
+
+| LS-1.5 | Candidate-contrastive lexical evidence | CI run 52913033854: 90/90 standard-library tests; 800 unchanged frozen cases. Polysemous: 35 selected, 18 correct (51.43% selective accuracy; 8.75% coverage); conservative policy, not general WSD proof | [README](../../Phase_LS1_5/README.md) · [results](../../Phase_LS1_5/RESULTS.md) · [scorer](../../Phase_LS1_5/contrastive_wsd.py) · [evaluator](../../Phase_LS1_5/evaluate_ls15.py) |
