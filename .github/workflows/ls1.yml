@@ -26,7 +26,7 @@ jobs:
       - name: Run LS-1.6 independent benchmark tests
         run: python -m unittest discover -s Phase_LS1_6/tests -v
       - name: Compile LS-1.6 implementation
-        run: python -m py_compile Phase_LS1_6/benchmark_core.py Phase_LS1_6/build_benchmark.py Phase_LS1_6/evaluate_predictions.py Phase_LS1_6/import_wic.py Phase_LS1_6/import_mcl_wic.py
+        run: python -m py_compile Phase_LS1_6/benchmark_core.py Phase_LS1_6/build_benchmark.py Phase_LS1_6/freeze_benchmark.py Phase_LS1_6/evaluate_predictions.py Phase_LS1_6/import_wic.py Phase_LS1_6/import_mcl_wic.py Phase_LS1_6/predict_ls16.py
       - name: Download, verify and import OEWN 2026
         run: python Phase_LS1/run_ls1.py
       - name: Upload lexical database and report
