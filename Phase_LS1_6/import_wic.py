@@ -75,7 +75,12 @@ def main():
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(import_wic(args.archive, args.output), indent=2))
+    report = import_wic(args.archive, args.output)
+    provenance_path = args.output.with_suffix(args.output.suffix + ".provenance.json")
+    provenance_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n",
+                               encoding="utf-8")
+    report["provenance_file"] = provenance_path.name
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
