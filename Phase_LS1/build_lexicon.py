@@ -182,12 +182,13 @@ def build_database(source_zip: str | Path, database_path: str | Path, expected_s
             WHERE s.synset_id IS NULL
         """).fetchone()[0]
         counts["dangling_relation_targets"] = dangling
+        official_source = archive_digest == SOURCE_SHA256
         metadata = {
-            "resource": SOURCE_RELEASE,
-            "source_url": SOURCE_URL,
+            "resource": SOURCE_RELEASE if official_source else "synthetic test fixture",
+            "source_url": SOURCE_URL if official_source else "synthetic://fixture",
             "source_sha256": archive_digest,
-            "license": "CC BY 4.0; underlying Princeton WordNet license also applies",
-            "format": "WordNet WNDB",
+            "license": "CC BY 4.0; underlying Princeton WordNet license also applies" if official_source else "not applicable to synthetic fixture",
+            "format": "WordNet WNDB-compatible",
             "normalization": "Unicode NFKC + casefold; spaces mapped to underscores in source keys",
         }
         metadata.update({f"count_{key}": str(value) for key, value in counts.items()})
