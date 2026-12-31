@@ -8,7 +8,8 @@ from benchmark_core import canonicalize, audit_duplicates, sha256_file, FORMAT, 
 
 
 def build(inputs: list[Path], output: Path, manifest_path: Path,
-          registry_path: Path | None = None) -> dict:
+          registry_path: Path | None = None,
+          provenance_paths: list[Path] | None = None) -> dict:
     rows, sources = [], []
     for path in inputs:
         parsed = []
@@ -35,6 +36,14 @@ def build(inputs: list[Path], output: Path, manifest_path: Path,
         registered = set(registry.get("sources", {}))
         if not source_names.issubset(registered):
             raise ValueError(f"Unregistered benchmark sources: {sorted(source_names - registered)}")
+    raw_provenance = []
+    for provenance_path in (provenance_paths or []):
+        record = json.loads(provenance_path.read_text(encoding="utf-8"))
+        if not record.get("source"):
+            raise ValueError(f"{provenance_path}: source name missing from provenance")
+        raw_provenance.append({"file": provenance_path.name,
+                               "sha256": sha256_file(provenance_path),
+                               "record": record})
     ids = [r["id"] for r in rows]
     if len(ids) != len(set(ids)):
         raise ValueError("Instance IDs must be globally unique across source files")
@@ -50,6 +59,7 @@ def build(inputs: list[Path], output: Path, manifest_path: Path,
                 "instances": len(rows), "sources": sources, "duplicate_audit": audit,
                 "source_registry_sha256": sha256_file(registry_path) if registry_path else None,
                 "source_registry_version": registry.get("version") if registry else None,
+                "raw_source_provenance": raw_provenance,
                 "split_policy": "Preserve source-provided split labels. Test rows are not sampled or shuffled by this builder.",
                 "label_provenance": "Inherited from source dataset annotations; no project human annotation or adjudication."}
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -65,9 +75,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--source-registry", type=Path, required=True)
+    parser.add_argument("--source-provenance", type=Path, action="append", required=True,
+                        help="Provenance JSON emitted by a source importer; repeat per source.")
     args = parser.parse_args()
     print(json.dumps(build(args.input, args.output, args.manifest,
-                           args.source_registry), indent=2))
+                           args.source_registry, args.source_provenance), indent=2))
 
 
 if __name__ == "__main__":
