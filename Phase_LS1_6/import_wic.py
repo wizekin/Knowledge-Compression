@@ -14,10 +14,11 @@ def _target_span(sentence: str, token_index: int, target: str) -> tuple[int, int
         raise ValueError(f"WiC target token index {token_index} outside sentence")
     match = matches[token_index]
     token = match.group(0)
-    if token.casefold() != target.casefold():
-        raise ValueError(
-            f"WiC target mismatch at token {token_index}: expected {target!r}, found {token!r}"
-        )
+    # The WiC target field is a lemma; the indexed surface token may be inflected
+    # (e.g. lemma "carry" at surface form "carries"). The official token index
+    # is authoritative, so validate a lexical token rather than exact spelling.
+    if not target.strip() or not any(char.isalpha() for char in token):
+        raise ValueError(f"WiC target index {token_index} does not point to a lexical token")
     return match.start(), match.end()
 
 
@@ -57,6 +58,8 @@ def import_wic(archive_path: Path, output_path: Path) -> dict:
                              "sentence1": sentence1, "sentence2": sentence2,
                              "target1_start": s1, "target1_end": e1,
                              "target2_start": s2, "target2_end": e2,
+                             "target1_surface": sentence1[s1:e1],
+                             "target2_surface": sentence2[s2:e2],
                              "label": gold == "T"})
     rows = canonicalize(rows)
     output_path.parent.mkdir(parents=True, exist_ok=True)
