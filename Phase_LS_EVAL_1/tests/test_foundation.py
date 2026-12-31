@@ -3,7 +3,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
 from benchmark_foundation import build, audit, split_for, validate
 from evaluate_predictions import evaluate, wilson, mcnemar
-from wikipedia_link_adapter import render, build as build_wiki
+from wikipedia_link_adapter import render, build as build_wiki, is_prose_context
 from capture_wikipedia import parse_payload
 
 def row(i,doc,text,target,start,labels,gold,source="fixture",domain="science"):
@@ -92,6 +92,16 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(pages[0]["revision_id"],101)
         self.assertEqual(pages[1]["domain"],"geography")
         self.assertEqual(skipped,[])
+
+
+    def test_wikipedia_renderer_removes_tables_and_templates(self):
+        text,links=render("The [[Bank|bank]] stores money. {{Infobox|name=x}} {| class='wikitable' | [[Noise|noise]] |} The [[River bank|bank]] floods.")
+        self.assertEqual(text,"The bank stores money. The bank floods.")
+        self.assertEqual(len(links),2)
+    def test_nonprose_wikipedia_markup_is_rejected(self):
+        self.assertFalse(is_prose_context("jpg | caption = planet image"))
+        self.assertFalse(is_prose_context("WP:LONGDAB comment"))
+        self.assertTrue(is_prose_context("The river bank is muddy today."))
 
     def test_wikipedia_anchor_offsets(self):
         text,links=render("The [[Bank (finance)|bank]] lends money. A [[River bank|bank]] floods.")
