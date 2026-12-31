@@ -16,12 +16,26 @@ def freeze(benchmark_path: Path, manifest_path: Path, registry_path: Path,
         raise ValueError("Benchmark hash differs from build manifest")
     if manifest.get("status") != "built_not_yet_frozen":
         raise ValueError("Only a candidate benchmark can be frozen")
+    registry_hash = sha256_file(registry_path)
+    if manifest.get("source_registry_sha256") != registry_hash:
+        raise ValueError("Source registry hash differs from build manifest")
     rows = canonicalize(load_jsonl(benchmark_path))
     audit = audit_duplicates(rows)
     source_names = {row["source"] for row in rows}
     registered = set(registry.get("sources", {}))
     if not source_names.issubset(registered):
         raise ValueError(f"Unregistered benchmark sources: {sorted(source_names - registered)}")
+    provenance_records = [item.get("record", {}) for item in manifest.get("raw_source_provenance", [])]
+    provenance_sources = {item.get("source") for item in provenance_records}
+    if not source_names.issubset(provenance_sources):
+        raise ValueError(f"Missing raw archive provenance for: {sorted(source_names - provenance_sources)}")
+    for item in provenance_records:
+        if item.get("source") in source_names:
+            if item["source"] == "WiC-v1.0" and not item.get("archive_sha256"):
+                raise ValueError("WiC raw archive SHA-256 missing")
+            if item["source"] == "MCL-WiC-2021" and not (
+                    item.get("data_archive_sha256") and item.get("gold_archive_sha256")):
+                raise ValueError("MCL-WiC data/gold archive SHA-256 missing")
     if not any(row["split"] in ("train", "development", "validation") for row in rows):
         raise ValueError("A development set is required")
     if not any(row["split"] == "test" for row in rows):
@@ -34,7 +48,7 @@ def freeze(benchmark_path: Path, manifest_path: Path, registry_path: Path,
         "benchmark_sha256": actual_hash,
         "benchmark_bytes": benchmark_path.stat().st_size,
         "instance_count": len(rows),
-        "source_registry_sha256": sha256_file(registry_path),
+        "source_registry_sha256": registry_hash,
         "source_registry_version": registry.get("version"),
         "sources": {name: registry["sources"][name] for name in sorted(source_names)},
         "source_archives": manifest.get("sources", []),
