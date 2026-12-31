@@ -2,11 +2,12 @@
 
 **Status:** completed; full-resource benchmark evaluation and Actions validation passed.
 
-- GitHub Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52912637305
+- GitHub Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/52913033854
 - Pull request: https://github.com/wizekin/Knowledge-Compression/pull/14
 - Frozen dataset SHA-256: 4fdfa28e1ef83a9ef26c08ae47c5165d26dbd73d2a2eced9c9e4cc6a2c0a1f24
 - Frozen instances: 800 (unchanged from LS-1.4)
-- Artifact: LS-1-lexical-semantic-benchmark, ID 18308975013, 22,126,525 bytes; SHA-256 c489cc4cc36b20d6c2e744dbc5a8544ce2392ada5f9a4cd16607d128a4ebb056; retention through 2027-03-31.
+- Artifact: LS-1-lexical-semantic-benchmark, ID 18308047286, 22,126,525 bytes; SHA-256 07ad346f215c6be3560f797870341b6c221a67e9bd4a9243597921654ddf94b4; retention through 2027-03-31.
+- The evaluator now enforces the exact frozen dataset SHA-256 before running; an additional regression test rejects a different dataset digest.
 
 ## Overall results
 
@@ -51,13 +52,13 @@ No statistical significance test was performed. The benchmark is derived from OE
 
 ## Validation
 
-GitHub Actions run 52912637305 completed successfully:
+GitHub Actions run 52913033854 completed successfully:
 - Phase 3: 29 tests
 - LS-1.1: 18
 - LS-1.2: 7
 - LS-1.3: 7
 - LS-1.4: 7
-- LS-1.5: 7
+- LS-1.5: 8
 - LS-1: 14
-- **Total: 89 standard-library unittest tests passed. No pytest.**
+- **Total: 90 standard-library unittest tests passed. No pytest.**
 - Pinned OEWN import, WNDB audit, frozen benchmark build, LS-1.2/LS-1.3 evaluation, LS-1.5 evaluation, Phase 3 sidecar integration and artifact upload all succeeded.
