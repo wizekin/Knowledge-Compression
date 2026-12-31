@@ -45,7 +45,7 @@ The current methods' OEWN dependence is a potential source of lexical-inventory 
 ```bash
 python -m unittest discover -s Phase_LS1_7/tests -v
 python Phase_LS1_7/normalize_sources.py --wiktionary input.jsonl --wikidata-tsv input.tsv --output examples.jsonl
-python Phase_LS1_7/build_machine_benchmark.py --input examples.jsonl --registry Phase_LS1_7/source_registry.json --output benchmark.jsonl --manifest manifest.json
+python Phase_LS1_7/build_machine_benchmark.py --input examples.jsonl --registry Phase_LS1_7/source_registry.json --provenance examples.jsonl.provenance.json --output benchmark.jsonl --manifest manifest.json
 python Phase_LS1_7/freeze_machine_benchmark.py --benchmark benchmark.jsonl --manifest manifest.json --registry Phase_LS1_7/source_registry.json --output frozen_manifest.json
 ```
 
