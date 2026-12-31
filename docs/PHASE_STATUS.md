@@ -1,6 +1,6 @@
 # Phase status
 
-Historical user-reported test results are labelled as such; they are not represented as independently retrieved Actions logs.
+Historical user-reported test results are labelled as such; they are not represented as independently retrieved Actions logs. The LS addendum at the end records the current consolidated PR stack (#11–#16), which remains open and unmerged from main; it supersedes older pending-status notes for LS-1.2–LS-EVAL-1.
 
 | Phase | Evidence previously inspected or reported | Current status |
 |---|---|---|
@@ -408,9 +408,9 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Added a separate candidate-contrastive scorer. A context term shared by every available candidate receives zero; a term unique to one candidate receives weight one; intermediate candidate frequencies receive proportional weight. Repeated context terms are deduplicated.
 - LS-1.3 role hypotheses are retained for diagnostic breakdowns but do not influence LS-1.5 scores. This isolates lexical discrimination from the shallow role-weight heuristic implicated by LS-1.4's coverage/selectivity trade-off.
 - The evaluator reuses LS-1.4's frozen benchmark and leakage-removing cached lexicon wrapper. It passes POS-specific candidate constraints per exact target span and asserts candidate counts match the frozen manifest records.
-- Seven standard-library unittest cases cover shared evidence, unique evidence, ties, single-candidate support, repeated terms, diagnostic-only roles and invalid input. Full benchmark result pending CI.
+- Seven standard-library unittest cases cover shared evidence, unique evidence, ties, single-candidate support, repeated terms, diagnostic-only roles and invalid input. Full benchmark result is recorded in the verified LS-1.5 results below.
 - No broad semantic accuracy, external corpus validity, human agreement, compression gain or visual-carrier result is claimed.
-- **Status: implementation committed; full-resource benchmark execution pending Actions.**
+- **Status: implementation and full-resource benchmark CI passed; see the verified results below.**
 
 
 ## LS-1.5 — Candidate-contrastive lexical evidence (verified)
@@ -433,3 +433,33 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - On 800 frozen instances, LS-1.6 selected 86 (10.75%), 72 correct and 14 incorrect; selective accuracy 83.72%, all-instance accuracy 9.00%. Overall includes 52 single-sense selections with only one candidate, so it is not pure contextual disambiguation.
 - Polysemous-only: 34/400 selected (8.50%), 20 correct, 14 incorrect; selective accuracy 58.82%, all-instance accuracy 5.00%. LS-1.5 selected 35/400 (8.75%), 18 correct, 17 incorrect (51.43%). LS-1.6 is slightly more selective, with two more correct and three fewer incorrect selections on this sample. Wilson intervals overlap; no paired significance test was run.
 - Coverage did not improve. Retain relation-aware evidence as a candidate feature, not a proven general WSD improvement. OEWN-derived labels and lexical-network association limits remain. No compression or visual-carrier claim. See [LS-1.6 results](../Phase_LS1_6/RESULTS.md).
+
+## 31 December 2026 — Consolidated LS-1.2–LS-EVAL-1 status addendum
+
+**Branch/merge status:** the following phase implementations and documentation are present on `phase-ls-eval-foundation`. Pull requests #11–#16 remain open and unmerged. They are not yet part of `main`. This addendum records validated branch state; it does not imply a merge.
+
+| Phase | Current evidence | Current status |
+|---|---|---|
+| LS-1.2 | Deterministic Lesk-style context/gloss/member overlap scorer with explicit abstention; 7 fixture tests. Full comparison against LS-1.3 on the frozen LS-1.4 benchmark. | Implemented and CI-validated; exploratory intrinsic WSD baseline only. |
+| LS-1.3 | Shallow grammatical-role hypotheses and role-weighted overlap; 7 fixture tests. | Implemented and CI-validated; heuristic role evidence, not a parser or full compositional model. |
+| LS-1.4 | Frozen 800-instance OEWN-derived machine-labelled WSD benchmark, balanced across POS and ambiguity. Dataset SHA-256: `4fdfa28e1ef83a9ef26c08ae47c5165d26dbd73d2a2eced9c9e4cc6a2c0a1f24`. | Implemented and CI-validated; intrinsic source-derived labels, not independent external WSD gold. |
+| LS-1.5 | Candidate-contrastive evidence; CI run 52913033854 passed 90 tests. Polysemous subset: 35/400 selected, 18 correct, 17 incorrect (51.43% selective accuracy; 8.75% coverage). | Implemented and full-resource evaluation passed; low-coverage descriptive result. |
+| LS-1.6 | Discounted typed relation-neighbour evidence; CI run 52914131843 passed 96 tests. Polysemous subset: 34/400 selected, 20 correct, 14 incorrect (58.82%; 8.50% coverage). | Implemented and full-resource evaluation passed; small descriptive difference from LS-1.5, overlapping intervals, no paired significance test. |
+| LS-EVAL-1 | CI run 52919562889 passed compileall and 19/19 tests. Frozen Wikipedia benchmark: 2,897 examples, 447 ambiguous, 204 held-out, 10 domains; 26 revision-pinned pages. | Implemented; benchmark frozen. It is entity disambiguation, not WSD, and no model has been evaluated on it. |
+
+### Consolidated regression run
+
+GitHub Actions run 52919801897 succeeded. It passed **115 standard-library tests** across Phase 3, LS-1.1–LS-1.6, LS-EVAL-1 and LS-1, then completed pinned OEWN download/import/audit, historical frozen WSD benchmark rebuild, LS-1.2/LS-1.3/LS-1.5/LS-1.6 evaluations, Phase 3 lexical/compositional integration and artifact upload.
+
+### Required interpretation
+
+- The 800-example OEWN benchmark is intrinsic to the same resource used by the scorers. Its reuse across phases makes comparisons exploratory; it is not an untouched independent test.
+- LS-1.6's polysemous selective-accuracy difference from LS-1.5 is descriptive. Coverage remains 8.50%; no paired significance test was run.
+- Wikipedia internal-link labels inherit editorial link choices. The resulting benchmark is a separate entity-disambiguation task and cannot directly re-score WordNet WSD systems.
+- The registered Wikidata track is not yet implemented. There is only one captured external task source and no cross-source WSD generalization result.
+- No human annotation/adjudication, LLM labels, embeddings or neural extractors were used. These are machine-only experiments, not human usability evidence.
+- Before LS-1.7, obtain an independent licensed WSD-compatible dataset and run source-separated evaluations. Phase 7.2 compression-first work remains paused unless it directly supports lexical-semantic research.
+- No natural-image semantic decoding, visual usefulness or compression advantage is established by these LS phases.
+
+See [the phase index](../documentation/PHASES/README.md), [consolidated LS overview](../documentation/LEXICAL-SEMANTIC-TRACK.md), and [evaluation evidence ledger](../documentation/EVIDENCE-AND-RESULTS.md).
+
