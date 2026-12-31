@@ -95,49 +95,55 @@ def build_dataset(database_path: str | Path, output_path: str | Path,
                     "SELECT lemma FROM members WHERE synset_id=? ORDER BY lemma",
                     (synset["synset_id"],)
                 ).fetchall()
-                single_word_members = [
+                single_word_members = {
                     normalize_lemma(row["lemma"]) for row in members
                     if row["lemma"] and "_" not in row["lemma"]
                     and " " not in row["lemma"]
-                ]
+                }
                 for example_index, example in enumerate(examples):
                     tokens = [t for t in tokenize(example) if t["kind"] == "word"]
                     for token in tokens:
                         surface = token["text"]
-                        normalized_surface = normalize_lemma(surface)
-                        for lemma in single_word_members:
-                            if not _target_matches(surface, lemma, synset["pos"], lexicon):
-                                continue
-                            lookup = lexicon.lookup(surface, pos=synset["pos"])
-                            matching_senses = [
-                                s for s in lookup.get("senses", [])
-                                if s["synset_id"] == synset["synset_id"]
-                            ]
-                            if not matching_senses:
-                                continue
-                            # One deterministic record per target occurrence and source synset.
-                            for sense in matching_senses[:1]:
-                                identifier = _example_id(
-                                    synset["synset_id"], example, lemma, token["start"]
-                                )
-                                rows[identifier] = {
-                                    "id": identifier,
-                                    "text": example,
-                                    "target_surface": surface,
-                                    "target_lemma": lemma,
-                                    "target_char_start": token["start"],
-                                    "target_char_end": token["end"],
-                                    "pos": synset["pos"],
-                                    "gold_synset_id": synset["synset_id"],
-                                    "gold_sense_id": sense["sense_id"],
-                                    "source_example_index": example_index,
-                                    "label_origin": "OEWN synset-attached gloss example",
-                                    "label_assignment": (
-                                        "The example is quoted in the source synset gloss; "
-                                        "the target is a member lemma occurring at this span; "
-                                        "the gold label is the parent synset ID."
-                                    ),
-                                }
+                        # Lemmatize once per token, then intersect with this synset's
+                        # members; avoid repeating the same lookup for every member.
+                        token_lemmas = {
+                            normalize_lemma(item["lemma"])
+                            for item in lexicon.lemmatize(surface, pos=synset["pos"])
+                        }
+                        matched_members = sorted(token_lemmas & single_word_members)
+                        if not matched_members:
+                            continue
+                        lookup = lexicon.lookup(surface, pos=synset["pos"])
+                        matching_senses = [
+                            s for s in lookup.get("senses", [])
+                            if s["synset_id"] == synset["synset_id"]
+                        ]
+                        if not matching_senses:
+                            continue
+                        sense = matching_senses[0]
+                        for lemma in matched_members:
+                            identifier = _example_id(
+                                synset["synset_id"], example, lemma, token["start"]
+                            )
+                            rows[identifier] = {
+                                "id": identifier,
+                                "text": example,
+                                "target_surface": surface,
+                                "target_lemma": lemma,
+                                "target_char_start": token["start"],
+                                "target_char_end": token["end"],
+                                "pos": synset["pos"],
+                                "gold_synset_id": synset["synset_id"],
+                                "gold_sense_id": sense["sense_id"],
+                                "source_example_index": example_index,
+                                "label_origin": "OEWN synset-attached gloss example",
+                                "label_assignment": (
+                                    "The example is quoted in the source synset gloss; "
+                                    "the target is a member lemma occurring at this span; "
+                                    "the gold label is the parent synset ID."
+                                ),
+                            }
+
         finally:
             conn.close()
 
