@@ -118,6 +118,15 @@ class TestPhase03K(unittest.TestCase):
             "STRUCTURAL_VALIDATION_PASS",
         )
 
+    def test_report_binds_exact_graph_digest_and_is_self_checksummed(self):
+        graph = make_graph()
+        report = GraphValidator(graph).run()
+        self.assertEqual(report["graph_sha256"], graph["graph_sha256"])
+        self.assertEqual(report["input_graph_sha256"], graph["graph_sha256"])
+        body = dict(report)
+        saved = body.pop("report_sha256")
+        self.assertEqual(saved, canonical_hash(body))
+
     def test_duplicate_node_id_detected(self):
         graph = make_graph()
         graph["nodes"].append(copy.deepcopy(graph["nodes"][0]))
