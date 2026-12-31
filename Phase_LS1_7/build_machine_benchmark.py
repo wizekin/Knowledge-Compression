@@ -102,8 +102,9 @@ def build(rows, registry, per_sense_cap=8, per_lemma_cap=80):
                         for right in ex_b:
                             if _norm(left["example"])!=_norm(right["example"]):
                                 negative.append((left,right,sid_a+"|"+sid_b,False))
-            # Keep both labels represented; cap each class independently.
-            cap=max(1,per_lemma_cap//2)
+            # Enforce exact class balance within every lemma/source/POS group.
+            if not positive or not negative: continue
+            cap=min(max(1,per_lemma_cap//2),len(positive),len(negative))
             selected=[]
             for label,candidates in ((True,positive),(False,negative)):
                 wrapped=[{"example_id":hashlib.sha256((a["example_id"]+"|"+b["example_id"]).encode()).hexdigest(),
