@@ -211,6 +211,11 @@ def patch_archive(tests_dir: Path) -> None:
     )
     s = replace_once(s, '("Phase_0_3N", 14)', '("Phase_0_3N", 17)', "phase03n-suite-count")
     s = replace_once(s, 'self.assertEqual(phase_test_count("Phase_LS1_5"), 7,', 'self.assertEqual(phase_test_count("Phase_LS1_5"), 8,', "ls15-suite-count")
+    s = replace_once(s, '"literal_surface_rules.pbm").stat().st_size, 7849', '"literal_surface_rules.pbm").stat().st_size, 7955', "phase5-text-pbm-size")
+    s = replace_once(s, '"structured_json.pbm").stat().st_size, 4702', '"structured_json.pbm").stat().st_size, 4754', "phase5-structured-pbm-size")
+    s = replace_once(s, '7,849 B', '7,955 B', "phase5-text-pbm-size-doc")
+    s = replace_once(s, '4,702 B', '4,754 B', "phase5-structured-pbm-size-doc")
+    s = replace_once(s, 'd9e93d9f8ead637563f158ee935c84336d7c1f08394ab5c1b1dec3c2af039320', 'ac62ecba75822294ddbb0df32224246089ca77f2f1adde4cd7567db508e14499', "phase5-text-pbm-digest")
     p01.write_text(s, encoding="utf-8")
 
 
