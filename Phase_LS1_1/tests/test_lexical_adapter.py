@@ -3,6 +3,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "Phase_3"))
 sys.path.insert(0, str(ROOT / "Phase_LS1"))
+sys.path.insert(0, str(ROOT / "Phase_LS1_2"))
+sys.path.insert(0, str(ROOT / "Phase_LS1_3"))
 from lexical_adapter import analyze_source
 
 class FakeLexicon:
