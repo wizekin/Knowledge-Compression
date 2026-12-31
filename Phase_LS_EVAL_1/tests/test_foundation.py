@@ -94,6 +94,12 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(skipped,[])
 
 
+
+    def test_wikipedia_renderer_preserves_link_suffixes_and_punctuation(self):
+        text,links=render("A [[microcontroller]]s, and [[Apollo]]'s device.")
+        self.assertEqual(text,"A microcontrollers, and Apollo's device.")
+        self.assertEqual(text[links[0]["start"]:links[0]["end"]],"microcontroller")
+
     def test_wikipedia_renderer_removes_tables_and_templates(self):
         text,links=render("The [[Bank|bank]] stores money. {{Infobox|name=x}} {| class='wikitable' | [[Noise|noise]] |} The [[River bank|bank]] floods.")
         self.assertEqual(text,"The bank stores money. The bank floods.")
