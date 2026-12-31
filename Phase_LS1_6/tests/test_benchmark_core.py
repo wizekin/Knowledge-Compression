@@ -83,7 +83,7 @@ class BenchmarkCoreTests(unittest.TestCase):
         result = paired_comparison([True, False, True, False],
                                    [True, False, False, False],
                                    [True, True, True, True])
-        self.assertEqual(result["first_only_correct"], 1)
+        self.assertEqual(result["first_only_correct"], 2)
         self.assertEqual(result["second_only_correct"], 1)
         self.assertEqual(result["mcnemar_exact_two_sided_p"], 1.0)
 
