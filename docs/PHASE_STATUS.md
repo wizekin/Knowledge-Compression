@@ -445,3 +445,13 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - All three methods significantly underperformed the global-majority baseline under paired exact McNemar tests. LS-1.3 was better than LS-1.2/1.5 but still poor. LS-1.5 did not significantly differ from LS-1.2 (p=0.50). No model is accepted as a general lexical-semantic solution based on this test.
 - **Label provenance limitation:** WiC and MCL-WiC have upstream human-curated/manual labels. The project used fixed labels without human annotation, adjudication, or participants. These results are secondary external-reference evidence only; they do not meet the machine-labelled primary benchmark requirement.
 - **Status: secondary external-reference evaluation complete; primary machine-labelled benchmark from at least two independent licensed sources remains pending.** See `Phase_LS1_6/EXTERNAL_REFERENCE_RESULTS.md`.
+
+
+## LS-1.7 — Primary machine-derived lexical benchmark
+
+- Implementation scaffold added on branch `research/ls-1-7-machine-labelled-benchmark`: Wikidata Lexemes CC0 and Simple English Wiktionary/Wiktextract (upstream CC BY-SA 4.0/GFDL) source registry and acquisition adapters.
+- Labels are deterministically derived from explicit sense IDs; same-sense example pairs are positive and different-sense pairs are negative. No human annotation, adjudication, or LLM-generated labels are performed by the project.
+- Lemma-level SHA-256 splitting (80/10/10) occurs before pair generation. The same lemma cannot cross train, validation, and test. Per-lemma positive/negative pair selection is deterministic and balanced.
+- Cross-source exact and high-overlap sentence duplicates are filtered and recorded. Distinct source publishers do not prove independent underlying evidence; the OEWN lexical-inventory familiarity risk remains.
+- Standard-library unittest fixtures cover both source import formats, sense-derived labels, split isolation, exact overlap filtering, and freeze rejection for inconsistent labels.
+- **Status: pending live source acquisition, benchmark yield/independence audit, frozen artifact, and model evaluation.** No live benchmark size or accuracy result is claimed.
