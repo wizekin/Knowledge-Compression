@@ -20,7 +20,9 @@ def _sha256(path):
 def evaluate(database, benchmark, output):
     database, benchmark, output = Path(database), Path(benchmark), Path(output)
     instances = _load_jsonl(benchmark)
-    predictions, errors, cache = [], [], {}
+    predictions, errors, cache, pos_hints = [], [], {}, {}
+    for item in instances:
+        pos_hints.setdefault(item["text"], {})[(item["target_char_start"], item["target_char_end"])] = item["pos"]
     with Lexicon(database) as base:
         lexicon = CachedLexicon(base)
         for item in instances:
@@ -29,11 +31,13 @@ def evaluate(database, benchmark, output):
             if text[start:end] != item["target_surface"]:
                 raise ValueError("Frozen target span mismatch: " + item["id"])
             if text not in cache:
-                analysis = analyze_contrastive_senses(text, lexicon)
+                analysis = analyze_contrastive_senses(text, lexicon, pos_hints[text])
                 cache[text] = {(r["char_start"], r["char_end"]): r for r in analysis["results"]}
             result = cache[text].get((start, end))
             if result is None:
                 raise ValueError("LS-1.5 omitted target: " + item["id"])
+            if len(result["ranked_senses"]) != item["candidate_sense_count"]:
+                raise ValueError("Candidate-sense count mismatch: " + item["id"])
             predicted = None
             if result["status"] == "selected_by_contrastive_evidence" and result["ranked_senses"]:
                 predicted = result["ranked_senses"][0]["synset_id"]
