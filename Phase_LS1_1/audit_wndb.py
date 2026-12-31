@@ -27,7 +27,7 @@ def parse_data_record(fields: list[str], file_pos: str) -> dict:
         raise ValueError("Invalid synset byte offset")
     if ss_type not in VALID_POS:
         raise ValueError(f"Invalid synset type: {ss_type}")
-    if file_pos == "adj" and ss_type not in {"a", "s"}:
+    if file_pos == "a" and ss_type not in {"a", "s"}:
         raise ValueError("Adjective data file contains a non-adjective synset")
     if file_pos != "adj" and ss_type != file_pos:
         raise ValueError(f"Synset type {ss_type} does not match data.{file_pos}")
@@ -81,7 +81,7 @@ def parse_data_record(fields: list[str], file_pos: str) -> dict:
             marker, frame_number, word_number = trailing[1 + index * 3:4 + index * 3]
             if marker != "+" or not frame_number.isdigit() or len(word_number) != 2:
                 raise ValueError("Malformed verb frame record")
-    elif file_pos == "adj" and ss_type == "s":
+    elif file_pos == "a" and ss_type == "s":
         if len(trailing) != 2 or not trailing[0] or len(trailing[1]) != 2:
             raise ValueError("Malformed adjective satellite head fields")
     elif trailing:
