@@ -65,7 +65,9 @@ class LexicalAdapterTests(unittest.TestCase):
         bank=next(x for x in result["lines"][0]["tokens"] if x["surface"]=="bank")
         roles={row["role"] for row in bank["grammatical_context_analysis"]["grammatical_roles"]}
         self.assertIn("subject",roles)
-        self.assertIn("predicate",result["compositional_context_summary"]["by_status"] if False else roles)
+        approved=next(x for x in result["lines"][0]["tokens"] if x["surface"]=="approved")
+        approved_roles={row["role"] for row in approved["grammatical_context_analysis"]["grammatical_roles"]}
+        self.assertIn("predicate",approved_roles)
         self.assertGreater(result["compositional_context_summary"]["role_hypotheses"]["subject"],0)
 
 if __name__=="__main__": unittest.main()
