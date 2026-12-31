@@ -110,8 +110,8 @@ def _pair_fingerprint(row: dict) -> str:
 
 
 def _shingles(row: dict, width: int = 5) -> set[tuple[str, ...]]:
-    tokens = (normalize_text(row["sentence1"]) + " " +
-              normalize_text(row["sentence2"])).split()
+    pair = sorted((normalize_text(row["sentence1"]), normalize_text(row["sentence2"])))
+    tokens = (pair[0] + " " + pair[1]).split()
     if len(tokens) < width:
         return {tuple(tokens)} if tokens else set()
     return {tuple(tokens[i:i + width]) for i in range(len(tokens) - width + 1)}
