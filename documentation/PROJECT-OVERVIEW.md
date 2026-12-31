@@ -51,4 +51,12 @@ The repository has demonstrated source-linked capsule records, deterministic que
 
 It has **not** demonstrated general understanding of arbitrary prose, semantic object recognition from photographs, natural-image decoding, lossless recovery of knowledge from natural photographs, or a compression advantage. The Phase 0 and 0.2 XZ-compressed numeric representations were larger than the corresponding compressed text baselines.
 
+### Current lexical-semantic work
+
+The active priority is the LS track, which improves lexical and contextual interpretation before downstream carrier optimization. LS-1 supplies a pinned OEWN lexical index; LS-1.1 audits the WNDB import and adds a diagnostic Phase 3 token sidecar; LS-1.2/LS-1.3 add contextual overlap and shallow role hypotheses; LS-1.4 freezes an 800-example OEWN-derived WSD benchmark; LS-1.5/LS-1.6 investigate candidate-contrastive and relation-aware evidence. On the 400 polysemous cases, LS-1.6 selected 34 (20 correct, 14 incorrect), giving 58.82% selective accuracy at 8.50% coverage. This is a small descriptive result on an intrinsic, repeatedly reused benchmark, not proof of general WSD.
+
+LS-EVAL-1 adds reproducible source-aware evaluation machinery and a frozen 2,897-example Wikipedia entity-disambiguation benchmark across 10 domains. Its labels are inherited from editorial internal links; it is **not** a WSD benchmark and no model has yet been evaluated on it. An independent licensed WSD-compatible corpus remains necessary before LS-1.7 or cross-source WSD claims.
+
+The LS-1.2–LS-EVAL-1 folders and updates are on consolidated branch `phase-ls-eval-foundation`; PRs #11–#16 remain open and unmerged. They are not yet on `main`. See the [lexical-semantic track overview](LEXICAL-SEMANTIC-TRACK.md).
+
 See the [roadmap](ROADMAP.md), [phase index](PHASES/README.md), and [evidence ledger](EVIDENCE-AND-RESULTS.md).
