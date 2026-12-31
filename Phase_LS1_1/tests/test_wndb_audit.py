@@ -1,4 +1,5 @@
 import unittest
+import json
 from pathlib import Path
 import sys
 ROOT = Path(__file__).resolve().parents[2]
@@ -6,6 +7,18 @@ sys.path.insert(0, str(ROOT / "Phase_LS1_1"))
 from audit_wndb import parse_data_record
 
 class WNDBRecordParserTests(unittest.TestCase):
+    def test_phase_manifest_supplies_all_required_audit_arguments(self):
+        manifest = json.loads((ROOT / "phase.json").read_text(encoding="utf-8"))
+        command = manifest["run_command"]
+        for argument in ("--source-zip", "--database", "--output"):
+            self.assertIn(argument, command)
+        self.assertEqual(command[command.index("--source-zip") + 1],
+                         "Phase_LS1_1/output/english-wordnet-2026.zip")
+        self.assertEqual(command[command.index("--database") + 1],
+                         "Phase_LS1_1/output/lexicon.sqlite")
+        self.assertEqual(command[command.index("--output") + 1],
+                         "Phase_LS1_1/output/wndb_coverage_audit.json")
+
     def test_verb_pointer_records_and_frame_records_are_both_counted(self):
         fields = "00001740 00 v 01 breathe 00 1 @ 00004245 v 0000 2 + 01 00 + 02 00".split()
         parsed = parse_data_record(fields, "verb")
