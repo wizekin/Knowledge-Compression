@@ -31,7 +31,7 @@ def _member_name(archive: zipfile.ZipFile, basename: str) -> str:
 
 def _text_lines(archive: zipfile.ZipFile, member: str):
     with archive.open(member, "r") as raw:
-        with io.TextIOWrapper(raw, encoding="ascii", errors="strict", newline=None) as text:
+        with io.TextIOWrapper(raw, encoding="utf-8", errors="strict", newline=None) as text:
             yield from text
 
 
