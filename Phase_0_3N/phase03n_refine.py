@@ -274,19 +274,21 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
         # A value equal to an explicit GT threshold is the threshold,
         # not an asserted exact measurement.
         measurement_role = "SOURCE_NUMERIC_VALUE"
-        threshold_ids = [
-            q["qualifier_id"]
-            for q in qualifier_bindings
-            if q.get("operator") in {"GT", "GTE", "LT", "LTE"}
-        ]
+        lower_bound_ids = [q["qualifier_id"] for q in qualifier_bindings if q.get("operator") in {"GT", "GTE"}]
+        upper_bound_ids = [q["qualifier_id"] for q in qualifier_bindings if q.get("operator") in {"LT", "LTE"}]
+        threshold_ids = lower_bound_ids + upper_bound_ids
         approximate_ids = [
             q["qualifier_id"]
             for q in qualifier_bindings
             if q.get("operator") == "APPROX"
         ]
 
-        if threshold_ids:
+        if lower_bound_ids and upper_bound_ids:
+            measurement_role = "INTERVAL_BOUNDARY_REFERENCE"
+        elif lower_bound_ids:
             measurement_role = "LOWER_BOUND_THRESHOLD_REFERENCE"
+        elif upper_bound_ids:
+            measurement_role = "UPPER_BOUND_THRESHOLD_REFERENCE"
         elif approximate_ids:
             measurement_role = "APPROXIMATE_SOURCE_VALUE"
 
@@ -303,6 +305,8 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
                 "role": measurement_role,
                 "exact_value_asserted": not bool(threshold_ids or approximate_ids or any(q.get("operator") in {"GT", "GTE", "LT", "LTE", "APPROX", "STARTING_FROM", "END_OF_YEAR", "MID_YEAR"} for q in proposition.get("qualifiers", []) if q.get("path") == slot_path)),
                 "threshold_qualifier_ids": threshold_ids,
+                "lower_bound_qualifier_ids": lower_bound_ids,
+                "upper_bound_qualifier_ids": upper_bound_ids,
                 "approximation_qualifier_ids": approximate_ids,
             },
             "binding_status": (
