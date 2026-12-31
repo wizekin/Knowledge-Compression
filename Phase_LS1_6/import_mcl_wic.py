@@ -47,8 +47,12 @@ def _pick(row: dict, *names):
 
 
 def _span(sentence: str, start, end, identifier: str, side: str):
+    if isinstance(start, str) and start.isdecimal():
+        start = int(start)
+    if isinstance(end, str) and end.isdecimal():
+        end = int(end)
     if not isinstance(start, int) or not isinstance(end, int):
-        raise ValueError(f"{identifier}: {side} offsets must be integers")
+        raise ValueError(f"{identifier}: {side} offsets must be integer character offsets; got {start!r}, {end!r}")
     if start < 0 or end <= start or end > len(sentence):
         raise ValueError(f"{identifier}: {side} offsets outside sentence")
     surface = sentence[start:end]
