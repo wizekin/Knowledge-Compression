@@ -251,34 +251,24 @@ def validate_capsule(obj: dict) -> dict:
             for i, alias in enumerate(entity["surface_aliases"]):
                 _nonempty_string(alias, f"$.records.entities[{eid}].surface_aliases[{i}]")
 
-    for pid,p in indexes["PREDICATE"].items():
-        roles=p.get("ordered_roles")
-        _array(roles,f"$.records.predicates[{pid}].ordered_roles")
+    for pid, p in indexes["PREDICATE"].items():
+        roles = p.get("ordered_roles")
+        _array(roles, f"$.records.predicates[{pid}].ordered_roles")
+        if not roles:
+            _fail("EMPTY_ROLE_LIST", f"$.records.predicates[{pid}].ordered_roles", "predicate needs at least one role")
+        if any(not isinstance(role, str) or not role for role in roles):
+            _fail("INVALID_ROLE_LIST", f"$.records.predicates[{pid}].ordered_roles", "roles must be unique non-empty strings")
+        if len(set(roles)) != len(roles):
+            _fail("INVALID_ROLE_LIST", f"$.records.predicates[{pid}].ordered_roles", "roles must be unique non-empty strings")
         role_types = p.get("role_types")
-        if role_types is None:
-            # Backward-compatible inference for pre-role_types capsules; explicit declarations are enforced below.
-            role_types = {}
-            for role in roles:
-                observed = set()
-                for claim in indexes["CLAIM"].values():
-                    if claim.get("predicate_ref") != pid:
-                        continue
-                    for argument in claim.get("arguments", []):
-                        if isinstance(argument, dict) and argument.get("role") == role and isinstance(argument.get("value"), dict):
-                            value = argument["value"]
-                            observed.add(value.get("target_namespace") if value.get("type") == "reference" else value.get("type"))
-                if len(observed) == 1:
-                    role_types[role] = next(iter(observed))
-                else:
-                    role_types[role] = "ANY"
         _object(role_types, f"$.records.predicates[{pid}].role_types")
-        if not roles: _fail("EMPTY_ROLE_LIST",f"$.records.predicates[{pid}].ordered_roles","predicate needs at least one role")
-        if any(not isinstance(r,str) or not r for r in roles):
-            _fail("INVALID_ROLE_LIST",f"$.records.predicates[{pid}].ordered_roles","roles must be unique non-empty strings")
-        if len(set(roles))!=len(roles):
-            _fail("INVALID_ROLE_LIST",f"$.records.predicates[{pid}].ordered_roles","roles must be unique non-empty strings")
-        if set(role_types) != set(roles) or any(not isinstance(v, str) or (v not in NAMESPACES and v not in {"string", "integer", "decimal", "boolean", "null", "ANY"}) for v in role_types.values()):
-            _fail("INVALID_ROLE_TYPES", f"$.records.predicates[{pid}].role_types", "role_types must declare one supported namespace/value type for every ordered role")
+        if set(role_types) != set(roles) or any(
+            not isinstance(value_type, str)
+            or (value_type not in NAMESPACES and value_type not in {"string", "integer", "decimal", "boolean", "null", "ANY"})
+            for value_type in role_types.values()
+        ):
+            _fail("INVALID_ROLE_TYPES", f"$.records.predicates[{pid}].role_types",
+                  "role_types must declare one supported namespace/value type for every ordered role")
     for cid,c in indexes["CLAIM"].items():
         p=f"$.records.claims[{cid}]"
         pred=c.get("predicate_ref")
@@ -395,13 +385,32 @@ def migrate_03s_capsule(old: dict) -> dict:
     if set(old.get("records",{})) != expected:
         _fail("MIGRATION_COLLECTION_MISMATCH", "$.records", "unexpected legacy collection set")
     records=copy.deepcopy(old["records"])
+    claims_by_predicate = {}
+    for claim in records["claims"]:
+        claims_by_predicate.setdefault(claim.get("predicate_ref"), []).append(claim)
+    for predicate in records["predicates"]:
+        roles = predicate.get("ordered_roles", [])
+        existing = predicate.get("role_types")
+        if isinstance(existing, dict) and set(existing) == set(roles):
+            continue
+        inferred = {}
+        for role in roles:
+            observed = set()
+            for claim in claims_by_predicate.get(predicate.get("id"), []):
+                for argument in claim.get("arguments", []):
+                    if isinstance(argument, dict) and argument.get("role") == role:
+                        value = argument.get("value", {})
+                        if isinstance(value, dict):
+                            observed.add(value.get("target_namespace") if value.get("type") == "reference" else value.get("type"))
+            inferred[role] = next(iter(observed)) if len(observed) == 1 else "ANY"
+        predicate["role_types"] = inferred
     records["patterns"]=[]
     records["visual_bindings"]=[]
     migration=dict(old.get("migration",{}))
     migration["architecture_upgrade"]={
         "from_schema":"0.3S.1",
         "to_schema":SUPPORTED_VERSION,
-        "policy":"preserve_existing_record_payloads_and_ids; append_empty_optional_collections",
+        "policy":"preserve_existing_record_payloads_and_ids; add_explicit_inferred_role_types; append_empty_optional_collections",
         "preserved_collections":sorted(expected),
         "added_empty_collections":["patterns","visual_bindings"],
     }
