@@ -9,17 +9,21 @@ EXCLUDED = {".git", ".venv", "venv", "__pycache__", ".external_cache", "node_mod
 def excluded(path):
     return any(part in EXCLUDED for part in path.parts)
 
+def iter_repo_files(root, wanted):
+    """Walk without descending into virtualenvs, generated output, or Git internals."""
+    for current, directories, filenames in os.walk(root):
+        directories[:] = sorted(d for d in directories if d not in EXCLUDED)
+        for filename in filenames:
+            if wanted(filename):
+                yield Path(current) / filename
+
 def discover_test_suites(root=ROOT):
-    suites = set()
-    for path in root.rglob("test*.py"):
-        rel = path.relative_to(root)
-        if path.is_file() and not excluded(rel):
-            suites.add(path.parent)
+    suites = {path.parent for path in iter_repo_files(root, lambda n: n.startswith("test") and n.endswith(".py"))}
     return sorted(suites, key=lambda p: p.relative_to(root).as_posix().lower())
 
 def validate_phase_manifests(root=ROOT):
     errors = []
-    for manifest in sorted(root.rglob("phase.json")):
+    for manifest in sorted(iter_repo_files(root, lambda n: n == "phase.json")):
         if excluded(manifest.relative_to(root)):
             continue
         rel = manifest.relative_to(root).as_posix()
@@ -52,7 +56,7 @@ def validate_phase_manifests(root=ROOT):
 
 def compile_python_sources(root=ROOT):
     checked, errors = 0, []
-    for path in sorted(root.rglob("*.py")):
+    for path in sorted(iter_repo_files(root, lambda n: n.endswith(".py"))):
         rel = path.relative_to(root)
         if excluded(rel):
             continue
@@ -100,7 +104,7 @@ def main(argv=None):
     print(f"Python files compiled: {source_count}; errors: {len(syntax_errors)}", flush=True)
     print("\n== Phase manifest validation ==", flush=True)
     manifest_errors = validate_phase_manifests()
-    manifest_count = sum(1 for p in ROOT.rglob("phase.json") if not excluded(p.relative_to(ROOT)))
+    manifest_count = sum(1 for _ in iter_repo_files(ROOT, lambda n: n == "phase.json"))
     print(f"Phase manifests checked: {manifest_count}; errors: {len(manifest_errors)}", flush=True)
     suites = discover_test_suites()
     print(f"\n== unittest discovery: {len(suites)} suites ==", flush=True)
