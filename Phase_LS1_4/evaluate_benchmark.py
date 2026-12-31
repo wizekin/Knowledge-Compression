@@ -107,6 +107,8 @@ def evaluate(database_path: str | Path, benchmark_path: str | Path,
                 sense_cache[sense_key] = lexicon.lookup(surface, pos=item["pos"]).get("senses", [])
             senses = sense_cache[sense_key]
             candidate_ids = {s["synset_id"] for s in senses}
+            if item.get("candidate_sense_count") != len(senses):
+                raise ValueError(f"Frozen candidate count mismatch for instance {item['id']}")
             if item["gold_synset_id"] not in candidate_ids:
                 raise ValueError(
                     f"Gold sense missing from lexicon candidates for {item['id']}: "
