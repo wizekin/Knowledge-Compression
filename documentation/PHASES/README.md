@@ -99,3 +99,5 @@ For every implemented phase, inspect its design/README, manifest when present, t
 
 
 | LS-1.6 | Relation-aware lexical evidence | CI run 52914131843: 96/96 tests; on 400 polysemous cases, 34 selected, 20 correct (58.82% selective accuracy; 8.50% coverage); modest descriptive gain over LS-1.5, no significance claim | [README](../../Phase_LS1_6/README.md) · [results](../../Phase_LS1_6/RESULTS.md) · [scorer](../../Phase_LS1_6/relation_aware_wsd.py) · [evaluator](../../Phase_LS1_6/evaluate_ls16.py) · [tests](../../Phase_LS1_6/tests/test_relation_aware_wsd.py) |
+
+| LS-EVAL-1 | Diversified benchmark foundation: seeded document splits, stratified sampling, provenance/leakage checks, source/domain metrics, random baseline, paired test, Wikipedia revision-link entity-disambiguation adapter | Code and 13 standard-library tests implemented; external capture pending; not yet an independent WSD benchmark | [README](../../Phase_LS_EVAL_1/README.md) · [manifest](../../Phase_LS_EVAL_1/phase.json) · [results](../../Phase_LS_EVAL_1/RESULTS.md) |
