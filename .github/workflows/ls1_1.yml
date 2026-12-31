@@ -1,4 +1,4 @@
-name: LS-1 — Lexical, Contextual and Compositional Diagnostics
+name: LS-1 — Lexical, Contextual, Compositional and Benchmark Evaluation
 on:
   push:
     branches: [main]
@@ -7,6 +7,7 @@ on:
       - "Phase_LS1_1/**"
       - "Phase_LS1_2/**"
       - "Phase_LS1_3/**"
+      - "Phase_LS1_4/**"
       - "Phase_3/**"
       - ".github/workflows/ls1_1.yml"
   pull_request:
@@ -15,6 +16,7 @@ on:
       - "Phase_LS1_1/**"
       - "Phase_LS1_2/**"
       - "Phase_LS1_3/**"
+      - "Phase_LS1_4/**"
       - "Phase_3/**"
       - ".github/workflows/ls1_1.yml"
   workflow_dispatch:
@@ -23,7 +25,7 @@ permissions:
 jobs:
   lexical-integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,6 +39,9 @@ jobs:
         run: python -m unittest discover -s Phase_LS1_2/tests -v
       - name: Run LS-1.3 compositional context tests
         run: python -m unittest discover -s Phase_LS1_3/tests -v
+      - name: Run LS-1.4 benchmark tests
+        if: hashFiles('Phase_LS1_4/**') != ''
+        run: python -m unittest discover -s Phase_LS1_4/tests -v
       - name: Run LS-1 lexical foundation tests
         run: python -m unittest discover -s Phase_LS1/tests -v
       - name: Download pinned OEWN 2026 WNDB
@@ -47,17 +52,26 @@ jobs:
         run: python Phase_LS1/run_ls1.py --source-zip Phase_LS1_1/output/english-wordnet-2026.zip --output-dir Phase_LS1_1/output
       - name: Audit WNDB source against SQLite import
         run: python Phase_LS1_1/audit_wndb.py --source-zip Phase_LS1_1/output/english-wordnet-2026.zip --database Phase_LS1_1/output/lexicon.sqlite --output Phase_LS1_1/output/wndb_coverage_audit.json
+      - name: Build frozen machine-labelled WSD benchmark
+        if: hashFiles('Phase_LS1_4/**') != ''
+        run: python Phase_LS1_4/build_benchmark.py --database Phase_LS1_1/output/lexicon.sqlite --output-dir Phase_LS1_4/output
+      - name: Compare LS-1.2 and LS-1.3 on identical frozen instances
+        if: hashFiles('Phase_LS1_4/**') != ''
+        run: python Phase_LS1_4/evaluate_benchmark.py --database Phase_LS1_1/output/lexicon.sqlite --benchmark Phase_LS1_4/output/benchmark.jsonl --output Phase_LS1_4/output/evaluation.json
       - name: Run Phase 3 with lexical and compositional sidecars
         run: python Phase_3/run_phase3.py --lexicon-db Phase_LS1_1/output/lexicon.sqlite
-      - name: Upload reports and database
+      - name: Upload reports, frozen benchmark and database
         uses: actions/upload-artifact@v4
         with:
-          name: LS-1-lexical-integration
+          name: LS-1-lexical-semantic-benchmark
           path: |
             Phase_LS1_1/output/ls1_report.json
             Phase_LS1_1/output/wndb_coverage_audit.json
             Phase_LS1_1/output/lexicon.sqlite
+            Phase_LS1_4/output/benchmark.jsonl
+            Phase_LS1_4/output/manifest.json
+            Phase_LS1_4/output/evaluation.json
             Phase_3/output/lexical_analysis.json
             Phase_3/output/phase3_report.json
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
