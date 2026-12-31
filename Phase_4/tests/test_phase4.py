@@ -96,7 +96,7 @@ class Phase4Tests(unittest.TestCase):
  def test_noncanonical_grammar_varint_rejected(self):
   with self.assertRaisesRegex(PatternError,"NONCANONICAL_VARINT"):
    from pattern_discovery import _read_varints
-   _read_varints(b"\\x81\\x00")
+   _read_varints(b"\x81\x00")
  def test_raw_grammar_fallback_is_not_reported_as_compression(self):
   raw=bytes(range(256))
   model,payload=byte_pair_grammar(raw)
