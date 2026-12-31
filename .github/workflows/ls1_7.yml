@@ -29,30 +29,30 @@ jobs:
       - name: Run LS-1.7 unit tests
         run: python -m unittest discover -s Phase_LS1_7/tests -v
       - name: Acquire and build machine-derived benchmark (manual opt-in)
-        if: \${{ github.event_name == 'workflow_dispatch' && inputs.acquire_external_data }}
+        if: github.event_name == 'workflow_dispatch' && inputs.acquire_external_data
         run: |
-          mkdir -p "$RUNNER_TEMP/ls17"
-          python Phase_LS1_7/acquire_wiktionary.py --output "$RUNNER_TEMP/ls17/simplewiktionary.jsonl.gz"
-          python Phase_LS1_7/acquire_wikidata.py --output "$RUNNER_TEMP/ls17/wikidata.tsv" --limit 3000 --max-pages 5
+          mkdir -p "ls17"
+          python Phase_LS1_7/acquire_wiktionary.py --output "ls17/simplewiktionary.jsonl.gz"
+          python Phase_LS1_7/acquire_wikidata.py --output "ls17/wikidata.tsv" --limit 15000 --max-pages 1
           python Phase_LS1_7/normalize_sources.py \
-            --wiktionary "$RUNNER_TEMP/ls17/simplewiktionary.jsonl.gz" \
-            --wikidata-tsv "$RUNNER_TEMP/ls17/wikidata.tsv" \
-            --output "$RUNNER_TEMP/ls17/examples.jsonl"
+            --wiktionary "ls17/simplewiktionary.jsonl.gz" \
+            --wikidata-tsv "ls17/wikidata.tsv" \
+            --output "ls17/examples.jsonl"
           python Phase_LS1_7/build_machine_benchmark.py \
-            --input "$RUNNER_TEMP/ls17/examples.jsonl" \
+            --input "ls17/examples.jsonl" \
             --registry Phase_LS1_7/source_registry.json \
-            --output "$RUNNER_TEMP/ls17/benchmark.jsonl" \
-            --manifest "$RUNNER_TEMP/ls17/manifest.json"
+            --output "ls17/benchmark.jsonl" \
+            --manifest "ls17/manifest.json" \\\n            --provenance "ls17/examples.jsonl.provenance.json"
           python Phase_LS1_7/freeze_machine_benchmark.py \
-            --benchmark "$RUNNER_TEMP/ls17/benchmark.jsonl" \
-            --manifest "$RUNNER_TEMP/ls17/manifest.json" \
+            --benchmark "ls17/benchmark.jsonl" \
+            --manifest "ls17/manifest.json" \
             --registry Phase_LS1_7/source_registry.json \
-            --output "$RUNNER_TEMP/ls17/frozen_manifest.json"
+            --output "ls17/frozen_manifest.json"
       - name: Upload LS-1.7 source snapshots and benchmark
-        if: \${{ github.event_name == 'workflow_dispatch' && inputs.acquire_external_data }}
+        if: github.event_name == 'workflow_dispatch' && inputs.acquire_external_data
         uses: actions/upload-artifact@v4
         with:
           name: LS-1.7-machine-derived-benchmark
-          path: \${{ runner.temp }}/ls17/
+          path: ls17/
           if-no-files-found: error
           retention-days: 30
