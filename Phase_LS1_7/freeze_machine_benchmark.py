@@ -9,7 +9,7 @@ def freeze(benchmark,manifest,registry,output):
     m=json.loads(Path(manifest).read_text(encoding="utf-8")); reg=json.loads(Path(registry).read_text(encoding="utf-8"))
     raw=Path(benchmark).read_bytes(); digest=hashlib.sha256(raw).hexdigest()
     if m.get("status")!="candidate_not_frozen" or m.get("benchmark_sha256")!=digest: raise ValueError("Candidate status/hash mismatch")
-    sources={r["source"] for r in rows}
+    provenance=m.get("source_provenance",{})\n    provenance_sources=provenance.get("sources",{})\n    if set(provenance_sources)!={"Wikidata-Lexemes","Simple-Wiktionary-Wiktextract"}:\n        raise ValueError("Raw source archive hashes for both sources are required")\n    if not m.get("source_provenance_sha256"):\n        raise ValueError("Source provenance file hash is missing")\n    if provenance.get("normalized_sha256") is None:\n        raise ValueError("Normalized source hash is missing")\n    sources={r["source"] for r in rows}
     if len(sources)<2 or not sources.issubset(reg["sources"]): raise ValueError("Two registered sources required")
     if any(not reg["sources"][s].get("machine_labelled") or not reg["sources"][s].get("license") for s in sources):
         raise ValueError("All sources must be licensed and machine-labelled")
@@ -31,9 +31,9 @@ def freeze(benchmark,manifest,registry,output):
       "sources":{s:reg["sources"][s] for s in sorted(sources)},
       "split_counts":dict(counts),"source_counts":dict(Counter(r["source"] for r in rows)),
       "label_counts":dict(Counter(str(r["label"]).lower() for r in rows)),
-      "split_policy":m["split_policy"],"duplicate_audit":m["duplicate_audit"],
+      "split_policy":m["split_policy"],"duplicate_audit":m["duplicate_audit"],\n      "source_provenance":provenance,"source_provenance_sha256":m["source_provenance_sha256"],
       "limitations":["Source-family distinction does not prove independence of underlying evidence.",
-        "Exact sentence overlap is audited; near-duplicate cross-source audit remains required before claiming independent generalization.",
+        "Exact and high-overlap cross-source sentence text is audited and removed; distinct source families still do not prove independent underlying evidence.",
         "Machine-derived labels reflect source sense inventories and example assignments, not independent human semantic judgments."]}
     Path(output).parent.mkdir(parents=True,exist_ok=True)
     Path(output).write_text(json.dumps(frozen,indent=2,sort_keys=True)+"\n",encoding="utf-8")
