@@ -23,11 +23,16 @@ jobs:
           python-version: "3.12"
       - name: Run repository-wide checks
         run: python scripts/run_repository_tests.py --report-dir output_test/repository-tests
+      - name: Run frozen adversarial hard-test archive
+        if: always()
+        run: python scripts/run_kc_hard_tests.py
       - name: Upload repository test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: repository-wide-test-report
-          path: output_test/repository-tests/
+          path: |
+            output_test/repository-tests/
+            output_test/kc-hard-tests/
           if-no-files-found: warn
           retention-days: 30
