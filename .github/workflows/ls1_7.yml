@@ -1,0 +1,58 @@
+name: LS-1.7 — Machine-Derived Primary Benchmark
+on:
+  pull_request:
+    paths:
+      - "Phase_LS1_7/**"
+      - ".github/workflows/ls1_7.yml"
+      - "documentation/ROADMAP.md"
+      - "docs/PHASE_STATUS.md"
+  workflow_dispatch:
+    inputs:
+      acquire_external_data:
+        description: "Download current source snapshots and attempt the full benchmark build"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  ls17:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile LS-1.7
+        run: python -m py_compile Phase_LS1_7/*.py
+      - name: Run LS-1.7 unit tests
+        run: python -m unittest discover -s Phase_LS1_7/tests -v
+      - name: Acquire and build machine-derived benchmark (manual opt-in)
+        if: \${{ github.event_name == 'workflow_dispatch' && inputs.acquire_external_data }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ls17"
+          python Phase_LS1_7/acquire_wiktionary.py --output "$RUNNER_TEMP/ls17/simplewiktionary.jsonl.gz"
+          python Phase_LS1_7/acquire_wikidata.py --output "$RUNNER_TEMP/ls17/wikidata.tsv" --limit 3000 --max-pages 5
+          python Phase_LS1_7/normalize_sources.py \
+            --wiktionary "$RUNNER_TEMP/ls17/simplewiktionary.jsonl.gz" \
+            --wikidata-tsv "$RUNNER_TEMP/ls17/wikidata.tsv" \
+            --output "$RUNNER_TEMP/ls17/examples.jsonl"
+          python Phase_LS1_7/build_machine_benchmark.py \
+            --input "$RUNNER_TEMP/ls17/examples.jsonl" \
+            --registry Phase_LS1_7/source_registry.json \
+            --output "$RUNNER_TEMP/ls17/benchmark.jsonl" \
+            --manifest "$RUNNER_TEMP/ls17/manifest.json"
+          python Phase_LS1_7/freeze_machine_benchmark.py \
+            --benchmark "$RUNNER_TEMP/ls17/benchmark.jsonl" \
+            --manifest "$RUNNER_TEMP/ls17/manifest.json" \
+            --registry Phase_LS1_7/source_registry.json \
+            --output "$RUNNER_TEMP/ls17/frozen_manifest.json"
+      - name: Upload LS-1.7 source snapshots and benchmark
+        if: \${{ github.event_name == 'workflow_dispatch' && inputs.acquire_external_data }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: LS-1.7-machine-derived-benchmark
+          path: \${{ runner.temp }}/ls17/
+          if-no-files-found: error
+          retention-days: 30
