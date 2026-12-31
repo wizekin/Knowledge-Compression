@@ -7,6 +7,7 @@
 - GitHub Actions run 52919562889: compileall passed and **19/19 standard-library unittest tests passed**.
 - The capture, adapter, benchmark freeze, adequacy gates and artifact upload all passed in the same run.
 - Full lexical regression run 52919562902: **115 tests passed** across Phase 3, LS-1.1–LS-1.6, LS-EVAL-1 and LS-1. The pinned OEWN download/import/audit, historical frozen WSD benchmark rebuild, LS-1.2/1.3/1.5/1.6 evaluations and Phase 3 integration also passed.
+- Latest consolidated PR validation run 52923552121 also succeeded after the documentation/phase README updates: **115/115 tests passed**, full pinned OEWN import/audit, benchmark rebuild, LS-1.2/1.3/1.5/1.6 evaluation, Phase 3 integration and artifact upload all completed. Its separate artifact `LS-1-lexical-semantic-benchmark` is ID `18312626671`; this is the integrated lexical package, not the frozen Wikipedia capture artifact listed below.
 - No pytest, human annotation/adjudication, LLM labels, embeddings or neural extractors were used.
 
 ## Frozen source snapshot
