@@ -9,7 +9,7 @@ SOURCES={"Wikidata-Lexemes":"wikidata-lexicographical-data",
          "Simple-Wiktionary-Wiktextract":"simple-english-wiktionary"}
 
 def split_for(lemma):
-    value=int(hashlib.sha256((SEED+"\\n"+lemma).encode()).hexdigest()[:8],16)%100
+    value=int(hashlib.sha256((SEED+"\n"+lemma).encode()).hexdigest()[:8],16)%100
     return "train" if value<80 else "validation" if value<90 else "test"
 
 def read_examples(path):
@@ -26,10 +26,10 @@ def read_examples(path):
     if not rows: raise ValueError("No normalized examples")
     return rows
 
-def _norm(text): return re.sub(r"\\s+"," ",text.casefold()).strip()
+def _norm(text): return re.sub(r"\s+"," ",text.casefold()).strip()
 
 def _stable_pick(items, limit, key):
-    return sorted(items,key=lambda x:hashlib.sha256((key+"\\n"+x["example_id"]).encode()).hexdigest())[:limit]
+    return sorted(items,key=lambda x:hashlib.sha256((key+"\n"+x["example_id"]).encode()).hexdigest())[:limit]
 
 def audit_and_filter_cross_source(rows, threshold=0.90):
     """Remove examples with exact or high-overlap text shared across source families."""
@@ -134,8 +134,8 @@ def main():
     a=p.parse_args(); rows=read_examples(a.input); registry=json.loads(Path(a.registry).read_text(encoding="utf-8"))
     pairs,overlap=build(rows,registry,a.per_sense_cap,a.per_lemma_cap)
     out=Path(a.output); out.parent.mkdir(parents=True,exist_ok=True)
-    payload="".join(json.dumps(r,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\\n" for r in pairs)
-    out.write_text(payload,encoding="utf-8",newline="\\n")
+    payload="".join(json.dumps(r,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n" for r in pairs)
+    out.write_text(payload,encoding="utf-8",newline="\n")
     manifest={"format":"KC-LS17-CANDIDATE","status":"candidate_not_frozen","seed":SEED,
       "split_policy":"Global lemma SHA-256 split; 80/10/10; assigned before pair generation; never resample test.",
       "benchmark_sha256":hashlib.sha256(payload.encode()).hexdigest(),"instances":len(pairs),
@@ -144,6 +144,6 @@ def main():
       "label_counts":dict(Counter(str(r["label"]).lower() for r in pairs)),
       "source_example_count":len(rows),"duplicate_audit":overlap,
       "label_provenance":"Deterministically generated from explicit sense identity in source records; no human annotation/adjudication."}
-    Path(a.manifest).write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+    Path(a.manifest).write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print(json.dumps(manifest,indent=2))
 if __name__=="__main__": main()
