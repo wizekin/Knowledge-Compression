@@ -102,9 +102,12 @@ def make_fixture():
     validation = {
         "phase": "0.3K",
         "source_corpus_sha256": "test-source-hash",
+        "graph_sha256": graph["graph_sha256"],
+        "input_graph_sha256": graph["graph_sha256"],
         "validation_result": "STRUCTURAL_VALIDATION_PASS",
         "counts": {"errors": 0},
     }
+    validation["report_sha256"] = canonical_hash(validation)
     return graph, validation
 
 
