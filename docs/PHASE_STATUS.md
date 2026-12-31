@@ -377,3 +377,15 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - At the time of this status update, no Actions run had been returned for the LS-1.1 workflow. Therefore no LS-1.1 tests, full-resource audit or real Phase 3 integration are claimed as passed. The committed deterministic tests and workflow are awaiting execution/verification.
 - The audit deliberately does not claim to reconcile the publisher's 136,018-word / 348,517-relation totals. It only determines whether the importer reproduces the actual WNDB source counts. Cross-format count reconciliation remains unresolved.
 - **Status: implementation merged; validation pending.**
+
+
+## LS-1.2 — Context-sensitive word-sense analysis
+
+- Added `Phase_LS1_2/contextual_wsd.py`: deterministic Lesk-style ranking compares sentence-context lemma terms with each candidate sense's definition gloss and same-synset members.
+- Scores are transparent unique-term overlap counts, not probabilities. A sense is selected only when the top score is nonzero and exceeds the runner-up by at least one; otherwise the analyzer abstains.
+- Each token-level result records context tokens/terms, candidate sense IDs, scores, overlap evidence, thresholds and decision status.
+- Integrated the contextual result into the optional Phase 3 lexical sidecar. Canonical claims, residuals, source bytes and provenance are unchanged.
+- Added seven synthetic-fixture tests for financial/river senses of "bank", tie abstention, absent evidence, unknown words, sentence-boundary isolation and deterministic output.
+- The LS-1.1 GitHub Actions workflow now includes LS-1.2 tests and the full-resource Phase 3 integration. **Validation is pending; no LS-1.2 test or full-resource performance result is claimed as passed yet.**
+- Limitations: lexical-overlap baseline only; no syntax, compositional semantics, coreference, negation reasoning or factual verification. Scores are not calibrated confidence. Synthetic tests establish fixture behavior, not real-corpus semantic accuracy.
+- **Status: implementation complete; Actions validation pending.**
