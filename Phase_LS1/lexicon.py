@@ -47,14 +47,58 @@ def normalize_lemma(value: str) -> str:
     return normalized
 
 
+def _is_word_base(char: str) -> bool:
+    return unicodedata.category(char)[:1] in {"L", "N"}
+
+
 def tokenize(text: str) -> list[dict[str, Any]]:
-    """Lossless surface tokenization: each token carries its original span/text."""
-    pattern = re.compile(r"[^\W_]+(?:['’][^\W_]+)*(?:-[^\W_]+)*|_+|[^\w\s]", re.UNICODE)
-    return [
-        {"text": match.group(0), "start": match.start(), "end": match.end(),
-         "kind": "word" if re.match(r"[^\W_]", match.group(0), re.UNICODE) else "punctuation"}
-        for match in pattern.finditer(text)
-    ]
+    """Lossless Unicode-aware tokenization, retaining original code-point spans.
+
+    Combining marks stay attached to their preceding lexical base, so canonically
+    equivalent NFC/NFD spellings remain one word token without rewriting surface text.
+    """
+    if not isinstance(text, str):
+        raise TypeError("text must be str")
+    tokens: list[dict[str, Any]] = []
+    i = 0
+    while i < len(text):
+        char = text[i]
+        if char.isspace():
+            i += 1
+            continue
+        start = i
+        if char == "_":
+            while i < len(text) and text[i] == "_":
+                i += 1
+            kind = "punctuation"
+        elif _is_word_base(char):
+            i += 1
+            while i < len(text):
+                current = text[i]
+                category = unicodedata.category(current)
+                if _is_word_base(current) or category.startswith("M"):
+                    i += 1
+                    continue
+                if current in {"'", "’", "-"} and i + 1 < len(text) and _is_word_base(text[i + 1]):
+                    i += 2
+                    while i < len(text) and unicodedata.category(text[i]).startswith("M"):
+                        i += 1
+                    continue
+                break
+            kind = "word"
+        else:
+            i += 1
+            kind = "punctuation"
+        tokens.append({"text": text[start:i], "start": start, "end": i, "kind": kind})
+    return tokens
+
+
+_QUOTED_EXAMPLE_RE = re.compile(r'"[^"]*"')
+
+
+def strip_gloss_examples(gloss: str) -> str:
+    """Remove quoted WordNet usage examples before lexical-overlap scoring."""
+    return _QUOTED_EXAMPLE_RE.sub(" ", gloss or "")
 
 
 class Lexicon:

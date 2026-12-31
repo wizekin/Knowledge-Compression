@@ -89,7 +89,6 @@ def _validate_spec(spec: dict) -> tuple[dict[str, dict], dict[str, str], list[tu
         _need(isinstance(roles, list) and len(roles) == 2 and roles == [subject_role, object_role] and len(set(roles)) == 2,
               "INVALID_RULE_ROLE_ORDER", rid)
         _need(isinstance(pid, str) and pid, "INVALID_PREDICATE_ID", rid)
-        _need(pid not in predicates, "DUPLICATE_PREDICATE_ID", pid)
         label = row.get("predicate_label")
         _need(isinstance(label, str) and label, "INVALID_PREDICATE_LABEL", pid)
         polarity, modality = row.get("polarity"), row.get("modality")
@@ -111,7 +110,9 @@ def _validate_spec(spec: dict) -> tuple[dict[str, dict], dict[str, str], list[tu
             "(?P<object>" + "|".join(re.escape(x) for x in o_aliases) + ")" +
             re.escape(suffix) + "$"
         )
-        predicates[pid] = {"id": pid, "record_type": "PREDICATE", "label": label, "ordered_roles": list(roles)}
+        definition = {"id": pid, "record_type": "PREDICATE", "label": label, "ordered_roles": list(roles)}
+        _need(pid not in predicates or predicates[pid] == definition, "PREDICATE_DEFINITION_CONFLICT", pid)
+        predicates[pid] = definition
         compiled.append((row, pattern))
     return entities, alias_to_entity, compiled
 
@@ -124,7 +125,12 @@ def _line_rows(raw: bytes):
     byte_offset = 0
     for line_number, raw_line in enumerate(text.splitlines(keepends=True), start=1):
         encoded = raw_line.encode("utf-8")
-        content = raw_line[:-2] if raw_line.endswith("\r\n") else raw_line[:-1] if raw_line.endswith(("\n", "\r")) else raw_line
+        separators = ("\r\n", "\n", "\r", "\u2028", "\u0085", "\u2029", "\x0b", "\x0c", "\x1c", "\x1d", "\x1e")
+        content = raw_line
+        for separator in separators:
+            if content.endswith(separator):
+                content = content[:-len(separator)]
+                break
         content_bytes = content.encode("utf-8")
         yield line_number, byte_offset, byte_offset + len(content_bytes), raw_line, content
         byte_offset += len(encoded)
@@ -142,11 +148,16 @@ def acquire(source_bytes: bytes, spec: dict) -> tuple[dict, dict, list[dict], di
     ]
     claims, evidence, excerpts, residuals, locator_rows = [], [], [], [], []
     predicate_records = []
+    predicate_seen = set()
     for rule, pattern in rules:
-        predicate_records.append({
-            "id": rule["predicate_id"], "record_type": "PREDICATE",
-            "label": rule["predicate_label"], "ordered_roles": list(rule["ordered_roles"]),
-        })
+        pid = rule["predicate_id"]
+        if pid not in predicate_seen:
+            predicate_seen.add(pid)
+            predicate_records.append({
+                "id": pid, "record_type": "PREDICATE",
+                "label": rule["predicate_label"], "ordered_roles": list(rule["ordered_roles"]),
+                "role_types": {rule["ordered_roles"][0]: "ENTITY", rule["ordered_roles"][1]: "ENTITY"},
+            })
     for line_number, byte_start, byte_end, raw_line, line_text in _line_rows(source_bytes):
         matches = []
         for rule, pattern in rules:
@@ -269,13 +280,14 @@ def verify_text_provenance(manifest: dict, snapshot_root: Path, capsule: dict) -
     locator_rows = manifest.get("excerpt_locators", [])
     locator_ids = [row.get("excerpt_id") for row in locator_rows]
     _need(len(locator_ids) == len(set(locator_ids)) and set(locator_ids) == set(excerpt_index), "DUPLICATE_OR_MISSING_EXCERPT_LOCATOR", "each excerpt must have exactly one locator")
+    line_break = rb"\r\n|\r|\n|\xe2\x80\xa8|\xc2\x85|\xe2\x80\xa9|\x0b|\x0c|\x1c|\x1d|\x1e"
     for row in locator_rows:
         start, end = row.get("byte_start"), row.get("byte_end")
         _need(isinstance(start, int) and not isinstance(start, bool) and isinstance(end, int) and not isinstance(end, bool) and 0 <= start < end <= len(raw), "INVALID_BYTE_RANGE", str(row.get("excerpt_id")))
-        _need(start == 0 or raw[start - 1:start] in (b"\n", b"\r"), "LOCATOR_NOT_AT_LINE_START", str(row.get("excerpt_id")))
-        _need(end == len(raw) or raw[end:end + 1] in (b"\n", b"\r"), "LOCATOR_NOT_AT_LINE_END", str(row.get("excerpt_id")))
-        _need(b"\n" not in raw[start:end] and b"\r" not in raw[start:end], "LOCATOR_CROSSES_LINE", str(row.get("excerpt_id")))
-        _need(len(re.findall(rb"\r\n|\r|\n", raw[:start])) + 1 == row.get("line_number"), "LOCATOR_LINE_NUMBER_MISMATCH", str(row.get("excerpt_id")))
+        _need(start == 0 or re.search(line_break + rb"$", raw[:start]) is not None, "LOCATOR_NOT_AT_LINE_START", str(row.get("excerpt_id")))
+        _need(end == len(raw) or re.match(line_break, raw[end:]) is not None, "LOCATOR_NOT_AT_LINE_END", str(row.get("excerpt_id")))
+        _need(re.search(line_break, raw[start:end]) is None, "LOCATOR_CROSSES_LINE", str(row.get("excerpt_id")))
+        _need(len(re.findall(line_break, raw[:start])) + 1 == row.get("line_number"), "LOCATOR_LINE_NUMBER_MISMATCH", str(row.get("excerpt_id")))
         excerpt_id = row.get("excerpt_id")
         _need(excerpt_id in excerpt_index, "UNKNOWN_EXCERPT", str(excerpt_id))
         excerpt = excerpt_index[excerpt_id]

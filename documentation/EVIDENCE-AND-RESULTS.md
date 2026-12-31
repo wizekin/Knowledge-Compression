@@ -7,7 +7,7 @@ This document summarizes results already present in the repository or the curren
 | Experiment | Recorded result | Interpretation |
 |---|---|---|
 | Phase 0 | 3 sources, 1 context, 37 concepts/entities, 21 predicates, 27 claims, 11 evidence records; 10 deterministic query checks; exact numeric/PBM and canonical round-trip | Partial pass for linked structure and carrier recovery |
-| Phase 0 storage | Numeric 13,796 B; PBM 13,807 B including header; XZ-9 numeric 5,388 B; selected text baseline 4,244 B | Numeric representation was about 27% larger after compression |
+| Phase 0 storage | Numeric 13,796 B; PBM 13,807 B including header; XZ-9 numeric 5,388 B; selected text baseline 4,244 B | Numeric representation was about 5.8% larger in the equivalent-field XZ comparison |
 | Phase 0.2 | 4 sources, 40 claims; 13 new claims; one overlap; prior 27 retained | Incremental structural integration |
 | Phase 0.2 storage | Numeric XZ-9 7,360 B; text baseline 5,716 B | No compression advantage |
 
@@ -46,8 +46,8 @@ Phases 0.3Q and 0.3R analyse the same 0.3P raster along parallel branches. The 0
 ## Outstanding evidence gaps
 
 - Phase 0 has not demonstrated a storage advantage.
-- A complete versioned capsule schema and reproducible source snapshot registry remain planned.
-- Full-cost pattern reuse has not been benchmarked.
+- A versioned Knowledge Capsule schema is implemented in Phase 1; source snapshot registries are bounded to captured-excerpt provenance and do not constitute full publisher-document archives.
+- Full-cost pattern reuse has been benchmarked in Phase 4 and Phase 0.3V-K; tested codecs did not demonstrate a storage advantage over raw/XZ baselines.
 - A mathematical path grammar has not been implemented or measured.
 - The visual prototype has not been tested on a controlled natural-image corpus.
 - No semantic decoding from natural photographs or end-to-end natural-image compression is demonstrated.

@@ -104,6 +104,10 @@ def fixture():
         },
     ]
 
+    for proposition in propositions:
+        for component in proposition.get("components", []):
+            component.setdefault("slot_path", component["slot_key"])
+
     data = {
         "phase": "0.3L",
         "implementation": "test",
@@ -228,6 +232,25 @@ class Phase03MTests(unittest.TestCase):
             measurement["unit_association_status"],
             "UNIT_ASSOCIATION_AMBIGUOUS",
         )
+
+    def test_repeated_measurement_fields_receive_distinct_ids(self):
+        data = fixture()
+        data["propositions"][0]["components"].append({
+            "component_id": "c9",
+            "slot_path": "distance",
+            "slot_key": "distance",
+            "role_class": "QUANTITY_ATTRIBUTE",
+            "value": 21,
+        })
+        data["decomposition_sha256"] = sha256_json({
+            key: value for key, value in data.items()
+            if key != "decomposition_sha256"
+        })
+        model = build_model(data)
+        measurements = [item for item in model["measurements"] if item["sentence_id"] == "S01"]
+        self.assertEqual(len(measurements), 2)
+        self.assertEqual(len({item["measurement_id"] for item in measurements}), 2)
+        self.assertEqual({item["component_id"] for item in measurements}, {"c3", "c9"})
 
     def test_model_digest_is_created(self):
         model = build_model(fixture())

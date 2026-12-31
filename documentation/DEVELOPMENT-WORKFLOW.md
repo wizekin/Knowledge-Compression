@@ -25,6 +25,22 @@ python -m unittest discover -s "Phase_<ID>/tests" -v
 
 Only the selected phase's tests run. Failure blocks implementation execution.
 
+Only the selected phase's tests run. Failure blocks implementation execution.
+
+### Cross-phase documented-claims adversarial suite
+
+The repository also carries a separate, manually run cross-phase contract suite at `tests/test_documented_claims.py`. It checks adversarial cases across acquisition, provenance, pattern reconstruction, retrieval, and the PBM/PNG carriers; it is not a replacement for phase-specific tests and is not currently part of phase CI.
+
+Run it from the repository root with the standard-library test runner:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The suite contains 19 tests. The current verified baseline is **19 passed, 0 failures, 0 expected failures**. When a new adversarial gap is fixed, remove its `unittest.expectedFailure` marker and keep the regression as a normal test. Do not mark a test as expected failure merely to make the suite green.
+
+The archive-level claim-conformance runner is available as `scripts/run_hard_tests.py`; it writes JSON and Markdown reports and returns a non-zero process exit status whenever any test fails or errors. Skips do not by themselves fail the run.
+
 ## Input/output rules
 
 - Declare upstream inputs explicitly.
@@ -49,3 +65,12 @@ An Actions artefact proves that a workflow packaged files; it does not prove sem
 ## Reproducibility
 
 Use deterministic ordering and canonical serialization where required. Avoid committing bytecode, local environments, or temporary test folders. Preserve historical outputs with a clear change record. Complete and review one phase before starting the next.
+
+
+### Full adversarial archive runner
+
+When the separate hard-test archive is available, run it from the repository root with:
+
+    python scripts/run_hard_tests.py /path/to/kc_hard_tests hard-results.json hard-results.md
+
+The runner writes both reports and exits non-zero if any case fails or errors. A skipped test is reported separately; it is not counted as a pass. The archive is a supplemental adversarial suite, not a substitute for the phase manifests or the documented cross-phase suite.

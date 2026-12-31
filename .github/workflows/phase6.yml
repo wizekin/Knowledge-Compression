@@ -24,6 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install pinned JPEG decoder for Phase 6
+        run: python -m pip install Pillow==11.1.0
+      - name: Restore external-source cache
+        uses: actions/cache@v4
+        with:
+          path: Phase_6/.external_cache
+          key: phase6-external-sources-v1
       - name: Run Phase 6 tests
         run: python -m unittest discover -s Phase_6/tests -v
       - name: Run synthetic-fixture benchmark

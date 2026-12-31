@@ -6,6 +6,13 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 OUT=HERE/'output'
 
+def exact_equal(a, b):
+    if type(a) is not type(b): return False
+    if isinstance(a, dict): return a.keys() == b.keys() and all(exact_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list): return len(a) == len(b) and all(exact_equal(x, y) for x, y in zip(a, b))
+    return a == b
+
+
 def score():
     pred=json.loads((HERE/"interpretations.json").read_text(encoding="utf-8"))
     gold=json.loads((HERE/"gold_annotations.json").read_text(encoding="utf-8"))
@@ -15,7 +22,7 @@ def score():
         sid=item["id"]
         p,g=pred[sid],gold[sid]
         keys=sorted((set(p)|set(g))-{"evidence_assessment"})
-        mismatches=[k for k in keys if p.get(k)!=g.get(k)]
+        mismatches=[k for k in keys if k not in p or k not in g or not exact_equal(p[k], g[k])]
         rows.append({"id":sid,"matched_slots":len(keys)-len(mismatches),
                      "total_slots":len(keys),"mismatches":mismatches,
                      "exact_agreement":not mismatches})

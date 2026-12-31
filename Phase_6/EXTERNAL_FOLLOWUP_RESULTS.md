@@ -1,32 +1,39 @@
-# Phase 6 external-source follow-up — verified run
+# Phase 6 external-source follow-up — verified NASA-backed run
 
-- GitHub Actions run 29: https://github.com/wizekin/Knowledge-Compression/actions/runs/52831977787 — success.
-- Offline Phase 6 tests passed; the original synthetic-fixture benchmark also completed.
-- External experiment fetched **1,057 Wikidata result rows**, yielding **1,057 unique claims**, **781 entities**, and **4 predicates**. Exact query-response snapshot: 452,404 bytes; SHA-256 \`9763ba536709b5e8d03af2efd189d187f1e30a93b28cc7407db52b627c0633ab\`.
-- Natural image: Earthrise - Apollo 8 (39292646471).png, CC BY 2.0; 1,294,464 bytes; SHA-256 \`944b12b5f1b824ade26340a008c7e249bb330880636a88c6f93b6730d2de7ef8\`.
-- All eight strategies returned exact claim/evidence IDs for all generated structured queries (accuracy 1.0). This is expected from deterministic exact-ID indexing and is not semantic retrieval evidence.
+- PR #18 head: `4c3fbe8f121f6590ba86301cdb37372be980a10e`.
+- Phase 6 workflow run [53022391060](https://github.com/wizekin/Knowledge-Compression/actions/runs/53022391060) completed successfully, including tests, the synthetic benchmark, the NASA-backed external benchmark, and report upload.
+- Phase 6 report artifact: `Phase_6-reports`, artifact ID `18353376869`.
+- Phase 6 tests: 14/14 passed, including deterministic JPEG decoding/patch feature extraction.
+- External source: 1,057 Wikidata result rows, 1,057 unique claims, 781 entities, 4 predicates; 2,114 queries (1,057 positive and 1,057 negative). Raw response: 452,404 bytes; SHA-256 `506428a3b7efeb4fae6f39762f48b6bb688c766c68ae726db47b9951e1c01f28`.
+- Natural image: official NASA Science Apollo 8 Earthrise photograph, credit NASA/Bill Anders. NASA-hosted JPEG: 80,048 bytes, 1,280 × 1,280 pixels; SHA-256 `28abd6a32f8d3a0f848072e32c7a1c268e4fe21e68d81ce5b49e74586f1dea22`. The run records NASA's media-use guidance URL and attribution in the JSON report.
+
+## Results
+
+All eight strategies achieved 1.0 exact structured-query accuracy (2,114/2,114) by returning exact claim/evidence IDs. This is expected for the deterministic exact-ID task and is not semantic retrieval evidence.
 
 | Strategy | Mean navigation operations/query | Serialized index bytes |
 |---|---:|---:|
-| Numeric ID | 1.00 | 104,115 |
-| Knowledge graph | 4.74 | 68,868 |
-| Flat synthetic canvas | 25.34 | 97,157 |
-| Seeded-random address | 17.81 | 97,158 |
-| Synthetic forest | 12.00 | 137,515 |
-| Random forest | 12.00 | 137,516 |
-| Natural-image patch address | 51.90 | 1,390,708 |
-| Natural-image forest | 16.00 | 1,432,873 |
+| Numeric ID | 1.00 | 106,229 |
+| Knowledge graph | 5.99 | 68,868 |
+| Flat synthetic canvas | 25.34 | 99,271 |
+| Seeded-random address | 17.81 | 99,272 |
+| Synthetic forest | 12.00 | 139,629 |
+| Random forest | 12.00 | 139,630 |
+| Natural-image patch address | 37.45 | 178,214 |
+| Natural-image forest | 16.00 | 220,181 |
+
+The natural-image storage figures include the full 80,048-byte JPEG plus the corresponding address/index representation. Common source-capsule bytes are excluded consistently across strategies.
 
 ## Decision
 
-The natural-image patch strategy was worse than every other strategy in both navigation operations and serialized storage on this 1,057-claim / 781-entity corpus. The natural-image forest reduced navigation operations relative to the flat natural-image layout, but still required more operations than the synthetic/random forests and had the largest storage cost. The quadtree result is consistent with the earlier finding that hierarchy adds overhead; this larger corpus shows the natural-image address mapping is not an advantage under the current feature ranking and assignment policy.
+The natural-image patch strategy was worse than numeric lookup, graph traversal, the synthetic grid, and the seeded-random address layout in navigation operations. Its serialized cost was also higher than those four controls after including the complete image file. The natural-image forest reduced operations relative to the flat natural-image layout, but still required more operations than the synthetic/random forests and had the largest storage cost.
 
-Do not promote natural-image addressing or forest navigation as an adopted retrieval method. Preserve this negative result. Any future attempt needs a different, pre-specified address assignment mechanism and must beat graph/numeric controls after including the full image cost.
+This is a negative result for the tested non-semantic image-feature ranking and assignment policy. Do not promote natural-image addressing or forest navigation as an adopted retrieval method. Any future attempt needs a different, pre-specified address assignment mechanism and must beat graph/numeric controls after including full image cost.
 
 ## Scope limits
 
-- The source corpus is independent of the Phase 3 synthetic fixtures, but all 1,057 statements come from one structured source (Wikidata); no independent multi-source fact checking was performed.
+- Wikidata is one structured source; statements were not independently fact-checked or corroborated across independent sources.
 - The benchmark uses exact structured entity/property/entity queries, not natural-language questions.
-- 100% exact retrieval reflects correct record lookup and evidence-link return, not the truth of the imported Wikidata statements.
+- 100% exact retrieval reflects correct record lookup and evidence-link return, not the truth of imported statements.
 - Image pixels supply non-semantic spatial addresses only; no semantic image decoding, image-carried text, or compression advantage is established.
-- Timings are machine-specific and are not used to rank the strategies.
+- Timings are machine-specific and descriptive, not used as the primary ranking criterion.

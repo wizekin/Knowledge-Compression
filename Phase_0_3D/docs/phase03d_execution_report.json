@@ -11,6 +11,9 @@
   "unsupported": 24,
   "gold_annotations": "not yet independently annotated",
   "accuracy": "not scored",
-  "tests": {"passed": 6, "failed": 0},
+  "tests": {
+    "passed": 9,
+    "failed": 0
+  },
   "conclusion": "The unchanged Phase 0.3C rule set did not generalize to this held-out source-sentence set. The extractor abstained on all 24 sentences. This is a coverage result, not an accuracy result."
 }

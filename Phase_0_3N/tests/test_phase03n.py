@@ -136,6 +136,8 @@ def fixtures():
             {
                 "measurement_id": "m1",
                 "sentence_id": "D01",
+                "component_id": "c1",
+                "slot_path": "distance",
                 "proposition_node_id": "proposition:D01",
                 "field": "distance",
                 "value": 120,
@@ -146,6 +148,8 @@ def fixtures():
             {
                 "measurement_id": "m5",
                 "sentence_id": "D24",
+                "component_id": "c10",
+                "slot_path": "route_distance",
                 "proposition_node_id": "proposition:D24",
                 "field": "route_distance",
                 "value": 130,
@@ -156,6 +160,8 @@ def fixtures():
             {
                 "measurement_id": "m2",
                 "sentence_id": "D21",
+                "component_id": "c4",
+                "slot_path": "total_route_distance",
                 "proposition_node_id": "proposition:D21",
                 "field": "total_route_distance",
                 "value": 50,
@@ -166,6 +172,8 @@ def fixtures():
             {
                 "measurement_id": "m3",
                 "sentence_id": "D21",
+                "component_id": "c6",
+                "slot_path": "converted_distance",
                 "proposition_node_id": "proposition:D21",
                 "field": "converted_distance",
                 "value": 41,
@@ -176,6 +184,8 @@ def fixtures():
             {
                 "measurement_id": "m4",
                 "sentence_id": "D21",
+                "component_id": "c8",
+                "slot_path": "newly_constructed_distance",
                 "proposition_node_id": "proposition:D21",
                 "field": "newly_constructed_distance",
                 "value": 13,
@@ -267,6 +277,33 @@ class Phase03NTests(unittest.TestCase):
         errors,
         )
 
+
+    def test_duplicate_measurement_ids_rejected(self):
+        l_model, m_model = fixtures()
+        m_model["measurements"][1]["measurement_id"] = "m1"
+        m_model.pop("model_sha256", None)
+        m_model["model_sha256"] = digest(m_model)
+        self.assertTrue(any("Duplicate measurement ID" in e for e in validate_inputs(l_model, m_model)))
+
+    def test_measurement_must_bind_exact_component_and_value(self):
+        l_model, m_model = fixtures()
+        m_model["measurements"][0]["component_id"] = "c2"
+        m_model.pop("model_sha256", None)
+        m_model["model_sha256"] = digest(m_model)
+        self.assertTrue(any("field/path" in e or "value differs" in e for e in validate_inputs(l_model, m_model)))
+
+    def test_upper_bound_qualifier_is_not_an_exact_value(self):
+        l_model, m_model = fixtures()
+        l_model["propositions"][2]["qualifiers"][0]["operator"] = "LT"
+        l_model.pop("decomposition_sha256", None)
+        l_model["decomposition_sha256"] = digest(l_model)
+        m_model["input_decomposition_sha256"] = l_model["decomposition_sha256"]
+        m_model.pop("model_sha256", None)
+        m_model["model_sha256"] = digest(m_model)
+        model = build_model(l_model, m_model)
+        total = next(x for x in model["measurements"] if x["measurement_id"] == "m2")
+        self.assertEqual(total["numeric_interpretation"]["role"], "UPPER_BOUND_THRESHOLD_REFERENCE")
+        self.assertFalse(total["numeric_interpretation"]["exact_value_asserted"])
 
     def test_single_unit_candidate_binds(self):
         l_model, m_model = fixtures()

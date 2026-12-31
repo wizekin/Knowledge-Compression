@@ -24,15 +24,21 @@ def decode(blob):
     if code not in ID_TO_CODEC: raise ValueError("UNKNOWN_CODEC_ID")
     payload=blob[16:]
     if bits>len(payload)*8 or len(payload)!=(bits+7)//8: raise ValueError("INVALID_PAYLOAD_LENGTH")
+    if bits % 8 and payload and (payload[-1] & ((1 << (8 - bits % 8)) - 1)):
+        raise ValueError("NONZERO_PADDING_BITS")
     name=ID_TO_CODEC[code]; out=[]
     if name=="varint":
+        if bits != len(payload) * 8:
+            raise ValueError("INVALID_VARINT_BIT_LENGTH")
         i=0
         while i<len(payload):
             n=0; shift=0
             while True:
                 if i>=len(payload) or shift>100000: raise ValueError("TRUNCATED_OR_OVERSIZED_VARINT")
                 b=payload[i]; i+=1; n|=(b&127)<<shift
-                if b<128: break
+                if b<128:
+                    if shift and b == 0: raise ValueError("NONCANONICAL_VARINT")
+                    break
                 shift+=7
             out.append(n)
     else:

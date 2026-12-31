@@ -47,6 +47,9 @@ def extract_one(item: dict[str, Any]) -> dict[str, Any]:
         'proposition': {'predicate': None, 'slots': {}},
         'evidence': [], 'rule_id': None, 'limitations': []
     }
+    if re.match(r"^\s*(?:it\s+is\s+false\s+that|it\s+is\s+not\s+true\s+that)\b", sentence, re.I):
+        result["limitations"].append("Outer-scope negation is not represented by the bounded extractor; abstained rather than asserting the embedded positive pattern.")
+        return result
     for rule_id, pattern, predicate in PATTERNS:
         match = pattern.search(sentence)
         if not match: continue
@@ -55,7 +58,7 @@ def extract_one(item: dict[str, Any]) -> dict[str, Any]:
         evidence = []
         for key, raw in gd.items():
             if raw is None: continue
-            span = offsets(sentence, raw, match.start())
+            span = offsets(sentence, raw, match.start(key))
             evidence.append({'slot': key, **span})
             slots[key] = raw
         # Canonical, explicitly rule-supported normalizations.

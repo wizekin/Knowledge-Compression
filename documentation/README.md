@@ -8,11 +8,12 @@
 
 1. [Main repository README](../README.md) — project purpose, current status, and research boundaries.
 2. [Project overview](PROJECT-OVERVIEW.md) — objectives, non-goals, reconstruction targets, and success dimensions.
-3. [Comparative recommendation assessment](RECOMMENDATION-ASSESSMENT.md) — optional proposals weighed against actual code and roadmap.\n4. [Preliminary review alignment](REVIEW-ALIGNMENT.md) — earlier reconciliation; where it conflicts, the comparative assessment takes precedence.
+3. [Comparative recommendation assessment](RECOMMENDATION-ASSESSMENT.md) — optional proposals weighed against actual code and roadmap.
+4. [Preliminary review alignment](REVIEW-ALIGNMENT.md) — earlier reconciliation; where it conflicts, the comparative assessment takes precedence.
 5. [Authoritative roadmap](ROADMAP.md) — the revised seven-phase programme, E001, and the aligned 0.3S–0.3X closure sequence.
 6. [Architecture and data flow](ARCHITECTURE.md) — canonical knowledge objects, pattern learning, provenance, PBM carrier, and decoder boundaries.
 7. [Phase index](PHASES/README.md) — implemented and historical phases, evidence grades, and source links.
-8. [Planned phase branch](PHASES/PLANNED/README.md) — detailed specifications for E001 and 0.3S–0.3X. These are plans, not implementations.
+8. [Deferred and optional work](PHASES/PLANNED/README.md) — detailed specifications for E001 and 0.3S–0.3X. These are deferred and optional proposals, not current implementations or authorized roadmap phases.
 9. [Research gates](RESEARCH-GATES.md) — acceptance rules and limits on claims.
 10. [Development workflow](DEVELOPMENT-WORKFLOW.md) — phase folders, tests, manifests, outputs, and GitHub Actions.
 11. [Evidence and results](EVIDENCE-AND-RESULTS.md) — actual measurements and their limitations.
@@ -26,8 +27,8 @@
 | [Review alignment](REVIEW-ALIGNMENT.md) | Confirmed defects, unverified hypotheses, rejected recommendations, and reconciled next steps |
 | [Architecture](ARCHITECTURE.md) | Knowledge Capsule, automatic patterns, PBM P4, visual representation, and independent decoding |
 | [Roadmap](ROADMAP.md) | Current evidence, E001, 0.3S–0.3X, and the seven main phases |
-| [Implemented phases](PHASES/README.md) | Phase 0 through Phase 0.3R, recorded evidence, and implementation links |
-| [Planned phases](PHASES/PLANNED/README.md) | E001 and the dependencies, scope, and gates for 0.3S–0.3X |
+| [Implemented phases](PHASES/README.md) | Phase 0 through Phase 0.3X and the LS track, with recorded evidence and implementation links |
+| [Deferred and optional work](PHASES/PLANNED/README.md) | E001 and future work not yet authorized |
 | [Governance](RESEARCH-GATES.md) | Field fidelity, exact decoding, automatic reuse, storage, visual usefulness, and stop/go rules |
 | [Execution](DEVELOPMENT-WORKFLOW.md) | Local/GitHub Actions execution contract and manifest lifecycle |
 | [Evidence](EVIDENCE-AND-RESULTS.md) | Measured results, run records, and outstanding evidence gaps |

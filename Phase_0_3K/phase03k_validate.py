@@ -618,6 +618,9 @@ class GraphValidator:
                 }
             ]
 
+            if status == "RESOLVED_CONTEXTUAL_CANDIDATE" and len(antecedent_edges) != 1:
+                self.error("CONTEXT_ANTECEDENT_EDGE_REQUIRED", "Resolved context reference must have exactly one antecedent edge.", context_id=cid, edge_count=len(antecedent_edges))
+
             for edge in antecedent_edges:
 
                 target = self.node_map.get(edge.get("to"))
@@ -629,17 +632,31 @@ class GraphValidator:
                         context_id=cid,
                     )
 
+            allowed_statuses = {
+                "RESOLVED_CONTEXTUAL_CANDIDATE",
+                "UNRESOLVED",
+                "UNRESOLVED_MISSING_PRIOR_CONTEXT",
+                "UNRESOLVED_ATTACHMENT",
+                "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW",
+            }
+            if status not in allowed_statuses:
+                self.error("CONTEXT_STATUS_INVALID", "Context reference has an unknown status.", context_id=cid, status=status)
+
             if status in {
+                "UNRESOLVED",
                 "UNRESOLVED_MISSING_PRIOR_CONTEXT",
                 "UNRESOLVED_ATTACHMENT",
             } and antecedent_edges:
-
                 self.error(
                     "UNRESOLVED_CONTEXT_HAS_ANTECEDENT_EDGE",
                     "An explicitly unresolved reference has an antecedent edge.",
                     context_id=cid,
                     status=status,
                 )
+
+            if status == "RESOLVED_CONTEXTUAL_CANDIDATE" and antecedent_edges:
+                if any(edge.get("type") != "CANDIDATE_CONTEXT_ANTECEDENT" for edge in antecedent_edges):
+                    self.error("RESOLVED_CONTEXT_EDGE_TYPE_INVALID", "Resolved candidate must use candidate antecedent edges.", context_id=cid)
 
             if status == "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW":
 
@@ -777,7 +794,7 @@ class GraphValidator:
             )
         )
 
-        return {
+        report = {
             "phase": "0.3K",
             "implementation": "deterministic_candidate_graph_validator",
             "input_phase": self.graph.get("phase"),
@@ -785,6 +802,8 @@ class GraphValidator:
             "source_corpus_sha256": self.graph.get(
                 "source_corpus_sha256"
             ),
+            "graph_sha256": self.graph.get("graph_sha256"),
+            "input_graph_sha256": self.graph.get("graph_sha256"),
             "validation_result": result,
             "validation_scope": [
                 "Node identity and uniqueness",
@@ -824,6 +843,8 @@ class GraphValidator:
                 "in natural-image patterns. It does not perform that mapping."
             ),
         }
+        report["report_sha256"] = canonical_hash(report)
+        return report
 
 
 def make_markdown(report: dict) -> str:

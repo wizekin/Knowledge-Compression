@@ -58,13 +58,13 @@ These should be addressed in a separate workflow-hardening change. Until then, t
 
 ## 6. Current manifest coverage
 
-As of 30 December 2026, there are 14 phase manifests:
+As of 31 December 2026, there are 30 phase manifests:
 - `Phase_0_3/`
 - `Phase_0_3B/` through `Phase_0_3F/`
 - `Phase_0_3N/` through `Phase_0_3R/`
 - `Phase_1/`, `Phase_2/`, and `Phase_3/`
 
-Phases 0 and 0.2 are historical/manual baselines and are not manifest-backed. Phases 0.3G–0.3M have no current phase manifest. A missing manifest does not imply that a phase has no files or historical test result; it means this workflow does not automatically select it.
+Phases 0 and 0.2 are historical/manual baselines and are not manifest-backed. Phases 0.3G–0.3M retain historical phase-local runners without activation manifests. A missing manifest does not imply that a phase has no files or historical test result; it means this workflow does not automatically select it.
 
 ## 7. Safe future workflow split
 
@@ -74,3 +74,21 @@ The target should separate:
 3. a reviewed promotion step for generated outputs that are intentionally frozen into the repository.
 
 Do not claim this separation is implemented until the workflow files and their actual run behavior have been changed and verified.
+
+
+Additional workflows present in this repository include ls0.yml, ls1.yml, ls1_1.yml, phase6.yml, phase7.yml, repository-tests.yml, and phase03j-n.yml; they are separate from the selected-phase runner described above.
+
+
+## 8. Repository-wide pull-request validation
+
+The repository-wide workflow is implemented in `.github/workflows/repository-tests.yml` and its standard-library runner is `scripts/run_repository_tests.py`.
+
+It runs on every pull request, pushes to `main`, and manual dispatch. It performs three independent checks:
+
+1. Compiles every repository Python source file in memory (no bytecode output).
+2. Validates every present `phase.json`: JSON shape, in-repository tests directory, non-empty command, and the repository's unittest-only policy.
+3. Discovers every directory containing `test*.py` and runs each directory's tests in a separate Python process with `unittest discover`. Separate processes prevent same-named test modules in different phases from contaminating one another.
+
+The workflow uploads JSON and Markdown reports even when checks fail. Each suite has a 10-minute default timeout; the workflow has a 60-minute overall timeout. Reports are written to the ignored `output_test/repository-tests/` directory. A second CI step decodes the frozen user-supplied hard-test archive, applies only documented compatibility corrections to stale assertions/fixtures, regenerates the dependent Phase 0.2, 0.3J–0.3N and Phase 7 reports, and runs the full archive through `scripts/run_hard_tests.py`. The archive results are uploaded separately under `output_test/kc-hard-tests/`; expected failures are not used to suppress defects. See [HARD-TESTS-REVIEW.md](HARD-TESTS-REVIEW.md) for the frozen archive provenance and the exact stale-test corrections.
+
+This is software regression validation, not a semantic-accuracy evaluation. Network-dependent research experiments are deliberately not launched by this workflow; their deterministic unit tests are included, while live external-source availability remains in the phase-specific workflows. A suite failure, timeout, syntax error, or invalid manifest fails the repository-wide check. The workflow does not automatically fix or suppress failures.

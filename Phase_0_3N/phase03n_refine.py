@@ -118,6 +118,42 @@ def validate_inputs(l_model: dict, m_model: dict) -> list[str]:
     if not isinstance(m_model.get("measurements"), list):
         errors.append("Phase 0.3M measurements must be a list.")
 
+    if isinstance(l_model.get("propositions"), list) and isinstance(m_model.get("measurements"), list):
+        props = proposition_index(l_model)
+        seen_measurement_ids = set()
+        for measurement in m_model["measurements"]:
+            if not isinstance(measurement, dict):
+                errors.append("Measurement entries must be objects.")
+                continue
+            measurement_id = measurement.get("measurement_id")
+            if not isinstance(measurement_id, str) or not measurement_id:
+                errors.append("Every measurement requires a non-empty measurement_id.")
+            elif measurement_id in seen_measurement_ids:
+                errors.append(f"Duplicate measurement ID: {measurement_id}")
+            else:
+                seen_measurement_ids.add(measurement_id)
+            sid = measurement.get("sentence_id")
+            proposition = props.get(sid)
+            if proposition is None:
+                errors.append(f"Measurement references unknown sentence {sid!r}.")
+                continue
+            components = proposition.get("components", [])
+            if not isinstance(components, list):
+                errors.append(f"Proposition {sid!r} components must be a list.")
+                continue
+            component_id = measurement.get("component_id")
+            matches = [item for item in components if isinstance(item, dict) and item.get("component_id") == component_id]
+            if len(matches) != 1:
+                errors.append(f"Measurement {measurement_id!r} must bind to exactly one source component.")
+                continue
+            component = matches[0]
+            if measurement.get("slot_path") != component.get("slot_path") or measurement.get("field") != component.get("slot_key"):
+                errors.append(f"Measurement {measurement_id!r} field/path does not match its component.")
+            value = component.get("value")
+            if type(measurement.get("value")) is not type(value) or measurement.get("value") != value:
+                errors.append(f"Measurement {measurement_id!r} value differs from its exact decomposition component.")
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                errors.append(f"Measurement {measurement_id!r} source component is not a numeric scalar.")
     return errors
 
 
@@ -169,6 +205,7 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
     for measurement in m_model.get("measurements", []):
         sentence_id = measurement.get("sentence_id")
         field = measurement.get("field")
+        slot_path = measurement.get("slot_path")
         proposition = props.get(sentence_id)
 
         if proposition is None:
@@ -226,7 +263,7 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
         # Bind only qualifiers whose exact path equals this measurement field.
         qualifier_bindings = []
         for qualifier in proposition.get("qualifiers", []):
-            if qualifier.get("path") == field:
+            if qualifier.get("path") == slot_path:
                 qualifier_bindings.append({
                     "qualifier_id": qualifier.get("node_id"),
                     "operator": qualifier.get("operator"),
@@ -237,30 +274,25 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
         # A value equal to an explicit GT threshold is the threshold,
         # not an asserted exact measurement.
         measurement_role = "SOURCE_NUMERIC_VALUE"
-        threshold_ids = [
-            q["qualifier_id"]
-            for q in qualifier_bindings
-            if q.get("operator") == "GT"
-        ]
+        lower_bound_ids = [q["qualifier_id"] for q in qualifier_bindings if q.get("operator") in {"GT", "GTE"}]
+        upper_bound_ids = [q["qualifier_id"] for q in qualifier_bindings if q.get("operator") in {"LT", "LTE"}]
+        threshold_ids = lower_bound_ids + upper_bound_ids
         approximate_ids = [
             q["qualifier_id"]
             for q in qualifier_bindings
             if q.get("operator") == "APPROX"
         ]
 
-        if threshold_ids:
+        if lower_bound_ids and upper_bound_ids:
+            measurement_role = "INTERVAL_BOUNDARY_REFERENCE"
+        elif lower_bound_ids:
             measurement_role = "LOWER_BOUND_THRESHOLD_REFERENCE"
+        elif upper_bound_ids:
+            measurement_role = "UPPER_BOUND_THRESHOLD_REFERENCE"
         elif approximate_ids:
             measurement_role = "APPROXIMATE_SOURCE_VALUE"
 
-        component = next(
-            (
-                c for c in proposition.get("components", [])
-                if c.get("slot_path") == field
-                or c.get("slot_key") == field
-            ),
-            None,
-        )
+        component = components.get(measurement.get("component_id"))
 
         refined.append({
             **measurement,
@@ -271,8 +303,10 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
             "qualifier_bindings": qualifier_bindings,
             "numeric_interpretation": {
                 "role": measurement_role,
-                "exact_value_asserted": not bool(threshold_ids or approximate_ids),
+                "exact_value_asserted": not bool(threshold_ids or approximate_ids or any(q.get("operator") in {"GT", "GTE", "LT", "LTE", "APPROX", "STARTING_FROM", "END_OF_YEAR", "MID_YEAR"} for q in proposition.get("qualifiers", []) if q.get("path") == slot_path)),
                 "threshold_qualifier_ids": threshold_ids,
+                "lower_bound_qualifier_ids": lower_bound_ids,
+                "upper_bound_qualifier_ids": upper_bound_ids,
                 "approximation_qualifier_ids": approximate_ids,
             },
             "binding_status": (
@@ -312,6 +346,7 @@ def refine_derived_checks(
             matches = [
                 item for item in candidates
                 if item.get("field") == expected_field
+                and type(item.get("value")) is type(value)
                 and item.get("value") == value
             ]
             links.append({
@@ -378,7 +413,7 @@ def refine_qualifiers(
             matches = [
                 measurement for measurement in measurements
                 if measurement.get("sentence_id") == proposition["sentence_id"]
-                and measurement.get("field") == path
+                and measurement.get("slot_path") == path
             ]
 
             results.append({
@@ -406,12 +441,12 @@ def build_model(l_model: dict, m_model: dict) -> dict:
     summary = {
         "input_measurements": len(measurements),
         "single_unit_bindings": sum(
-            item["unit_binding"]["status"]
+            item.get("unit_binding", {}).get("status")
             == "BOUND_SINGLE_EXPLICIT_UNIT_CANDIDATE"
             for item in measurements
         ),
         "ambiguous_unit_bindings": sum(
-            item["unit_binding"]["status"]
+            item.get("unit_binding", {}).get("status")
             == "AMBIGUOUS_UNIT_TO_MEASUREMENT_ASSOCIATION"
             for item in measurements
         ),

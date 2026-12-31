@@ -1,6 +1,6 @@
 {
   "phase": "0.3D",
-  "tests_dir": "Phase_0_3D",
+  "tests_dir": "Phase_0_3D/tests",
   "run_command": [
     "python",
     "Phase_0_3D/run_phase03d.py"

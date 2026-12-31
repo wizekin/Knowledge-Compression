@@ -66,6 +66,9 @@ def validate_inputs(pbm: bytes, sidecar: dict) -> tuple[int, int, int, bytes]:
     model = snapshot.get("source_model_snapshot")
     if not isinstance(model, dict) or not digest_valid(model, "model_sha256"):
         raise ValueError("Embedded Phase 0.3N model digest mismatch.")
+    declared_stride = sidecar.get("pbm_row_stride_bytes", sidecar.get("row_stride_bytes"))
+    if declared_stride != stride:
+        raise ValueError("PBM row stride disagrees with sidecar.")
     return width, height, stride, payload
 
 class DisjointSet:
@@ -131,11 +134,12 @@ def analyse_pixels(pbm: bytes) -> dict:
             for cx in range(x0,x1): col_projection[cx]+=1
             rid=dsu.add(x0,x1,y)
             # 8-connectivity: intervals separated by at most one white pixel connect.
-            while previous_start < len(previous) and previous[previous_start][1] < x0-1:
+            while previous_start < len(previous) and previous[previous_start][1] < x0:
                 previous_start += 1
             k=previous_start
-            while k < len(previous) and previous[k][0] <= x1:
-                dsu.union(rid,previous[k][2])
+            while k < len(previous) and previous[k][0] < x1:
+                if previous[k][1] >= x0:
+                    dsu.union(rid,previous[k][2])
                 k += 1
             intervals.append((x0,x1,rid))
             for factor in SCALE_FACTORS:

@@ -36,7 +36,15 @@ class PhaseOneTests(unittest.TestCase):
         for old in (self.old0, self.old2):
             new = migrate_03s_capsule(old)
             for collection, rows in old["records"].items():
-                self.assertEqual(new["records"][collection], rows)
+                if collection == "predicates":
+                    for migrated, original in zip(new["records"][collection], rows):
+                        self.assertEqual(
+                            {k: v for k, v in migrated.items() if k != "role_types"},
+                            original,
+                        )
+                        self.assertEqual(set(migrated["role_types"]), set(migrated["ordered_roles"]))
+                else:
+                    self.assertEqual(new["records"][collection], rows)
             self.assertEqual(new["metadata"], old["metadata"])
 
     def test_migration_is_deterministic(self):
@@ -96,6 +104,41 @@ class PhaseOneTests(unittest.TestCase):
         with self.assertRaises(CapsuleError) as caught:
             validate_capsule(obj)
         self.assertEqual(caught.exception.code, "DUPLICATE_ID")
+
+    def test_migration_adds_explicit_role_types(self):
+        obj = migrate_03s_capsule(self.old0)
+        for predicate in obj["records"]["predicates"]:
+            self.assertEqual(set(predicate["role_types"]), set(predicate["ordered_roles"]))
+            self.assertTrue(all(isinstance(v, str) for v in predicate["role_types"].values()))
+
+    def test_declared_role_type_mismatch_rejected(self):
+        obj = migrate_03s_capsule(self.old0)
+        predicate = obj["records"]["predicates"][0]
+        role = predicate["ordered_roles"][0]
+        predicate["role_types"][role] = "boolean"
+        with self.assertRaises(CapsuleError) as caught:
+            validate_capsule(obj)
+        self.assertEqual(caught.exception.code, "ROLE_VALUE_TYPE_MISMATCH")
+
+    def test_each_predicate_uses_its_own_role_type_map(self):
+        obj = migrate_03s_capsule(self.old0)
+        original = obj["records"]["predicates"][0]
+        claim = copy.deepcopy(obj["records"]["claims"][0])
+        predicate = copy.deepcopy(original)
+        predicate["id"] = "PRED-STRING-TEST"
+        predicate["ordered_roles"] = ["subject", "object"]
+        predicate["role_types"] = {"subject": "string", "object": "string"}
+        claim["id"] = "CLAIM-STRING-TEST"
+        claim["predicate_ref"] = predicate["id"]
+        claim["arguments"] = [
+            {"role": "subject", "ordinal": 0, "value": {"type": "string", "value": "alpha"}},
+            {"role": "object", "ordinal": 1, "value": {"type": "string", "value": "beta"}},
+        ]
+        obj["records"]["predicates"].append(predicate)
+        obj["records"]["claims"].append(claim)
+        context = next(item for item in obj["records"]["contexts"] if item["id"] == claim["context_ref"])
+        context["claim_refs"].append(claim["id"])
+        validate_capsule(obj)
 
     def test_role_reversal_rejected(self):
         obj = migrate_03s_capsule(self.old0)

@@ -63,3 +63,5 @@ Phase 2 ensures that canonical fields proposed for later mathematical visual sym
 - Source-field mappings are explicit; this phase does not discover or semantically validate them.
 - JSON Pointer locators address fields in structured JSON snapshots; the phase does not claim publisher page/line resolution.
 - No compression or natural-image encoding is measured.
+
+The manifest is now self-checksummed with a canonical SHA-256 digest. Verification checks the manifest digest before trusting snapshot paths, source identities, field mappings or selected-value locators. Snapshot JSON is parsed with duplicate-key rejection; unsafe paths and malformed pointers fail closed. Tests that target a specific downstream invariant reseal the manifest after deliberate mutation, so the test reaches that invariant rather than stopping at the integrity envelope.

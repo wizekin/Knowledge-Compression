@@ -27,6 +27,12 @@ Seven deterministic fixture tests check subject, direct object, prepositional ob
 
 A meaningful comparison must next run LS-1.2 and LS-1.3 over the same frozen, licensed, machine-readable sense-labelled corpus, with no human annotation. Report coverage, abstention, accuracy on the automatically labelled subset, and errors by grammatical construction. If a reliable corpus cannot be used, report only conformance and do not claim accuracy improvement.
 
+## Machine-labelled benchmark result
+
+The frozen LS benchmark comparison does **not** show an accuracy improvement from the current role-weighted heuristic. On the 298 benchmark instances where LS-1.3 emitted a role-weighted selection, its top-ranked sense matched the machine gold label in **168/298 (56.4%)**. The most-frequent-sense baseline, evaluated on those same 298 selected instances, matched **202/298 (67.8%)**. Role weighting is therefore **11.4 percentage points lower** on this subset.
+
+This is a negative result for the current heuristic, not evidence that grammatical roles are unhelpful in principle. The system's role assignments are shallow hypotheses, and the benchmark's automatically labelled subset has its own scope limitations. The current scorer must not be described as outperforming the MFS baseline. The result is preserved as a regression check so future changes cannot silently erase or misstate this finding.
+
 ## Project connection
 
 Role-labelled predicate frames and sense-linked context evidence provide typed relational structures that may later be transformed into mathematical patterns and evaluated as visual carriers. LS-1.3 does not encode text into natural images, decode image semantics, or establish visual usefulness.

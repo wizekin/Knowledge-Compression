@@ -10,7 +10,7 @@ class FakeLexicon:
     def lemmatize(self,word,pos=None):
         forms={"deposited":"deposit","approved":"approve","loans":"loan"}
         return [{"lemma":forms.get(word.casefold(),word.casefold()),"pos":"n","method":"fixture"}]
-    def lookup(self,surface):
+    def lookup(self,surface,pos=None):
         table={
           "Dogs":{"possible_lemmas":[{"lemma":"dog","pos":"n","method":"rule"}],"senses":[
             {"sense_id":"dog-sense","synset_id":"dog-synset","lemma":"dog","pos":"n","definition_gloss":"domesticated animal"}],"ambiguity_status":"single_sense_returned"},
@@ -25,7 +25,15 @@ class FakeLexicon:
           "The":{"possible_lemmas":[],"senses":[],"ambiguity_status":"not_in_lexicon"},
           "the":{"possible_lemmas":[],"senses":[],"ambiguity_status":"not_in_lexicon"},
         }
-        return table.get(surface,{"possible_lemmas":[],"senses":[],"ambiguity_status":"not_in_lexicon"})
+        result=table.get(surface,{"possible_lemmas":[],"senses":[],"ambiguity_status":"not_in_lexicon"})
+        if pos is None:
+            return result
+        lemmas=[row for row in result["possible_lemmas"] if row.get("pos")==pos]
+        senses=[row for row in result["senses"] if row.get("pos")==pos]
+        status=("multiple_senses_returned" if len(senses)>1 else
+                "single_sense_returned" if len(senses)==1 else
+                "no_senses" if lemmas else "not_in_lexicon")
+        return {**result,"possible_lemmas":lemmas,"senses":senses,"ambiguity_status":status}
 
 class LexicalAdapterTests(unittest.TestCase):
     def test_morphology_and_all_senses_are_reported_without_selection(self):

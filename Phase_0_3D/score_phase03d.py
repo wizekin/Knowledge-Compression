@@ -2,6 +2,16 @@ from __future__ import annotations
 import argparse, json
 from pathlib import Path
 
+def exact_equal(a, b):
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(exact_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(exact_equal(x, y) for x, y in zip(a, b))
+    return a == b
+
+
 def score_records(preds, gold_rows):
     """Score single-proposition rows; explicitly abstain from multi-unit exact scoring."""
     goldmap={x["id"]:x for x in gold_rows}
@@ -40,12 +50,12 @@ def score_records(preds, gold_rows):
 
         for field in sorted(set(expected_slots)|set(actual_slots)):
             totals.setdefault(field,{"correct":0,"incorrect":0,"unscorable":0})
-            if field in expected_slots and field in actual_slots and actual_slots[field]==expected_slots[field] and extracted:
+            if field in expected_slots and field in actual_slots and exact_equal(actual_slots[field], expected_slots[field]) and extracted:
                 totals[field]["correct"] += 1
             else:
                 totals[field]["incorrect"] += 1
 
-        exact_ok=predicate_ok and actual_slots==expected_slots
+        exact_ok=predicate_ok and exact_equal(actual_slots, expected_slots)
         exact["correct" if exact_ok else "incorrect"] += 1
 
     return {

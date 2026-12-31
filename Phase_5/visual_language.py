@@ -1,12 +1,13 @@
 """Experimental fixed glyph grammar over a self-contained PBM P4 byte-row carrier."""
 from __future__ import annotations
+import re
 import hashlib, json
 from pathlib import Path
 from knowledge_capsule import canonical_bytes, validate_capsule
 
 FORMAT="KC-VISUAL-LANGUAGE"
-VERSION="1.0.0"
-MAGIC=b"KCVL5\x00\x00\x01"
+VERSION="1.1.0"
+MAGIC=b"KCVL5\x00\x00\x02"
 COLLECTIONS=(("sources","SOURCE"),("entities","ENTITY"),("predicates","PREDICATE"),("claims","CLAIM"),("evidence","EVIDENCE"),("excerpts","EXCERPT"),("contexts","CONTEXT"),("patterns","PATTERN"),("visual_bindings","VISUAL_BINDING"))
 CODES={name:i+1 for i,(name,_) in enumerate(COLLECTIONS)}
 class VisualLanguageError(ValueError): pass
@@ -22,7 +23,7 @@ def grammar_descriptor():
     return {"format":FORMAT,"version":VERSION,"glyph_size":[8,8],"carrier":"PBM-P4",
       "carrier_layout":"width=8; each raster row is one stream byte",
       "record_layout":"8 glyph rows; 4-byte big-endian JSON length; canonical UTF-8 JSON record",
-      "envelope_layout":"magic; grammar length+JSON; envelope length+JSON; record count; records",
+      "envelope_layout":"magic; grammar length+JSON; envelope length+JSON; record count; records; trailing SHA-256 of all preceding stream bytes",
       "collection_order":[x[0] for x in COLLECTIONS],
       "symbols":[{"code":CODES[n],"collection":n,"record_type":k} for n,k in COLLECTIONS]}
 
@@ -43,4 +44,5 @@ def encode_capsule(capsule:dict)->bytes:
             payload=canonical_bytes(record)
             chunks.append(glyph(CODES[collection])+_u32(len(payload))+payload); count+=1
     stream=MAGIC+_u32(len(grammar))+grammar+_u32(len(env))+env+_u32(count)+b"".join(chunks)
-    return b"P4\n8 "+str(len(stream)).encode("ascii")+b"\n"+stream
+    raster=stream+hashlib.sha256(stream).digest()
+    return b"P4\n8 "+str(len(raster)).encode("ascii")+b"\n"+raster

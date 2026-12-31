@@ -1,0 +1,43 @@
+name: Phase 0.3J–0.3N integrity pipeline
+
+on:
+  pull_request:
+    paths:
+      - "Phase_0_3H/**"
+      - "Phase_0_3I/**"
+      - "Phase_0_3J/**"
+      - "Phase_0_3K/**"
+      - "Phase_0_3L/**"
+      - "Phase_0_3M/**"
+      - "Phase_0_3N/**"
+      - "scripts/run_phase03j_to_n.py"
+      - ".github/workflows/phase03j-n.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild and verify Phases 0.3J through 0.3N
+        run: python scripts/run_phase03j_to_n.py
+      - name: Upload regenerated phase reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase03j-n-regenerated-reports
+          path: |
+            Phase_0_3J/output/
+            Phase_0_3K/output/
+            Phase_0_3L/output/
+            Phase_0_3M/output/
+            Phase_0_3N/output/
+          if-no-files-found: warn
+          retention-days: 30

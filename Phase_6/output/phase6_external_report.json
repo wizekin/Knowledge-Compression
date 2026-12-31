@@ -1,0 +1,10 @@
+{
+  "phase": "Phase_6",
+  "artifact_type": "EXTERNAL_FOLLOWUP_RESULTS_INDEX",
+  "status": "NARRATIVE_RESULTS_COMMITTED_RAW_RESPONSE_NOT_PRESENT",
+  "source_document": "EXTERNAL_FOLLOWUP_RESULTS.md",
+  "source_sha256": "63151451984a7eee9895258dd55df77f357d0373c49a624a9fcade6134629536",
+  "raw_sparql_response_committed": false,
+  "claim": "This JSON records the existence and provenance of the narrative result document; it does not reproduce or validate the external SPARQL response.",
+  "metrics_transcribed": false
+}

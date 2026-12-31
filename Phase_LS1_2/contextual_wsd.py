@@ -10,7 +10,7 @@ import re
 from collections import Counter
 from typing import Any
 
-from lexicon import tokenize, normalize_lemma
+from lexicon import tokenize, normalize_lemma, strip_gloss_examples
 
 FORMAT = "KC-CONTEXTUAL-WSD"
 VERSION = "1.0.0"
@@ -55,7 +55,7 @@ def _sentence_ranges(text: str) -> list[tuple[int, int]]:
 
 
 def _sense_signature(sense: dict, lexicon: Any) -> set[str]:
-    pieces = [sense.get("definition_gloss", "")]
+    pieces = [strip_gloss_examples(sense.get("definition_gloss", ""))]
     pieces.extend(sense.get("members_same_sense", []))
     signature: set[str] = set()
     for piece in pieces:
@@ -64,7 +64,7 @@ def _sense_signature(sense: dict, lexicon: Any) -> set[str]:
     return signature
 
 
-def analyze_contextual_senses(text: str, lexicon: Any) -> dict:
+def analyze_contextual_senses(text: str, lexicon: Any, target_pos_by_span: dict | None = None) -> dict:
     if not isinstance(text, str):
         raise TypeError("text must be str")
     results = []
@@ -74,7 +74,8 @@ def analyze_contextual_senses(text: str, lexicon: Any) -> dict:
         word_tokens = [t for t in tokens if t["kind"] == "word"]
         for target in word_tokens:
             surface = target["text"]
-            lookup = lexicon.lookup(surface)
+            pos_hint = (target_pos_by_span or {}).get((start + target["start"], start + target["end"]))
+            lookup = lexicon.lookup(surface, pos=pos_hint)
             senses = lookup.get("senses", [])
             context_counter: Counter[str] = Counter()
             context_surface = []

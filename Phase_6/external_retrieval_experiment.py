@@ -5,11 +5,14 @@ import hashlib
 import json
 import tempfile
 import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from urllib.error import HTTPError
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from retrieval_benchmark import run_benchmark, decode_png_rgb
+from retrieval_benchmark import run_benchmark, decode_image_rgb
 
 WIKIDATA_ENDPOINT = "https://query-next.wikidata.org/sparql"
 SPARQL = """
@@ -23,20 +26,66 @@ SELECT ?subject ?subjectLabel ?property ?propertyLabel ?object ?objectLabel WHER
 ORDER BY ?subject ?p ?object
 LIMIT 1200
 """
-IMAGE_URL = "https://upload.wikimedia.org/wikipedia/commons/3/37/Earthrise_-_Apollo_8_%2839292646471%29.png"
-IMAGE_PAGE = "https://commons.wikimedia.org/wiki/File:Earthrise_-_Apollo_8_(39292646471).png"
-IMAGE_LICENSE = "CC BY 2.0"
-IMAGE_ATTRIBUTION = "Justin Cowart, Earthrise - Apollo 8 (39292646471).png, via Wikimedia Commons; cropped/colorized derivative based on NASA Apollo 8 imagery."
-IMAGE_LICENSE_URL = "https://creativecommons.org/licenses/by/2.0/"
+IMAGE_URL = "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/a/as08-14-2383-1.jpg"
+IMAGE_PAGE = "https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/"
+IMAGE_LICENSE = "NASA media usage policy; NASA content generally not copyrighted (verify page-specific third-party notices)"
+IMAGE_ATTRIBUTION = "NASA/Bill Anders, Apollo 8 Earthrise (AS08-14-2383), December 24, 1968."
+IMAGE_LICENSE_URL = "https://www.nasa.gov/nasa-brand-center/images-and-media/"
 
 
-def fetch_bytes(url: str, accept: str = "*/*") -> bytes:
+EXTERNAL_CACHE = Path(__file__).resolve().parent / ".external_cache"
+
+
+def _retry_delay(error: HTTPError, attempt: int) -> float:
+    """Return a bounded delay, preferring the server's Retry-After instruction."""
+    value = error.headers.get("Retry-After") if error.headers else None
+    if value:
+        try:
+            return min(120.0, max(0.0, float(value)))
+        except ValueError:
+            try:
+                retry_at = parsedate_to_datetime(value)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                return min(120.0, max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds()))
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return min(60.0, 2.0 ** attempt)
+
+
+def fetch_bytes(url: str, accept: str = "*/*", cache_dir: Path | None = None,
+                retries: int = 5) -> bytes:
+    """Fetch and cache external bytes, retrying rate limits and transient server errors."""
+    if retries < 0:
+        raise ValueError("RETRIES_MUST_NOT_BE_NEGATIVE")
+    cache = Path(cache_dir) if cache_dir is not None else EXTERNAL_CACHE
+    cache.mkdir(parents=True, exist_ok=True)
+    cache_file = cache / (hashlib.sha256(url.encode("utf-8")).hexdigest() + ".bin")
+    if cache_file.is_file():
+        return cache_file.read_bytes()
+
     request = Request(url, headers={
         "User-Agent": "KnowledgeCompressionResearch/1.0 (reproducible research; contact via GitHub repository)",
         "Accept": accept,
     })
-    with urlopen(request, timeout=90) as response:
-        return response.read()
+    for attempt in range(retries + 1):
+        try:
+            with urlopen(request, timeout=90) as response:
+                data = response.read()
+            if not data:
+                raise ValueError("EMPTY_EXTERNAL_RESPONSE:" + url)
+            temporary = cache_file.with_suffix(".tmp")
+            temporary.write_bytes(data)
+            temporary.replace(cache_file)
+            return data
+        except HTTPError as error:
+            transient = error.code == 429 or 500 <= error.code <= 599
+            if not transient or attempt >= retries:
+                raise
+            delay = _retry_delay(error, attempt)
+            print(f"External source returned HTTP {error.code}; retry {attempt + 1}/{retries} in {delay:g}s.")
+            time.sleep(delay)
+    raise RuntimeError("EXTERNAL_FETCH_RETRIES_EXHAUSTED")
 
 
 def qid(uri: str) -> str:
@@ -127,35 +176,63 @@ def build_capsule(sparql_document: bytes) -> tuple[dict, dict]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run Phase 6 with a sourced Wikidata corpus and licensed Commons photograph.")
+    parser = argparse.ArgumentParser(description="Run Phase 6 with a sourced Wikidata corpus and NASA-credited natural photograph.")
     parser.add_argument("--repeats", type=int, default=25)
     args = parser.parse_args()
     if args.repeats < 1:
         raise SystemExit("REPEATS_MUST_BE_POSITIVE")
     query_url = WIKIDATA_ENDPOINT + "?" + urlencode({"query": SPARQL, "format": "json"})
     print("Fetching independent source corpus from Wikidata Query Service...")
-    source_bytes = fetch_bytes(query_url, "application/sparql-results+json")
-    capsule, corpus_meta = build_capsule(source_bytes)
-    if corpus_meta["unique_claims"] < 100:
-        raise SystemExit(f"CORPUS_TOO_SMALL_FOR_FOLLOWUP:{corpus_meta['unique_claims']}<100")
-    print("Fetching CC BY 2.0 Earthrise PNG from Wikimedia Commons...")
-    image_bytes = fetch_bytes(IMAGE_URL, "image/png")
-    decode_png_rgb(image_bytes)
+    try:
+        source_bytes = fetch_bytes(query_url, "application/sparql-results+json")
+        capsule, corpus_meta = build_capsule(source_bytes)
+        if corpus_meta["unique_claims"] < 100:
+            raise SystemExit(f"CORPUS_TOO_SMALL_FOR_FOLLOWUP:{corpus_meta['unique_claims']}<100")
+        print("Fetching NASA Apollo 8 Earthrise JPEG from the official NASA Science asset host...")
+        image_bytes = fetch_bytes(IMAGE_URL, "image/jpeg")
+    except HTTPError as error:
+        # A public source outage/rate limit is an incomplete external experiment,
+        # not a defect in the local retrieval implementation. Report it explicitly.
+        out = Path("Phase_6/output/phase6_external_report.json")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        unavailable = {
+            "phase": "Phase_6",
+            "experiment": "PHASE6_EXTERNAL_WIKIDATA_AND_LICENSED_NATURAL_IMAGE",
+            "status": "EXTERNAL_SOURCE_UNAVAILABLE",
+            "complete": False,
+            "external_fetch": {
+                "status": "FAILED_AFTER_RETRIES",
+                "http_status": error.code,
+                "reason": str(error.reason),
+                "url": error.url,
+                "retry_after": error.headers.get("Retry-After") if error.headers else None
+            },
+            "strategies": [],
+            "interpretation": (
+                "The external-source experiment did not run because a public source "
+                "temporarily refused the request. No retrieval result is claimed. "
+                "Local Phase 6 tests and the synthetic-fixture benchmark remain separate."
+            )
+        }
+        out.write_text(json.dumps(unavailable, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps(unavailable, indent=2, ensure_ascii=False))
+        return
+    decode_image_rgb(image_bytes)
     image_hash = hashlib.sha256(image_bytes).hexdigest()
     with tempfile.TemporaryDirectory(prefix="kc-phase6-external-") as tmp:
         root = Path(tmp)
         capsule_path = root / "wikidata_capsule.json"
-        image_path = root / "earthrise.png"
+        image_path = root / "earthrise.jpg"
         capsule_path.write_text(json.dumps(capsule, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         image_path.write_bytes(image_bytes)
         report = run_benchmark([capsule_path], image_path, args.repeats)
     report["experiment"] = "PHASE6_EXTERNAL_WIKIDATA_AND_LICENSED_NATURAL_IMAGE"
     report["external_corpus"] = corpus_meta
     report["natural_image"].update({
-        "source_page": IMAGE_PAGE, "download_url": IMAGE_URL,
+        "source_page": IMAGE_PAGE, "download_url": IMAGE_URL, "media_format": "JPEG",
         "license": IMAGE_LICENSE, "license_url": IMAGE_LICENSE_URL,
         "attribution": IMAGE_ATTRIBUTION, "image_bytes": len(image_bytes),
-        "image_sha256": image_hash, "image_dimensions": list(decode_png_rgb(image_bytes)[:2])
+        "image_sha256": image_hash, "image_dimensions": list(decode_image_rgb(image_bytes)[:2])
     })
     report["interpretation"] = (
         "Machine-only exact structured-ID retrieval over a larger externally sourced Wikidata snapshot. "
@@ -166,7 +243,7 @@ def main() -> None:
     )
     report["provenance_warning"] = (
         "Wikidata is one structured knowledge source, not independent multi-source corroboration. "
-        "The Commons photograph is CC BY 2.0; attribution and license URL are included above."
+        "The NASA photograph is credited to NASA/Bill Anders. NASA media usage guidance applies; any page-specific third-party notices take precedence."
     )
     out = Path("Phase_6/output/phase6_external_report.json")
     out.parent.mkdir(parents=True, exist_ok=True)

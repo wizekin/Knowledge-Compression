@@ -108,6 +108,20 @@ def _stateful(value, path, allowed):
 def _typed(value, indexes, path="$"):
     _object(value, "INVALID_TYPED_VALUE")
     kind = value.get("type")
+    allowed_fields = {
+        "reference": {"type", "target_namespace", "target_id"},
+        "string": {"type", "value"}, "integer": {"type", "value"},
+        "decimal": {"type", "value"}, "boolean": {"type", "value"},
+        "null": {"type"}, "quantity": {"type", "amount", "unit", "approximate", "operator"},
+        "date": {"type", "value", "precision"}, "date_range": {"type", "start", "end"},
+        "polarity": {"type", "value"}, "modality": {"type", "value"},
+        "uncertainty": {"type", "kind", "value"}, "scope": {"type", "kind", "value"},
+        "array": {"type", "items"}, "object": {"type", "entries"},
+    }
+    if kind not in allowed_fields:
+        _fail("UNKNOWN_VALUE_TYPE", str(kind))
+    if set(value) - allowed_fields[kind]:
+        _fail("UNKNOWN_TYPED_VALUE_FIELD", path)
     if kind == "reference":
         namespace, target = value.get("target_namespace"), value.get("target_id")
         if namespace not in NAMESPACES:
@@ -226,6 +240,8 @@ def validate_capsule(capsule: dict) -> dict:
         if actual_roles != roles: _fail("INVALID_ROLE_ORDER", cid)
         if claim.get("context_ref") not in indexes["CONTEXT"]: _fail("UNRESOLVED_REFERENCE", "claim context " + cid)
         evidence_refs = claim.get("evidence_refs"); _array(evidence_refs)
+        for ref in evidence_refs:
+            _string(ref)
         if len(evidence_refs) != len(set(evidence_refs)): _fail("DUPLICATE_REFERENCE", cid)
         for ref in evidence_refs:
             if ref not in indexes["EVIDENCE"]: _fail("UNRESOLVED_REFERENCE", "claim evidence " + cid)
@@ -324,7 +340,13 @@ def verify_provenance(capsule: dict, manifest: dict, snapshot_root: Path) -> dic
                 _fail("CAPTURED_SOURCE_TEXT_MISMATCH", str(loc.get("locator_id")))
         else: _fail("UNKNOWN_LOCATOR_KIND", str(loc.get("kind")))
 
+    if set(locator_by_excerpt) != set(excerpt_map):
+        _fail("EXCERPT_LOCATOR_COVERAGE_MISMATCH", "every capsule excerpt must have exactly one locator")
+
     spans = manifest.get("evidence_spans"); _array(spans)
+    span_evidence_ids = [span.get("evidence_id") for span in spans]
+    if len(span_evidence_ids) != len(set(span_evidence_ids)) or set(span_evidence_ids) != set(evidence_map):
+        _fail("EVIDENCE_SPAN_COVERAGE_MISMATCH", "every evidence record must have exactly one source span")
     for span in spans:
         loc = locator_by_excerpt.get(span.get("excerpt_id"))
         evidence = evidence_map.get(span.get("evidence_id"))
@@ -450,7 +472,10 @@ def decode_visual_spec(spec: dict) -> dict:
             if item.get("kind") != kind: _fail("INVALID_PRIMITIVE_KIND", pid)
             if shape is not None and item.get("shape") != shape: _fail("INVALID_PRIMITIVE_SHAPE", pid)
             if "x" in item or "y" in item:
-                if type(item.get("x")) is not int or type(item.get("y")) is not int or item["x"] < 0 or item["y"] < 0:
+                # The graph panel is 620x590; annotation primitives occupy a reserved
+                # right/bottom margin in the same abstract canvas.
+                canvas_width, canvas_height = width + 200, height + 500
+                if type(item.get("x")) is not int or type(item.get("y")) is not int or not (0 <= item["x"] <= canvas_width and 0 <= item["y"] <= canvas_height):
                     _fail("INVALID_GEOMETRY_COORDINATE", pid)
 
     locations = {}
@@ -515,7 +540,9 @@ def decode_visual_spec(spec: dict) -> dict:
         _fail("VISUAL_CONTEXT_REGISTRY_MISMATCH")
     edge_ids = [x["primitive_id"].removeprefix("visual:edge:") for x in arrays["edge_primitives"]]
     if sorted(edge_ids) != sorted(registry["edge_ids"]): _fail("VISUAL_EDGE_REGISTRY_MISMATCH")
-    return copy.deepcopy(spec)
+    # Reconstruct a fresh object through the canonical byte representation after
+    # validating every primitive, reference, geometry constraint and registry.
+    return json.loads(canonical_json_bytes(spec).decode("utf-8"))
 
 
 def parse_p4(data: bytes) -> dict:

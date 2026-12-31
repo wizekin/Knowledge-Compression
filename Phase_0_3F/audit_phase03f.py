@@ -66,19 +66,25 @@ def validate_records(sentences: list[dict[str, Any]], predictions: list[dict[str
                 raise ValueError(f"{sid}: candidate has no source-text spans.")
             frame_counts[frame] = frame_counts.get(frame, 0) + 1
             candidate_slots += len(proposition["slots"])
+            seen_spans = set()
             for index, span in enumerate(evidence):
                 if not isinstance(span, dict):
                     raise ValueError(f"{sid}: evidence span {index} is not an object.")
                 start, end, text = span.get("start"), span.get("end"), span.get("text")
                 if not isinstance(span.get("slot"), str) or not span["slot"]:
                     raise ValueError(f"{sid}: evidence span {index} has no slot name.")
+                if span["slot"] not in proposition["slots"]:
+                    raise ValueError(f"{sid}: evidence span {index} points to an absent proposition slot.")
                 if not isinstance(start, int) or not isinstance(end, int):
                     raise ValueError(f"{sid}: evidence span {index} has invalid offsets.")
                 if start < 0 or end <= start or end > len(sentence):
                     raise ValueError(f"{sid}: evidence span {index} is out of bounds.")
                 if not isinstance(text, str) or sentence[start:end] != text:
                     raise ValueError(f"{sid}: evidence span {index} does not match exact source text.")
-                evidence_spans += 1
+                span_key = (span["slot"], start, end, text)
+                if span_key not in seen_spans:
+                    seen_spans.add(span_key)
+                    evidence_spans += 1
         else:
             counts[status] += 1
             if prediction.get("frame_id") is not None:

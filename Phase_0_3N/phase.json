@@ -3,13 +3,7 @@
   "tests_dir": "Phase_0_3N/tests",
   "run_command": [
     "python",
-    "Phase_0_3N/phase03n_refine.py",
-    "--decomposition",
-    "Phase_0_3L/output/phase03l_decomposition.json",
-    "--spatial-model",
-    "Phase_0_3M/output/phase03m_spatial_model.json",
-    "--output-dir",
-    "Phase_0_3N/output"
+    "scripts/run_phase03j_to_n.py"
   ],
-  "revision": "approximation-fix-1"
+  "revision": "exact-graph-report-binding-and-component-measurement-1"
 }

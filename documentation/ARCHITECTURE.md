@@ -52,7 +52,7 @@ The LS-1 subsystem imports the pinned Open English WordNet 2026 WNDB release int
 
 This is a lexical resource/query layer. It does not perform grammatical POS tagging, sentence parsing, contextual word-sense disambiguation, compositional semantics, coreference or fact inference. LS-2 must add and evaluate contextual interpretation rather than treating LS-1's list of senses as a disambiguated meaning.
 
-## Lexical-semantic capability boundary and LS track
+## Lexical-semantic track integration and evaluation boundary
 
 The current Main Phase 3 text acquisition path is a deliberately bounded exact surface-rule adapter. It matches full lines against explicitly configured literal prefixes, connectors, suffixes and entity aliases; it emits a claim only when exactly one rule matches. The structured JSON importer maps explicitly declared source fields and relationships. Neither path performs general lexical or semantic interpretation.
 

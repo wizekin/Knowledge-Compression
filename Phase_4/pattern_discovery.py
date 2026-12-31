@@ -36,6 +36,8 @@ def _template_slots(claim):
                     ptr="/"+"/".join(z.replace("~","~0").replace("/","~1") for z in p)
                     slots[ptr]=copy.deepcopy(v); out[k]={"$slot":f"S{len(slots)-1:04d}"}
                 else: out[k]=walk(v,p)
+            if "$slot" in x or "$kc_literal_object" in x:
+                return {"$kc_literal_object": out}
             return out
         if isinstance(x,list):
             out=[]
@@ -69,7 +71,7 @@ def encode_claims(claims,model):
     by_sig={p["signature"]:p for p in model["patterns"]}; rows=[]
     for c in claims:
         p=by_sig.get(_signature(c))
-        if p is None: rows.append({"kind":"residual","claim":copy.deepcopy(c)})
+        if p is None: rows.append({"kind":"residual","claim":copy.deepcopy(c),"claim_sha256":hashlib.sha256(canonical_bytes(c)).hexdigest()})
         else:
             slots=_template_slots(c)[1]
             rows.append({"kind":"pattern","pattern_id":p["pattern_id"],"slots":slots,"slots_sha256":hashlib.sha256(canonical_bytes(slots)).hexdigest()})
@@ -86,15 +88,29 @@ def _set(root,pointer,value):
     else: node[parts[-1]]=copy.deepcopy(value)
 
 def decode_claims(bundle):
+    if not isinstance(bundle, dict):
+        raise PatternError("INVALID_CODEC_BUNDLE")
     if bundle.get("format")!=FORMAT or bundle.get("version")!=VERSION: raise PatternError("UNSUPPORTED_CODEC_VERSION")
     model=bundle.get("model")
     if not isinstance(model,dict): raise PatternError("MISSING_MODEL")
     if hashlib.sha256(canonical_bytes(model)).hexdigest()!=bundle.get("model_sha256"): raise PatternError("MODEL_HASH_MISMATCH")
-    patterns={p["pattern_id"]:p for p in model.get("patterns",[])}
-    if len(patterns)!=len(model.get("patterns",[])): raise PatternError("DUPLICATE_PATTERN_ID")
+    model_patterns = model.get("patterns")
+    if not isinstance(model_patterns, list) or any(not isinstance(item, dict) for item in model_patterns):
+        raise PatternError("INVALID_PATTERN_TABLE")
+    if any(not isinstance(item.get("pattern_id"), str) or not item.get("pattern_id") for item in model_patterns):
+        raise PatternError("INVALID_PATTERN_ID")
+    patterns={p["pattern_id"]:p for p in model_patterns}
+    if len(patterns)!=len(model_patterns): raise PatternError("DUPLICATE_PATTERN_ID")
     output=[]
-    for row in bundle.get("records",[]):
-        if row.get("kind")=="residual": output.append(copy.deepcopy(row["claim"])); continue
+    rows = bundle.get("records")
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise PatternError("INVALID_RECORD_ROWS")
+    for row in rows:
+        if row.get("kind")=="residual":
+            claim = row.get("claim")
+            if not isinstance(claim, dict) or hashlib.sha256(canonical_bytes(claim)).hexdigest() != row.get("claim_sha256"):
+                raise PatternError("RESIDUAL_HASH_MISMATCH")
+            output.append(copy.deepcopy(claim)); continue
         if row.get("kind")!="pattern": raise PatternError("UNKNOWN_RECORD_KIND")
         p=patterns.get(row.get("pattern_id"))
         if p is None: raise PatternError("UNKNOWN_PATTERN_ID")
@@ -104,6 +120,8 @@ def decode_claims(bundle):
         locations={}
         def walk(x,path=()):
             if isinstance(x,dict):
+                if set(x)=={"$kc_literal_object"}:
+                    return
                 for k,v in x.items():
                     child=path+(k,)
                     if isinstance(v,dict) and set(v)=={"$slot"}:
@@ -120,7 +138,15 @@ def decode_claims(bundle):
         for slot,pointer in locations.items():
             if pointer not in slots: raise PatternError("MISSING_SLOT_VALUE")
             _set(claim,pointer,slots[pointer])
-        output.append(claim)
+        def restore_literals(x):
+            if isinstance(x, dict):
+                if set(x) == {"$kc_literal_object"} and isinstance(x["$kc_literal_object"], dict):
+                    return {k: restore_literals(v) for k, v in x["$kc_literal_object"].items()}
+                return {k: restore_literals(v) for k, v in x.items()}
+            if isinstance(x, list):
+                return [restore_literals(v) for v in x]
+            return x
+        output.append(restore_literals(claim))
     return output
 
 def make_pattern_records(model,training_claims,heldout_reuse_count,full_cost_measured):
@@ -141,11 +167,19 @@ def _varint(n):
     out.append(n); return bytes(out)
 
 def _read_varints(data):
+    if not isinstance(data, (bytes, bytearray)):
+        raise PatternError("INVALID_VARINT_PAYLOAD")
     out=[]; n=shift=0
-    for b in data:
-        n|=(b&127)<<shift
-        if b&128: shift+=7
-        else: out.append(n); n=shift=0
+    for byte in data:
+        n |= (byte & 127) << shift
+        if byte & 128:
+            shift += 7
+            if shift > 21:
+                raise PatternError("VARINT_TOO_LARGE")
+        else:
+            if shift and byte == 0:
+                raise PatternError("NONCANONICAL_VARINT")
+            out.append(n); n=shift=0
     if shift: raise PatternError("TRUNCATED_VARINT")
     return out
 
@@ -161,18 +195,56 @@ def byte_pair_grammar(data,max_rules=255):
             if i+1<len(tokens) and tuple(tokens[i:i+2])==pair: out.append(symbol); i+=2
             else: out.append(tokens[i]); i+=1
         rules.append(list(pair)); tokens=out; symbol+=1
-    model=canonical_bytes({"format":"KC-BYTE-PAIR-GRAMMAR","version":"1","rules":rules})
+    if not rules:
+        model=canonical_bytes({"format":"KC-BYTE-PAIR-GRAMMAR","version":"1","rules":[],"encoding":"raw"})
+        return model, bytes(data)
+    model=canonical_bytes({"format":"KC-BYTE-PAIR-GRAMMAR","version":"1","rules":rules,"encoding":"varint"})
     return model,b"".join(_varint(x) for x in tokens)
 
+def _pairs_no_duplicates(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:
+            raise PatternError("DUPLICATE_GRAMMAR_KEY")
+        result[key]=value
+    return result
+
 def byte_pair_grammar_decode(model_bytes,payload):
-    model=json.loads(model_bytes)
-    if model.get("format")!="KC-BYTE-PAIR-GRAMMAR": raise PatternError("INVALID_GRAMMAR_MODEL")
+    try:
+        model=json.loads(model_bytes, object_pairs_hook=_pairs_no_duplicates,
+                         parse_constant=lambda value: (_ for _ in ()).throw(PatternError("INVALID_GRAMMAR_NUMBER")))
+    except PatternError:
+        raise
+    except (TypeError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise PatternError("INVALID_GRAMMAR_MODEL_JSON") from exc
+    if not isinstance(model, dict) or model.get("format")!="KC-BYTE-PAIR-GRAMMAR":
+        raise PatternError("INVALID_GRAMMAR_MODEL")
+    rules=model.get("rules")
+    if not isinstance(rules, list) or len(rules)>255:
+        raise PatternError("INVALID_GRAMMAR_RULES")
+    if model.get("encoding") == "raw":
+        if rules != [] or not isinstance(payload, (bytes, bytearray)):
+            raise PatternError("INVALID_RAW_GRAMMAR_MODEL")
+        return bytes(payload)
+    if model.get("encoding") != "varint":
+        raise PatternError("INVALID_GRAMMAR_ENCODING")
+    for index, pair in enumerate(rules):
+        if not isinstance(pair, list) or len(pair)!=2:
+            raise PatternError("INVALID_GRAMMAR_RULE")
+        if any(type(value) is not int or value < 0 or value >= 256 + index for value in pair):
+            raise PatternError("INVALID_GRAMMAR_RULE_SYMBOL")
     tokens=_read_varints(payload)
-    for i in range(len(model["rules"])-1,-1,-1):
-        a,b=model["rules"][i]; sym=256+i; out=[]
-        for x in tokens: out.extend((a,b)) if x==sym else out.append(x)
+    maximum_symbol=255+len(rules)
+    if any(type(value) is not int or value < 0 or value > maximum_symbol for value in tokens):
+        raise PatternError("INVALID_GRAMMAR_SYMBOL")
+    for i in range(len(rules)-1,-1,-1):
+        a,b=rules[i]; sym=256+i; out=[]
+        for value in tokens:
+            if value==sym: out.extend((a,b))
+            else: out.append(value)
         tokens=out
-    if any(x<0 or x>255 for x in tokens): raise PatternError("INVALID_GRAMMAR_SYMBOL")
+    if any(type(value) is not int or value<0 or value>255 for value in tokens):
+        raise PatternError("INVALID_GRAMMAR_SYMBOL")
     return bytes(tokens)
 
 def benchmark(claims,train_ids):

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from provenance import ProvenanceError, build_provenance, verify_provenance, canonical_json_bytes
+from provenance import ProvenanceError, build_provenance, verify_provenance, canonical_json_bytes, _manifest_digest
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = (ROOT / "fixtures/source_record.json").read_bytes()
@@ -21,6 +21,9 @@ MAPPINGS = [
 
 
 class Phase2Tests(unittest.TestCase):
+    def reseal_manifest(self, manifest):
+        manifest["manifest_sha256"] = _manifest_digest(manifest)
+
     def bundle(self, source=SOURCE, raw=RAW, mappings=MAPPINGS):
         return build_provenance([source], {source["id"]: raw}, mappings)
 
@@ -99,8 +102,16 @@ class Phase2Tests(unittest.TestCase):
     def test_unsafe_snapshot_path_rejected(self):
         manifest, _ = self.bundle()
         manifest["snapshots"][0]["path"] = "../outside.bin"
+        self.reseal_manifest(manifest)
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(ProvenanceError, "UNSAFE_SNAPSHOT_PATH"):
+                verify_provenance(manifest, Path(tmp))
+
+    def test_manifest_mutation_without_resealing_is_rejected(self):
+        manifest, _ = self.bundle()
+        manifest["field_provenance"].pop()
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ProvenanceError, "MANIFEST_INTEGRITY_MISMATCH"):
                 verify_provenance(manifest, Path(tmp))
 
     def test_float_rejected_in_canonical_hash_scope(self):
@@ -114,6 +125,7 @@ class Phase2Tests(unittest.TestCase):
     def test_field_source_must_match_snapshot_source(self):
         manifest, snapshots = self.bundle()
         manifest["field_provenance"][0]["source_id"] = "OTHER-SOURCE"
+        self.reseal_manifest(manifest)
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for rel, data in snapshots.items():
@@ -126,6 +138,7 @@ class Phase2Tests(unittest.TestCase):
     def test_digest_scope_and_field_hash_mutation(self):
         manifest, snapshots = self.bundle()
         manifest["field_provenance"][0]["source_locator"]["value_sha256"] = "0" * 64
+        self.reseal_manifest(manifest)
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for rel, data in snapshots.items():
