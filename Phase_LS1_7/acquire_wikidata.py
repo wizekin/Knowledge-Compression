@@ -1,6 +1,6 @@
 """Acquire English Wikidata Lexeme Sense usage examples as a pinned SPARQL TSV snapshot."""
 from __future__ import annotations
-import argparse,hashlib,json,time,urllib.parse,urllib.request
+import argparse,hashlib,json,time,urllib.parse,urllib.request,urllib.error
 from pathlib import Path
 
 QUERY='''PREFIX dct: <http://purl.org/dc/terms/>
@@ -26,15 +26,23 @@ SELECT ?lexeme ?lemma ?pos ?sense ?example WHERE {
   FILTER(LANG(?lemma)="en" && LANG(?example)="en")
 } ORDER BY ?lexeme ?sense ?example'''
 
-def acquire(output,limit=5000,max_pages=10):
+def acquire(output,limit=15000,max_pages=1):
     output=Path(output); output.parent.mkdir(parents=True,exist_ok=True)
     endpoint="https://query.wikidata.org/sparql"
     chunks=[]; total=0
     for page in range(max_pages):
         query=QUERY+f" LIMIT {limit} OFFSET {page*limit}"
         url=endpoint+"?"+urllib.parse.urlencode({"query":query,"format":"text/tab-separated-values"})
-        req=urllib.request.Request(url,headers={"User-Agent":"KnowledgeCompression-LS17/1.0 (research benchmark; contact via GitHub)","Accept":"text/tab-separated-values"})
-        with urllib.request.urlopen(req,timeout=90) as response: data=response.read()
+        req=urllib.request.Request(url,headers={"User-Agent":"KnowledgeCompression-LS17/1.0 (research benchmark; https://github.com/wizekin/Knowledge-Compression)","Accept":"text/tab-separated-values"})
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req,timeout=120) as response: data=response.read()
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code != 429 or attempt == 2: raise
+                retry_after=exc.headers.get("Retry-After")
+                delay=max(65,int(retry_after)) if retry_after and retry_after.isdigit() else 65*(attempt+1)
+                time.sleep(delay)
         if page==0:
             chunks.append(data)
         else:
@@ -51,6 +59,6 @@ def acquire(output,limit=5000,max_pages=10):
     output.with_suffix(output.suffix+".provenance.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     return report
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument("--output",required=True); p.add_argument("--limit",type=int,default=5000); p.add_argument("--max-pages",type=int,default=10)
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument("--output",required=True); p.add_argument("--limit",type=int,default=15000); p.add_argument("--max-pages",type=int,default=1)
     a=p.parse_args(); print(json.dumps(acquire(a.output,a.limit,a.max_pages),indent=2))
 if __name__=="__main__": main()
