@@ -35,7 +35,7 @@ class WiCImportTests(unittest.TestCase):
             self.assertIn('"label": false', lines[0])
 
     def test_inflected_target_surface_is_accepted(self):
-        self.assertEqual(_target_span("the worker carries boxes", 2, "carry"), (12, 19))
+        self.assertEqual(_target_span("the worker carries boxes", 2, "carry"), (11, 18))
 
     def test_import_fails_closed_on_out_of_range_target_index(self):
         with tempfile.TemporaryDirectory() as directory:
