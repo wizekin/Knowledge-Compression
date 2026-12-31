@@ -9,10 +9,10 @@ INPUTS=[REPO/"Phase_4/output/pattern_registry/literal_surface_rules_capsule.json
 class Phase5Tests(unittest.TestCase):
  def setUp(self): self.capsules=[json.loads(p.read_bytes()) for p in INPUTS]
  def reseal(self, encoded):
-  header_end=encoded.index(b"\\n",3)+1
+  header_end=encoded.index(b"\n",3)+1
   body=encoded[header_end:-32]
   raster=body+hashlib.sha256(body).digest()
-  return b"P4\\n8 "+str(len(raster)).encode()+b"\\n"+raster
+  return b"P4\\n8 "+str(len(raster)).encode()+b"\n"+raster
  def test_all_nine_glyphs_are_unique(self): self.assertEqual(len({glyph(i) for i in range(1,10)}),9)
  def test_codebook_covers_nine_collections(self): self.assertEqual((len(COLLECTIONS),len(CODES)),(9,9))
  def test_both_capsules_roundtrip_exactly(self):
@@ -44,7 +44,7 @@ class Phase5Tests(unittest.TestCase):
  def test_legacy_v1_pbm_remains_decodable(self):
   import json
   encoded=encode_capsule(self.capsules[0])
-  header_end=encoded.index(b"\\n",3)+1
+  header_end=encoded.index(b"\n",3)+1
   raster=encoded[header_end:-32]
   pos=8
   glen=int.from_bytes(raster[pos:pos+4],"big"); pos+=4
@@ -52,8 +52,8 @@ class Phase5Tests(unittest.TestCase):
   grammar["version"]="1.0.0"
   grammar["envelope_layout"]="magic; grammar length+JSON; envelope length+JSON; record count; records"
   grammar_bytes=json.dumps(grammar,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
-  legacy=b"KCVL5\\x00\\x00\\x01"+len(grammar_bytes).to_bytes(4,"big")+grammar_bytes+raster[pos:]
-  old=b"P4\\n8 "+str(len(legacy)).encode()+b"\\n"+legacy
+  legacy=b"KCVL5\x00\x00\x01"+len(grammar_bytes).to_bytes(4,"big")+grammar_bytes+raster[pos:]
+  old=b"P4\\n8 "+str(len(legacy)).encode()+b"\n"+legacy
   self.assertEqual(canonical_bytes(decode_pbm(old)),canonical_bytes(self.capsules[0]))
  def test_single_bit_payload_corruption_is_detected(self):
   p=bytearray(encode_capsule(self.capsules[0])); p[-33]^=1
