@@ -222,9 +222,9 @@ def decode_png_rgb(data: bytes) -> tuple[int, int, list[tuple[int, int, int]]]:
 
 def decode_image_rgb(data: bytes) -> tuple[int, int, list[tuple[int, int, int]]]:
     """Decode supported PNG with stdlib or JPEG with the pinned Pillow dependency."""
-    if data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
         return decode_png_rgb(data)
-    if data.startswith(b"\\xff\\xd8"):
+    if data.startswith(b"\xff\xd8"):
         try:
             from io import BytesIO
             from PIL import Image
