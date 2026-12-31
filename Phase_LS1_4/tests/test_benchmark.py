@@ -91,7 +91,9 @@ class EvaluationMetricTests(unittest.TestCase):
                 self.lemma_calls = 0
             def lookup(self, surface, pos=None):
                 self.lookup_calls += 1
-                return {"surface": surface, "pos": pos}
+                return {"surface": surface, "pos": pos, "senses": [
+                    {"sense_id": "s1", "definition_gloss": 'a definition "an example sentence"'}
+                ]}
             def lemmatize(self, surface, pos=None):
                 self.lemma_calls += 1
                 return [{"lemma": surface.casefold()}]
@@ -100,7 +102,9 @@ class EvaluationMetricTests(unittest.TestCase):
 
         raw = CountingLexicon()
         cached = CachedLexicon(raw)
-        self.assertEqual(cached.lookup("Banks", "n"), cached.lookup("Banks", "n"))
+        first = cached.lookup("Banks", "n")
+        self.assertEqual(first, cached.lookup("Banks", "n"))
+        self.assertEqual(first["senses"][0]["definition_gloss"], "a definition")
         self.assertEqual(cached.lemmatize("Banks", "n"), cached.lemmatize("Banks", "n"))
         self.assertEqual(raw.lookup_calls, 1)
         self.assertEqual(raw.lemma_calls, 1)
