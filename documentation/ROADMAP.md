@@ -261,9 +261,9 @@ Main Phase 7 foundation packet (`Phase_7/`) implements fixed-width, unsigned var
 
 The LS-1.1 implementation adds an independent recount of the pinned WNDB index/data files and checks those counts against the SQLite import. It also adds an optional Phase 3 lexical sidecar that records all lexicon-supported lemma/POS candidates and all available senses for each source token, preserving exact source offsets. It does not alter canonical claims or residuals and does not perform contextual sense selection, parsing, or compositional semantics. The publisher's repository-level totals (136,018 words and 348,517 relations) remain unreconciled with the WNDB counts; matching the WNDB source files to SQLite is an importer-integrity result, not proof of publisher-wide completeness.
 
-The next semantic capability target is context-sensitive candidate ranking with explicit abstention and a traceable evidence path. It must not promote a lexical association to a knowledge claim without a separately validated relation structure. No human annotation, human adjudication, LLM or embedding dependency is required.
+The contextual ranking and role-hypothesis stages are now implemented in LS-1.2/LS-1.3 on the open consolidated PR stack. The next gate is an independent, licensed WSD-compatible corpus for source-separated evaluation before LS-1.7. Lexical associations must not be promoted to knowledge claims without a separately validated relation structure. No human annotation, human adjudication, LLM or embedding dependency is required.
 
-## 8.1 Expanded lexical-semantic work in the open PR stack
+## Lexical-semantic work in the open PR stack
 
 The following work is implemented and CI-validated on the consolidated `phase-ls-eval-foundation` branch, but PRs #11–#16 remain open and unmerged. Treat it as the proposed next repository state, not as code already present on `main`.
 
