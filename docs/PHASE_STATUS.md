@@ -59,6 +59,15 @@ The prior output incorrectly marked approximate measurements D01 (~120 km) and D
 
 D21 (>50 km) is represented as a lower-bound threshold reference, not an exact assertion.
 
+
+## Main Phase 6 external natural-image follow-up — verified 31 December 2026
+
+- GitHub Actions run [53022391060](https://github.com/wizekin/Knowledge-Compression/actions/runs/53022391060) succeeded: 14/14 Phase 6 tests passed, the synthetic-fixture benchmark completed, and the NASA-backed external experiment completed with its report uploaded (artifact ID 18353376869).
+- The external Wikidata snapshot contained 1,057 unique claims and 781 entities. The benchmark generated 2,114 exact structured queries (1,057 positive and 1,057 negative). All eight strategies returned exact claim/evidence IDs for all queries; this is exact lookup conformance, not semantic or factual validation.
+- NASA Apollo 8 Earthrise photograph, credit NASA/Bill Anders: JPEG 80,048 bytes, 1,280×1,280 pixels, SHA-256 `28abd6a32f8d3a0f848072e32c7a1c268e4fe21e68d81ce5b49e74586f1dea22`. The benchmark records source page, asset URL, NASA media-use guidance and attribution. JPEG decoding uses pinned Pillow 11.1.0; PNG support remains standard-library.
+- Natural-image patch addressing used 37.45 mean navigation operations/query and 178,214 serialized bytes including the complete image. Natural-image forest used 16.00 node visits/query and 220,181 bytes. Numeric ID used 1.00 operation/query and 106,229 bytes; graph adjacency used 5.99 and 68,868 bytes; synthetic canvas used 25.34 and 99,271 bytes; seeded-random address used 17.81 and 99,272 bytes. Synthetic/random forests used 12.00 node visits/query and 139,629/139,630 bytes.
+- **Decision:** Phase 6 is complete for the defined machine-only exact structured-ID retrieval experiment. The tested natural-image address and forest variants did not outperform simpler controls in navigation cost or storage. Preserve this negative result; do not adopt image-derived addressing or forest navigation. No natural-language understanding, semantic image recognition, factual truth, or compression advantage is established. See `Phase_6/EXTERNAL_FOLLOWUP_RESULTS.md`.
+
 ## Completion rule
 
 A phase becomes complete only after its phase-specific tests pass, its actual execution succeeds, output integrity and provenance are checked, and review items are honestly documented.
