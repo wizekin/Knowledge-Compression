@@ -79,6 +79,7 @@ def build_dataset(database_path: str | Path, output_path: str | Path,
                 "SELECT synset_id, pos, gloss FROM synsets ORDER BY synset_id"
             ).fetchall()
             rows: dict[str, dict] = {}
+            lemma_sense_cache: dict[tuple[str, str], list] = {}
             for synset in synsets:
                 gloss = synset["gloss"] or ""
                 examples = []
@@ -114,15 +115,30 @@ def build_dataset(database_path: str | Path, output_path: str | Path,
                         matched_members = sorted(token_lemmas & single_word_members)
                         if not matched_members:
                             continue
-                        lookup = lexicon.lookup(surface, pos=synset["pos"])
-                        matching_senses = [
-                            s for s in lookup.get("senses", [])
-                            if s["synset_id"] == synset["synset_id"]
-                        ]
-                        if not matching_senses:
+                        candidate_senses = []
+                        for candidate_lemma in sorted(token_lemmas):
+                            cache_key = (candidate_lemma, synset["pos"])
+                            if cache_key not in lemma_sense_cache:
+                                lemma_sense_cache[cache_key] = conn.execute(
+                                    "SELECT lemma, sense_order, synset_id FROM lexemes "
+                                    "WHERE lemma=? AND pos=? ORDER BY sense_order, synset_id",
+                                    cache_key
+                                ).fetchall()
+                            candidate_senses.extend(lemma_sense_cache[cache_key])
+                        if not candidate_senses:
                             continue
-                        sense = matching_senses[0]
                         for lemma in matched_members:
+                            gold_rows = [
+                                sense_row for sense_row in candidate_senses
+                                if sense_row["lemma"] == lemma
+                                and sense_row["synset_id"] == synset["synset_id"]
+                            ]
+                            if not gold_rows:
+                                continue
+                            gold_sense_id = (
+                                str(synset["pos"]) + ":" + lemma + ":"
+                                + str(gold_rows[0]["sense_order"]) + ":" + str(synset["synset_id"])
+                            )
                             identifier = _example_id(
                                 synset["synset_id"], example, lemma, token["start"]
                             )
@@ -135,8 +151,8 @@ def build_dataset(database_path: str | Path, output_path: str | Path,
                                 "target_char_end": token["end"],
                                 "pos": synset["pos"],
                                 "gold_synset_id": synset["synset_id"],
-                                "gold_sense_id": sense["sense_id"],
-                                "candidate_sense_count": len(lookup.get("senses", [])),
+                                "gold_sense_id": gold_sense_id,
+                                "candidate_sense_count": len(candidate_senses),
                                 "source_example_index": example_index,
                                 "label_origin": "OEWN synset-attached gloss example",
                                 "label_assignment": (
