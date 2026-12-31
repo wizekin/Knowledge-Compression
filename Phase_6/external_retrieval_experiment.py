@@ -5,6 +5,9 @@ import hashlib
 import json
 import tempfile
 import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from urllib.error import HTTPError
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -30,13 +33,59 @@ IMAGE_ATTRIBUTION = "Justin Cowart, Earthrise - Apollo 8 (39292646471).png, via 
 IMAGE_LICENSE_URL = "https://creativecommons.org/licenses/by/2.0/"
 
 
-def fetch_bytes(url: str, accept: str = "*/*") -> bytes:
+EXTERNAL_CACHE = Path(__file__).resolve().parent / ".external_cache"
+
+
+def _retry_delay(error: HTTPError, attempt: int) -> float:
+    """Return a bounded delay, preferring the server's Retry-After instruction."""
+    value = error.headers.get("Retry-After") if error.headers else None
+    if value:
+        try:
+            return min(120.0, max(0.0, float(value)))
+        except ValueError:
+            try:
+                retry_at = parsedate_to_datetime(value)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                return min(120.0, max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds()))
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return min(60.0, 2.0 ** attempt)
+
+
+def fetch_bytes(url: str, accept: str = "*/*", cache_dir: Path | None = None,
+                retries: int = 5) -> bytes:
+    """Fetch and cache external bytes, retrying rate limits and transient server errors."""
+    if retries < 0:
+        raise ValueError("RETRIES_MUST_NOT_BE_NEGATIVE")
+    cache = Path(cache_dir) if cache_dir is not None else EXTERNAL_CACHE
+    cache.mkdir(parents=True, exist_ok=True)
+    cache_file = cache / (hashlib.sha256(url.encode("utf-8")).hexdigest() + ".bin")
+    if cache_file.is_file():
+        return cache_file.read_bytes()
+
     request = Request(url, headers={
         "User-Agent": "KnowledgeCompressionResearch/1.0 (reproducible research; contact via GitHub repository)",
         "Accept": accept,
     })
-    with urlopen(request, timeout=90) as response:
-        return response.read()
+    for attempt in range(retries + 1):
+        try:
+            with urlopen(request, timeout=90) as response:
+                data = response.read()
+            if not data:
+                raise ValueError("EMPTY_EXTERNAL_RESPONSE:" + url)
+            temporary = cache_file.with_suffix(".tmp")
+            temporary.write_bytes(data)
+            temporary.replace(cache_file)
+            return data
+        except HTTPError as error:
+            transient = error.code == 429 or 500 <= error.code <= 599
+            if not transient or attempt >= retries:
+                raise
+            delay = _retry_delay(error, attempt)
+            print(f"External source returned HTTP {error.code}; retry {attempt + 1}/{retries} in {delay:g}s.")
+            time.sleep(delay)
+    raise RuntimeError("EXTERNAL_FETCH_RETRIES_EXHAUSTED")
 
 
 def qid(uri: str) -> str:
@@ -134,12 +183,40 @@ def main() -> None:
         raise SystemExit("REPEATS_MUST_BE_POSITIVE")
     query_url = WIKIDATA_ENDPOINT + "?" + urlencode({"query": SPARQL, "format": "json"})
     print("Fetching independent source corpus from Wikidata Query Service...")
-    source_bytes = fetch_bytes(query_url, "application/sparql-results+json")
-    capsule, corpus_meta = build_capsule(source_bytes)
-    if corpus_meta["unique_claims"] < 100:
-        raise SystemExit(f"CORPUS_TOO_SMALL_FOR_FOLLOWUP:{corpus_meta['unique_claims']}<100")
-    print("Fetching CC BY 2.0 Earthrise PNG from Wikimedia Commons...")
-    image_bytes = fetch_bytes(IMAGE_URL, "image/png")
+    try:
+        source_bytes = fetch_bytes(query_url, "application/sparql-results+json")
+        capsule, corpus_meta = build_capsule(source_bytes)
+        if corpus_meta["unique_claims"] < 100:
+            raise SystemExit(f"CORPUS_TOO_SMALL_FOR_FOLLOWUP:{corpus_meta['unique_claims']}<100")
+        print("Fetching CC BY 2.0 Earthrise PNG from Wikimedia Commons...")
+        image_bytes = fetch_bytes(IMAGE_URL, "image/png")
+    except HTTPError as error:
+        # A public source outage/rate limit is an incomplete external experiment,
+        # not a defect in the local retrieval implementation. Report it explicitly.
+        out = Path("Phase_6/output/phase6_external_report.json")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        unavailable = {
+            "phase": "Phase_6",
+            "experiment": "PHASE6_EXTERNAL_WIKIDATA_AND_LICENSED_NATURAL_IMAGE",
+            "status": "EXTERNAL_SOURCE_UNAVAILABLE",
+            "complete": False,
+            "external_fetch": {
+                "status": "FAILED_AFTER_RETRIES",
+                "http_status": error.code,
+                "reason": str(error.reason),
+                "url": error.url,
+                "retry_after": error.headers.get("Retry-After") if error.headers else None
+            },
+            "strategies": [],
+            "interpretation": (
+                "The external-source experiment did not run because a public source "
+                "temporarily refused the request. No retrieval result is claimed. "
+                "Local Phase 6 tests and the synthetic-fixture benchmark remain separate."
+            )
+        }
+        out.write_text(json.dumps(unavailable, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        print(json.dumps(unavailable, indent=2, ensure_ascii=False))
+        return
     decode_png_rgb(image_bytes)
     image_hash = hashlib.sha256(image_bytes).hexdigest()
     with tempfile.TemporaryDirectory(prefix="kc-phase6-external-") as tmp:
