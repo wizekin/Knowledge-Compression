@@ -27,7 +27,7 @@ class Phase5Tests(unittest.TestCase):
  def test_invalid_header_rejected(self):
   with self.assertRaisesRegex(VisualDecodeError,"INVALID_PBM_HEADER"): decode_pbm(b"P4\n7 2\nxx")
  def test_unknown_glyph_rejected(self):
-  p=bytearray(encode_capsule(self.capsules[0])); pos=p.index(b"KCVL5\x00\x00\x01")+8
+  p=bytearray(encode_capsule(self.capsules[0])); pos=p.index(b"KCVL5\x00\x00\x02")+8
   glen=int.from_bytes(p[pos:pos+4],"big"); pos+=4+glen
   elen=int.from_bytes(p[pos:pos+4],"big"); pos+=4+elen+4
   p[pos:pos+8]=b"\x00"*8
@@ -53,7 +53,7 @@ class Phase5Tests(unittest.TestCase):
   grammar["envelope_layout"]="magic; grammar length+JSON; envelope length+JSON; record count; records"
   grammar_bytes=json.dumps(grammar,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
   legacy=b"KCVL5\x00\x00\x01"+len(grammar_bytes).to_bytes(4,"big")+grammar_bytes+raster[pos:]
-  old=b"P4\\n8 "+str(len(legacy)).encode()+b"\n"+legacy
+  old=b"P4\n8 "+str(len(legacy)).encode()+b"\n"+legacy
   self.assertEqual(canonical_bytes(decode_pbm(old)),canonical_bytes(self.capsules[0]))
  def test_single_bit_payload_corruption_is_detected(self):
   p=bytearray(encode_capsule(self.capsules[0])); p[-33]^=1
