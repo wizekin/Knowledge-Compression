@@ -32,11 +32,16 @@ These changes do not suppress implementation failures; they make each test exerc
 
 ## Latest verified execution
 
-On PR #18, commit `91c336b8cfdcec34e0c6fe4449dc2f7bb2aae435`, GitHub Actions run [53020195625](https://github.com/wizekin/Knowledge-Compression/actions/runs/53020195625) completed successfully:
+On PR #18, commit `4c3fbe8f121f6590ba86301cdb37372be980a10e`:
+
+- Repository-wide Actions run [53022391078](https://github.com/wizekin/Knowledge-Compression/actions/runs/53022391078) completed successfully.
 - 130 Python files compiled; 0 syntax errors.
 - 30 phase manifests validated; 0 manifest errors.
-- 42/42 repository unittest suites passed.
+- 42/42 repository unittest suites passed; 0 failures, timeouts or errors.
 - 140/140 frozen hard tests passed; 0 failures, errors or skips.
 - Pinned OEWN 2026 source import and frozen machine-labelled benchmark generation succeeded.
+- The repository-wide runner installed pinned Pillow 11.1.0 for the JPEG conformance test; the PNG decoder remains standard-library.
 
-The separate Phase 6 workflow also completed successfully, but its external-source report is deliberately **incomplete**: Wikimedia Commons returned HTTP 429 after bounded retries, so no real natural-image retrieval result is claimed. The synthetic Phase 6 benchmark and local tests passed. A green workflow here means the failure was handled and reported, not that the unavailable external experiment succeeded.
+Phase 6's NASA-backed external run [53022391060](https://github.com/wizekin/Knowledge-Compression/actions/runs/53022391060) also completed successfully: 14/14 Phase 6 tests, synthetic benchmark, and NASA JPEG external benchmark. The report records 1,057 Wikidata claims, 781 entities, 2,114 exact structured queries, and a measured 1,280×1,280 NASA Earthrise JPEG. The natural-image address and forest variants did not beat simpler controls in navigation cost or storage; see `Phase_6/EXTERNAL_FOLLOWUP_RESULTS.md`.
+
+The repository-wide and Phase 6 runs above verified the code at commit `4c3fbe8f121f6590ba86301cdb37372be980a10e`. Subsequent changes to Phase 6 result documentation and the roadmap do not alter benchmark code; the latest PR head remains subject to its newly triggered CI runs. PR #18 remains open and unmerged.
