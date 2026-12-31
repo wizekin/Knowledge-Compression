@@ -89,6 +89,10 @@ def evaluate(database_path: str | Path, benchmark_path: str | Path,
     instances = _load_jsonl(benchmark_path)
     results = {"ls_1_2": [], "ls_1_3": []}
     errors = {"ls_1_2": [], "ls_1_3": []}
+    # Many target occurrences can share one source example. Analyze each exact
+    # example only once, then reuse the span-indexed decisions for all targets.
+    analysis_cache: dict[str, tuple[dict, dict]] = {}
+    sense_cache: dict[tuple[str, str], list] = {}
 
     with Lexicon(database_path) as lexicon:
         for item in instances:
@@ -98,7 +102,10 @@ def evaluate(database_path: str | Path, benchmark_path: str | Path,
             if text[start:end] != surface:
                 raise ValueError(f"Frozen target span mismatch for instance {item['id']}")
 
-            senses = lexicon.lookup(surface, pos=item["pos"]).get("senses", [])
+            sense_key = (surface, item["pos"])
+            if sense_key not in sense_cache:
+                sense_cache[sense_key] = lexicon.lookup(surface, pos=item["pos"]).get("senses", [])
+            senses = sense_cache[sense_key]
             candidate_ids = {s["synset_id"] for s in senses}
             if item["gold_synset_id"] not in candidate_ids:
                 raise ValueError(
@@ -106,17 +113,23 @@ def evaluate(database_path: str | Path, benchmark_path: str | Path,
                     f"{item['gold_synset_id']}"
                 )
             ambiguity = "polysemous" if len(candidate_ids) > 1 else "single_sense"
-            contextual = analyze_contextual_senses(text, lexicon)
-            c_result = next((x for x in contextual["results"]
-                             if x["char_start"] == start and x["char_end"] == end), None)
+            if text not in analysis_cache:
+                contextual = analyze_contextual_senses(text, lexicon)
+                compositional = analyze_compositional_context(text, lexicon)
+                contextual_by_span = {
+                    (x["char_start"], x["char_end"]): x
+                    for x in contextual["results"]
+                }
+                compositional_by_span = {
+                    (token["char_start"], token["char_end"]): token
+                    for sentence in compositional["sentences"]
+                    for token in sentence["tokens"]
+                }
+                analysis_cache[text] = (contextual_by_span, compositional_by_span)
+            contextual_by_span, compositional_by_span = analysis_cache[text]
+            c_result = contextual_by_span.get((start, end))
             c_prediction, c_status = _decision(c_result, "selected_by_lexical_overlap")
-
-            compositional = analyze_compositional_context(text, lexicon)
-            g_result = next((
-                token for sentence in compositional["sentences"]
-                for token in sentence["tokens"]
-                if token["char_start"] == start and token["char_end"] == end
-            ), None)
+            g_result = compositional_by_span.get((start, end))
             g_prediction, g_status = _decision(g_result, "selected_by_role_weighted_overlap")
             role_names = sorted({r["role"] for r in (g_result or {}).get("grammatical_roles", [])})
             role_group = "+".join(role_names) if role_names else "no_target_role_hypothesis"
