@@ -77,6 +77,9 @@ def canonicalize(rows: Iterable[dict]) -> list[dict]:
         row["label"] = parse_label(row["label"])
         if "pos" in raw and raw["pos"] is not None:
             row["pos"] = str(raw["pos"]).strip().lower()
+        for surface_key in ("target1_surface", "target2_surface"):
+            if surface_key in raw:
+                row[surface_key] = str(raw[surface_key])
         if not all((row["id"], row["source"], row["domain"], row["lemma"],
                     row["sentence1"], row["sentence2"])):
             raise ValueError(f"Row {index} contains an empty required value")
