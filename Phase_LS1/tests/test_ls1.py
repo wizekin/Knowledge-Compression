@@ -175,7 +175,7 @@ class LS1LexicalFoundationTests(unittest.TestCase):
     def test_source_provenance_is_recorded(self):
         metadata = self.lexicon.metadata()
         self.assertEqual(metadata["source_sha256"], self.digest)
-        self.assertIn("Open English WordNet", metadata["resource"])
+        self.assertEqual(metadata["resource"], "synthetic test fixture")
         self.assertEqual(self.result["counts"]["synsets"], 13)
         self.assertEqual(self.result["counts"]["dangling_relation_targets"], 0)
 
