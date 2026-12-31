@@ -180,25 +180,39 @@ def _wilson(successes: int, total: int, z: float = 1.96):
     return [max(0.0, center-radius), min(1.0, center+radius)]
 
 
-def classification_metrics(gold: list[bool], predicted: list[bool]) -> dict:
+def parse_prediction(value):
+    if value is None or value == "abstain":
+        return None
+    return parse_label(value)
+
+
+def classification_metrics(gold: list[bool], predicted: list[bool | None]) -> dict:
     if len(gold) != len(predicted) or not gold:
         raise ValueError("Gold and prediction arrays must be non-empty and equal length")
-    tp = sum(g and p for g, p in zip(gold, predicted))
-    tn = sum((not g) and (not p) for g, p in zip(gold, predicted))
-    fp = sum((not g) and p for g, p in zip(gold, predicted))
-    fn = sum(g and (not p) for g, p in zip(gold, predicted))
-    n = len(gold)
-    accuracy = (tp + tn) / n
+    selected = [(g, p) for g, p in zip(gold, predicted) if p is not None]
+    tp = sum(g and p for g, p in selected)
+    tn = sum((not g) and (not p) for g, p in selected)
+    fp = sum((not g) and p for g, p in selected)
+    fn = sum(g and (not p) for g, p in selected)
+    n, covered = len(gold), len(selected)
+    correct = tp + tn
+    accuracy = correct / n
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
     tnr = tn / (tn + fp) if tn + fp else 0.0
-    return {"instances": n, "correct": tp + tn, "incorrect": fp + fn,
-            "accuracy": accuracy, "accuracy_wilson_95_ci": _wilson(tp + tn, n),
-            "balanced_accuracy": (recall + tnr) / 2, "precision_positive_same": precision,
-            "recall_positive_same": recall, "f1_positive_same": f1,
-            "true_same": sum(gold), "true_different": n - sum(gold),
-            "tp": tp, "tn": tn, "fp": fp, "fn": fn}
+    return {"instances": n, "selected": covered, "abstained": n - covered,
+            "coverage": covered / n, "correct_selected": correct,
+            "selective_accuracy": correct / covered if covered else None,
+            "accuracy_abstentions_count_wrong": accuracy,
+            "accuracy_wilson_95_ci": _wilson(correct, n),
+            "selective_accuracy_wilson_95_ci": _wilson(correct, covered),
+            "balanced_accuracy_on_selected": (recall + tnr) / 2 if covered else None,
+            "precision_positive_same": precision, "recall_positive_same": recall,
+            "f1_positive_same": f1, "true_same": sum(gold),
+            "true_different": n - sum(gold), "tp": tp, "tn": tn, "fp": fp, "fn": fn}
+
+
 
 
 def _exact_binomial_two_sided(k: int, n: int) -> float:
@@ -250,7 +264,7 @@ def build_report(rows: list[dict], prediction_maps: dict[str, dict[str, bool]]) 
             missing = sorted({r["id"] for r in test} - set(mapping))
             extra = sorted(set(mapping) - {r["id"] for r in test})
             raise ValueError(f"Prediction ID mismatch for {name}: missing={missing[:5]}, extra={extra[:5]}")
-        systems[name] = [parse_label(mapping[r["id"]]) for r in test]
+        systems[name] = [parse_prediction(mapping[r["id"]]) for r in test]
     metrics = {name: classification_metrics(gold, predictions)
                for name, predictions in systems.items()}
     source_groups = defaultdict(list)
