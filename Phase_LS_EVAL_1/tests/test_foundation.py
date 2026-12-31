@@ -88,6 +88,17 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(text,"The bank lends money. A bank floods.")
         self.assertEqual(text[links[0]["start"]:links[0]["end"]],"bank")
         self.assertEqual(text[links[1]["start"]:links[1]["end"]],"bank")
+
+    def test_repeated_mentions_in_one_document_get_distinct_ids(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t); page={"page_id":1,"title":"Finance","revision_id":11,"domain":"economics",
+              "wikitext":"The [[Bank|bank]] stores money. The [[Bank|bank]] stores money."}
+            snap=root/"s.jsonl"; snap.write_text(json.dumps(page)+"\n")
+            build_wiki(snap,root/"records.jsonl")
+            records=[json.loads(x) for x in (root/"records.jsonl").read_text().splitlines()]
+            self.assertEqual(len(records),2)
+            self.assertEqual(len({x["id"] for x in records}),2)
+
     def test_wikipedia_adapter_creates_machine_weak_entity_labels(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t); pages=[
