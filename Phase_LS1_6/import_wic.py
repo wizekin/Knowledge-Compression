@@ -63,7 +63,8 @@ def import_wic(archive_path: Path, output_path: Path) -> dict:
     with output_path.open("w", encoding="utf-8", newline="\n") as stream:
         for row in rows:
             stream.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
-    return {"source": "WiC-v1.0", "archive_sha256": __import__("hashlib").sha256(
+    return {"source": "WiC-v1.0", "archive_filename": archive_path.name,
+            "archive_sha256": __import__("hashlib").sha256(
                 archive_path.read_bytes()).hexdigest(),
             "normalized_instances": len(rows),
             "splits": {s: sum(r["split"] == s for r in rows)
