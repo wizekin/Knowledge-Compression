@@ -118,7 +118,7 @@ def patch_archive(tests_dir: Path) -> None:
     s = replace_once(s, old_gold, new_gold, "different-route-gold-contract")
     s = replace_once(
         s,
-        '        self.assertFalse(p.get("time") == g.get("time"), "scorer\\'s comparison treats None and absent as equal")',
+        """        self.assertFalse(p.get("time") == g.get("time"), "scorer's comparison treats None and absent as equal")""",
         '        self.assertFalse(m.exact_equal(p, g), "scorer must distinguish a present null field from an absent field")\n'
         '        self.assertFalse(m.exact_equal({"value": 1}, {"value": True}), "scorer must distinguish bool from int")',
         "type-exact-scorer-test",
