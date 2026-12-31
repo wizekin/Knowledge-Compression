@@ -73,12 +73,12 @@ def _create_schema(conn: sqlite3.Connection) -> None:
     """)
 
 
-def build_database(source_zip: str | Path, database_path: str | Path) -> dict:
+def build_database(source_zip: str | Path, database_path: str | Path, expected_sha256: str = SOURCE_SHA256) -> dict:
     source_zip = Path(source_zip)
     database_path = Path(database_path)
     database_path.parent.mkdir(parents=True, exist_ok=True)
     archive_digest = sha256_file(source_zip)
-    if archive_digest != SOURCE_SHA256:
+    if archive_digest != expected_sha256:
         raise ValueError(f"OEWN archive SHA-256 mismatch: {archive_digest}")
 
     if database_path.exists():
