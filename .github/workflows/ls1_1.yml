@@ -10,6 +10,7 @@ on:
       - "Phase_LS1_4/**"
       - "Phase_LS1_5/**"
       - "Phase_LS1_6/**"
+      - "Phase_LS_EVAL_1/**"
       - "Phase_3/**"
       - ".github/workflows/ls1_1.yml"
   pull_request:
@@ -52,6 +53,8 @@ jobs:
       - name: Run LS-1.6 relation-aware evidence tests
         if: hashFiles('Phase_LS1_6/**') != ''
         run: python -m unittest discover -s Phase_LS1_6/tests -v
+      - name: Run LS evaluation-foundation tests
+        run: python -m compileall -q Phase_LS_EVAL_1 && python -m unittest discover -s Phase_LS_EVAL_1/tests -v
       - name: Run LS-1 lexical foundation tests
         run: python -m unittest discover -s Phase_LS1/tests -v
       - name: Download pinned OEWN 2026 WNDB
