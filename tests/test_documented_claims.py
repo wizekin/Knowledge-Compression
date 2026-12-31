@@ -244,7 +244,7 @@ class DocumentedClaimsStressTests(unittest.TestCase):
     def test_byte_pair_grammar_rejects_truncated_varint(self):
         with self.assertRaisesRegex(PatternError, "TRUNCATED_VARINT"):
             byte_pair_grammar_decode(
-                b'{"format":"KC-BYTE-PAIR-GRAMMAR","rules":[]}', b"\x80"
+                b'{"encoding":"varint","format":"KC-BYTE-PAIR-GRAMMAR","rules":[]}', b"\x80"
             )
 
     def test_pbm_carrier_round_trips_structured_capsule_independently(self):
@@ -358,7 +358,9 @@ class DocumentedClaimsStressTests(unittest.TestCase):
             1,
             {},
         )
-        self.assertEqual(result["correct"], 2)
+        self.assertEqual(result["correct"], 0)
+        self.assertEqual(result["ambiguous_query_count"], 2)
+        self.assertEqual(result["returned_claim_ids"], ["CLM-1", "CLM-2", "CLM-1", "CLM-2"])
 
 
 if __name__ == "__main__":
