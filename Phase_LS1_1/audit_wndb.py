@@ -29,7 +29,7 @@ def parse_data_record(fields: list[str], file_pos: str) -> dict:
         raise ValueError(f"Invalid synset type: {ss_type}")
     if file_pos == "a" and ss_type not in {"a", "s"}:
         raise ValueError("Adjective data file contains a non-adjective synset")
-    if file_pos != "adj" and ss_type != file_pos:
+    if file_pos != "a" and ss_type != file_pos:
         raise ValueError(f"Synset type {ss_type} does not match data.{file_pos}")
     try:
         word_count = int(fields[3], 16)
