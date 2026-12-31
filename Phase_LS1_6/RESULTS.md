@@ -27,7 +27,7 @@ Overall includes single-sense cases; their selected correctness is structurally 
 | LS-1.5 | 35/400 | 8.75% | 18 | 17 | 51.43% | 4.50% |
 | LS-1.6 | 34/400 | 8.50% | 20 | 14 | 58.82% | 5.00% |
 
-Relative to LS-1.5, LS-1.6 selected one fewer polysemous target, with two more correct selections and three fewer incorrect selections. This is a small descriptive difference on the frozen sample, not proof of statistical superiority. The 95% Wilson intervals for LS-1.5 (42.22–73.63%) and LS-1.6 (42.22–73.63%? use exact interval below) must be read from the machine report; they overlap. No paired significance test was run.
+Relative to LS-1.5, LS-1.6 selected one fewer polysemous target, with two more correct selections and three fewer incorrect selections. This is a small descriptive difference on the frozen sample, not proof of statistical superiority. The 95% Wilson intervals are 35.57–67.01% for LS-1.5 and 42.22–73.63% for LS-1.6. They overlap; no paired significance test was run.
 
 LS-1.6 polysemous selective accuracy Wilson 95% interval: 42.22–73.63%. LS-1.5 interval: 35.57–67.01%. They overlap. Polysemous all-instance accuracy is 5.00%, so 95% of polysemous instances still receive no correct selection.
 

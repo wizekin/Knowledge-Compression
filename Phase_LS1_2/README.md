@@ -22,7 +22,7 @@ This is a Lesk-style lexical-overlap baseline, not a complete semantic model. It
 
 ## Evaluation
 
-Seven deterministic tests use a synthetic lexicon fixture to check financial and river senses of “bank”, ties, absent evidence, unknown words, sentence boundaries and determinism. These are algorithm conformance tests, not a real-resource accuracy benchmark. A full-resource test must be run on the pinned OEWN resource and reported separately; no human annotation is required or implied.
+Seven deterministic tests use a synthetic lexicon fixture to check financial and river senses of “bank”, ties, absent evidence, unknown words, sentence boundaries and determinism. These are algorithm conformance tests, not a real-resource accuracy benchmark. The full-resource comparison was subsequently run through LS-1.4 on the frozen 800-example OEWN-derived benchmark; see [LS-1.4 results](../Phase_LS1_4/RESULTS.md). This remains intrinsic evaluation with source-inherited labels, not independent external WSD validation.
 
 ## Project connection
 

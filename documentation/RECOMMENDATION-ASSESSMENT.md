@@ -1,5 +1,7 @@
 # Comparative Assessment of Knowledge Compression Review Recommendations
 
+> **Current-status note (31 December 2026):** This document records an earlier review of the repository and its then-current roadmap; it is not the current phase-status authority. The lexical-semantic track has since advanced through LS-1.6 and LS-EVAL-1 on the consolidated `phase-ls-eval-foundation` branch. PRs #11–#16 remain open and unmerged. Use [the authoritative roadmap](ROADMAP.md), [phase index](PHASES/README.md), and [current LS track overview](LEXICAL-SEMANTIC-TRACK.md) for current status and evidence.
+
 **Assessment date:** 30 December 2026  
 **Sources:** Library file Knowledge compression review.txt (123,244 bytes; 1,986 lines) and templates.py (2,993 bytes).  
 **Repository snapshot:** main, commit 2e00992c47d8d91330bab835252b1bccba2d1038.  
