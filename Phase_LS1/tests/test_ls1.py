@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from build_lexicon import build_database
-from lexicon import Lexicon, normalize_lemma, tokenize
+from lexicon import Lexicon, RELATION_NAMES, normalize_lemma, tokenize
 
 
 def _index_line(lemma, pos, offsets):
@@ -166,6 +166,11 @@ class LS1LexicalFoundationTests(unittest.TestCase):
     def test_unknown_inflection_does_not_create_a_lemma(self):
         self.assertEqual(self.lexicon.lemmatize("florped", pos="v"), [])
         self.assertEqual(self.lexicon.lookup("florped")["ambiguity_status"], "not_in_lexicon")
+
+    def test_all_preserved_common_pointer_symbols_have_names(self):
+        self.assertEqual(RELATION_NAMES["\\"], "pertainym_or_derived_from_adjective")
+        self.assertEqual(RELATION_NAMES["!"], "antonym")
+        self.assertEqual(RELATION_NAMES["@i"], "instance_hypernym")
 
     def test_invalid_pos_is_rejected(self):
         with self.assertRaises(ValueError):
