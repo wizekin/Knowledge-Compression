@@ -75,6 +75,8 @@ def canonicalize(rows: Iterable[dict]) -> list[dict]:
         row["sentence1"] = str(row["sentence1"]).strip()
         row["sentence2"] = str(row["sentence2"]).strip()
         row["label"] = parse_label(row["label"])
+        if "pos" in raw and raw["pos"] is not None:
+            row["pos"] = str(raw["pos"]).strip().lower()
         if not all((row["id"], row["source"], row["domain"], row["lemma"],
                     row["sentence1"], row["sentence2"])):
             raise ValueError(f"Row {index} contains an empty required value")
@@ -254,10 +256,12 @@ def build_report(rows: list[dict], prediction_maps: dict[str, dict[str, bool]]) 
     source_groups = defaultdict(list)
     domain_groups = defaultdict(list)
     lemma_groups = defaultdict(list)
+    pos_groups = defaultdict(list)
     for index, row in enumerate(test):
         source_groups[row["source"]].append(index)
         domain_groups[row["domain"]].append(index)
         lemma_groups[row["lemma"]].append(index)
+        pos_groups[row.get("pos", "unspecified")].append(index)
     def grouped(groups):
         return {key: {name: classification_metrics([gold[i] for i in indexes],
                     [values[i] for i in indexes]) for name, values in systems.items()}
@@ -275,6 +279,7 @@ def build_report(rows: list[dict], prediction_maps: dict[str, dict[str, bool]]) 
                        "sealed_test": len(test)},
             "test_metrics": metrics, "by_source": grouped(source_groups),
             "by_domain": grouped(domain_groups), "by_lemma": grouped(lemma_groups),
+            "by_pos": grouped(pos_groups),
             "paired_comparisons": comparisons, "duplicate_audit": audit,
             "baseline_policy": "Majority labels are estimated from train/development/validation only.",
             "interpretation_limit": "Binary same/different contextual-meaning discrimination is not identical to fine-grained WordNet WSD."}
