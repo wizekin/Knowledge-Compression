@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 from collections import defaultdict
@@ -19,7 +20,7 @@ from contextual_wsd import analyze_contextual_senses
 from compositional_context import analyze_compositional_context
 
 FORMAT = "KC-LS12-LS13-BENCHMARK-RESULT"
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 EXAMPLE_SPAN_RE = re.compile(r'"[^"]*"')
 
 
@@ -94,6 +95,20 @@ def _decision(result: dict, selected_status: str) -> tuple[str | None, str]:
     return (ranked[0].get("synset_id") if ranked else None), status
 
 
+def _wilson_interval(successes: int, total: int, z: float = 1.96):
+    if total == 0:
+        return None
+    p = successes / total
+    z2 = z * z
+    denominator = 1.0 + z2 / total
+    center = (p + z2 / (2.0 * total)) / denominator
+    radius = (
+        z * math.sqrt((p * (1.0 - p) + z2 / (4.0 * total)) / total)
+        / denominator
+    )
+    return [max(0.0, center - radius), min(1.0, center + radius)]
+
+
 def _metrics(rows: list[dict]) -> dict:
     total = len(rows)
     selected = [x for x in rows if x["predicted_synset_id"] is not None]
@@ -111,6 +126,69 @@ def _metrics(rows: list[dict]) -> dict:
         "selective_accuracy": correct / len(selected) if selected else None,
         "accuracy_all_instances_abstentions_count_wrong": correct_all / total if total else 0.0,
         "incorrect_selected": len(selected) - correct,
+        "coverage_wilson_95_ci": _wilson_interval(len(selected), total),
+        "selective_accuracy_wilson_95_ci": _wilson_interval(correct, len(selected)),
+        "accuracy_all_instances_wilson_95_ci": _wilson_interval(correct_all, total),
+    }
+
+
+def _paired_comparison(ls12_rows: list[dict], ls13_rows: list[dict]) -> dict:
+    left = {row["id"]: row for row in ls12_rows}
+    right = {row["id"]: row for row in ls13_rows}
+    if set(left) != set(right):
+        raise ValueError("Paired systems were not evaluated on identical instance IDs")
+    both_selected = ls12_only = ls13_only = neither = 0
+    both_agree = both_disagree = 0
+    both_correct = ls12_only_correct = ls13_only_correct = neither_correct = 0
+    for identifier in sorted(left):
+        a, b = left[identifier], right[identifier]
+        a_selected = a["predicted_synset_id"] is not None
+        b_selected = b["predicted_synset_id"] is not None
+        a_correct = a["predicted_synset_id"] == a["gold_synset_id"]
+        b_correct = b["predicted_synset_id"] == b["gold_synset_id"]
+        if a_selected and b_selected:
+            both_selected += 1
+            if a["predicted_synset_id"] == b["predicted_synset_id"]:
+                both_agree += 1
+            else:
+                both_disagree += 1
+        elif a_selected:
+            ls12_only += 1
+        elif b_selected:
+            ls13_only += 1
+        else:
+            neither += 1
+        if a_correct and b_correct:
+            both_correct += 1
+        elif a_correct:
+            ls12_only_correct += 1
+        elif b_correct:
+            ls13_only_correct += 1
+        else:
+            neither_correct += 1
+    return {
+        "same_instance_count": len(left),
+        "selection_table": {
+            "both_selected": both_selected,
+            "ls_1_2_only_selected": ls12_only,
+            "ls_1_3_only_selected": ls13_only,
+            "neither_selected": neither,
+        },
+        "prediction_agreement_when_both_selected": {
+            "both_selected": both_selected,
+            "same_synset_prediction": both_agree,
+            "different_synset_prediction": both_disagree,
+            "agreement_rate": both_agree / both_selected if both_selected else None,
+        },
+        "correctness_comparison": {
+            "both_correct": both_correct,
+            "ls_1_2_only_correct": ls12_only_correct,
+            "ls_1_3_only_correct": ls13_only_correct,
+            "neither_correct": neither_correct,
+            "correct_selection_delta_ls_1_3_minus_ls_1_2": (
+                ls13_only_correct - ls12_only_correct
+            ),
+        },
     }
 
 
@@ -238,6 +316,7 @@ def evaluate(database_path: str | Path, benchmark_path: str | Path,
             "human_adjudication_by_this_project": False,
             "upstream_resource_is_editorially_curated": True,
             "statistical_significance_test": False,
+            "paired_results": _paired_comparison(results["ls_1_2"], results["ls_1_3"]),
             "interpretation": (
                 "Intrinsic performance on source-derived OEWN examples only. "
                 "Do not interpret as broad natural-language WSD accuracy."
