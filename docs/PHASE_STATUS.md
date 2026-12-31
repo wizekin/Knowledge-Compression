@@ -434,3 +434,14 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Adverb coverage is especially low (3/200, 1.50%). Predicate-target selection is 38/327 with 26 correct, 12 incorrect; roles are system-generated diagnostics, not independent gold.
 - Interpretation: retain LS-1.5 as a conservative candidate scorer/abstention policy for further testing, not as a proven general WSD improvement. OEWN source-derived benchmark limitations remain. No compression or visual-carrier claim.
 - **Status: implementation and full benchmark CI passed.** The final RESULTS.md and status/roadmap documentation updates after the run are documentation-only and were not separately rerun in CI.
+
+
+## LS-1.6 — Independent lexical-semantic evaluation
+
+- Implemented official archive importers for WiC v1.0 and MCL-WiC English-English; source-provided train/validation/test splits are preserved. Both source archives and normalized inputs are SHA-256 recorded in the frozen manifest.
+- Combined frozen secondary external-reference benchmark: 17,466 pairs (13,428 train, 1,638 validation, 2,400 test); canonical SHA-256 `786c4d646e66a9719253485c2c3fb55c06a59d2173c2e92fd66ccd2b34fa28c8`. Duplicate audit found one exact duplicate group within WiC training, zero near duplicates at Jaccard 0.90, and no cross-split leakage.
+- GitHub Actions run 53026600165 completed the full pipeline, including OEWN lexical database build, archive downloads, normalization, freeze gate, LS-1.2/1.3/1.5 predictions, evaluation and artifact upload. LS-1.6 standard-library suite: 25/25 tests passed.
+- Overall held-out test (2,400 pairs): global-majority baseline 50.00%; lemma-majority baseline 48.79%; LS-1.2 2.96% all-instance accuracy (4.33% coverage; 68.27% selective accuracy); LS-1.3 20.17% (36.54% coverage; 55.19% selective); LS-1.5 2.88% (4.25% coverage; 67.65% selective).
+- All three methods significantly underperformed the global-majority baseline under paired exact McNemar tests. LS-1.3 was better than LS-1.2/1.5 but still poor. LS-1.5 did not significantly differ from LS-1.2 (p=0.50). No model is accepted as a general lexical-semantic solution based on this test.
+- **Label provenance limitation:** WiC and MCL-WiC have upstream human-curated/manual labels. The project used fixed labels without human annotation, adjudication, or participants. These results are secondary external-reference evidence only; they do not meet the machine-labelled primary benchmark requirement.
+- **Status: secondary external-reference evaluation complete; primary machine-labelled benchmark from at least two independent licensed sources remains pending.** See `Phase_LS1_6/EXTERNAL_REFERENCE_RESULTS.md`.
