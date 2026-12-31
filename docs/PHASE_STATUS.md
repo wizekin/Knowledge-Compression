@@ -423,3 +423,12 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Adverb coverage is especially low (3/200, 1.50%). Predicate-target selection is 38/327 with 26 correct, 12 incorrect; roles are system-generated diagnostics, not independent gold.
 - Interpretation: retain LS-1.5 as a conservative candidate scorer/abstention policy for further testing, not as a proven general WSD improvement. OEWN source-derived benchmark limitations remain. No compression or visual-carrier claim.
 - **Status: implementation and full benchmark CI passed.** The final RESULTS.md and status/roadmap documentation updates after the run are documentation-only and were not separately rerun in CI.
+
+
+## LS-1.6 — Relation-aware lexical evidence (implementation pending CI)
+
+- Added an independent LS-1.6 scorer that retains LS-1.5 candidate-contrastive definition/member evidence and adds terms from an allowlist of direct semantic-relation neighbours.
+- Relation-derived terms are discounted by a fixed 0.5 multiplier and must discriminate across candidate neighbourhoods; terms shared across every candidate contribute zero. Existing score/margin thresholds remain unchanged, so relation-only evidence cannot bypass the conservative minimum-score gate.
+- Quoted examples are removed from related synset glosses. The evaluator verifies the exact LS-1.4 benchmark SHA-256, target spans and POS-specific candidate counts.
+- Added standard-library tests for base evidence, relation evidence, discounting, shared relation terms, repeated context terms and invalid input. No pytest, human labels, LLM labels or embeddings.
+- Full-resource benchmark results are pending GitHub Actions. No accuracy or coverage improvement is claimed yet.
