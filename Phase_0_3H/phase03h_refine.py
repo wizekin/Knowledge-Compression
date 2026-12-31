@@ -150,8 +150,8 @@ def enrich_sentence(src, pred, prior_by_id, manifest_by_id):
             add_refinement('QUALIFIER_PRESERVATION', {field:value}, [ev], 'Retains the source qualifier as an operator; the numeric value is not treated as an exact equality.')
 
     if sid == 'D21':
-        c1 = add_ev(find_first(sentence, r'([0-9]+)\s+kilometers', 'converted_pipeline_distance'))
-        c2 = add_ev(find_first(sentence, r'([0-9]+)\s+kilometers', 'newly_constructed_distance'))
+        c1 = add_ev(find_first(sentence, r'([0-9]+)\s+kilometers\s+of which were converted', 'converted_pipeline_distance'))
+        c2 = add_ev(find_first(sentence, r'([0-9]+)\s+kilometers\s+were newly constructed', 'newly_constructed_distance'))
         def numeric_span(ev):
             if not ev or not ev.get('text'):
                 return None
