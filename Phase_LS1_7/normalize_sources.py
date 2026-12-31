@@ -51,7 +51,8 @@ def read_wikidata_tsv(path):
         required={"lexeme","lemma","pos","sense","example"}
         if not reader.fieldnames or not required.issubset({name.lstrip("?") for name in reader.fieldnames}):
             raise ValueError("Wikidata TSV must contain lexeme, lemma, pos, sense, example columns")
-        for row in reader:
+        for raw in reader:
+            row={key.lstrip("?"):value for key,value in raw.items()}
             emit("Wikidata-Lexemes",row["sense"],row["lemma"],row["pos"],row["example"],
                  row["lexeme"],out,seen)
     return out
