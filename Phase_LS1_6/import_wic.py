@@ -2,24 +2,23 @@
 from __future__ import annotations
 import argparse
 import json
+import re
 import zipfile
 from pathlib import Path
 from benchmark_core import canonicalize
 
 
 def _target_span(sentence: str, token_index: int, target: str) -> tuple[int, int]:
-    tokens = sentence.split()
-    if token_index < 0 or token_index >= len(tokens):
+    matches = list(re.finditer(r"\\S+", sentence))
+    if token_index < 0 or token_index >= len(matches):
         raise ValueError(f"WiC target token index {token_index} outside sentence")
-    token = tokens[token_index]
+    match = matches[token_index]
+    token = match.group(0)
     if token.casefold() != target.casefold():
         raise ValueError(
             f"WiC target mismatch at token {token_index}: expected {target!r}, found {token!r}"
         )
-    start = 0
-    for token in tokens[:token_index]:
-        start += len(token) + 1
-    return start, start + len(token)
+    return match.start(), match.end()
 
 
 def import_wic(archive_path: Path, output_path: Path) -> dict:
