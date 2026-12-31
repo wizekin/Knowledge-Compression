@@ -349,3 +349,15 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Verified generated report: Phase_LS0/output/ls0_report.json (blob SHA 87f4c10361cfc6e24a535091beeb4bb0de59cede). It records 12 probes: 2 exact configured matches, 10 preserved residuals, 0 other outcomes. The two positive controls matched; all ten variation probes remained residuals.
 - The report is deterministic for the frozen fixture/spec/source hashes. The result is a bounded diagnostic of exact-rule coverage, not semantic accuracy or generalization.
 - **Status: complete for baseline characterization; no lexical-semantic improvement has yet been implemented.**
+
+
+## LS-1 — Versioned lexical foundation (automated validation pending)
+
+- Added a deterministic importer for the checksum-pinned Open English WordNet 2026 core WNDB release (9,620,739-byte release asset; SHA-256 `8a53511788bc8c93192bb4abb27a9a0bc257cebe09bfece2a1f6b364d350fb20`).
+- The importer creates a local SQLite lexical index containing lemma/POS/sense ordering, synset definitions/glosses, same-synset members, typed WordNet pointers including lexical source/target indices, and irregular morphology exception mappings.
+- Added Unicode NFKC/casefold lookup normalization, span-preserving tokenization, WordNet-style suffix candidate generation validated against known lemmas, and full sense enumeration. The API returns possible lexical POS categories, not a grammatical POS tag.
+- Ambiguous words are not collapsed: all indexed senses are returned. Same-synset members are sense-bound and not treated as universal synonyms.
+- Added isolated WNDB fixture tests for polysemy/POS ambiguity, relation preservation, regular and irregular morphology, normalization, exact token-span reconstruction, unknown-word abstention, digest enforcement and provenance.
+- Full source archive is downloaded and checksum-verified at execution time; SQLite is an Actions artifact/local build output and is intentionally not committed to Git. The JSON report records resource and database hashes.
+- No sentence-level semantics, contextual word-sense disambiguation, factual validation, human annotation, LLM or embedding model is introduced.
+- **Status: implementation added; full-resource run and CI verification pending.**
