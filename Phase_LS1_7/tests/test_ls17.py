@@ -19,7 +19,7 @@ def examples():
             lemma=f"lemma{i:02d}"
             for sense in ("sense-a","sense-b"):
                 for j in range(2):
-                    text=f"The {lemma} example sentence number {j} for {sense}."
+                    text=f"The {source} {lemma} example sentence number {j} for {sense}."
                     import hashlib
                     eid=hashlib.sha256((source+sense+text).encode()).hexdigest()
                     rows.append({"source":source,"sense_id":sense,"lemma":lemma,"pos":"noun",
