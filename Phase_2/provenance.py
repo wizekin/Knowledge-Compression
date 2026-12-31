@@ -220,20 +220,23 @@ def build_provenance(source_records: list[dict], source_documents: dict[str, byt
 
 def verify_provenance(manifest: dict, snapshot_root: Path, source_documents_expected: dict[str, bytes] | None = None,
                       canonical_projection: dict | None = None) -> dict:
+    _need(isinstance(manifest, dict), "INVALID_MANIFEST", "manifest must be an object")
     _need(manifest.get("format") == FORMAT and manifest.get("version") == VERSION, "UNSUPPORTED_PROVENANCE_VERSION", "format/version mismatch")
     _need(manifest.get("digest_algorithm") == DIGEST, "UNSUPPORTED_DIGEST", "only sha256 is supported")
-    _need(isinstance(manifest, dict), "INVALID_MANIFEST", "manifest must be an object")
     _need(isinstance(manifest.get("manifest_sha256"), str) and manifest.get("manifest_sha256") == _manifest_digest(manifest),
           "MANIFEST_INTEGRITY_MISMATCH", "manifest contents do not match their declared digest")
     snapshot_rows = manifest.get("snapshots")
     _need(isinstance(snapshot_rows, list), "INVALID_SNAPSHOTS", "snapshots must be an array")
     _need(manifest.get("declared_snapshot_count") == len(snapshot_rows), "SNAPSHOT_COUNT_MISMATCH", "declared snapshot count differs")
     _need(all(isinstance(row, dict) for row in snapshot_rows), "INVALID_SNAPSHOT_ROW", "snapshot rows must be objects")
+    for row in snapshot_rows:
+        _need(isinstance(row.get("snapshot_id"), str) and row.get("snapshot_id"), "INVALID_SNAPSHOT_ID", "snapshot ID must be a non-empty string")
     by_id = {row.get("snapshot_id"): row for row in snapshot_rows}
-    _need(None not in by_id and len(by_id) == len(snapshot_rows), "DUPLICATE_SNAPSHOT_ID", "snapshot IDs must be unique")
+    _need(len(by_id) == len(snapshot_rows), "DUPLICATE_SNAPSHOT_ID", "snapshot IDs must be unique")
     loaded = {}
     for sid, row in by_id.items():
-        rel = PurePosixPath(row.get("path", ""))
+        _need(isinstance(row.get("path"), str) and bool(row.get("path")), "INVALID_SNAPSHOT_PATH", sid)
+        rel = PurePosixPath(row["path"])
         _need(not rel.is_absolute() and ".." not in rel.parts, "UNSAFE_SNAPSHOT_PATH", str(rel))
         root = snapshot_root.resolve()
         path = (root / Path(*rel.parts)).resolve()
@@ -257,7 +260,8 @@ def verify_provenance(manifest: dict, snapshot_root: Path, source_documents_expe
     _need(manifest.get("declared_field_mapping_count") == len(field_rows), "FIELD_MAPPING_COUNT_MISMATCH", "declared field mapping count differs")
     _need(all(isinstance(row, dict) for row in field_rows), "INVALID_FIELD_ROW", "field provenance rows must be objects")
     mapping_ids = [r.get("mapping_id") for r in field_rows]
-    _need(None not in mapping_ids and len(mapping_ids) == len(set(mapping_ids)), "DUPLICATE_MAPPING_ID", "mapping IDs must be unique")
+    _need(all(isinstance(mid, str) and mid for mid in mapping_ids), "INVALID_MAPPING_ID", "mapping IDs must be non-empty strings")
+    _need(len(mapping_ids) == len(set(mapping_ids)), "DUPLICATE_MAPPING_ID", "mapping IDs must be unique")
     source_keys = [(r.get("source_id"), r.get("source_locator", {}).get("pointer")) for r in field_rows]
     target_keys = [(r.get("source_id"), r.get("canonical_target", {}).get("pointer")) for r in field_rows]
     _need(len(source_keys) == len(set(source_keys)), "DUPLICATE_SOURCE_FIELD_MAPPING", "source field mapped more than once")
