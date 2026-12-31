@@ -132,7 +132,8 @@ def main():
     p.add_argument("--output",required=True); p.add_argument("--manifest",required=True); p.add_argument("--provenance",required=True)
     p.add_argument("--per-sense-cap",type=int,default=8); p.add_argument("--per-lemma-cap",type=int,default=80)
     a=p.parse_args(); rows=read_examples(a.input); registry=json.loads(Path(a.registry).read_text(encoding="utf-8"))
-    pairs,overlap=build(rows,registry,a.per_sense_cap,a.per_lemma_cap)\n    provenance=json.loads(Path(a.provenance).read_text(encoding="utf-8"))\n    if set(provenance.get("sources",{})) != set(SOURCES): raise ValueError("Raw archive provenance for both sources is required")
+    pairs,overlap=build(rows,registry,a.per_sense_cap,a.per_lemma_cap)
+    provenance=json.loads(Path(a.provenance).read_text(encoding="utf-8"))\n    if set(provenance.get("sources",{})) != set(SOURCES): raise ValueError("Raw archive provenance for both sources is required")
     out=Path(a.output); out.parent.mkdir(parents=True,exist_ok=True)
     payload="".join(json.dumps(r,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n" for r in pairs)
     out.write_text(payload,encoding="utf-8",newline="\n")
@@ -142,7 +143,8 @@ def main():
       "split_counts":dict(Counter(r["split"] for r in pairs)),
       "source_counts":dict(Counter(r["source"] for r in pairs)),
       "label_counts":dict(Counter(str(r["label"]).lower() for r in pairs)),
-      "source_example_count":len(rows),"duplicate_audit":overlap,\n      "source_provenance":provenance,"source_provenance_sha256":hashlib.sha256(Path(a.provenance).read_bytes()).hexdigest(),
+      "source_example_count":len(rows),"duplicate_audit":overlap,
+      "source_provenance":provenance,"source_provenance_sha256":hashlib.sha256(Path(a.provenance).read_bytes()).hexdigest(),
       "label_provenance":"Deterministically generated from explicit sense identity in source records; no human annotation/adjudication."}
     Path(a.manifest).write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print(json.dumps(manifest,indent=2))
