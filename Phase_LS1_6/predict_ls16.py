@@ -42,6 +42,13 @@ def _by_span(results: list[dict]) -> dict:
     return {(row["char_start"], row["char_end"]): row for row in results}
 
 
+def target_result_or_abstain(results_by_span: dict, start: int, end: int) -> dict:
+    result = results_by_span.get((start, end))
+    if result is not None:
+        return result
+    return {"status": "abstained_target_span_not_tokenized", "ranked_senses": []}
+
+
 def _sentence_targets(sentence: str, start: int, end: int, pos: str,
                       method: str, lexicon, cache: dict) -> dict | None:
     key = (sentence, start, end, pos) if method in ("ls12", "ls15") else sentence
@@ -82,15 +89,11 @@ def predict(database: Path, benchmark: Path, output_dir: Path) -> dict:
             for method in caches:
                 targets = []
                 for sentence, start, end in spans:
-                    result = _sentence_targets(sentence, start, end, pos,
-                                               method, lexicon, caches[method])
-                    if result is None:
-                        # If the source span does not align exactly with this
-                        # method's tokenizer, do not guess which sub-token is
-                        # the target. Preserve the case as an explicit abstention.
-                        result = {"status": "abstained_target_span_not_tokenized",
-                                  "ranked_senses": []}
-                    targets.append(result)
+                    result_map = _sentence_targets(sentence, start, end, pos,
+                                                   method, lexicon, caches[method])
+                    targets.append(target_result_or_abstain(
+                        { (start, end): result_map } if result_map is not None else {},
+                        start, end))
                 selected_status = {
                     "ls12": "selected_by_lexical_overlap",
                     "ls13": "selected_by_role_weighted_overlap",
