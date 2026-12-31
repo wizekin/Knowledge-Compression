@@ -1,8 +1,8 @@
 # Knowledge Compression — Authoritative Roadmap
 
-**Revision:** LS-1.2 adds deterministic contextual word-sense ranking with explicit overlap evidence and abstention; full-resource validation pending, 31 December 2026.  
+**Revision:** LS-1.3 adds shallow grammatical-role hypotheses and role-weighted contextual sense ranking; validation pending, 31 December 2026.  
 **Current implementation stage:** Main Phases 1–7 remain preserved as bounded artifacts. Phase 7.1 did not establish a storage advantage over the strongest tested baseline. LS-0 completed its baseline audit. LS-1's checksum-pinned Open English WordNet 2026 WNDB import and SQLite lexical index passed 14/14 fixture tests and a full-resource Actions run. It provides normalization, validated lemma candidates, possible POS, sense enumeration and typed lexical pointers. The synset count matches the publisher's core figure; lexical-entry and relation counts do not, and remain explicitly unreconciled.  
-**Current research status:** The current Phase 3 text path uses exact, case-sensitive, explicitly configured full-line patterns with declared entity aliases and two slots. The structured JSON path maps declared fields but does not infer missing meanings. Canonical capsules can represent typed entities, predicates, ordered roles, claims, qualifiers, polarity and modality; representational capacity is not language interpretation. General compositional semantics, robust grammatical analysis, coreference and paraphrase recognition remain unimplemented. LS-1.2 adds only a limited Lesk-style lexical-overlap baseline for contextual sense ranking.  
+**Current research status:** The current Phase 3 text path uses exact, case-sensitive, explicitly configured full-line patterns with declared entity aliases and two slots. The structured JSON path maps declared fields but does not infer missing meanings. Canonical capsules can represent typed entities, predicates, ordered roles, claims, qualifiers, polarity and modality; representational capacity is not language interpretation. General compositional semantics, robust grammatical analysis, coreference and paraphrase recognition remain unimplemented. LS-1.2 adds a Lesk-style lexical-overlap baseline; LS-1.3 adds shallow POS-guided role hypotheses and role-weighted lexical evidence, not a full parser.  
 **Next action:** Build a contextual lexical-semantic layer that uses sentence evidence to constrain candidate senses without guessing, then evaluate it on frozen machine-only tests. The LS-1.1 WNDB audit verifies import integrity against WNDB files only; publisher cross-format word/relation count differences remain unresolved. Phase 7.2 remains paused. Phase 7.2 remains paused. Pause Phase 7.2 and other compression-first work unless a later experiment directly enables or measures lexical-semantic knowledge quality. Preserve the PBM/natural-image objective as a downstream carrier research goal, not a substitute for understanding the information being carried.
 
 ## 1. Authority and scope
@@ -270,6 +270,17 @@ The next semantic capability target is context-sensitive candidate ranking with 
 LS-1.2 implements a deterministic Lesk-style baseline. For each token, it compares normalized terms in the surrounding punctuation-delimited sentence with each candidate sense's WordNet gloss and same-synset members. Candidate scores are unique-term overlap counts, not probabilities. Selection requires a nonzero score and a one-point margin over the runner-up; weak evidence and ties cause abstention. Each result records context tokens, candidate sense IDs, scores, overlapping terms, thresholds and selection status. The Phase 3 lexical sidecar includes these results without changing claims, residuals, source bytes or provenance.
 
 Seven deterministic fixture tests cover two senses of “bank”, tie/weak-evidence abstention, unknown words, sentence boundaries and determinism. They are algorithm conformance tests, not a semantic accuracy benchmark. Full-resource Actions validation is pending. The method does not parse syntax, resolve coreference, compose sentence meaning or establish facts.
+
+
+### LS-1.3 — Grammatical roles and compositional context
+
+LS-1.3 investigates whether shallow grammatical-role evidence can improve contextual sense ranking. A deterministic rule-based analyzer uses LS-1 POS candidates and local surface order to propose subject, predicate, direct-object, prepositional-object, noun-modifier and simple copular-complement roles. Predicate frames link candidate subjects and objects by token index. Role assignments retain the rule that generated them.
+
+A separate role-aware scorer compares sense gloss/member terms with context lemmas, weighting matches according to the proposed role (predicate 3; subject/direct object/prepositional object/complement 2; noun modifier/other context 1). The weights are hand-specified heuristics, not learned values or probabilities. Ties and weak evidence abstain. LS-1.2's unweighted score remains available as a baseline.
+
+Seven deterministic fixtures test subject/object/prepositional roles, noun modifiers, role-weighted sense ranking, abstention, exact spans and determinism. These are conformance tests, not semantic accuracy evidence. Full-resource validation and a frozen licensed machine-labelled benchmark comparison remain pending. Passive voice, coordination, relative clauses, nested clauses and long-distance dependencies are not robustly handled. No canonical claims are generated.
+
+The role-labelled frames are candidate typed structures for later mathematical pattern and visual-carrier research; no image encoding or visual usefulness is demonstrated.
 
 ### 30 December 2026 — Phase 7.1 implementation
 
