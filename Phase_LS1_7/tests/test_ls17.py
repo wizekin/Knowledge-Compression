@@ -52,6 +52,12 @@ class BenchmarkTests(unittest.TestCase):
         for row in rows:
             self.assertEqual(row["label"],row["sense_ids"][0]==row["sense_ids"][1])
         self.assertFalse(overlap["cross_source_overlap_examples_removed"])
+        from collections import Counter
+        per_lemma=Counter()
+        for row in rows: per_lemma[(row["source"],row["lemma"],row["pos"],row["label"])]+=1
+        groups={(s,l,p) for s,l,p,_ in per_lemma}
+        for key in groups:
+            self.assertEqual(per_lemma[(*key,True)],per_lemma[(*key,False)])
 
     def test_lemma_is_never_split_across_partitions(self):
         rows,_=build(examples(),REGISTRY)
