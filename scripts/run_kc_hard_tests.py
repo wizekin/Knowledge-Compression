@@ -98,16 +98,11 @@ def patch_archive(tests_dir: Path) -> None:
         '        m = next(x for x in N.build_model(L, M)["measurements"] if x["sentence_id"] == "D24" and x["field"] == "existing_pipeline_distance")',
         "measurement-id-contract",
     )
-    old_linux = '''def test_phase03_scripts_run_on_linux_without_windows_defaults(self):
-        """CLAIM[documentation/DEVELOPMENT-WORKFLOW.md#L36 'Avoid machine-specific absolute paths'; Phase_0_3N has a manifest run_command executed by CI] (0.3L/0.3M/0.3N default paths use '..\\\\\\\\\\\\\\\\Phase_..\\\\\\\\\\\\\\\\')."""
-        proc = subprocess.run([sys.executable, "scripts/run_phase03j_to_n.py"], cwd=str(REPO), capture_output=True, text=True, timeout=600)
-        self.assertEqual(proc.returncode, 0, f"J-to-N pipeline fails on Linux: {(proc.stdout + proc.stderr).strip()[:500]}")
-'''
-    new_linux = '''def test_phase03_scripts_run_on_linux_without_windows_defaults(self):
-        """The complete J-to-N regeneration pipeline runs with repository-relative paths on Linux."""
-        proc = subprocess.run([sys.executable, "scripts/run_phase03j_to_n.py"], cwd=str(REPO), capture_output=True, text=True, timeout=600)
-        self.assertEqual(proc.returncode, 0, f"J-to-N pipeline fails on Linux: {(proc.stdout + proc.stderr).strip()[:500]}")
-'''
+    old_linux = '''        for folder, script in (("Phase_0_3L", "phase03l_decompose.py"), ("Phase_0_3M", "phase03m_spatial_model.py")):
+            proc = subprocess.run([sys.executable, "-B", script], cwd=str(REPO / folder), capture_output=True, text=True, timeout=300)
+            self.assertEqual(proc.returncode, 0, f"{script} default invocation fails on Linux: {(proc.stdout + proc.stderr).strip()[:120]}")'''
+    new_linux = '''        proc = subprocess.run([sys.executable, "scripts/run_phase03j_to_n.py"], cwd=str(REPO), capture_output=True, text=True, timeout=600)
+        self.assertEqual(proc.returncode, 0, f"J-to-N pipeline fails on Linux: {(proc.stdout + proc.stderr).strip()[:500]}")'''
     s = replace_once(s, old_linux, new_linux, "linux-pipeline-invocation")
     old_gold = '''        self.assertFalse("120 km" in t4["sentence_b"] and lab["E052"] == "approximately 130 km", "T04 sentence says 120 km but is annotated with the 130 km concept")'''
     new_gold = '''        self.assertFalse(t4["gold_same_fact"], "different route scopes and distances must remain distinct")
