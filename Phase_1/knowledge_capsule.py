@@ -275,6 +275,7 @@ def validate_capsule(obj: dict) -> dict:
         _nonempty_string(pred, p+".predicate_ref")
         if pred not in indexes["PREDICATE"]: _fail("UNRESOLVED_REFERENCE",p+".predicate_ref",f"predicate {pred!r} does not resolve")
         roles=indexes["PREDICATE"][pred]["ordered_roles"]
+        role_types = indexes["PREDICATE"][pred]["role_types"]
         args=c.get("arguments"); _array(args,p+".arguments")
         got=[]
         for i,arg in enumerate(args):
