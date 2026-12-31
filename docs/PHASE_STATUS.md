@@ -449,7 +449,7 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 
 ### Consolidated regression run
 
-GitHub Actions run 52919801897 succeeded. It passed **115 standard-library tests** across Phase 3, LS-1.1–LS-1.6, LS-EVAL-1 and LS-1, then completed pinned OEWN download/import/audit, historical frozen WSD benchmark rebuild, LS-1.2/LS-1.3/LS-1.5/LS-1.6 evaluations, Phase 3 lexical/compositional integration and artifact upload.
+GitHub Actions run 52919801897 succeeded with **115 standard-library tests**. The later consolidated run 52923552121 also succeeded with **115/115 tests** across Phase 3, LS-1.1–LS-1.6, LS-EVAL-1 and LS-1, then completed pinned OEWN download/import/audit, historical frozen WSD benchmark rebuild, LS-1.2/LS-1.3/LS-1.5/LS-1.6 evaluations, Phase 3 lexical/compositional integration and artifact upload. The latest integrated lexical artifact ID is 18312626671.
 
 ### Required interpretation
 
