@@ -80,6 +80,18 @@ class BenchmarkTests(unittest.TestCase):
         self.assertNotIn("shared-Wikidata-Lexemes",{r["example_id"] for r in kept})
         self.assertNotIn("shared-Simple-Wiktionary-Wiktextract",{r["example_id"] for r in kept})
 
+    def test_near_duplicate_cross_source_examples_are_removed(self):
+        rows=examples()
+        first=next(row for row in rows if row["source"]=="Wikidata-Lexemes")
+        second=next(row for row in rows if row["source"]=="Simple-Wiktionary-Wiktextract")
+        first["example"]="alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon"
+        second["example"]="alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau omega"
+        first["example_id"]="near-wikidata"; second["example_id"]="near-wiktionary"
+        kept,report=audit_and_filter_cross_source(rows)
+        self.assertGreaterEqual(len(report["near_cross_source_pairs"]),1)
+        self.assertNotIn("near-wikidata",{r["example_id"] for r in kept})
+        self.assertNotIn("near-wiktionary",{r["example_id"] for r in kept})
+
     def test_freeze_rejects_label_that_disagrees_with_sense_ids(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); rows,_=build(examples(),REGISTRY)
