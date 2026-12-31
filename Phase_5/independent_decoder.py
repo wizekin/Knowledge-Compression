@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, re
 from knowledge_capsule import validate_capsule
-MAGIC=b"KCVL5\x00\x00\x02"
+MAGIC=b"KCVL5\x00\x00\x02"\nLEGACY_MAGIC=b"KCVL5\x00\x00\x01"
 COLLECTIONS=(("sources","SOURCE"),("entities","ENTITY"),("predicates","PREDICATE"),("claims","CLAIM"),("evidence","EVIDENCE"),("excerpts","EXCERPT"),("contexts","CONTEXT"),("patterns","PATTERN"),("visual_bindings","VISUAL_BINDING"))
 class VisualDecodeError(ValueError): pass
 
@@ -36,18 +36,25 @@ def decode_pbm(data:bytes)->dict:
     if not m: raise VisualDecodeError("INVALID_PBM_HEADER")
     height=int(m.group(1)); raster=data[m.end():]
     if len(raster)!=height: raise VisualDecodeError("PBM_RASTER_LENGTH_MISMATCH")
-    if len(raster) < 32: raise VisualDecodeError("MISSING_STREAM_INTEGRITY_DIGEST")
-    body, digest = raster[:-32], raster[-32:]
-    if hashlib.sha256(body).digest() != digest:
-        raise VisualDecodeError("STREAM_INTEGRITY_MISMATCH")
-    raster = body
-    pos=0
-    if raster[:len(MAGIC)]!=MAGIC: raise VisualDecodeError("INVALID_VISUAL_MAGIC")
-    pos=len(MAGIC)
+    if raster.startswith(MAGIC):
+        if len(raster) < 32: raise VisualDecodeError("MISSING_STREAM_INTEGRITY_DIGEST")
+        body, digest = raster[:-32], raster[-32:]
+        if hashlib.sha256(body).digest() != digest:
+            raise VisualDecodeError("STREAM_INTEGRITY_MISMATCH")
+        raster = body
+        expected_version = "1.1.0"
+        expected_envelope_layout = "magic; grammar length+JSON; envelope length+JSON; record count; records; trailing SHA-256 of all preceding stream bytes"
+        pos = len(MAGIC)
+    elif raster.startswith(LEGACY_MAGIC):
+        expected_version = "1.0.0"
+        expected_envelope_layout = "magic; grammar length+JSON; envelope length+JSON; record count; records"
+        pos = len(LEGACY_MAGIC)
+    else:
+        raise VisualDecodeError("INVALID_VISUAL_MAGIC")
     glen,pos=_u32(raster,pos)
     if pos+glen>len(raster): raise VisualDecodeError("TRUNCATED_GRAMMAR")
     grammar=json.loads(raster[pos:pos+glen], object_pairs_hook=_json_no_duplicate_keys); pos+=glen
-    if grammar.get("format")!="KC-VISUAL-LANGUAGE" or grammar.get("version")!="1.1.0" or grammar.get("glyph_size")!=[8,8]: raise VisualDecodeError("UNSUPPORTED_VISUAL_GRAMMAR")
+    if grammar.get("format")!="KC-VISUAL-LANGUAGE" or grammar.get("version")!=expected_version or grammar.get("glyph_size")!=[8,8]: raise VisualDecodeError("UNSUPPORTED_VISUAL_GRAMMAR")
     symbols=grammar.get("symbols")
     expected=[{"code":i+1,"collection":name,"record_type":kind} for i,(name,kind) in enumerate(COLLECTIONS)]
     if symbols!=expected or grammar.get("collection_order")!=[name for name,_ in COLLECTIONS]:
@@ -56,7 +63,7 @@ def decode_pbm(data:bytes)->dict:
         raise VisualDecodeError("INVALID_CARRIER_LAYOUT")
     if grammar.get("record_layout")!="8 glyph rows; 4-byte big-endian JSON length; canonical UTF-8 JSON record":
         raise VisualDecodeError("INVALID_RECORD_LAYOUT")
-    if grammar.get("envelope_layout")!="magic; grammar length+JSON; envelope length+JSON; record count; records; trailing SHA-256 of all preceding stream bytes":
+    if grammar.get("envelope_layout")!=expected_envelope_layout:
         raise VisualDecodeError("INVALID_ENVELOPE_LAYOUT")
     sm={}
     for item in symbols:
