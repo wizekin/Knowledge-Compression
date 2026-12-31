@@ -11,6 +11,7 @@ from typing import Any
 
 from lexicon import tokenize
 from contextual_wsd import analyze_contextual_senses
+from compositional_context import analyze_compositional_context
 
 
 FORMAT = "KC-PHASE3-LEXICAL-ANNOTATIONS"
@@ -33,6 +34,9 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
         content = raw_line[:-2] if raw_line.endswith("\r\n") else raw_line[:-1] if raw_line.endswith(("\n", "\r")) else raw_line
         contextual = analyze_contextual_senses(content, lexicon)
         contextual_by_span = {(x["char_start"], x["char_end"]): x for x in contextual["results"]}
+        compositional = analyze_compositional_context(content, lexicon)
+        compositional_by_span = { (t["char_start"], t["char_end"]): t
+            for sentence in compositional["sentences"] for t in sentence["tokens"] }
         rows = []
         for token in tokenize(content):
             if token["kind"] != "word":
@@ -59,6 +63,7 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
                 "lexical_status": lookup["ambiguity_status"],
                 "lemmas": lemmas, "senses": senses,
                 "contextual_sense_analysis": contextual_by_span.get((token["start"], token["end"])),
+                "grammatical_context_analysis": compositional_by_span.get((token["start"], token["end"])),
             })
             token_count += 1
             found_count += bool(lemmas)
@@ -79,10 +84,12 @@ def analyze_source(source_bytes: bytes, lexicon: Any) -> dict:
                    "tokens_with_lexical_candidates": found_count,
                    "tokens_without_lexical_candidates": token_count - found_count},
         "contextual_wsd_summary": _contextual_summary(lines),
+        "compositional_context_summary": _compositional_summary(lines),
         "lines": lines,
-        "contextual_wsd_method": "Lesk-style gloss/member overlap; scores are not probabilities; ties/weak evidence abstain",
+        "contextual_wsd_method": "LS-1.2 Lesk-style gloss/member overlap; scores are not probabilities; ties/weak evidence abstain",
+        "compositional_context_method": "LS-1.3 shallow POS-guided role hypotheses and role-weighted gloss/member overlap; heuristic only",
         "limitations": [
-            "Contextual ranking is a lexical-overlap baseline, not syntactic or compositional semantic understanding.",
+            "LS-1.2 contextual ranking is a lexical-overlap baseline; LS-1.3 role hypotheses are shallow heuristics, not a dependency parse or compositional semantic model.",
             "No sentence parsing, compositional semantics, coreference or factual verification.",
             "Lexical matches do not establish entity identity, synonymy in context, or claim meaning.",
             "Annotations do not alter Phase 3 claims, residuals, source bytes or provenance.",
@@ -98,3 +105,4 @@ def _contextual_summary(lines: list[dict]) -> dict:
             status = analysis.get("status", "missing")
             statuses[status] = statuses.get(status, 0) + 1
     return {"token_decisions": sum(statuses.values()), "by_status": dict(sorted(statuses.items()))}
+\n\ndef _compositional_summary(lines: list[dict]) -> dict:\n    statuses = {}\n    role_counts = {}\n    for line in lines:\n        for token in line["tokens"]:\n            analysis = token.get("grammatical_context_analysis") or {}\n            status = analysis.get("status", "missing")\n            statuses[status] = statuses.get(status, 0) + 1\n            for role in analysis.get("grammatical_roles", []):\n                name = role["role"]\n                role_counts[name] = role_counts.get(name, 0) + 1\n    return {"token_decisions": sum(statuses.values()), "by_status": dict(sorted(statuses.items())),\n            "role_hypotheses": dict(sorted(role_counts.items()))}\n
