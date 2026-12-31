@@ -425,10 +425,11 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - **Status: implementation and full benchmark CI passed.** The final RESULTS.md and status/roadmap documentation updates after the run are documentation-only and were not separately rerun in CI.
 
 
-## LS-1.6 — Relation-aware lexical evidence (implementation pending CI)
+## LS-1.6 — Relation-aware lexical evidence (verified)
 
-- Added an independent LS-1.6 scorer that retains LS-1.5 candidate-contrastive definition/member evidence and adds terms from an allowlist of direct semantic-relation neighbours.
-- Relation-derived terms are discounted by a fixed 0.5 multiplier and must discriminate across candidate neighbourhoods; terms shared across every candidate contribute zero. Existing score/margin thresholds remain unchanged, so relation-only evidence cannot bypass the conservative minimum-score gate.
-- Quoted examples are removed from related synset glosses. The evaluator verifies the exact LS-1.4 benchmark SHA-256, target spans and POS-specific candidate counts.
-- Added standard-library tests for base evidence, relation evidence, discounting, shared relation terms, repeated context terms and invalid input. No pytest, human labels, LLM labels or embeddings.
-- Full-resource benchmark results are pending GitHub Actions. No accuracy or coverage improvement is claimed yet.
+- Added an independent scorer retaining LS-1.5 candidate-contrastive definition/member evidence and adding terms from an allowlist of direct semantic-relation neighbours. Relation-derived evidence has a fixed 0.5 multiplier and candidate-discrimination weighting; shared relation terms contribute zero. LS-1.5 score and margin thresholds are unchanged.
+- Quoted examples are removed from related synset glosses. The evaluator enforces the exact LS-1.4 benchmark SHA-256 and validates target spans and POS-specific candidate counts.
+- GitHub Actions run 52914131843 passed **96/96 standard-library unittest tests** (Phase 3 29, LS-1.1 18, LS-1.2 7, LS-1.3 7, LS-1.4 7, LS-1.5 8, LS-1.6 6, LS-1 14). Full pinned OEWN import/audit, frozen benchmark build, baseline evaluations, LS-1.5/LS-1.6 evaluation, Phase 3 sidecar and artifact upload succeeded. No pytest.
+- On 800 frozen instances, LS-1.6 selected 86 (10.75%), 72 correct and 14 incorrect; selective accuracy 83.72%, all-instance accuracy 9.00%. Overall includes 52 single-sense selections with only one candidate, so it is not pure contextual disambiguation.
+- Polysemous-only: 34/400 selected (8.50%), 20 correct, 14 incorrect; selective accuracy 58.82%, all-instance accuracy 5.00%. LS-1.5 selected 35/400 (8.75%), 18 correct, 17 incorrect (51.43%). LS-1.6 is slightly more selective, with two more correct and three fewer incorrect selections on this sample. Wilson intervals overlap; no paired significance test was run.
+- Coverage did not improve. Retain relation-aware evidence as a candidate feature, not a proven general WSD improvement. OEWN-derived labels and lexical-network association limits remain. No compression or visual-carrier claim. See [LS-1.6 results](../Phase_LS1_6/RESULTS.md).
