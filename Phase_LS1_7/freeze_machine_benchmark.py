@@ -27,18 +27,30 @@ def freeze(benchmark,manifest,registry,output):
     if len(sources)<2 or not sources.issubset(reg["sources"]): raise ValueError("Two registered sources required")
     if any(not reg["sources"][s].get("machine_labelled") or not reg["sources"][s].get("license") for s in sources):
         raise ValueError("All sources must be licensed and machine-labelled")
-    splits=defaultdict(set)
+    splits=defaultdict(set); ids=set(); source_split_labels=defaultdict(Counter)
     for r in rows:
+        if r.get("id") in ids or not r.get("id"): raise ValueError("Missing or duplicate instance ID")
+        ids.add(r["id"])
         splits[r["lemma"]].add(r["split"])
         if r.get("label_method") not in ("same_sense_id","different_sense_ids"): raise ValueError("Non-sense-derived label")
+        if not isinstance(r.get("label"),bool): raise ValueError("Machine label must be a JSON boolean")
         if len(r.get("sense_evidence_ids",[]))!=2 or len(r.get("sense_ids",[]))!=2: raise ValueError("Missing source evidence")
+        if not all(r["sense_ids"]) or not all(r["sense_evidence_ids"]): raise ValueError("Empty sense/evidence ID")
         same=r["sense_ids"][0]==r["sense_ids"][1]
-        if bool(r["label"])!=same: raise ValueError("Label contradicts explicit sense IDs")
+        if r["label"]!=same: raise ValueError("Label contradicts explicit sense IDs")
+        if (r["label_method"]=="same_sense_id")!=same: raise ValueError("Label method contradicts sense IDs")
+        if r["sentence1"].strip().casefold()==r["sentence2"].strip().casefold(): raise ValueError("Identical sentence pair")
+        if r["source_family"]!=reg["sources"][r["source"]]["source_family"]: raise ValueError("Source family mismatch")
         if r["split"] not in ("train","validation","test"): raise ValueError("Invalid split")
+        source_split_labels[(r["source"],r["split"])][r["label"]]+=1
     if any(len(v)>1 for v in splits.values()): raise ValueError("Lemma leakage across splits")
     counts=Counter(r["split"] for r in rows)
     if any(not counts[s] for s in ("train","validation","test")): raise ValueError("Empty required split")
-    if set(sources)!={"Wikidata-Lexemes","Simple-Wiktionary-Wiktextract"}: raise ValueError("Both independent source families must contribute")
+    for source in sources:
+        for split in ("train","validation","test"):
+            if source_split_labels[(source,split)][True]==0 or source_split_labels[(source,split)][False]==0:
+                raise ValueError(f"Both labels are required for {source} in {split}")
+    if set(sources)!={"Wikidata-Lexemes","Simple-Wiktionary-Wiktextract"}: raise ValueError("Both source families must contribute")
     frozen={"format":"KC-LS17-FROZEN","version":"1.0.0","status":"frozen",
       "benchmark_sha256":digest,"benchmark_bytes":len(raw),"instances":len(rows),
       "source_registry_sha256":hashlib.sha256(Path(registry).read_bytes()).hexdigest(),
