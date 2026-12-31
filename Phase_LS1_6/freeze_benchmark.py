@@ -40,8 +40,14 @@ def freeze(benchmark_path: Path, manifest_path: Path, registry_path: Path,
         raise ValueError("A development set is required")
     if not any(row["split"] == "test" for row in rows):
         raise ValueError("A held-out test set is required")
+    source_records = {name: registry["sources"][name] for name in sorted(source_names)}
+    machine_flags = [bool(item.get("machine_labelled")) for item in source_records.values()]
+    benchmark_class = ("machine_labelled_primary" if all(machine_flags)
+                       else "human_annotated_external_reference" if not any(machine_flags)
+                       else "mixed_label_provenance")
     frozen = {
         "format": "KC-LS16-FROZEN-MANIFEST",
+        "benchmark_class": benchmark_class,
         "version": "1.0.0",
         "status": "frozen",
         "benchmark_filename": benchmark_path.name,
@@ -50,7 +56,7 @@ def freeze(benchmark_path: Path, manifest_path: Path, registry_path: Path,
         "instance_count": len(rows),
         "source_registry_sha256": registry_hash,
         "source_registry_version": registry.get("version"),
-        "sources": {name: registry["sources"][name] for name in sorted(source_names)},
+        "sources": source_records,
         "normalized_source_files": manifest.get("sources", []),
         "raw_source_provenance": manifest.get("raw_source_provenance", []),
         "split_counts": {split: sum(row["split"] == split for row in rows)
