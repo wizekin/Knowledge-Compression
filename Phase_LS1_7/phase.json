@@ -1,0 +1,17 @@
+{
+  "phase_id": "LS-1.7",
+  "title": "Primary Machine-Derived Lexical Benchmark",
+  "phase": "LS-1.7",
+  "status": "Benchmark pipeline and 7/7 unittest fixtures pass; live external acquisition, source-independence audit, frozen benchmark, and model evaluation pending",
+  "implementation_entrypoint": "Phase_LS1_7/build_machine_benchmark.py",
+  "tests_dir": "Phase_LS1_7/tests",
+  "run_command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Phase_LS1_7/tests",
+    "-v"
+  ]
+}
