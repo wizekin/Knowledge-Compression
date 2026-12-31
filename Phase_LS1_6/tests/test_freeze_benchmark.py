@@ -35,21 +35,20 @@ class FreezeBenchmarkTests(unittest.TestCase):
             self.assertEqual(result["instance_count"], 2)
             self.assertEqual(result["sources"]["WiC-v1.0"]["license"], "CC BY-NC 4.0")
 
-    def test_freeze_rejects_unregistered_sources(self):
+    def test_build_rejects_unregistered_sources(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source = root / "source.jsonl"
-            source.write_text("\n".join(json.dumps(r) for r in
-                (row("dev", "development"), row("test", "test"))) + "\n", encoding="utf-8")
+            source.write_text("\\n".join(json.dumps(r) for r in
+                (row("dev", "development"), row("test", "test"))) + "\\n", encoding="utf-8")
             registry = root / "registry.json"
             registry.write_text(json.dumps({"version": "1", "sources": {}}), encoding="utf-8")
             provenance = root / "wic.provenance.json"
             provenance.write_text(json.dumps({"source": "WiC-v1.0",
                 "archive_sha256": "a" * 64}), encoding="utf-8")
-            benchmark, manifest = root / "benchmark.jsonl", root / "manifest.json"
-            build([source], benchmark, manifest, registry, [provenance])
             with self.assertRaises(ValueError):
-                freeze(benchmark, manifest, registry, root / "frozen.json")
+                build([source], root / "benchmark.jsonl", root / "manifest.json",
+                      registry, [provenance])
 
 
 if __name__ == "__main__":
