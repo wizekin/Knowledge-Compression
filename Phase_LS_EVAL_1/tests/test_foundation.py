@@ -33,6 +33,16 @@ class FoundationTests(unittest.TestCase):
             a=build([src],root/"a",seed=2026); b=build([src],root/"b",seed=2026)
             self.assertEqual(a["dataset_sha256"],b["dataset_sha256"])
             self.assertEqual(set(a["counts"]["by_split"]),{"development","validation","held_out_test"})
+
+    def test_duplicate_target_instances_are_deduplicated(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t); x=row("x","same","A bank stores money.","bank",2,["finance","river"],"finance")
+            y=dict(x,id="y")
+            src=root/"in.jsonl"; src.write_text(json.dumps(x)+"\n"+json.dumps(y)+"\n")
+            manifest=build([src],root/"out")
+            self.assertEqual(manifest["instance_count"],1)
+            self.assertEqual(manifest["deduplication"]["removed_exact_target_instance_duplicates"],1)
+
     def test_exact_duplicate_across_splits_is_detected(self):
         a=row("a","d1","A bank stores money.","bank",2,["x","y"],"x")
         b=row("b","d2","A bank stores money.","bank",2,["x","y"],"y")
