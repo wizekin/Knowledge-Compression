@@ -63,6 +63,15 @@ def run(source_zip: Path | None = None, output_dir: Path | None = None) -> dict:
             "mice": lexicon.lookup("mice", pos="n"),
             "running": lexicon.lookup("running", pos="v"),
         }
+        token_probe = "Dogs, mice, and went."
+        token_rows = tokenize(token_probe)
+        cursor = 0
+        reconstructed = []
+        for token in token_rows:
+            reconstructed.append(token_probe[cursor:token["start"]])
+            reconstructed.append(token_probe[token["start"]:token["end"]])
+            cursor = token["end"]
+        reconstructed.append(token_probe[cursor:])
         report = {
             "phase": "LS-1",
             "title": "Versioned Lexical Foundation",
@@ -86,11 +95,9 @@ def run(source_zip: Path | None = None, output_dir: Path | None = None) -> dict:
             },
             "sample_lookups": samples,
             "tokenization_probe": {
-                "input": "Dogs, mice, and went.",
-                "tokens": tokenize("Dogs, mice, and went."),
-                "lossless_surface_reconstruction": "".join(
-                    token["text"] for token in tokenize("Dogs, mice, and went.")
-                ) == "Dogs,mice,andwent."
+                "input": token_probe,
+                "tokens": token_rows,
+                "exact_source_reconstruction_from_token_spans": "".join(reconstructed) == token_probe,
             },
             "limitations": [
                 "WordNet is a curated lexical resource, not a complete inventory of English usage.",
