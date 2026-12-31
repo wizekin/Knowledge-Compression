@@ -1,0 +1,30 @@
+{
+  "format": "KC-LS17-SOURCE-REGISTRY",
+  "version": "1.0.0",
+  "sources": {
+    "Wikidata-Lexemes": {
+      "source_family": "wikidata-lexicographical-data",
+      "publisher": "Wikimedia Foundation / Wikidata community",
+      "license": "CC0-1.0",
+      "license_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "source_url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "machine_labelled": true,
+      "label_method": "Same/different labels are derived from explicit Wikidata Lexeme Sense IDs attached to usage examples (P5831).",
+      "upstream_human_annotation": "Unknown/mixed; no claim that lexical content was created without humans.",
+      "acquisition": "Pinned SPARQL query, paginated TSV response; raw response hash recorded."
+    },
+    "Simple-Wiktionary-Wiktextract": {
+      "source_family": "simple-english-wiktionary",
+      "publisher": "Wiktionary contributors; Wiktextract extraction by Tatu Ylonen",
+      "license": "CC-BY-SA-4.0 AND GFDL (upstream content terms)",
+      "license_url": "https://kaikki.org/dictionary/",
+      "source_url": "https://kaikki.org/simplewiktionary/rawdata.html",
+      "machine_labelled": true,
+      "label_method": "Same/different labels are derived from explicit Wiktionary sense records containing usage examples.",
+      "upstream_human_annotation": "Lexicographic content is contributor-created; no project human annotation or adjudication.",
+      "acquisition": "Pinned raw Wiktextract JSONL.gz snapshot; raw archive hash recorded."
+    }
+  },
+  "independence_policy": "Separate publishing/source families; underlying data independence is not presumed. Exact/near duplicate examples across sources are audited and removed from primary independence counts.",
+  "label_policy": "Deterministic labels from explicit sense identity only; no human annotation, adjudication, or model-generated labels."
+}
