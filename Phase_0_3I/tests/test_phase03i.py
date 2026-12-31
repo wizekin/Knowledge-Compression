@@ -39,7 +39,7 @@ class Phase03ITests(unittest.TestCase):
         checks = []
         row = {"id": "D99", "source_sentence": "The route is more than 50 km."}
         audit.audit_qualifier(row, "distance", {"source_phrase": "more than 50", "operator": "LTE"},
-                              [{"text": "more than 50", "start": 14, "end": 26}], checks)
+                              [{"text": "more than 50", "start": 13, "end": 25}], checks)
         self.assertEqual(checks[0]["severity"], "ERROR")
         self.assertEqual(checks[0]["code"], "QUALIFIER_OPERATOR_MISMATCH")
 
