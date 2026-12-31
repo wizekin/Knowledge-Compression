@@ -41,6 +41,7 @@ def make_fixture_archive(path: Path) -> str:
             + _index_line("mouse", "n", ["00000006"])
             + _index_line("child", "n", ["00000007"])
             + _index_line("entity", "n", ["00000013"])
+            + _index_line("café", "n", ["00000014"])
         ),
         "dict/index.verb": (
             "  WordNet test fixture\n"
@@ -64,6 +65,7 @@ def make_fixture_archive(path: Path) -> str:
             + _data_line("00000006", "n", ["mouse"], "a small rodent")
             + _data_line("00000007", "n", ["child"], "a young person")
             + _data_line("00000013", "n", ["entity"], "something that exists")
+            + _data_line("00000014", "n", ["café"], "a coffeehouse")
         ),
         "dict/data.verb": (
             "  WordNet test fixture\n"
@@ -105,6 +107,7 @@ class LS1LexicalFoundationTests(unittest.TestCase):
 
     def test_normalization_is_unicode_aware_and_non_destructive(self):
         self.assertEqual(normalize_lemma("  ＤＯＧ  "), "dog")
+        self.assertEqual(self.lexicon.lookup("CAFÉ", pos="n")["senses"][0]["definition_gloss"], "a coffeehouse")
         self.assertEqual(normalize_lemma("bank account"), "bank_account")
         self.assertEqual(normalize_lemma("Straße"), "strasse")
 
@@ -176,7 +179,7 @@ class LS1LexicalFoundationTests(unittest.TestCase):
         metadata = self.lexicon.metadata()
         self.assertEqual(metadata["source_sha256"], self.digest)
         self.assertEqual(metadata["resource"], "synthetic test fixture")
-        self.assertEqual(self.result["counts"]["synsets"], 13)
+        self.assertEqual(self.result["counts"]["synsets"], 14)
         self.assertEqual(self.result["counts"]["dangling_relation_targets"], 0)
 
 
