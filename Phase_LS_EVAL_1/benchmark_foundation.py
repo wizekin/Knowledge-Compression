@@ -68,7 +68,7 @@ def audit(rows):
             near.append(pair)
             if rows[a]["split"]!=rows[b]["split"]: cross_near.append(pair)
     leaks=[{"source_id":k[0],"source_doc_id":k[1],"splits":sorted(v)} for k,v in docs.items() if len(v)>1]
-    return {"exact_duplicate_groups":[v for v in texts.values() if len(v)>1],"near_duplicate_pairs":near,
+    return {"same_context_groups":[v for v in texts.values() if len(v)>1],"near_duplicate_pairs":near,
             "near_duplicates_shared_across_splits":cross_near,"document_split_leaks":leaks,
             "exact_texts_shared_across_splits":sum(len(v)>1 for v in text_splits.values()),
             "near_duplicate_threshold":.85,"near_duplicate_method":"Jaccard over token 5-gram sets; candidate buckets with document frequency over 200 are skipped"}
@@ -89,7 +89,17 @@ def build(inputs,out,seed=20261231,cap=None,prior=(),min_ambiguous=0,min_held=0,
     for key in sorted(groups):
         ordered=sorted(groups[key],key=lambda x:(stable(seed,x["id"]),x["id"]))
         chosen.extend(ordered if cap is None else ordered[:cap])
-    chosen.sort(key=lambda x:x["id"]); report=audit(chosen)
+    chosen.sort(key=lambda x:x["id"])
+    seen_instances={}; deduped=[]; removed_duplicates=[]
+    for r in chosen:
+        signature=(norm(r["text"]),r["target_start"],r["target_end"],r["target_surface"].casefold(),
+                   r["gold_label"],tuple(r["candidate_labels"]))
+        if signature in seen_instances:
+            removed_duplicates.append({"kept_id":seen_instances[signature],"removed_id":r["id"]})
+        else:
+            seen_instances[signature]=r["id"]; deduped.append(r)
+    chosen=deduped
+    report=audit(chosen)
     if report["document_split_leaks"] or report["exact_texts_shared_across_splits"] or report["near_duplicates_shared_across_splits"]:
         raise ValueError("within-benchmark leakage detected: "+json.dumps(report))
     prior_report=[]
@@ -118,7 +128,9 @@ def build(inputs,out,seed=20261231,cap=None,prior=(),min_ambiguous=0,min_held=0,
       "sampling":{"strata":["source","domain","split","ambiguity","length_bucket"],"max_per_stratum":cap,"order":"SHA-256(seed,instance_id)"},
       "inputs":input_meta,"dataset_file":data.name,"dataset_sha256":file_hash(data),"instance_count":len(chosen),
       "counts":counts,"adequacy_gate":adequacy,"cross_source_folds":{s:{"train_sources":[x for x in sources if x!=s],"test_sources":[s]} for s in sources if len(sources)>1},
-      "duplicate_audit":report,"prior_dataset_checks":prior_report,
+      "duplicate_audit":report,"deduplication":{"policy":"remove repeated normalized context + target span + gold label + candidate set within the same split",
+        "removed_exact_target_instance_duplicates":len(removed_duplicates),"removed_instance_ids":removed_duplicates},
+      "prior_dataset_checks":prior_report,
       "label_policy":"Machine-derived/inherited weak labels with per-record origin; no project human annotation/adjudication.",
       "limitations":["Labels inherit upstream editorial/structural choices; not independent human gold.","Cross-source folds are plans, not completed model evaluations.","Near-duplicate screen cannot prove absence of paraphrase leakage."]}
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False,sort_keys=True)+"\n",encoding="utf-8")
