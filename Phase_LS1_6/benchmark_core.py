@@ -202,7 +202,7 @@ def classification_metrics(gold: list[bool], predicted: list[bool | None]) -> di
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
     tnr = tn / (tn + fp) if tn + fp else 0.0
     return {"instances": n, "selected": covered, "abstained": n - covered,
-            "coverage": covered / n, "correct_selected": correct,
+            "coverage": covered / n, "correct": correct, "correct_selected": correct,
             "selective_accuracy": correct / covered if covered else None,
             "accuracy": accuracy, "accuracy_abstentions_count_wrong": accuracy,
             "accuracy_wilson_95_ci": _wilson(correct, n),
@@ -222,7 +222,7 @@ def _exact_binomial_two_sided(k: int, n: int) -> float:
     return min(1.0, 2 * tail)
 
 
-def paired_comparison(gold: list[bool], first: list[bool], second: list[bool]) -> dict:
+def paired_comparison(gold: list[bool], first: list[bool | None], second: list[bool | None]) -> dict:
     if not (len(gold) == len(first) == len(second)) or not gold:
         raise ValueError("Paired arrays must be non-empty and equal length")
     first_correct = [a == g for a, g in zip(first, gold)]
@@ -238,7 +238,7 @@ def paired_comparison(gold: list[bool], first: list[bool], second: list[bool]) -
             "test": "exact two-sided McNemar test (binomial conditional on discordant pairs)"}
 
 
-def build_report(rows: list[dict], prediction_maps: dict[str, dict[str, bool]]) -> dict:
+def build_report(rows: list[dict], prediction_maps: dict[str, dict[str, bool | None]]) -> dict:
     rows = canonicalize(rows)
     audit = audit_duplicates(rows)
     development = [r for r in rows if r["split"] in ("train", "development", "validation")]
