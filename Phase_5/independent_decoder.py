@@ -31,6 +31,25 @@ def _json_no_duplicate_keys(pairs):
         result[key] = value
     return result
 
+def _parse_canonical_json(data, code):
+    try:
+        value = json.loads(
+            data,
+            object_pairs_hook=_json_no_duplicate_keys,
+            parse_constant=lambda token: (_ for _ in ()).throw(VisualDecodeError("INVALID_JSON_NUMBER")),
+        )
+        canonical = json.dumps(
+            value, ensure_ascii=False, sort_keys=True,
+            separators=(",", ":"), allow_nan=False
+        ).encode("utf-8")
+    except VisualDecodeError:
+        raise
+    except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as exc:
+        raise VisualDecodeError(code) from exc
+    if canonical != data:
+        raise VisualDecodeError("NONCANONICAL_JSON")
+    return value
+
 def decode_pbm(data:bytes)->dict:
     m=re.match(rb"P4\n8 ([1-9][0-9]*)\n",data)
     if not m: raise VisualDecodeError("INVALID_PBM_HEADER")
@@ -53,7 +72,9 @@ def decode_pbm(data:bytes)->dict:
         raise VisualDecodeError("INVALID_VISUAL_MAGIC")
     glen,pos=_u32(raster,pos)
     if pos+glen>len(raster): raise VisualDecodeError("TRUNCATED_GRAMMAR")
-    grammar=json.loads(raster[pos:pos+glen], object_pairs_hook=_json_no_duplicate_keys); pos+=glen
+    grammar=_parse_canonical_json(raster[pos:pos+glen], "INVALID_GRAMMAR_JSON"); pos+=glen
+    if not isinstance(grammar, dict) or set(grammar) != {"format", "version", "glyph_size", "carrier", "carrier_layout", "record_layout", "envelope_layout", "collection_order", "symbols"}:
+        raise VisualDecodeError("INVALID_GRAMMAR_FIELDS")
     if grammar.get("format")!="KC-VISUAL-LANGUAGE" or grammar.get("version")!=expected_version or grammar.get("glyph_size")!=[8,8]: raise VisualDecodeError("UNSUPPORTED_VISUAL_GRAMMAR")
     symbols=grammar.get("symbols")
     expected=[{"code":i+1,"collection":name,"record_type":kind} for i,(name,kind) in enumerate(COLLECTIONS)]
@@ -74,7 +95,9 @@ def decode_pbm(data:bytes)->dict:
     if len(set(sm.values()))!=9: raise VisualDecodeError("DUPLICATE_SYMBOL_TARGET")
     elen,pos=_u32(raster,pos)
     if pos+elen>len(raster): raise VisualDecodeError("TRUNCATED_ENVELOPE")
-    envelope=json.loads(raster[pos:pos+elen], object_pairs_hook=_json_no_duplicate_keys); pos+=elen
+    envelope=_parse_canonical_json(raster[pos:pos+elen], "INVALID_ENVELOPE_JSON"); pos+=elen
+    if not isinstance(envelope, dict) or set(envelope) - {"format", "schema_version", "metadata", "migration"}:
+        raise VisualDecodeError("INVALID_ENVELOPE_FIELDS")
     count,pos=_u32(raster,pos)
     if count>1000000: raise VisualDecodeError("RECORD_COUNT_LIMIT")
     records={name:[] for name,_ in COLLECTIONS}
@@ -86,14 +109,13 @@ def decode_pbm(data:bytes)->dict:
         length,pos=_u32(raster,pos)
         if pos+length>len(raster): raise VisualDecodeError("TRUNCATED_RECORD")
         record_bytes = raster[pos:pos+length]
-        record=json.loads(record_bytes, object_pairs_hook=_json_no_duplicate_keys); pos+=length
-        canonical = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-        if canonical != record_bytes:
-            raise VisualDecodeError("NONCANONICAL_RECORD_JSON")
+        record=_parse_canonical_json(record_bytes, "INVALID_RECORD_JSON"); pos+=length
         collection,kind=target
         if not isinstance(record,dict) or record.get("record_type")!=kind: raise VisualDecodeError("GLYPH_RECORD_TYPE_MISMATCH")
         records[collection].append(record)
     if pos!=len(raster): raise VisualDecodeError("TRAILING_RASTER_DATA")
+    if not isinstance(envelope.get("metadata"), dict):
+        raise VisualDecodeError("INVALID_ENVELOPE_METADATA")
     capsule={**envelope,"records":records}
     validate_capsule(capsule)
     return capsule
