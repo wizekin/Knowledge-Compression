@@ -1,0 +1,55 @@
+# LS-1.6 — Independent Lexical-Semantic Benchmark and Generalization Evaluation
+
+## Research question
+
+Do the LS-1 lexical methods generalize to independently curated contextual-meaning data, rather than only the OEWN-derived example/synset associations used in LS-1.4 and LS-1.5?
+
+This phase separates binary Word-in-Context (WiC) discrimination from fine-grained WordNet WSD. A same/different-sense decision is useful evidence about contextual lexical meaning, but it is not a substitute for exact sense identification.
+
+## Source selection and provenance
+
+Candidate external sources selected for independent evaluation:
+
+1. **WiC v1.0 (English)** — expert-curated binary same/different-meaning pairs, with official train/dev/test files and gold labels for test. License: CC BY-NC 4.0. Project page: https://pilehvar.github.io/wic/ . Dataset package: https://pilehvar.github.io/wic/package/WiC_dataset.zip . Paper: Pilehvar & Camacho-Collados (NAACL 2019), https://aclanthology.org/N19-1128/ .
+2. **MCL-WiC (SemEval-2021 Task 2)** — English-English slice of a multilingual/cross-lingual benchmark explicitly designed not to depend on a fixed sense inventory. License: CC BY-NC 4.0. Official repository: https://github.com/SapienzaNLP/mcl-wic . Dataset archive: https://raw.githubusercontent.com/SapienzaNLP/mcl-wic/master/SemEval-2021_MCL-WiC_all-datasets.zip . Gold test labels: https://raw.githubusercontent.com/SapienzaNLP/mcl-wic/master/SemEval-2021_MCL-WiC_test-gold-data.zip . Paper: Martelli et al. (SemEval 2021), https://aclanthology.org/2021.semeval-1.12/ .
+
+These sources are independent of the project's OEWN example-to-synset benchmark in annotation/task framing, but they are not asserted to be fully independent of all lexical resources or one another. The exact upstream version, file hashes, split names, and license notices must be captured in the source manifest before the benchmark is frozen. Do not silently substitute a mirror or newer revision.
+
+GrainWiC is not a primary independent source for this phase: its fine-grained subset is explicitly constructed from WordNet 3.1, and its coarse subset derives from CoarseWSD-20. It may be added later as a separately reported corroboration stratum, never merged into an “independent” headline score.
+
+## Canonical input
+
+The builder accepts normalized UTF-8 JSONL. Each row must contain:
+
+```json
+{"id":"wic-train-000001","source":"WiC-v1.0","domain":"general","split":"train","lemma":"bank","sentence1":"...","sentence2":"...","label":false}
+```
+
+Allowed split values: `train`, `development`, `validation`, `test`. Labels must be explicit booleans or unambiguous True/False values. Preserve official source split assignments; do not move, sample, or shuffle official test rows. Each row needs a globally unique ID. Optional target spans use `target1_start`, `target1_end`, `target2_start`, and `target2_end` character offsets.
+
+Source-specific download/normalization adapters are deliberately separate from the canonical benchmark engine. Do not label raw data as normalized until its official schema and target offsets have been validated. The first implementation packet provides deterministic canonicalization, provenance hashes, split integrity checks, duplicate/leakage audit, metric computation, and paired tests; the official-source adapters and actual model runs remain pending.
+
+## Build and evaluate
+
+```powershell
+python -m unittest discover -s Phase_LS1_6/tests -v
+python Phase_LS1_6/build_benchmark.py --input data/WiC.normalized.jsonl --input data/MCL-WiC.en-en.normalized.jsonl --output Phase_LS1_6/output/benchmark.jsonl --manifest Phase_LS1_6/output/manifest.json
+python Phase_LS1_6/evaluate_predictions.py --benchmark Phase_LS1_6/output/benchmark.jsonl --predictions Phase_LS1_6/output/ls12.jsonl --predictions Phase_LS1_6/output/ls13.jsonl --predictions Phase_LS1_6/output/ls15.jsonl --output Phase_LS1_6/output/evaluation.json
+```
+
+Prediction JSONL rows contain `id` and `prediction` (boolean). Every system must predict exactly the sealed test IDs; missing and extra predictions fail closed.
+
+## Evaluation policy
+
+- Development/train/validation labels may be used to select thresholds or majority baselines. Test labels may not be used for tuning.
+- Preserve official test splits. Record exact source archive and normalized-file SHA-256 hashes, license, source version, conversion script version, seed (if any), and split counts.
+- Detect exact duplicate sentence pairs across sources and splits. Detect high-overlap near duplicates sharing the same target lemma. Any cross-split leakage is a hard failure, not a warning to ignore.
+- Report overall and per-source, per-domain, and per-lemma results. Report accuracy with Wilson 95% intervals, balanced accuracy, precision/recall/F1, and class counts.
+- Compare each system with development-estimated global-majority and per-lemma-majority baselines. Use exact two-sided McNemar tests for paired correctness differences.
+- Report sources separately. Do not hide source-specific failure in a pooled average.
+- No project human annotation, human adjudication, or human usability claim. Labels are inherited from the cited upstream datasets and must be described as such.
+- A result on binary WiC is not a claim of full semantic understanding, general compositional semantics, factual truth, or fine-grained WSD accuracy.
+
+## Current status
+
+Infrastructure only. No LS-1.2/1.3/1.5 external predictions have been evaluated yet. No independent generalization claim is permitted until the source adapters, frozen source hashes, leakage audit, and model predictions are complete.
