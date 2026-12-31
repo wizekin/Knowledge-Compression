@@ -20,9 +20,14 @@ class WNDBRecordParserTests(unittest.TestCase):
         fields = "00001740 00 v 01 breathe 00 0".split()
         self.assertEqual(parse_data_record(fields, "verb")["pointer_count"], 0)
 
-    def test_adjective_satellite_head_fields_are_accepted(self):
-        fields = "00000001 00 s 01 able 00 0 able 00".split()
+    def test_adjective_satellite_records_have_no_extra_head_fields(self):
+        fields = "00000001 00 s 01 able 0 0".split()
         self.assertEqual(parse_data_record(fields, "adj")["word_count"], 1)
+    def test_adjective_satellite_extra_fields_are_rejected(self):
+        fields = "00000001 00 s 01 able 0 0 able 00".split()
+        with self.assertRaisesRegex(ValueError, "Unexpected trailing"):
+            parse_data_record(fields, "adj")
+
     def test_noun_record_with_no_trailing_fields(self):
         fields = "00000001 00 n 01 entity 00 0".split()
         self.assertEqual(parse_data_record(fields, "noun")["pointer_count"], 0)
