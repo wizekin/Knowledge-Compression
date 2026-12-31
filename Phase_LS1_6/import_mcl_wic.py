@@ -127,8 +127,9 @@ def import_mcl_wic(data_archive: Path, gold_archive: Path, output_path: Path) ->
     with output_path.open("w", encoding="utf-8", newline="\n") as stream:
         for row in rows:
             stream.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
-    return {"source": "MCL-WiC-2021", "data_archive_sha256":
-                hashlib.sha256(data_archive.read_bytes()).hexdigest(),
+    return {"source": "MCL-WiC-2021", "data_archive_filename": data_archive.name,
+            "data_archive_sha256": hashlib.sha256(data_archive.read_bytes()).hexdigest(),
+            "gold_archive_filename": gold_archive.name,
             "gold_archive_sha256": hashlib.sha256(gold_archive.read_bytes()).hexdigest(),
             "normalized_instances": len(rows),
             "splits": {s: sum(r["split"] == s for r in rows)
