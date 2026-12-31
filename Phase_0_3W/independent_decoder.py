@@ -540,7 +540,9 @@ def decode_visual_spec(spec: dict) -> dict:
         _fail("VISUAL_CONTEXT_REGISTRY_MISMATCH")
     edge_ids = [x["primitive_id"].removeprefix("visual:edge:") for x in arrays["edge_primitives"]]
     if sorted(edge_ids) != sorted(registry["edge_ids"]): _fail("VISUAL_EDGE_REGISTRY_MISMATCH")
-    return copy.deepcopy(spec)
+    # Reconstruct a fresh object through the canonical byte representation after
+    # validating every primitive, reference, geometry constraint and registry.
+    return json.loads(canonical_json_bytes(spec).decode("utf-8"))
 
 
 def parse_p4(data: bytes) -> dict:
