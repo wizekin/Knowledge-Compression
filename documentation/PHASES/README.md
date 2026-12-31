@@ -91,3 +91,6 @@ The active sequence is [0.3S–0.3X](PLANNED/README.md). E001 is an optional, in
 ## Inspecting a phase
 
 For every implemented phase, inspect its design/README, manifest when present, tests, generated outputs, and run report. Do not infer success from a folder existing. User-reported outcomes and repository artifacts without CI records remain labelled as such.
+
+
+| LS-1.5 | Candidate-contrastive lexical evidence | Separate scorer suppresses terms shared by all candidate senses, deduplicates repeated context terms and retains LS-1.3 roles as diagnostics only; frozen LS-1.4 evaluation pending CI | [README](../../Phase_LS1_5/README.md) · [scorer](../../Phase_LS1_5/contrastive_wsd.py) · [evaluator](../../Phase_LS1_5/evaluate_ls15.py) · [tests](../../Phase_LS1_5/tests/test_contrastive_wsd.py) |
