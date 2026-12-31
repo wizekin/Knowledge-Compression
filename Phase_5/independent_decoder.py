@@ -1,6 +1,6 @@
 """Independent PBM P4 decoder; does not import encoder implementation."""
 from __future__ import annotations
-import json, re
+import hashlib, json, re
 from knowledge_capsule import validate_capsule
 MAGIC=b"KCVL5\x00\x00\x01"
 COLLECTIONS=(("sources","SOURCE"),("entities","ENTITY"),("predicates","PREDICATE"),("claims","CLAIM"),("evidence","EVIDENCE"),("excerpts","EXCERPT"),("contexts","CONTEXT"),("patterns","PATTERN"),("visual_bindings","VISUAL_BINDING"))
@@ -36,6 +36,11 @@ def decode_pbm(data:bytes)->dict:
     if not m: raise VisualDecodeError("INVALID_PBM_HEADER")
     height=int(m.group(1)); raster=data[m.end():]
     if len(raster)!=height: raise VisualDecodeError("PBM_RASTER_LENGTH_MISMATCH")
+    if len(raster) < 32: raise VisualDecodeError("MISSING_STREAM_INTEGRITY_DIGEST")
+    body, digest = raster[:-32], raster[-32:]
+    if hashlib.sha256(body).digest() != digest:
+        raise VisualDecodeError("STREAM_INTEGRITY_MISMATCH")
+    raster = body
     pos=0
     if raster[:len(MAGIC)]!=MAGIC: raise VisualDecodeError("INVALID_VISUAL_MAGIC")
     pos=len(MAGIC)
@@ -51,6 +56,8 @@ def decode_pbm(data:bytes)->dict:
         raise VisualDecodeError("INVALID_CARRIER_LAYOUT")
     if grammar.get("record_layout")!="8 glyph rows; 4-byte big-endian JSON length; canonical UTF-8 JSON record":
         raise VisualDecodeError("INVALID_RECORD_LAYOUT")
+    if grammar.get("envelope_layout")!="magic; grammar length+JSON; envelope length+JSON; record count; records; trailing SHA-256 of all preceding stream bytes":
+        raise VisualDecodeError("INVALID_ENVELOPE_LAYOUT")
     sm={}
     for item in symbols:
         code=item.get("code"); pair=(item.get("collection"),item.get("record_type"))
