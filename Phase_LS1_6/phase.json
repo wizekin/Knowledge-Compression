@@ -1,0 +1,9 @@
+{
+  "phase_id": "LS-1.6",
+  "title": "Independent Lexical-Semantic Benchmark and Generalization Evaluation",
+  "phase": "LS-1.6",
+  "status": "benchmark infrastructure implemented; source adapters and empirical evaluation pending",
+  "implementation_entrypoint": "Phase_LS1_6/build_benchmark.py",
+  "tests_dir": "Phase_LS1_6/tests",
+  "run_command": ["python", "-m", "unittest", "discover", "-s", "Phase_LS1_6/tests", "-v"]
+}
