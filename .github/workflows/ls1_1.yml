@@ -12,6 +12,7 @@ on:
     paths:
       - "Phase_LS1/**"
       - "Phase_LS1_1/**"
+      - "Phase_LS1_2/**"
       - "Phase_3/**"
       - ".github/workflows/ls1_1.yml"
   workflow_dispatch:
