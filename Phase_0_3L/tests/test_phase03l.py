@@ -191,6 +191,21 @@ class Phase03LTests(unittest.TestCase):
         errors = validate_inputs(graph, validation)
         self.assertTrue(any("SHA-256" in item for item in errors))
 
+    def test_validation_report_is_bound_to_exact_graph_digest(self):
+        graph, validation = make_fixture()
+        validation["graph_sha256"] = "different-graph"
+        validation["input_graph_sha256"] = "different-graph"
+        validation.pop("report_sha256", None)
+        validation["report_sha256"] = canonical_hash(validation)
+        errors = validate_inputs(graph, validation)
+        self.assertTrue(any("exact Phase 0.3J graph digest" in item for item in errors))
+
+    def test_validation_report_tampering_is_rejected(self):
+        graph, validation = make_fixture()
+        validation["counts"]["errors"] = 99
+        errors = validate_inputs(graph, validation)
+        self.assertTrue(any("report digest" in item.lower() for item in errors))
+
     def test_graph_digest_tampering_is_rejected(self):
         graph, validation = make_fixture()
         graph["nodes"][0]["text"] = "Tampered source text."
