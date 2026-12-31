@@ -63,7 +63,9 @@ class BenchmarkTests(unittest.TestCase):
     def test_exact_cross_source_example_overlap_is_removed(self):
         rows=examples()
         shared="A shared example sentence across the two sources."
-        for row in rows[:2]:
+        first=next(row for row in rows if row["source"]=="Wikidata-Lexemes")
+        second=next(row for row in rows if row["source"]=="Simple-Wiktionary-Wiktextract")
+        for row in (first,second):
             row["example"]=shared
             row["example_id"]="shared-"+row["source"]
         kept,report=audit_and_filter_cross_source(rows)
