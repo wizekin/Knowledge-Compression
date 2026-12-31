@@ -214,7 +214,7 @@ def main() -> None:
                 "Local Phase 6 tests and the synthetic-fixture benchmark remain separate."
             )
         }
-        out.write_text(json.dumps(unavailable, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        out.write_text(json.dumps(unavailable, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(json.dumps(unavailable, indent=2, ensure_ascii=False))
         return
     decode_png_rgb(image_bytes)
