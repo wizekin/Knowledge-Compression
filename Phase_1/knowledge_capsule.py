@@ -119,7 +119,7 @@ def _validate_value(value, path, indexes):
     if kind in allowed: _allowed_keys(value,allowed[kind],path)
     if kind == "reference":
         ns, target = value.get("target_namespace"), value.get("target_id")
-        if ns not in NAMESPACES:
+        if not isinstance(ns, str) or ns not in NAMESPACES:
             _fail("UNKNOWN_REFERENCE_NAMESPACE", path + ".target_namespace", str(ns))
         _nonempty_string(target, path + ".target_id")
         if target not in indexes[ns]:
@@ -204,7 +204,7 @@ def _validate_value(value, path, indexes):
 def _validate_stateful(value, path, allowed):
     _object(value,path)
     state=value.get("state")
-    if state not in allowed:
+    if not isinstance(state, str) or state not in allowed:
         _fail("INVALID_STATE",path+".state",f"expected one of {sorted(allowed)}")
     if state=="present" and "value" not in value:
         _fail("MISSING_STATE_VALUE",path,"present state requires value")
@@ -273,7 +273,9 @@ def validate_capsule(obj: dict) -> dict:
                     role_types[role] = "ANY"
         _object(role_types, f"$.records.predicates[{pid}].role_types")
         if not roles: _fail("EMPTY_ROLE_LIST",f"$.records.predicates[{pid}].ordered_roles","predicate needs at least one role")
-        if any(not isinstance(r,str) or not r for r in roles) or len(set(roles))!=len(roles):
+        if any(not isinstance(r,str) or not r for r in roles):
+            _fail("INVALID_ROLE_LIST",f"$.records.predicates[{pid}].ordered_roles","roles must be unique non-empty strings")
+        if len(set(roles))!=len(roles):
             _fail("INVALID_ROLE_LIST",f"$.records.predicates[{pid}].ordered_roles","roles must be unique non-empty strings")
         if set(role_types) != set(roles) or any(not isinstance(v, str) or (v not in NAMESPACES and v not in {"string", "integer", "decimal", "boolean", "null", "ANY"}) for v in role_types.values()):
             _fail("INVALID_ROLE_TYPES", f"$.records.predicates[{pid}].role_types", "role_types must declare one supported namespace/value type for every ordered role")
@@ -289,7 +291,7 @@ def validate_capsule(obj: dict) -> dict:
             ap=f"{p}.arguments[{i}]"; _object(arg,ap)
             _allowed_keys(arg, {"role", "ordinal", "value"}, ap)
             _nonempty_string(arg.get("role"),ap+".role")
-            if arg.get("ordinal") != i: _fail("INVALID_ROLE_ORDER",ap+".ordinal",f"expected ordinal {i}")
+            if type(arg.get("ordinal")) is not int or arg.get("ordinal") != i: _fail("INVALID_ROLE_ORDER",ap+".ordinal",f"expected integer ordinal {i}")
             got.append(arg["role"])
             if "value" not in arg: _fail("MISSING_ARGUMENT_VALUE",ap+".value","argument value required")
             _validate_value(arg["value"],ap+".value",indexes)
@@ -324,6 +326,7 @@ def validate_capsule(obj: dict) -> dict:
         p=f"$.records.evidence[{eid}]"
         _nonempty_string(e.get("source_id"), p+".source_id")
         if e.get("source_id") not in indexes["SOURCE"]: _fail("UNRESOLVED_REFERENCE",p+".source_id","source does not resolve")
+        _nonempty_string(e.get("excerpt_ref"), p+".excerpt_ref")
         if e.get("excerpt_ref") not in indexes["EXCERPT"]: _fail("UNRESOLVED_REFERENCE",p+".excerpt_ref","excerpt does not resolve")
         if not isinstance(e.get("stance"), str) or e.get("stance") not in ("supports","contradicts","mentions","neutral","unknown"):
             _fail("INVALID_EVIDENCE_STANCE",p+".stance","unsupported evidence stance")
@@ -336,6 +339,7 @@ def validate_capsule(obj: dict) -> dict:
         p=f"$.records.contexts[{cid}]"
         for field,ns in (("source_refs","SOURCE"),("claim_refs","CLAIM")):
             refs=c.get(field); _array(refs,p+"."+field)
+            for i, rid in enumerate(refs): _nonempty_string(rid, f"{p}.{field}[{i}]")
             if len(refs)!=len(set(refs)): _fail("DUPLICATE_REFERENCE",p+"."+field,"duplicate context reference")
             for i,rid in enumerate(refs):
                 if rid not in indexes[ns]: _fail("UNRESOLVED_REFERENCE",f"{p}.{field}[{i}]",f"{ns} reference {rid!r} does not resolve")
@@ -353,6 +357,7 @@ def validate_capsule(obj: dict) -> dict:
             _fail("INVALID_PATTERN_STATUS", p + ".status", "unsupported pattern status")
         members=pattern.get("member_claim_refs")
         _array(members, p + ".member_claim_refs")
+        for i, ref in enumerate(members): _nonempty_string(ref, f"{p}.member_claim_refs[{i}]")
         if len(members) != len(set(members)):
             _fail("DUPLICATE_REFERENCE", p + ".member_claim_refs", "duplicate member claim")
         for ref in members:
@@ -368,8 +373,9 @@ def validate_capsule(obj: dict) -> dict:
     for binding_id, binding in indexes["VISUAL_BINDING"].items():
         p=f"$.records.visual_bindings[{binding_id}]"
         ns, target=binding.get("target_namespace"), binding.get("target_id")
-        if ns not in ("ENTITY", "PREDICATE", "CLAIM", "PATTERN"):
+        if not isinstance(ns, str) or ns not in ("ENTITY", "PREDICATE", "CLAIM", "PATTERN"):
             _fail("INVALID_VISUAL_TARGET", p + ".target_namespace", "unsupported target namespace")
+        _nonempty_string(target, p + ".target_id")
         if target not in indexes[ns]:
             _fail("UNRESOLVED_REFERENCE", p + ".target_id", "visual target does not resolve")
         for field in ("symbol_id", "grammar_version", "decoder_id"):
