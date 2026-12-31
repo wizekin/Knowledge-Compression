@@ -13,8 +13,22 @@ import phase03j_graph as graph
 class Phase03JGateTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.h = json.loads((ROOT / "Phase_0_3H/output/phase03h_refinements.json").read_text(encoding="utf-8"))
-        cls.audit = json.loads((ROOT / "Phase_0_3I/output/phase03i_audit.json").read_text(encoding="utf-8"))
+        h_root = ROOT / "Phase_0_3H"
+        i_root = ROOT / "Phase_0_3I"
+        sys.path.insert(0, str(h_root))
+        sys.path.insert(0, str(i_root))
+        import phase03h_refine
+        import phase03i_audit
+        source_dir = i_root / "inputs" / "Phase_0_3G" / "Phase_0_3E"
+        cls.h = phase03h_refine.run(h_root / "inputs" / "Phase_0_3G" / "Phase_0_3E")
+        source_path = source_dir / "development" / "development_sentences.json"
+        cls.audit = phase03i_audit.run_audit(
+            cls.h,
+            json.loads(source_path.read_text(encoding="utf-8")),
+            json.loads((source_dir / "output" / "predictions.json").read_text(encoding="utf-8")),
+            json.loads((source_dir / "docs" / "source_manifest_for_development.json").read_text(encoding="utf-8")),
+            source_path.read_bytes(),
+        )
 
     def reseal(self, audit):
         body = dict(audit)
