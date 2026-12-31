@@ -28,7 +28,7 @@ SELECT ?lexeme ?lemma ?pos ?sense ?example WHERE {
 
 def acquire(output,limit=15000,max_pages=1):
     output=Path(output); output.parent.mkdir(parents=True,exist_ok=True)
-    endpoint="https://query.wikidata.org/sparql"
+    endpoints=["https://query-next.wikidata.org/sparql","https://qlever.dev/api/wikidata","https://query.wikidata.org/sparql"]\n    endpoint=None
     chunks=[]; total=0
     for page in range(max_pages):
         query=QUERY+f" LIMIT {limit} OFFSET {page*limit}"
