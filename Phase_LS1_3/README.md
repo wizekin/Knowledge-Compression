@@ -25,7 +25,7 @@ This is not a dependency parser or a full compositional semantic model. It is a 
 
 Seven deterministic fixture tests check subject, direct object, prepositional object, noun modifier, role-weighted sense ranking, abstention and source spans/determinism. These tests establish behavior on designed fixtures only.
 
-A meaningful comparison must next run LS-1.2 and LS-1.3 over the same frozen, licensed, machine-readable sense-labelled corpus, with no human annotation. Report coverage, abstention, accuracy on the automatically labelled subset, and errors by grammatical construction. If a reliable corpus cannot be used, report only conformance and do not claim accuracy improvement.
+LS-1.2 and LS-1.3 were subsequently compared on the same frozen 800-example OEWN-derived benchmark in LS-1.4. The result shows a coverage/selectivity trade-off: LS-1.3 selected more cases but had lower selective accuracy on the polysemous subset. See [LS-1.4 results](../Phase_LS1_4/RESULTS.md). The benchmark remains intrinsic and source-derived; it does not establish independent WSD accuracy.
 
 ## Project connection
 
