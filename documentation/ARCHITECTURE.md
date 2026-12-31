@@ -46,6 +46,14 @@ Both paths create SOURCE, ENTITY, PREDICATE, CLAIM, EVIDENCE, EXCERPT and CONTEX
 
 ## Lexical-semantic capability boundary and LS track
 
+### LS-1 lexical foundation
+
+The LS-1 subsystem imports the pinned Open English WordNet 2026 WNDB release into a local SQLite index. It separates normalized lexical keys from original surface input, exposes lemma candidates using exact lookup, OEWN exception lists and WordNet-style suffix detachment, and returns all available POS/sense entries without selecting a contextual reading. Synset members are sense-bound alternatives; relation pointers preserve their source symbol, target synset/POS and source-target index. The source release digest and attribution are retained in database metadata.
+
+This is a lexical resource/query layer. It does not perform grammatical POS tagging, sentence parsing, contextual word-sense disambiguation, compositional semantics, coreference or fact inference. LS-2 must add and evaluate contextual interpretation rather than treating LS-1's list of senses as a disambiguated meaning.
+
+## Lexical-semantic capability boundary and LS track
+
 The current Main Phase 3 text acquisition path is a deliberately bounded exact surface-rule adapter. It matches full lines against explicitly configured literal prefixes, connectors, suffixes and entity aliases; it emits a claim only when exactly one rule matches. The structured JSON importer maps explicitly declared source fields and relationships. Neither path performs general lexical or semantic interpretation.
 
 The canonical capsule has representational capacity for typed entities, predicates, ordered roles, claims, qualifiers, polarity, modality, evidence and provenance. That schema capacity must not be confused with the ability to infer those structures from arbitrary language.
