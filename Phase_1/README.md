@@ -23,7 +23,7 @@ The first seven collections preserve the 0.3S model. PATTERN and VISUAL_BINDING 
 ## Canonical rules
 
 - IDs are unique within namespaces and references must resolve.
-- Predicate argument order must match ordered_roles exactly.
+- Predicate argument order must match ordered_roles exactly. Every ordered role has an explicit role_types declaration; reference roles name a namespace, scalar roles name a supported typed-value kind, and ANY is used only when legacy observations are not type-uniform.
 - Typed values distinguish strings, integers, base-10 decimals, booleans, nulls, quantities, dates, ranges, polarity, modality, uncertainty, scope, arrays, objects and references.
 - present, explicit_empty, unknown, unresolved and unsupported remain distinct.
 - false, zero, empty string, explicit null and an absent field are not interchangeable.
@@ -36,7 +36,7 @@ The first seven collections preserve the 0.3S model. PATTERN and VISUAL_BINDING 
 
 ## Conservative migration
 
-The migrator accepts only canonical 0.3S.1 capsules. It preserves the original metadata and all seven existing record collections, including record payloads and IDs, adds empty PATTERN and VISUAL_BINDING collections, and records the migration policy. It does not reinterpret legacy qualifiers or infer source facts.
+The migrator accepts only canonical 0.3S.1 capsules. It preserves original metadata, all existing record fields and IDs, adds explicit inferred role_types declarations to predicate records, adds empty PATTERN and VISUAL_BINDING collections, and records the migration policy. A role type is inferred only from consistent observed argument value types; mixed or absent observations become ANY. It does not reinterpret legacy qualifiers or infer source facts.
 
 ## Source-field fidelity contract
 
@@ -64,5 +64,6 @@ The canonical model supplies typed, linked objects that could later be assigned 
 - source_field_contract.py — deterministic JSON Pointer field-preservation checker.
 - fixtures/ — synthetic field-contract conformance vectors.
 - tests/test_phase1.py — positive, negative and migration tests.
+- tests/test_adversarial_contracts.py — malformed type, reference and Unicode edge cases.
 - run_phase1.py — deterministic runner and report.
 - output/phase1_report.json — generated report.
