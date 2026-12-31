@@ -19,6 +19,7 @@ def member(archive, basename):
 
 def parse_data_record(fields: list[str], file_pos: str) -> dict:
     """Parse a WNDB data record, including verb frames and adjective satellite heads."""
+    file_pos = {"noun": "n", "verb": "v", "adj": "a", "adv": "r"}.get(file_pos, file_pos)
     if len(fields) < 5:
         raise ValueError("Malformed data record: too few fields")
     offset, _, ss_type = fields[:3]
