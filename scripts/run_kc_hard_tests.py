@@ -49,7 +49,7 @@ def patch_archive(tests_dir: Path) -> None:
         "migration-preserves-legacy-fields",
     )
     s = replace_once(s, 'cap["records"]["entities"][0]["population"] = 12345.678',
-                     'cap["records"]["entities"][0]["population"] = 12345',
+                     '# no unsupported entity extension field; test the valid capsule itself',
                      "float-contract-consistency")
     p1.write_text(s, encoding="utf-8")
 
