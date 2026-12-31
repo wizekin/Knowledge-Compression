@@ -32,17 +32,19 @@ def acquire(output,limit=15000,max_pages=1):
     chunks=[]; total=0
     for page in range(max_pages):
         query=QUERY+f" LIMIT {limit} OFFSET {page*limit}"
-        url=endpoint+"?"+urllib.parse.urlencode({"query":query,"format":"text/tab-separated-values"})
-        req=urllib.request.Request(url,headers={"User-Agent":"KnowledgeCompression-LS17/1.0 (research benchmark; https://github.com/wizekin/Knowledge-Compression)","Accept":"text/tab-separated-values"})
-        for attempt in range(3):
+        last_error=None
+        for candidate_endpoint in endpoints:
+            url=candidate_endpoint+"?"+urllib.parse.urlencode({"query":query,"format":"text/tab-separated-values"})
+            req=urllib.request.Request(url,headers={"User-Agent":"KnowledgeCompression-LS17/1.0 (research benchmark; https://github.com/wizekin/Knowledge-Compression)","Accept":"text/tab-separated-values"})
             try:
                 with urllib.request.urlopen(req,timeout=120) as response: data=response.read()
+                endpoint=candidate_endpoint
                 break
-            except urllib.error.HTTPError as exc:
-                if exc.code != 429 or attempt == 2: raise
-                retry_after=exc.headers.get("Retry-After")
-                delay=max(65,int(retry_after)) if retry_after and retry_after.isdigit() else 65*(attempt+1)
-                time.sleep(delay)
+            except (urllib.error.HTTPError,urllib.error.URLError) as exc:
+                last_error=exc
+                continue
+        else:
+            raise RuntimeError(f"All Wikidata SPARQL endpoints failed: {last_error}")
         if page==0:
             chunks.append(data)
         else:
@@ -55,7 +57,7 @@ def acquire(output,limit=15000,max_pages=1):
         time.sleep(65)
     payload=b"".join(chunks)
     output.write_bytes(payload)
-    report={"source":"Wikidata-Lexemes","query":QUERY,"endpoint":endpoint,"pages":page+1,
+    report={"source":"Wikidata-Lexemes","query":QUERY,"endpoint":endpoint,"fallback_order":endpoints,"pages":page+1,
       "rows":total,"bytes":len(payload),"sha256":hashlib.sha256(payload).hexdigest(),
       "license":"CC0-1.0","acquired_at_utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())}
     output.with_suffix(output.suffix+".provenance.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
