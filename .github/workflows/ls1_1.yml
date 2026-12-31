@@ -1,4 +1,4 @@
-name: LS-1.1 — Lexical Coverage and Phase 3 Integration
+name: LS-1 — Lexical Coverage, Contextual WSD and Phase 3 Integration
 on:
   push:
     branches: [main]
