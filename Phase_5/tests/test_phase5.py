@@ -58,6 +58,28 @@ class Phase5Tests(unittest.TestCase):
  def test_single_bit_payload_corruption_is_detected(self):
   p=bytearray(encode_capsule(self.capsules[0])); p[-33]^=1
   with self.assertRaisesRegex(VisualDecodeError,"STREAM_INTEGRITY_MISMATCH"): decode_pbm(bytes(p))
+ def test_noncanonical_grammar_json_rejected(self):
+  import json
+  import re
+  encoded=encode_capsule(self.capsules[0]); header_end=encoded.index(b"\n",3)+1
+  raster=bytearray(encoded[header_end:-32]); pos=8
+  glen=int.from_bytes(raster[pos:pos+4],"big"); pos+=4
+  grammar=json.loads(raster[pos:pos+glen])
+  changed=json.dumps(grammar,ensure_ascii=False,sort_keys=False,indent=1).encode()
+  out=bytes(raster[:pos-4])+len(changed).to_bytes(4,"big")+changed+bytes(raster[pos+glen:])
+  frame=b"P4\n8 "+str(len(out)+32).encode()+b"\n"+out+hashlib.sha256(out).digest()
+  with self.assertRaisesRegex(VisualDecodeError,"NONCANONICAL_JSON"): decode_pbm(frame)
+ def test_noncanonical_envelope_json_rejected(self):
+  import json
+  encoded=encode_capsule(self.capsules[0]); header_end=encoded.index(b"\n",3)+1
+  raster=bytearray(encoded[header_end:-32]); pos=8
+  glen=int.from_bytes(raster[pos:pos+4],"big"); pos+=4+glen
+  elen=int.from_bytes(raster[pos:pos+4],"big"); pos+=4
+  envelope=json.loads(raster[pos:pos+elen])
+  changed=json.dumps(envelope,ensure_ascii=False,sort_keys=False,indent=1).encode()
+  out=bytes(raster[:pos-4])+len(changed).to_bytes(4,"big")+changed+bytes(raster[pos+elen:])
+  frame=b"P4\n8 "+str(len(out)+32).encode()+b"\n"+out+hashlib.sha256(out).digest()
+  with self.assertRaisesRegex(VisualDecodeError,"NONCANONICAL_JSON"): decode_pbm(frame)
  def test_patterns_remain_proposed(self):
   for c in self.capsules: self.assertTrue(all(x["status"]=="proposed" for x in c["records"]["patterns"]))
  def test_no_visual_bindings_fabricated(self):
