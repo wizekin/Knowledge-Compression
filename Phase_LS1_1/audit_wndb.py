@@ -20,7 +20,7 @@ def parse_data_record(fields:list[str],file_pos:str)->dict:
     offset,_,ss_type=fields[:3]
     if len(offset)!=8 or not offset.isdigit(): raise ValueError("Invalid synset byte offset")
     if ss_type not in VALID_POS: raise ValueError(f"Invalid synset type: {ss_type}")
-    if file_pos=="adj" and ss_type not in {"a","s"}: raise ValueError("Adjective data file contains a non-adjective synset")
+    if file_pos=="a" and ss_type not in {"a","s"}: raise ValueError("Adjective data file contains a non-adjective synset")
     if file_pos!="adj" and ss_type!=file_pos: raise ValueError(f"Synset type {ss_type} does not match data.{file_pos}")
     try: word_count=int(fields[3],16)
     except ValueError as exc: raise ValueError("Invalid hexadecimal word count") from exc
@@ -50,7 +50,7 @@ def parse_data_record(fields:list[str],file_pos:str)->dict:
         for index in range(frame_count):
             marker,frame_number,word_number=trailing[1+index*3:4+index*3]
             if marker!="+" or not frame_number.isdigit() or len(word_number)!=2: raise ValueError("Malformed verb frame record")
-    elif file_pos=="adj" and ss_type=="s":
+    elif file_pos=="a" and ss_type=="s":
         if len(trailing)!=2 or not trailing[0] or len(trailing[1])!=2: raise ValueError("Malformed adjective satellite head fields")
     elif trailing: raise ValueError("Unexpected trailing fields in WNDB data record")
     return {"word_count":word_count,"pointer_count":pointer_count,"pointer_symbols":symbols,
