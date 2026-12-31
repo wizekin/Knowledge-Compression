@@ -88,14 +88,24 @@ def _set(root,pointer,value):
     else: node[parts[-1]]=copy.deepcopy(value)
 
 def decode_claims(bundle):
+    if not isinstance(bundle, dict):
+        raise PatternError("INVALID_CODEC_BUNDLE")
     if bundle.get("format")!=FORMAT or bundle.get("version")!=VERSION: raise PatternError("UNSUPPORTED_CODEC_VERSION")
     model=bundle.get("model")
     if not isinstance(model,dict): raise PatternError("MISSING_MODEL")
     if hashlib.sha256(canonical_bytes(model)).hexdigest()!=bundle.get("model_sha256"): raise PatternError("MODEL_HASH_MISMATCH")
-    patterns={p["pattern_id"]:p for p in model.get("patterns",[])}
-    if len(patterns)!=len(model.get("patterns",[])): raise PatternError("DUPLICATE_PATTERN_ID")
+    model_patterns = model.get("patterns")
+    if not isinstance(model_patterns, list) or any(not isinstance(item, dict) for item in model_patterns):
+        raise PatternError("INVALID_PATTERN_TABLE")
+    if any(not isinstance(item.get("pattern_id"), str) or not item.get("pattern_id") for item in model_patterns):
+        raise PatternError("INVALID_PATTERN_ID")
+    patterns={p["pattern_id"]:p for p in model_patterns}
+    if len(patterns)!=len(model_patterns): raise PatternError("DUPLICATE_PATTERN_ID")
     output=[]
-    for row in bundle.get("records",[]):
+    rows = bundle.get("records")
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise PatternError("INVALID_RECORD_ROWS")
+    for row in rows:
         if row.get("kind")=="residual":
             claim = row.get("claim")
             if not isinstance(claim, dict) or hashlib.sha256(canonical_bytes(claim)).hexdigest() != row.get("claim_sha256"):
