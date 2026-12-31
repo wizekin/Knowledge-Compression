@@ -6,8 +6,8 @@ from pathlib import Path
 from knowledge_capsule import canonical_bytes, validate_capsule
 
 FORMAT="KC-VISUAL-LANGUAGE"
-VERSION="1.0.0"
-MAGIC=b"KCVL5\x00\x00\x01"
+VERSION="1.1.0"
+MAGIC=b"KCVL5\x00\x00\x02"
 COLLECTIONS=(("sources","SOURCE"),("entities","ENTITY"),("predicates","PREDICATE"),("claims","CLAIM"),("evidence","EVIDENCE"),("excerpts","EXCERPT"),("contexts","CONTEXT"),("patterns","PATTERN"),("visual_bindings","VISUAL_BINDING"))
 CODES={name:i+1 for i,(name,_) in enumerate(COLLECTIONS)}
 class VisualLanguageError(ValueError): pass
