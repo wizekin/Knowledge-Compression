@@ -250,7 +250,7 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 ## Main Phase 2 automated execution record
 
 - GitHub Actions run 57: https://github.com/wizekin/Knowledge-Compression/actions/runs/52794141971 — **success**.
-- Tests: **14/14 passed**; Python 3.12 standard-library unittest. Phase runner completed successfully.
+- Historical run 57: **14/14 passed**. The current Phase 2 suite contains 15 cases, including manifest-integrity and duplicate-key ingestion regressions. The phase runner completed successfully.
 - Format: `KC-SOURCE-PROVENANCE` 1.0.0. The Phase 1 canonical capsule schema and historical 0.3T.1 sidecar were not modified.
 - Identity dimensions: work, edition, version, manifestation, snapshot bytes and capture completeness are represented separately. Snapshot content hash covers exact stored bytes; identity hash covers canonical identity JSON bytes + NUL + exact snapshot bytes.
 - Fixture: one synthetic structured JSON record; one snapshot; six field mappings (five present fields plus one missing field explicitly represented as unknown). `false`, `0`, and explicit `null` remain distinct.
