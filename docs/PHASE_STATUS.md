@@ -372,11 +372,11 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Added `Phase_LS1_1/audit_wndb.py`, which independently recounts OEWN WNDB index/data records and compares six import measures against the LS-1 SQLite database: distinct lemmas, lemma/POS entries, lemma-sense links, synsets, member slots and pointer records. It also separates lexical and synset-level pointer counts.
 - Added `Phase_3/lexical_adapter.py` and an optional `--lexicon-db` mode to the Phase 3 runner. The sidecar records all lexicon-returned lemma/POS candidates and senses for each word token, with exact character and UTF-8 byte offsets.
 - The lexical sidecar is explicitly diagnostic: it does not alter canonical claims, residuals, source bytes or provenance; it does not select senses, parse sentences, or infer semantic relations.
-- Added six deterministic adapter tests and a GitHub Actions workflow for the Phase 3 tests, LS-1 tests, full pinned-resource import, WNDB count audit and real lexical-sidecar run.
-- PR #10 merged to `main`; merge commit `9f9f5ce4fc05244d2c781e5738c8448ad96a885e`. A follow-up audit-counting correction was committed as `cb369d06cef42e60cde96c0427786865dae98d54`.
-- At the time of this status update, no Actions run had been returned for the LS-1.1 workflow. Therefore no LS-1.1 tests, full-resource audit or real Phase 3 integration are claimed as passed. The committed deterministic tests and workflow are awaiting execution/verification.
-- The audit deliberately does not claim to reconcile the publisher's 136,018-word / 348,517-relation totals. It only determines whether the importer reproduces the actual WNDB source counts. Cross-format count reconciliation remains unresolved.
-- **Status: implementation merged; validation pending.**
+- Added exact-byte/line-ending adapter tests and WNDB parser tests, including verb frames, omitted empty frame sections, adjective satellite records, duplicate normalized members and phase-manifest arguments.
+- PR #10 remains merged to `main`. The audit/parser corrections and additional tests are carried in the open LS-1.2/LS-1.3 pull-request branches.
+- GitHub Actions runs 52908195501 (LS-1.2 branch) and 52908198693 (LS-1.3 branch) both completed successfully. The LS-1.3 run passed Phase 3 29/29, LS-1.1 17/17, LS-1.2 7/7, LS-1.3 7/7 and LS-1 14/14 tests, then completed the pinned full-resource import, WNDB source audit, real Phase 3 sidecar integration and artifact upload.
+- The audit now compares distinct normalized synset-member rows, matching the importer’s unique `(synset_id, lemma)` storage. It separately reports raw word slots and duplicate normalized slots. WNDB-to-SQLite counts match; publisher cross-format totals remain unreconciled by 680 words and 10,825 relations.
+- **Status: implementation and full-resource Actions validation passed; publisher cross-format count reconciliation remains open.**
 
 
 ## LS-1.2 — Context-sensitive word-sense analysis
@@ -386,9 +386,9 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Each token-level result records context tokens/terms, candidate sense IDs, scores, overlap evidence, thresholds and decision status.
 - Integrated the contextual result into the optional Phase 3 lexical sidecar. Canonical claims, residuals, source bytes and provenance are unchanged.
 - Added seven synthetic-fixture tests for financial/river senses of "bank", tie abstention, absent evidence, unknown words, sentence-boundary isolation and deterministic output.
-- The LS-1.1 GitHub Actions workflow now includes LS-1.2 tests and the full-resource Phase 3 integration. **Validation is pending; no LS-1.2 test or full-resource performance result is claimed as passed yet.**
+- The LS-1.1 GitHub Actions workflow includes LS-1.2 tests and full-resource Phase 3 integration. Run 52908198693 passed LS-1.2 7/7 tests and completed the full-resource audit and Phase 3 integration. This is conformance/integration evidence, not a real-corpus semantic accuracy result.
 - Limitations: lexical-overlap baseline only; no syntax, compositional semantics, coreference, negation reasoning or factual verification. Scores are not calibrated confidence. Synthetic tests establish fixture behavior, not real-corpus semantic accuracy.
-- **Status: implementation complete; Actions validation pending.**
+- **Status: implementation and Actions validation passed; semantic accuracy improvement remains unproven.**
 
 
 ## LS-1.3 — Grammatical roles and compositional context
@@ -398,6 +398,6 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Added a role-weighted sense scorer. Gloss/member overlaps receive heuristic weights: predicate 3; subject/direct object/prepositional object/complement 2; noun modifier/other context 1. Scores are not probabilities or learned parameters.
 - The optional Phase 3 lexical sidecar now carries the LS-1.3 analysis and summary alongside LS-1.2's unweighted baseline. Canonical claims, residuals, source bytes and provenance are unchanged.
 - Seven deterministic fixture tests cover basic roles, role-weighted sense ranking, abstention, offsets and determinism.
-- **Validation pending:** no test run, full-resource run, or semantic accuracy result is claimed as passed. A frozen, licensed machine-labelled benchmark comparison is still required to establish whether role-aware scoring improves over LS-1.2.
+- **Validation passed:** run 52908198693 passed the LS-1.3 suite (7/7), the other lexical/Phase 3 unit suites, the pinned full-resource WNDB import and source-to-SQLite audit, and the real Phase 3 lexical/compositional sidecar integration. This verifies execution and structural consistency, not semantic accuracy. A frozen, licensed machine-labelled benchmark comparison is still required to establish whether role-aware scoring improves over LS-1.2.
 - Limitations include weak handling of passive voice, coordination, relative/nested clauses and long-distance dependencies. The approach is not a dependency parser or full compositional semantic model.
-- **Status: implementation delivered; Actions validation pending.**
+- **Status: implementation and Actions validation passed; benchmark-based semantic accuracy comparison remains pending.**
