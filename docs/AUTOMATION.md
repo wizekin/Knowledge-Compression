@@ -49,7 +49,7 @@ For reproducing the first frozen benchmark, reuse the recorded artifact/snapshot
 
 ### Consolidated integration run
 
-The consolidated workflow run [52919801897](https://github.com/wizekin/Knowledge-Compression/actions/runs/52919801897) succeeded on the LS-EVAL-1 branch. It passed 115 standard-library tests across Phase 3, LS-1.1–LS-1.6, LS-EVAL-1 and LS-1, and completed the pinned OEWN import/audit, benchmark rebuild/evaluations, Phase 3 sidecar integration and artifact upload.
+The consolidated workflow runs [52919801897](https://github.com/wizekin/Knowledge-Compression/actions/runs/52919801897) and [52923552121](https://github.com/wizekin/Knowledge-Compression/actions/runs/52923552121) succeeded on the LS-EVAL-1 branch. The latest run passed 115 standard-library tests across Phase 3, LS-1.1–LS-1.6, LS-EVAL-1 and LS-1, and completed the pinned OEWN import/audit, benchmark rebuild/evaluations, Phase 3 sidecar integration and artifact upload. Its integrated lexical artifact ID is `18312626671`.
 
 The standalone LS-EVAL-1 run [52919562889](https://github.com/wizekin/Knowledge-Compression/actions/runs/52919562889) passed compileall and 19/19 standard-library tests, and produced the frozen Wikipedia benchmark artifact.
 
