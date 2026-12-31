@@ -137,12 +137,12 @@ def decode_artifact(blob: bytes) -> list[int]:
                 byte = payload[pos]; pos += 1
                 value |= (byte & 0x7f) << shift
                 if not byte & 0x80:
+                    if shift and byte == 0:
+                        raise ValueError("NONCANONICAL_VARINT")
                     break
                 shift += 7
                 if shift > 4096:
                     raise ValueError("VARINT_TOO_LARGE")
-            if values and value == 0:
-                raise ValueError("NONCANONICAL_VARINT")
             values.append(value)
     else:
         bit_pos = 0
@@ -171,7 +171,6 @@ def decode_artifact(blob: bytes) -> list[int]:
                 raise ValueError("DELTA_WIDTH_OUT_OF_RANGE")
             return (1 << (width - 1)) | read_bits(width - 1)
         if codec == "fixed":
-            width = (max(1, (max((0,), default=0)).bit_length())) if count == 0 else None
             # Fixed-width frames do not carry width explicitly; infer it from bit length/count.
             if count == 0:
                 if bit_length != 0: raise ValueError("FIXED_EMPTY_FRAME_HAS_BITS")
@@ -188,8 +187,6 @@ def decode_artifact(blob: bytes) -> list[int]:
             values = [read_delta() - 1 for _ in range(count)]
     if len(values) != count:
         raise ValueError("VALUE_COUNT_MISMATCH")
-    if bit_pos if codec in ("fixed", "gamma", "delta") else bit_length != bit_length:
-        raise ValueError("INTERNAL_BIT_POSITION_ERROR")
     if codec in ("fixed", "gamma", "delta") and bit_pos != bit_length:
         raise ValueError("TRAILING_BITSTREAM_DATA")
     if transform == 1:
