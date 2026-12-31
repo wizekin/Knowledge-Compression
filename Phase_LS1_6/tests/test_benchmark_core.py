@@ -72,6 +72,13 @@ class BenchmarkCoreTests(unittest.TestCase):
         self.assertEqual(m["tp"], 1)
         self.assertEqual(m["tn"], 1)
 
+    def test_abstentions_reduce_coverage_and_count_wrong_for_accuracy(self):
+        m = classification_metrics([True, False, True], [True, None, False])
+        self.assertEqual(m["coverage"], 2 / 3)
+        self.assertEqual(m["abstained"], 1)
+        self.assertEqual(m["accuracy"], 1 / 3)
+        self.assertEqual(m["selective_accuracy"], 0.5)
+
     def test_mcnemar_detects_discordant_pairs(self):
         result = paired_comparison([True, False, True, False],
                                    [True, False, False, False],
