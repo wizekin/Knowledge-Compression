@@ -1,0 +1,31 @@
+import unittest
+from pathlib import Path
+import sys
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/"Phase_LS1_1"))
+from audit_wndb import parse_data_record
+
+class WNDBRecordParserTests(unittest.TestCase):
+    def test_verb_pointer_records_and_frame_records_are_both_counted(self):
+        fields="00001740 00 v 01 breathe 00 1 @ 00004245 v 0000 2 + 01 00 + 02 00".split()
+        parsed=parse_data_record(fields,"verb")
+        self.assertEqual(parsed["word_count"],1)
+        self.assertEqual(parsed["pointer_count"],1)
+        self.assertEqual(parsed["synset_pointer_records"],1)
+    def test_verb_without_pointers_can_have_frames(self):
+        fields="00001740 00 v 01 breathe 00 0 1 + 01 00".split()
+        self.assertEqual(parse_data_record(fields,"verb")["pointer_count"],0)
+    def test_adjective_satellite_head_fields_are_accepted(self):
+        fields="00000001 00 s 01 able 00 0 able 00".split()
+        self.assertEqual(parse_data_record(fields,"adj")["word_count"],1)
+    def test_noun_record_with_no_trailing_fields(self):
+        fields="00000001 00 n 01 entity 00 0".split()
+        self.assertEqual(parse_data_record(fields,"noun")["pointer_count"],0)
+    def test_truncated_pointer_record_is_rejected(self):
+        fields="00000001 00 n 01 entity 00 1 @ 00000002 n".split()
+        with self.assertRaisesRegex(ValueError,"Truncated pointer"): parse_data_record(fields,"noun")
+    def test_unexpected_noun_trailing_fields_are_rejected(self):
+        fields="00000001 00 n 01 entity 00 0 extra".split()
+        with self.assertRaisesRegex(ValueError,"Unexpected trailing"): parse_data_record(fields,"noun")
+
+if __name__=="__main__": unittest.main()
