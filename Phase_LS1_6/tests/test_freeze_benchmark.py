@@ -32,6 +32,7 @@ class FreezeBenchmarkTests(unittest.TestCase):
             build([source], benchmark, manifest, registry, [provenance])
             result = freeze(benchmark, manifest, registry, frozen)
             self.assertEqual(result["status"], "frozen")
+            self.assertEqual(result["benchmark_class"], "human_annotated_external_reference")
             self.assertEqual(result["instance_count"], 2)
             self.assertEqual(result["sources"]["WiC-v1.0"]["license"], "CC BY-NC 4.0")
 
