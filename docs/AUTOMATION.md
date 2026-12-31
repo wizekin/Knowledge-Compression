@@ -58,7 +58,7 @@ These should be addressed in a separate workflow-hardening change. Until then, t
 
 ## 6. Current manifest coverage
 
-As of 31 December 2026, there are 30 phase manifests:
+As of 31 December 2026, there are 31 phase manifests:
 - `Phase_0_3/`
 - `Phase_0_3B/` through `Phase_0_3F/`
 - `Phase_0_3N/` through `Phase_0_3R/`
@@ -76,7 +76,7 @@ The target should separate:
 Do not claim this separation is implemented until the workflow files and their actual run behavior have been changed and verified.
 
 
-Additional workflows present in this repository include ls0.yml, ls1.yml, ls1_1.yml, phase6.yml, phase7.yml, repository-tests.yml, and phase03j-n.yml; they are separate from the selected-phase runner described above.
+Additional workflows present in this repository include ls0.yml, ls1.yml, ls1_1.yml, ls1_6.yml, phase6.yml, phase7.yml, repository-tests.yml, and phase03j-n.yml; they are separate from the selected-phase runner described above. The LS-1.6 workflow runs its standard-library tests and compilation checks. The LS workflow also downloads the registered WiC/MCL-WiC archives, builds and freezes the external-reference benchmark, runs LS-1.2/1.3/1.5 predictions, and uploads the evaluation report.
 
 
 ## 8. Repository-wide pull-request validation
