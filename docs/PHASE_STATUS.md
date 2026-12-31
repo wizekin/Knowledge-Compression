@@ -19,7 +19,7 @@ Historical user-reported test results are labelled as such; they are not represe
 | 0.3K | Graph structural validator: 10 checks passed, 0 errors, 0 warnings, 1 informational review item; user reported tests OK. | Historical structural validation result |
 | 0.3L | Decomposition JSON and report are present in the repository; user reported tests passed. | Historical user-reported test result; artifacts retained |
 | 0.3M | Spatial model JSON and report are present in the repository; user reported 12 tests passed. | Historical user-reported test result; artifacts retained |
-| 0.3N | Corrected implementation and two approximation regression tests. GitHub Actions run 3: 14/14 unittest tests passed; implementation execution succeeded; regenerated output committed and digest independently recomputed. | **Complete for the defined Phase 0.3N scope** |
+| 0.3N | Corrected implementation with component-bound measurement identities and exact qualifier-path checks. Historical run 3: 14/14 tests; current suite contains 17 regression cases and the J–N pipeline regenerates dependent reports. | **Complete for the defined Phase 0.3N scope** |
 | 0.3O | Deterministic visual-structure specification generated from the corrected Phase 0.3N model. GitHub Actions run 5: 18/18 unittest tests passed; implementation succeeded; generated JSON/report committed; run artifact uploaded. | **Complete for the defined Phase 0.3O scope** |
 | 0.3P | Deterministic synthetic PBM P4 rendering of the Phase 0.3O scene. GitHub Actions run 7: 21/21 unittest tests passed; implementation succeeded; 28 primitives rendered; PBM and provenance sidecar committed; run artifact uploaded. | **Complete for the defined Phase 0.3P scope** |
 | 0.3Q | Pixel-only PBM analysis: foreground statistics, horizontal runs, 8-connected components, projections, multiscale occupancy and downsampled occupancy PBM. GitHub Actions run 9: 19/19 unittest tests passed; execution succeeded; outputs committed and artifact uploaded. | **Complete for the defined Phase 0.3Q scope** |
@@ -238,7 +238,7 @@ See [Review Alignment](../documentation/REVIEW-ALIGNMENT.md) for unresolved code
 ## Main Phase 1 automated execution record
 
 - GitHub Actions run 56: https://github.com/wizekin/Knowledge-Compression/actions/runs/52777539482 — **success**.
-- Tests: **19/19 passed**; Python 3.12 standard-library unittest. Phase runner completed successfully.
+- Historical run 56: **19/19 passed**. The current Phase 1 suite contains 29 cases, including explicit predicate role types and malformed-reference regressions.
 - Canonical model: KC-KNOWLEDGE-CAPSULE 1.0.0 with nine collections: SOURCE, ENTITY, PREDICATE, CLAIM, EVIDENCE, EXCERPT, CONTEXT, PATTERN and VISUAL_BINDING.
 - Migration: both frozen 0.3S.1 capsules migrated. Phase 0 counts: 3 sources, 37 entities, 21 predicates, 27 claims, 11 evidence records, 10 excerpts and 1 context. Phase 0.2 counts: 4 sources, 54 entities, 28 predicates, 40 claims, 25 evidence records, 12 excerpts and 1 context. Existing seven collections and all record payloads/IDs were preserved; the two new optional collections are empty.
 - Source-field contract: **7/7 declared fields passed** in the synthetic machine-readable fixture. The test includes an explicit null, false, and one absent field represented as unknown; deliberate value mutation and false-versus-zero confusion are detected.
@@ -276,7 +276,7 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 ## Main Phase 4 automated execution record
 
 - GitHub Actions run 69: https://github.com/wizekin/Knowledge-Compression/actions/runs/52808640728 — **success**.
-- Tests: **22/22 passed**; Python 3.12 standard-library unittest. The Phase 4 runner completed and both augmented canonical capsules passed the Phase 1 validator. Additional mutation tests reject modified shared models and slot maps through digest checks.
+- Historical run 69: **22/22 passed**. The current Phase 4 suite contains 26 cases, including malformed grammar and extension-field regressions. Both augmented canonical capsules passed the Phase 1 validator. Additional mutation tests reject modified shared models and slot maps through digest checks.
 - Split policy: predeclared claim IDs; training claims alone construct the pattern model. Text track: 3 training / 1 held out. Structured-JSON track: 1 training / 1 held out. Tracks were not pooled.
 - Text track: one pattern learned from two training claims; 1/1 held-out claim reused it. Exact canonical reconstruction passed. Complete held-out codec including shared model/framing: **1,338 B**; raw: **557 B**; XZ preset 9: **360 B**; byte-pair grammar model + payload: **1,296 B**.
 - Structured-JSON track: no pattern met the two-training-instance threshold; held-out reuse **0/1**, explicit residual fallback. Exact canonical reconstruction passed. Complete held-out codec: **993 B**; raw: **589 B**; XZ preset 9: **388 B**; byte-pair grammar: **1,403 B**.
@@ -288,7 +288,7 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 
 ## Main Phase 5 automated execution record
 
-- GitHub Actions run 71: https://github.com/wizekin/Knowledge-Compression/actions/runs/52811023846 — **success**, Python 3.12, **11/11 tests passed**, runner completed. The final test also rejects noncanonical or altered symbol tables.
+- Historical GitHub Actions run 71: **11/11 passed**. The current Phase 5 suite contains 13 cases; grammar 1.1.0 adds a SHA-256 stream digest and the independent decoder retains 1.0.0 read compatibility. The final test also rejects noncanonical or altered symbol tables.
 - Grammar: KC-VISUAL-LANGUAGE 1.1.0. Nine unique 8×8 monochrome glyphs identify the nine canonical capsule collections. The encoder appends an in-band SHA-256 stream digest; the independent decoder verifies it before parsing and retains backward read compatibility with 1.0.0.
 - Carrier: PBM P4 width 8; one serialized stream byte per raster row; raster byte count is represented by PBM height. No external sidecar.
 - Independent decoder: separate module, does not import the encoder; both Phase 4 synthetic capsules reconstructed exactly and passed the Phase 1 validator.
