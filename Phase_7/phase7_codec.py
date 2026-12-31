@@ -192,13 +192,19 @@ def decode_artifact(blob: bytes) -> list[int]:
     if codec in ("fixed", "gamma", "delta") and bit_pos != bit_length:
         raise ValueError("TRAILING_BITSTREAM_DATA")
     if transform == 1:
-        # Field-wise zigzag deltas are reversible in column-major order.
-        cols = [[] for _ in range(arity)]
-        for i, value in enumerate(values):
-            delta = -(value // 2) - 1 if value % 2 else value // 2
-            col = i % arity
-            previous = cols[col][-1] if cols[col] else 0
-            cols[col].append(previous + delta)
+        # The encoder stores each field column contiguously.
         rows = count // arity
+        cols = []
+        offset = 0
+        for _ in range(arity):
+            column = []
+            previous = 0
+            for _row in range(rows):
+                encoded = values[offset]
+                offset += 1
+                delta = -(encoded // 2) - 1 if encoded % 2 else encoded // 2
+                previous += delta
+                column.append(previous)
+            cols.append(column)
         values = [cols[col][row] for row in range(rows) for col in range(arity)]
     return values
