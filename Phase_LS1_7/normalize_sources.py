@@ -10,7 +10,7 @@ def digest(path):
     return h.hexdigest()
 
 def clean(value):
-    return re.sub(r"\\s+"," ",str(value or "")).strip()
+    return re.sub(r"\s+"," ",str(value or "")).strip()
 
 def emit(source, sense_id, lemma, pos, example, record_id, out, seen):
     lemma, example = clean(lemma).casefold(), clean(example)
