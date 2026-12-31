@@ -24,10 +24,16 @@ def load_claims(capsule_paths: list[Path]) -> tuple[list[dict], dict[str, str]]:
     for path in capsule_paths:
         capsule = json.loads(path.read_text(encoding="utf-8"))
         records = capsule["records"]
-        entities.update({x["id"]: x.get("label", x["id"]) for x in records["entities"]})
+        for entity in records["entities"]:
+            eid, label = entity["id"], entity.get("label", entity["id"])
+            if eid in entities and entities[eid] != label:
+                raise ValueError(f"CONFLICTING_ENTITY_IDENTITY:{eid}")
+            entities[eid] = label
         predicates = {x["id"]: x.get("label", x["id"]) for x in records["predicates"]}
         evidence = {x["id"]: x for x in records["evidence"]}
         excerpts = {x["id"]: x for x in records["excerpts"]}
+        if len(evidence) != len(records["evidence"]) or len(excerpts) != len(records["excerpts"]):
+            raise ValueError("DUPLICATE_EVIDENCE_OR_EXCERPT_ID")
         for claim in records["claims"]:
             args = sorted(claim["arguments"], key=lambda x: x["ordinal"])
             if len(args) != 2 or any(
@@ -37,15 +43,25 @@ def load_claims(capsule_paths: list[Path]) -> tuple[list[dict], dict[str, str]]:
                 continue
             source_id, target_id = (a["value"]["target_id"] for a in args)
             linked = []
-            for evidence_id in claim.get("evidence_refs", []):
+            evidence_refs = claim.get("evidence_refs", [])
+            if not isinstance(evidence_refs, list) or len(evidence_refs) != len(set(evidence_refs)):
+                raise ValueError(f"INVALID_EVIDENCE_REFERENCES:{claim.get('id')}")
+            for evidence_id in evidence_refs:
                 ev = evidence.get(evidence_id)
-                if ev and ev.get("excerpt_ref") in excerpts:
-                    ex = excerpts[ev["excerpt_ref"]]
-                    linked.append({
-                        "evidence_id": evidence_id, "excerpt_id": ex["id"],
-                        "text": ex.get("text", ""), "source_id": ex.get("source_id")
-                    })
+                if ev is None:
+                    raise ValueError(f"MISSING_EVIDENCE_REFERENCE:{claim.get('id')}:{evidence_id}")
+                ex = excerpts.get(ev.get("excerpt_ref"))
+                if ex is None:
+                    raise ValueError(f"MISSING_EXCERPT_REFERENCE:{evidence_id}")
+                if ev.get("source_id") != ex.get("source_id"):
+                    raise ValueError(f"EVIDENCE_SOURCE_MISMATCH:{evidence_id}")
+                linked.append({
+                    "evidence_id": evidence_id, "excerpt_id": ex["id"],
+                    "text": ex.get("text", ""), "source_id": ex.get("source_id")
+                })
             predicate_id = claim["predicate_ref"]
+            if predicate_id not in predicates:
+                raise ValueError(f"MISSING_PREDICATE_REFERENCE:{claim.get('id')}:{predicate_id}")
             claims.append({
                 "claim_id": claim["id"], "source_entity": source_id,
                 "target_entity": target_id, "predicate_id": predicate_id,
@@ -55,6 +71,8 @@ def load_claims(capsule_paths: list[Path]) -> tuple[list[dict], dict[str, str]]:
                 "evidence": linked
             })
     claims.sort(key=lambda x: x["claim_id"])
+    if len({x["claim_id"] for x in claims}) != len(claims):
+        raise ValueError("DUPLICATE_CLAIM_ID_ACROSS_CAPSULES")
     return claims, entities
 
 
@@ -397,10 +415,11 @@ def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], m
         elapsed_samples.append(time.perf_counter_ns() - started)
         results = run_results
     def matches_expected(query, found, evidence):
-        expected_id = query["expected_claim_id"]
+        # Ambiguous multi-claim results are not exact retrieval successes.
+        # The benchmark requires one exact claim and precisely its evidence IDs.
         if isinstance(found, list):
-            return expected_id in found and evidence.get(expected_id) == query["expected_evidence_ids"]
-        return found == expected_id and evidence == query["expected_evidence_ids"]
+            return False
+        return found == query["expected_claim_id"] and evidence == query["expected_evidence_ids"]
     correct = sum(matches_expected(q, found, evidence) for q, found, evidence, _ in results)
     positives = [x for x in results if x[0]["kind"] == "positive"]
     negatives = [x for x in results if x[0]["kind"] == "negative"]
