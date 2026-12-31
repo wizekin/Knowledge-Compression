@@ -11,7 +11,8 @@ def freeze(benchmark,manifest,registry,output):
     if m.get("status")!="candidate_not_frozen" or m.get("benchmark_sha256")!=digest: raise ValueError("Candidate status/hash mismatch")
     provenance=m.get("source_provenance",{})
     provenance_sources=provenance.get("sources",{})
-    if set(provenance_sources)!={"Wikidata-Lexemes","Simple-Wiktionary-Wiktextract"}:\n        raise ValueError("Raw source archive hashes for both sources are required")
+    if set(provenance_sources)!={"Wikidata-Lexemes","Simple-Wiktionary-Wiktextract"}:
+        raise ValueError("Raw source archive hashes for both sources are required")
     if not m.get("source_provenance_sha256"):\n        raise ValueError("Source provenance file hash is missing")
     if provenance.get("normalized_sha256") is None:\n        raise ValueError("Normalized source hash is missing")
     sources={r["source"] for r in rows}
