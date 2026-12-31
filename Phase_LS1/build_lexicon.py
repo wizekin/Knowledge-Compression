@@ -39,7 +39,7 @@ def _lemma_from_word(word: str) -> str:
     # WordNet adjective syntactic markers (p)/(a) are metadata, not lemma text.
     if len(word) > 3 and word[-3:] in ("(p)", "(a)"):
         word = word[:-3]
-    return word.replace("_", " ").casefold()
+    return word.casefold()
 
 
 def _create_schema(conn: sqlite3.Connection) -> None:
@@ -133,7 +133,7 @@ def build_database(source_zip: str | Path, database_path: str | Path) -> dict:
                     if not raw_line.strip() or raw_line.startswith("  "):
                         continue
                     fields = raw_line.split()
-                    lemma = fields[0].replace("_", " ").casefold()
+                    lemma = fields[0].casefold()
                     synset_count, pointer_count = int(fields[2]), int(fields[3])
                     offset_start = 6 + pointer_count
                     offsets = fields[offset_start:]
@@ -155,9 +155,9 @@ def build_database(source_zip: str | Path, database_path: str | Path) -> dict:
                 for raw_line in _text_lines(archive, member):
                     fields = raw_line.split()
                     if len(fields) >= 2:
-                        inflected = fields[0].replace("_", " ").casefold()
+                        inflected = fields[0].casefold()
                         rows.extend(
-                            (pos, inflected, base.replace("_", " ").casefold(), ordinal)
+                            (pos, inflected, base.casefold(), ordinal)
                             for ordinal, base in enumerate(fields[1:])
                         )
                 conn.executemany("INSERT OR IGNORE INTO exceptions VALUES(?,?,?,?)", rows)
