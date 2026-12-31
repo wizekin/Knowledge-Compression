@@ -85,7 +85,11 @@ def predict(database: Path, benchmark: Path, output_dir: Path) -> dict:
                     result = _sentence_targets(sentence, start, end, pos,
                                                method, lexicon, caches[method])
                     if result is None:
-                        raise ValueError(f"{row['id']}: {method} did not return target span {(start, end)}")
+                        # If the source span does not align exactly with this
+                        # method's tokenizer, do not guess which sub-token is
+                        # the target. Preserve the case as an explicit abstention.
+                        result = {"status": "abstained_target_span_not_tokenized",
+                                  "ranked_senses": []}
                     targets.append(result)
                 selected_status = {
                     "ls12": "selected_by_lexical_overlap",
