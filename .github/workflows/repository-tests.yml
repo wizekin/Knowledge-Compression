@@ -34,5 +34,7 @@ jobs:
           path: |
             output_test/repository-tests/
             output_test/kc-hard-tests/
+            Phase_4/output/phase4_report.json
+            Phase_0_2/phase02_report.json
           if-no-files-found: warn
           retention-days: 30
