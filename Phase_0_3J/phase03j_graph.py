@@ -122,11 +122,33 @@ def validate_inputs(h: dict, audit: dict) -> None:
     if not isinstance(saved_audit_hash, str) or saved_audit_hash != actual_audit_hash:
         raise InputError("Phase 0.3I audit content digest is missing or invalid.")
 
-    if audit.get("error_count") != 0:
-        raise InputError(
-            "Phase 0.3I reports structural errors. "
-            "Graph generation is blocked."
-        )
+    checks = audit.get("checks")
+    if not isinstance(checks, list) or not checks or any(not isinstance(row, dict) for row in checks):
+        raise InputError("Phase 0.3I audit checks are missing or malformed.")
+
+    severity_counts = {}
+    status_counts = {}
+    for row in checks:
+        severity = row.get("severity")
+        status = row.get("status")
+        if not isinstance(severity, str) or not isinstance(status, str):
+            raise InputError("Phase 0.3I check rows require severity and status strings.")
+        severity_counts[severity] = severity_counts.get(severity, 0) + 1
+        status_counts[status] = status_counts.get(status, 0) + 1
+
+    actual_errors = sum(1 for row in checks if row.get("severity") == "ERROR" or row.get("status") == "FAIL")
+    actual_warnings = sum(1 for row in checks if row.get("severity") == "WARNING" or row.get("status") == "REVIEW")
+    actual_info = sum(1 for row in checks if row.get("severity") == "INFO" or row.get("status") == "INFO")
+    if audit.get("check_count") != len(checks):
+        raise InputError("Phase 0.3I check_count disagrees with actual check rows.")
+    if audit.get("severity_counts") != severity_counts or audit.get("status_counts") != status_counts:
+        raise InputError("Phase 0.3I severity/status summaries disagree with actual checks.")
+    if audit.get("error_count") != actual_errors or audit.get("warning_count") != actual_warnings or audit.get("info_count") != actual_info:
+        raise InputError("Phase 0.3I severity counts disagree with actual checks.")
+    expected_result = "STRUCTURAL_CONSISTENCY_PASS_WITH_REVIEW_ITEMS" if actual_warnings else "NO_ERRORS_RECORDED"
+    if actual_errors != 0 or audit.get("audit_result") != expected_result:
+        raise InputError("Phase 0.3I declared result does not match its actual checks.")
+
 
     if h.get("input_sha256") != audit.get("source_sha256"):
         raise InputError("Source corpus hashes do not match.")
