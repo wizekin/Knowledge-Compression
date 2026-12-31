@@ -401,3 +401,13 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - **Validation passed:** run 52908198693 passed the LS-1.3 suite (7/7), the other lexical/Phase 3 unit suites, the pinned full-resource WNDB import and source-to-SQLite audit, and the real Phase 3 lexical/compositional sidecar integration. This verifies execution and structural consistency, not semantic accuracy. A frozen, licensed machine-labelled benchmark comparison is still required to establish whether role-aware scoring improves over LS-1.2.
 - Limitations include weak handling of passive voice, coordination, relative/nested clauses and long-distance dependencies. The approach is not a dependency parser or full compositional semantic model.
 - **Status: implementation and Actions validation passed; benchmark-based semantic accuracy comparison remains pending.**
+
+
+## LS-1.5 — Candidate-contrastive lexical evidence
+
+- Added a separate candidate-contrastive scorer. A context term shared by every available candidate receives zero; a term unique to one candidate receives weight one; intermediate candidate frequencies receive proportional weight. Repeated context terms are deduplicated.
+- LS-1.3 role hypotheses are retained for diagnostic breakdowns but do not influence LS-1.5 scores. This isolates lexical discrimination from the shallow role-weight heuristic implicated by LS-1.4's coverage/selectivity trade-off.
+- The evaluator reuses LS-1.4's frozen benchmark and leakage-removing cached lexicon wrapper. It passes POS-specific candidate constraints per exact target span and asserts candidate counts match the frozen manifest records.
+- Seven standard-library unittest cases cover shared evidence, unique evidence, ties, single-candidate support, repeated terms, diagnostic-only roles and invalid input. Full benchmark result pending CI.
+- No broad semantic accuracy, external corpus validity, human agreement, compression gain or visual-carrier result is claimed.
+- **Status: implementation committed; full-resource benchmark execution pending Actions.**
