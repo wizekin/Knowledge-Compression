@@ -2,7 +2,7 @@
   "phase_id": "LS-1.6",
   "title": "Independent Lexical-Semantic Benchmark and Generalization Evaluation",
   "phase": "LS-1.6",
-  "status": "WiC/MCL-WiC external human-annotated reference benchmark implemented; machine-labelled primary benchmark and final LS evaluation pending",
+  "status": "WiC/MCL-WiC external human-annotated reference evaluation complete; independent machine-labelled primary benchmark pending",
   "implementation_entrypoint": "Phase_LS1_6/build_benchmark.py",
   "tests_dir": "Phase_LS1_6/tests",
   "run_command": [
