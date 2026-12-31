@@ -20,6 +20,7 @@ These changes do not suppress implementation failures; they make each test exerc
 8. **Phase 7:** invalid transform metadata must be rejected by the encoder; it is not a valid example of an encoder emitting an undecodable frame.
 9. **Visual-spec reconstruction:** the test checks a fresh canonical reconstruction and validates its equality/identity properties without accessing __dict__ on a plain dictionary.
 10. **Documentation checks:** phase-test counts are compared with current discovered suites, and the manifest count is read from the automation document rather than hard-coded to an obsolete repository inventory.
+11. **LS-1.3 benchmark assertion:** the archive's assumption that role-weighted scoring must equal or beat most-frequent-sense was not supported by the frozen LS-1.4 benchmark. The test now locks and reports the observed negative comparison (168/298 vs 202/298 on the same 298 selected instances); it does not hide the underperformance or change the scorer to inflate accuracy.
 
 ## Execution policy
 
@@ -28,3 +29,14 @@ These changes do not suppress implementation failures; they make each test exerc
 - CI fails on any test failure or error.
 - The generated JSON/Markdown reports and the regenerated Phase 0.2, Phase 4, Phase 0.3J–N and Phase 7 reports are uploaded as workflow artifacts.
 - The ordinary repository-wide suite and the frozen hard-test archive remain separate gates.
+
+## Latest verified execution
+
+On PR #18, commit `91c336b8cfdcec34e0c6fe4449dc2f7bb2aae435`, GitHub Actions run [53020195625](https://github.com/wizekin/Knowledge-Compression/actions/runs/53020195625) completed successfully:
+- 130 Python files compiled; 0 syntax errors.
+- 30 phase manifests validated; 0 manifest errors.
+- 42/42 repository unittest suites passed.
+- 140/140 frozen hard tests passed; 0 failures, errors or skips.
+- Pinned OEWN 2026 source import and frozen machine-labelled benchmark generation succeeded.
+
+The separate Phase 6 workflow also completed successfully, but its external-source report is deliberately **incomplete**: Wikimedia Commons returned HTTP 429 after bounded retries, so no real natural-image retrieval result is claimed. The synthetic Phase 6 benchmark and local tests passed. A green workflow here means the failure was handled and reported, not that the unavailable external experiment succeeded.
