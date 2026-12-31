@@ -427,6 +427,7 @@ def _evaluate_strategy(strategy: str, queries: list[dict], claims: list[dict], m
     negatives = [x for x in results if x[0]["kind"] == "negative"]
     return {
         "strategy": strategy, "query_count": len(queries), "correct": correct,
+        "ambiguous_query_count": sum(isinstance(found, list) and len(found) > 1 for _, found, _, _ in results),
         "accuracy": correct / len(queries) if queries else None,
         "positive_recall": sum(matches_expected(q, f, e) for q, f, e, _ in positives) / len(positives) if positives else None,
         "negative_specificity": sum(f is None or f == [] for _, f, _, _ in negatives) / len(negatives) if negatives else None,
