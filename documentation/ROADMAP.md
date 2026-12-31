@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
-**Revision:** LS-1 WNDB lexical import verified; source-count reconciliation open, 31 December 2026.  
+**Revision:** LS-1.1 adds WNDB source-to-database integrity audit and optional Phase 3 lexical diagnostics; publisher cross-format count reconciliation remains open, 31 December 2026.  
 **Current implementation stage:** Main Phases 1–7 remain preserved as bounded artifacts. Phase 7.1 did not establish a storage advantage over the strongest tested baseline. LS-0 completed its baseline audit. LS-1's checksum-pinned Open English WordNet 2026 WNDB import and SQLite lexical index passed 14/14 fixture tests and a full-resource Actions run. It provides normalization, validated lemma candidates, possible POS, sense enumeration and typed lexical pointers. The synset count matches the publisher's core figure; lexical-entry and relation counts do not, and remain explicitly unreconciled.  
 **Current research status:** The current Phase 3 text path uses exact, case-sensitive, explicitly configured full-line patterns with declared entity aliases and two slots. The structured JSON path maps declared fields but does not infer missing meanings. Canonical capsules can represent typed entities, predicates, ordered roles, claims, qualifiers, polarity and modality; representational capacity is not language interpretation. General lexical coverage, word-sense disambiguation, compositional semantics, coreference and paraphrase recognition remain unimplemented in the audited text path.  
-**Next action:** Reconcile the LS-1 WNDB lexical-entry and relation-count differences against the publisher's full lexical data before treating source coverage as complete. Contextual word-sense understanding remains the next capability target after that audit. Phase 7.2 remains paused. Pause Phase 7.2 and other compression-first work unless a later experiment directly enables or measures lexical-semantic knowledge quality. Preserve the PBM/natural-image objective as a downstream carrier research goal, not a substitute for understanding the information being carried.
+**Next action:** Build a contextual lexical-semantic layer that uses sentence evidence to constrain candidate senses without guessing, then evaluate it on frozen machine-only tests. The LS-1.1 WNDB audit verifies import integrity against WNDB files only; publisher cross-format word/relation count differences remain unresolved. Phase 7.2 remains paused. Phase 7.2 remains paused. Pause Phase 7.2 and other compression-first work unless a later experiment directly enables or measures lexical-semantic knowledge quality. Preserve the PBM/natural-image objective as a downstream carrier research goal, not a substitute for understanding the information being carried.
 
 ## 1. Authority and scope
 
@@ -254,6 +254,15 @@ This addendum supersedes older Phase 6 statements above that say the natural-ima
 
 Main Phase 7 foundation packet (`Phase_7/`) implements fixed-width, unsigned varint, Elias gamma and Elias delta encodings; field-wise delta + zigzag; a framed binary format that records codec/transform/arity/count/bit length; and an independent decoder that reverses the field transform. It compares complete framed artifacts against canonical JSON, zlib-9, bzip2-9 and XZ-9. On 12 deterministic synthetic triples (36 integers), field-wise delta + zigzag + Elias gamma used 35 bytes; zlib-9 over the canonical JSON triples used 92 bytes. All five Phase 7 tests passed in GitHub Actions run 52836121651. This is a promising result on a tiny synthetic fixture only. It does not test the external Wikidata corpus, held-out distributions, learned/shared dictionaries, residual fallback, source-field fidelity, or PBM end-to-end cost. The result is not grounds to promote the codec as a general compression method. See `Phase_7/RESULTS.md`.
 
+
+
+## 8. Active lexical-semantic track
+
+### LS-1.1 — WNDB coverage audit and Phase 3 lexical integration
+
+The LS-1.1 implementation adds an independent recount of the pinned WNDB index/data files and checks those counts against the SQLite import. It also adds an optional Phase 3 lexical sidecar that records all lexicon-supported lemma/POS candidates and all available senses for each source token, preserving exact source offsets. It does not alter canonical claims or residuals and does not perform contextual sense selection, parsing, or compositional semantics. The publisher's repository-level totals (136,018 words and 348,517 relations) remain unreconciled with the WNDB counts; matching the WNDB source files to SQLite is an importer-integrity result, not proof of publisher-wide completeness.
+
+The next semantic capability target is context-sensitive candidate ranking with explicit abstention and a traceable evidence path. It must not promote a lexical association to a knowledge claim without a separately validated relation structure. No human annotation, human adjudication, LLM or embedding dependency is required.
 
 ### 30 December 2026 — Phase 7.1 implementation
 
