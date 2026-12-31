@@ -161,7 +161,7 @@ def scalar_measurements(proposition: dict[str, Any]) -> list[dict[str, Any]]:
 
     measurements = []
 
-    for component in components:
+    for component_index, component in enumerate(components):
         key = component.get("slot_key")
         value = component.get("value")
 
@@ -178,12 +178,15 @@ def scalar_measurements(proposition: dict[str, Any]) -> list[dict[str, Any]]:
         else:
             unit_status = "UNIT_ASSOCIATION_AMBIGUOUS"
 
+        component_id = component.get("component_id")
+        slot_path = component.get("slot_path")
+        stable_component = component_id if isinstance(component_id, str) and component_id else str(component_index)
         measurements.append({
-            "measurement_id": (
-                f"measurement:{proposition.get('sentence_id')}:{key}"
-            ),
+            "measurement_id": f"measurement:{proposition.get('sentence_id')}:{stable_component}",
             "sentence_id": proposition.get("sentence_id"),
             "proposition_node_id": proposition.get("proposition_node_id"),
+            "component_id": component_id,
+            "slot_path": slot_path,
             "field": key,
             "value": value,
             "unit_candidates": [
