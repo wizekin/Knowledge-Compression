@@ -12,7 +12,7 @@ class Phase5Tests(unittest.TestCase):
   header_end=encoded.index(b"\n",3)+1
   body=encoded[header_end:-32]
   raster=body+hashlib.sha256(body).digest()
-  return b"P4\\n8 "+str(len(raster)).encode()+b"\n"+raster
+  return b"P4\n8 "+str(len(raster)).encode()+b"\n"+raster
  def test_all_nine_glyphs_are_unique(self): self.assertEqual(len({glyph(i) for i in range(1,10)}),9)
  def test_codebook_covers_nine_collections(self): self.assertEqual((len(COLLECTIONS),len(CODES)),(9,9))
  def test_both_capsules_roundtrip_exactly(self):
