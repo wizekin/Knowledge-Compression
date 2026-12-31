@@ -9,9 +9,8 @@ INPUTS=[REPO/"Phase_4/output/pattern_registry/literal_surface_rules_capsule.json
 class Phase5Tests(unittest.TestCase):
  def setUp(self): self.capsules=[json.loads(p.read_bytes()) for p in INPUTS]
  def reseal(self, encoded):
-  import re
-  m=re.match(rb"P4\\n8 ([0-9]+)\\n",encoded)
-  body=encoded[m.end():-32]
+  header_end=encoded.index(b"\\n",3)+1
+  body=encoded[header_end:-32]
   raster=body+hashlib.sha256(body).digest()
   return b"P4\\n8 "+str(len(raster)).encode()+b"\\n"+raster
  def test_all_nine_glyphs_are_unique(self): self.assertEqual(len({glyph(i) for i in range(1,10)}),9)
