@@ -77,6 +77,8 @@ def decode_pbm(data:bytes)->dict:
         raise VisualDecodeError("INVALID_GRAMMAR_FIELDS")
     if grammar.get("format")!="KC-VISUAL-LANGUAGE" or grammar.get("version")!=expected_version or grammar.get("glyph_size")!=[8,8]: raise VisualDecodeError("UNSUPPORTED_VISUAL_GRAMMAR")
     symbols=grammar.get("symbols")
+    if not isinstance(symbols, list) or any(not isinstance(item, dict) for item in symbols):
+        raise VisualDecodeError("INVALID_SYMBOL_TABLE")
     expected=[{"code":i+1,"collection":name,"record_type":kind} for i,(name,kind) in enumerate(COLLECTIONS)]
     if symbols!=expected or grammar.get("collection_order")!=[name for name,_ in COLLECTIONS]:
         raise VisualDecodeError("NONCANONICAL_SYMBOL_TABLE")
@@ -96,7 +98,9 @@ def decode_pbm(data:bytes)->dict:
     elen,pos=_u32(raster,pos)
     if pos+elen>len(raster): raise VisualDecodeError("TRUNCATED_ENVELOPE")
     envelope=_parse_canonical_json(raster[pos:pos+elen], "INVALID_ENVELOPE_JSON"); pos+=elen
-    if not isinstance(envelope, dict) or set(envelope) - {"format", "schema_version", "metadata", "migration"}:
+    if (not isinstance(envelope, dict)
+            or not {"format", "schema_version", "metadata"}.issubset(envelope)
+            or set(envelope) - {"format", "schema_version", "metadata", "migration"}):
         raise VisualDecodeError("INVALID_ENVELOPE_FIELDS")
     count,pos=_u32(raster,pos)
     if count>1000000: raise VisualDecodeError("RECORD_COUNT_LIMIT")
@@ -117,7 +121,10 @@ def decode_pbm(data:bytes)->dict:
     if not isinstance(envelope.get("metadata"), dict):
         raise VisualDecodeError("INVALID_ENVELOPE_METADATA")
     capsule={**envelope,"records":records}
-    validate_capsule(capsule)
+    try:
+        validate_capsule(capsule)
+    except Exception as exc:
+        raise VisualDecodeError("CAPSULE_SCHEMA_INVALID") from exc
     return capsule
 
 def decode_file(path):
