@@ -1,0 +1,25 @@
+name: LS-1.6 — Independent Lexical-Semantic Evaluation
+
+on:
+  pull_request:
+    paths:
+      - "Phase_LS1_6/**"
+      - ".github/workflows/ls1_6.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark-infrastructure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run standard-library unit tests
+        run: python -m unittest discover -s Phase_LS1_6/tests -v
+      - name: Compile phase source
+        run: python -m py_compile Phase_LS1_6/benchmark_core.py Phase_LS1_6/build_benchmark.py Phase_LS1_6/evaluate_predictions.py
