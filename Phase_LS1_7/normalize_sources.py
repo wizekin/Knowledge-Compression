@@ -14,7 +14,7 @@ def clean(value):
 
 def emit(source, sense_id, lemma, pos, example, record_id, out, seen):
     lemma, example = clean(lemma).casefold(), clean(example)
-    if not lemma or not example or not sense_id: return False
+    if not lemma or not pos or not example or not sense_id: return False
     if len(example.split()) < 3 or len(example) > 1000: return False
     key=(source,str(sense_id),example.casefold())
     if key in seen: return False
