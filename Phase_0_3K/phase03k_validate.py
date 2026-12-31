@@ -780,7 +780,7 @@ class GraphValidator:
             )
         )
 
-        return {
+        report = {
             "phase": "0.3K",
             "implementation": "deterministic_candidate_graph_validator",
             "input_phase": self.graph.get("phase"),
@@ -788,6 +788,8 @@ class GraphValidator:
             "source_corpus_sha256": self.graph.get(
                 "source_corpus_sha256"
             ),
+            "graph_sha256": self.graph.get("graph_sha256"),
+            "input_graph_sha256": self.graph.get("graph_sha256"),
             "validation_result": result,
             "validation_scope": [
                 "Node identity and uniqueness",
@@ -827,6 +829,8 @@ class GraphValidator:
                 "in natural-image patterns. It does not perform that mapping."
             ),
         }
+        report["report_sha256"] = canonical_hash(report)
+        return report
 
 
 def make_markdown(report: dict) -> str:
