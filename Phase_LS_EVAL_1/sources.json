@@ -1,0 +1,8 @@
+{
+  "format":"KC-LEXSEM-SOURCE-REGISTRY","version":"1.0.0",
+  "sources":[
+    {"source_id":"oewn-2026","name":"Open English WordNet 2026","license":"CC-BY-4.0 plus underlying Princeton WordNet license","attribution":"Princeton WordNet; Open English WordNet Team","role":"development_only_historical_intrinsic_resource","independence":"not_independent_of_LS_1_4","task":"word_sense_disambiguation","status":"existing_frozen_benchmark_reuse_only"},
+    {"source_id":"wikipedia-en-revision-links","name":"English Wikipedia pinned article revisions and internal links","license":"CC-BY-SA-4.0","attribution":"Wikipedia contributors; page title, revision ID and revision URL per instance","role":"external_validation_candidate","independence":"independent_prose_corpus_but_editorial_link_labels","task":"entity_disambiguation_not_word_sense_disambiguation","status":"capture_adapter_implemented_frozen_capture_pending"},
+    {"source_id":"wikidata-structured","name":"Wikidata structured entity and lexeme data","license":"CC0-1.0","attribution":"Wikidata contributors; retain entity/lexeme identifiers and snapshot metadata","role":"separate_structured_knowledge_track","independence":"independent_structured_resource","task":"structured_entity_or_lexeme_relation_validation","status":"registered_candidate_adapter_not_implemented"}
+  ]
+}
