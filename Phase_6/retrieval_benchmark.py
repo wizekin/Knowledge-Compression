@@ -220,8 +220,28 @@ def decode_png_rgb(data: bytes) -> tuple[int, int, list[tuple[int, int, int]]]:
     return width, height, pixels
 
 
+def decode_image_rgb(data: bytes) -> tuple[int, int, list[tuple[int, int, int]]]:
+    """Decode supported PNG with stdlib or JPEG with the pinned Pillow dependency."""
+    if data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+        return decode_png_rgb(data)
+    if data.startswith(b"\\xff\\xd8"):
+        try:
+            from io import BytesIO
+            from PIL import Image
+        except ImportError as exc:
+            raise ValueError("JPEG_SUPPORT_REQUIRES_PINNED_PILLOW_DEPENDENCY") from exc
+        try:
+            with Image.open(BytesIO(data)) as image:
+                image = image.convert("RGB")
+                width, height = image.size
+                return width, height, list(image.getdata())
+        except Exception as exc:
+            raise ValueError("JPEG_DECODE_FAILED") from exc
+    raise ValueError("UNSUPPORTED_IMAGE_SIGNATURE")
+
+
 def image_patch_features(data: bytes, tile_size: int = 16):
-    width, height, pixels = decode_png_rgb(data)
+    width, height, pixels = decode_image_rgb(data)
     features = []
     for y0 in range(0, height, tile_size):
         for x0 in range(0, width, tile_size):
@@ -480,7 +500,7 @@ def run_benchmark(capsule_paths: list[Path], natural_image_path: Path | None = N
             "limitations": [
                 "image pixels supply address-space features only; they are not semantically decoded",
                 "entity-to-patch assignment is deterministic but non-semantic",
-                "PNG input must be a non-interlaced 8-bit RGB/RGBA/grayscale image"
+                "PNG input must be non-interlaced 8-bit RGB/RGBA/grayscale; JPEG input is decoded as RGB with pinned Pillow"
             ]
         },
         "interpretation": "This measures deterministic machine retrieval over exact structured queries. It does not measure human usability, natural-language understanding, factual truth, semantic image recognition, lossless text compression, or generalization beyond the supplied capsules.",
