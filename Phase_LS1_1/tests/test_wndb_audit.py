@@ -28,6 +28,12 @@ class WNDBRecordParserTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unexpected trailing"):
             parse_data_record(fields, "adj")
 
+    def test_duplicate_normalized_members_are_counted_as_one_membership(self):
+        fields = "00000001 00 n 02 entity 0 Entity 0 0".split()
+        parsed = parse_data_record(fields, "noun")
+        self.assertEqual(parsed["word_count"], 2)
+        self.assertEqual(len(set(parsed["member_lemmas"])), 1)
+
     def test_noun_record_with_no_trailing_fields(self):
         fields = "00000001 00 n 01 entity 00 0".split()
         self.assertEqual(parse_data_record(fields, "noun")["pointer_count"], 0)
