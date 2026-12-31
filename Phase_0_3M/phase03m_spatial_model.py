@@ -118,8 +118,26 @@ def validate_decomposition(data: dict[str, Any]) -> list[str]:
         else:
             seen.add(proposition_id)
 
-        if not isinstance(proposition.get("components"), list):
+        components = proposition.get("components")
+        if not isinstance(components, list):
             errors.append(f"Proposition {sentence_id} has no components list.")
+        else:
+            component_ids = []
+            for component_index, component in enumerate(components):
+                if not isinstance(component, dict):
+                    errors.append(f"Proposition {sentence_id} component {component_index} is not an object.")
+                    continue
+                component_id = component.get("component_id")
+                if not isinstance(component_id, str) or not component_id:
+                    errors.append(f"Proposition {sentence_id} component {component_index} has no component ID.")
+                else:
+                    component_ids.append(component_id)
+                if not isinstance(component.get("slot_key"), str) or not component.get("slot_key"):
+                    errors.append(f"Proposition {sentence_id} component {component_index} has no slot key.")
+                if not isinstance(component.get("slot_path"), str) or not component.get("slot_path"):
+                    errors.append(f"Proposition {sentence_id} component {component_index} has no slot path.")
+            if len(component_ids) != len(set(component_ids)):
+                errors.append(f"Proposition {sentence_id} has duplicate component IDs.")
 
         if not isinstance(proposition.get("evidence_span_ids"), list):
             errors.append(f"Proposition {sentence_id} has no evidence links.")
