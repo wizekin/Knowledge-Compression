@@ -11,7 +11,7 @@ This phase separates binary Word-in-Context (WiC) discrimination from fine-grain
 Candidate external sources selected for independent evaluation:
 
 1. **WiC v1.0 (English)** — expert-curated binary same/different-meaning pairs, with official train/dev/test files and gold labels for test. License: CC BY-NC 4.0. Project page: https://pilehvar.github.io/wic/ . Dataset package: https://pilehvar.github.io/wic/package/WiC_dataset.zip . Paper: Pilehvar & Camacho-Collados (NAACL 2019), https://aclanthology.org/N19-1128/ .
-2. **MCL-WiC (SemEval-2021 Task 2)** — English-English slice of a multilingual/cross-lingual benchmark explicitly designed not to depend on a fixed sense inventory. License: CC BY-NC 4.0. Official repository: https://github.com/SapienzaNLP/mcl-wic . Dataset archive: https://raw.githubusercontent.com/SapienzaNLP/mcl-wic/master/SemEval-2021_MCL-WiC_all-datasets.zip . Gold test labels: https://raw.githubusercontent.com/SapienzaNLP/mcl-wic/master/SemEval-2021_MCL-WiC_test-gold-data.zip . Paper: Martelli et al. (SemEval 2021), https://aclanthology.org/2021.semeval-1.12/ .
+2. **MCL-WiC (SemEval-2021 Task 2)** — English-English slice of a multilingual/cross-lingual benchmark explicitly designed not to depend on a fixed sense inventory. License: CC BY-NC 4.0. Official repository: https://github.com/SapienzaNLP/mcl-wic . Dataset archive: https://raw.githubusercontent.com/SapienzaNLP/mcl-wic/master/SemEval-2021_MCL-WiC_all-datasets.zip . Gold test labels: https://raw.githubusercontent.com/SapienzaNLP/mcl-wic/master/SemEval-2021_MCL-WiC_test-gold-data.zip . Paper: Martelli et al. (SemEval 2021), https://aclanthology.org/2021.semeval-1.3/ .
 
 WiC provides expert-curated binary labels and official train/dev/test splits. MCL-WiC is explicitly inventory-independent and manually annotated upstream; its English-English task includes train/dev/test, with sentence pairs drawn from both the United Nations Parallel Corpus and Wikipedia, and labels justified using reputable dictionaries. Its target lexemes were selected with BabelNet. These sources are independent of the project's OEWN example-to-synset benchmark in annotation/task framing, but they are not asserted to be fully independent of all lexical resources or one another. The exact upstream archive hashes, split names, and license notices are computed by the importers and recorded in the manifest before the benchmark is frozen. Do not silently substitute a mirror or newer revision.
 
@@ -40,10 +40,10 @@ python Phase_LS1_6/import_mcl_wic.py --data-archive data/MCL-WiC_all-datasets.zi
 python Phase_LS1_6/build_benchmark.py --input data/WiC.normalized.jsonl --input data/MCL-WiC.en-en.normalized.jsonl --source-registry Phase_LS1_6/source_registry.json --source-provenance data/WiC.normalized.jsonl.provenance.json --source-provenance data/MCL-WiC.en-en.normalized.jsonl.provenance.json --output Phase_LS1_6/output/benchmark.jsonl --manifest Phase_LS1_6/output/manifest.json
 python Phase_LS1_6/freeze_benchmark.py --benchmark Phase_LS1_6/output/benchmark.jsonl --manifest Phase_LS1_6/output/manifest.json --source-registry Phase_LS1_6/source_registry.json --output Phase_LS1_6/output/frozen_manifest.json
 python Phase_LS1_6/predict_ls16.py --database Phase_LS1_1/output/lexicon.sqlite --benchmark Phase_LS1_6/output/benchmark.jsonl --output-dir Phase_LS1_6/output/predictions
-python Phase_LS1_6/evaluate_predictions.py --benchmark Phase_LS1_6/output/benchmark.jsonl --predictions Phase_LS1_6/output/predictions/ls12.jsonl --predictions Phase_LS1_6/output/predictions/ls13.jsonl --predictions Phase_LS1_6/output/predictions/ls15.jsonl --output Phase_LS1_6/output/evaluation.json --benchmark Phase_LS1_6/output/benchmark.jsonl --predictions Phase_LS1_6/output/ls12.jsonl --predictions Phase_LS1_6/output/ls13.jsonl --predictions Phase_LS1_6/output/ls15.jsonl --output Phase_LS1_6/output/evaluation.json
+python Phase_LS1_6/evaluate_predictions.py --benchmark Phase_LS1_6/output/benchmark.jsonl --predictions Phase_LS1_6/output/predictions/ls12.jsonl --predictions Phase_LS1_6/output/predictions/ls13.jsonl --predictions Phase_LS1_6/output/predictions/ls15.jsonl --output Phase_LS1_6/output/evaluation.json
 ```
 
-Prediction JSONL rows contain `id` and `prediction` (boolean). Every system must predict exactly the sealed test IDs; missing and extra predictions fail closed.
+Prediction JSONL rows contain `id` and `prediction` (boolean or `null` for abstention). Every system must predict exactly the sealed test IDs; missing and extra predictions fail closed.
 
 ## Evaluation policy
 
@@ -51,7 +51,7 @@ Prediction JSONL rows contain `id` and `prediction` (boolean). Every system must
 - Preserve official test splits. Record exact source archive and normalized-file SHA-256 hashes, license, source version, conversion script version, seed (if any), and split counts.
 - Detect exact duplicate sentence pairs across sources and splits. Detect high-overlap near duplicates sharing the same target lemma. Any cross-split leakage is a hard failure, not a warning to ignore.
 - Report overall and per-source, per-domain, and per-lemma results. Report accuracy with Wilson 95% intervals, balanced accuracy, precision/recall/F1, and class counts.
-- Compare each system with development-estimated global-majority and per-lemma-majority baselines. Use exact two-sided McNemar tests for paired correctness differences.
+- Compare each system with development-estimated global-majority and per-lemma-majority baselines. Use exact two-sided McNemar tests for paired correctness differences, including every LS-method pair; abstentions count as incorrect for all-instance paired testing.
 - Report sources separately. Do not hide source-specific failure in a pooled average.
 - No project human annotation, human adjudication, or human usability claim. Labels are inherited from the cited upstream datasets and must be described as such.
 - A result on binary WiC is not a claim of full semantic understanding, general compositional semantics, factual truth, or fine-grained WSD accuracy.
