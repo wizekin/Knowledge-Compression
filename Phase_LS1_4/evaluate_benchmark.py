@@ -1,0 +1,212 @@
+"""Evaluate LS-1.2 and LS-1.3 on the same frozen machine-labelled examples."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from lexicon import Lexicon
+from contextual_wsd import analyze_contextual_senses
+from compositional_context import analyze_compositional_context
+
+FORMAT = "KC-LS12-LS13-BENCHMARK-RESULT"
+VERSION = "1.0.0"
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _load_jsonl(path: Path) -> list[dict]:
+    rows = []
+    with path.open("r", encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"Invalid JSONL at line {line_number}: {exc}") from exc
+    if not rows:
+        raise ValueError("Benchmark contains no instances")
+    return rows
+
+
+def _decision(result: dict, selected_status: str) -> tuple[str | None, str]:
+    if result is None:
+        return None, "missing"
+    status = result.get("status", "missing")
+    if status != selected_status:
+        return None, status
+    ranked = result.get("ranked_senses", [])
+    return (ranked[0].get("synset_id") if ranked else None), status
+
+
+def _metrics(rows: list[dict]) -> dict:
+    total = len(rows)
+    selected = [x for x in rows if x["predicted_synset_id"] is not None]
+    correct = sum(x["predicted_synset_id"] == x["gold_synset_id"] for x in selected)
+    correct_all = sum(
+        x["predicted_synset_id"] is not None
+        and x["predicted_synset_id"] == x["gold_synset_id"] for x in rows
+    )
+    return {
+        "instances": total,
+        "selected": len(selected),
+        "abstained_or_unavailable": total - len(selected),
+        "coverage": len(selected) / total if total else 0.0,
+        "correct_selected": correct,
+        "selective_accuracy": correct / len(selected) if selected else None,
+        "accuracy_all_instances_abstentions_count_wrong": correct_all / total if total else 0.0,
+        "incorrect_selected": len(selected) - correct,
+    }
+
+
+def _group_metrics(rows: list[dict], key: str) -> dict:
+    groups = defaultdict(list)
+    for row in rows:
+        groups[str(row.get(key, "unknown"))].append(row)
+    return {name: _metrics(groups[name]) for name in sorted(groups)}
+
+
+def evaluate(database_path: str | Path, benchmark_path: str | Path,
+             output_path: str | Path) -> dict:
+    database_path, benchmark_path, output_path = (
+        Path(database_path), Path(benchmark_path), Path(output_path)
+    )
+    instances = _load_jsonl(benchmark_path)
+    results = {"ls_1_2": [], "ls_1_3": []}
+    errors = {"ls_1_2": [], "ls_1_3": []}
+
+    with Lexicon(database_path) as lexicon:
+        for item in instances:
+            text = item["text"]
+            start, end = item["target_char_start"], item["target_char_end"]
+            surface = item["target_surface"]
+            if text[start:end] != surface:
+                raise ValueError(f"Frozen target span mismatch for instance {item['id']}")
+
+            senses = lexicon.lookup(surface, pos=item["pos"]).get("senses", [])
+            candidate_ids = {s["synset_id"] for s in senses}
+            if item["gold_synset_id"] not in candidate_ids:
+                raise ValueError(
+                    f"Gold sense missing from lexicon candidates for {item['id']}: "
+                    f"{item['gold_synset_id']}"
+                )
+            ambiguity = "polysemous" if len(candidate_ids) > 1 else "single_sense"
+            contextual = analyze_contextual_senses(text, lexicon)
+            c_result = next((x for x in contextual["results"]
+                             if x["char_start"] == start and x["char_end"] == end), None)
+            c_prediction, c_status = _decision(c_result, "selected_by_lexical_overlap")
+
+            compositional = analyze_compositional_context(text, lexicon)
+            g_result = next((
+                token for sentence in compositional["sentences"]
+                for token in sentence["tokens"]
+                if token["char_start"] == start and token["char_end"] == end
+            ), None)
+            g_prediction, g_status = _decision(g_result, "selected_by_role_weighted_overlap")
+            role_names = sorted({r["role"] for r in (g_result or {}).get("grammatical_roles", [])})
+            role_group = "+".join(role_names) if role_names else "no_target_role_hypothesis"
+
+            common = {
+                "id": item["id"],
+                "gold_synset_id": item["gold_synset_id"],
+                "pos": item["pos"],
+                "ambiguity": ambiguity,
+                "candidate_sense_count": len(candidate_ids),
+                "target_role_hypotheses": role_group,
+            }
+            for system, prediction, status in (
+                ("ls_1_2", c_prediction, c_status),
+                ("ls_1_3", g_prediction, g_status),
+            ):
+                row = {**common, "predicted_synset_id": prediction, "status": status}
+                results[system].append(row)
+                if prediction != item["gold_synset_id"]:
+                    if len(errors[system]) < 100:
+                        errors[system].append({
+                            **row,
+                            "text": text,
+                            "target_surface": surface,
+                            "target_char_start": start,
+                        })
+
+    output = {
+        "format": FORMAT,
+        "version": VERSION,
+        "status": "completed",
+        "benchmark": {
+            "path": benchmark_path.name,
+            "sha256": _sha256(benchmark_path),
+            "instances": len(instances),
+        },
+        "lexicon_database_sha256": _sha256(database_path),
+        "systems": {
+            "ls_1_2": {
+                "method": "unweighted Lesk-style sentence-context gloss/member overlap",
+                "metrics": _metrics(results["ls_1_2"]),
+                "by_pos": _group_metrics(results["ls_1_2"], "pos"),
+                "by_ambiguity": _group_metrics(results["ls_1_2"], "ambiguity"),
+                "by_target_role_hypotheses": _group_metrics(results["ls_1_2"], "target_role_hypotheses"),
+                "errors_sample_max_100": errors["ls_1_2"],
+            },
+            "ls_1_3": {
+                "method": "shallow grammatical-role hypotheses plus role-weighted gloss/member overlap",
+                "metrics": _metrics(results["ls_1_3"]),
+                "by_pos": _group_metrics(results["ls_1_3"], "pos"),
+                "by_ambiguity": _group_metrics(results["ls_1_3"], "ambiguity"),
+                "by_target_role_hypotheses": _group_metrics(results["ls_1_3"], "target_role_hypotheses"),
+                "errors_sample_max_100": errors["ls_1_3"],
+            },
+        },
+        "comparison": {
+            "same_instances_and_gold_labels": True,
+            "human_annotation": False,
+            "human_adjudication": False,
+            "statistical_significance_test": False,
+            "interpretation": (
+                "Intrinsic performance on source-derived OEWN examples only. "
+                "Do not interpret as broad natural-language WSD accuracy."
+            ),
+        },
+        "limitations": [
+            "The benchmark examples and gold labels come from OEWN itself, not an independent corpus.",
+            "Labels are inherited from the synset to which the source attaches each quoted example.",
+            "No human annotation, adjudication or independent semantic validation was performed.",
+            "Accuracy is conditional on this benchmark's construction and candidate-sense availability.",
+            "Role strata are the LS-1.3 system's own hypotheses, not independently labelled grammatical gold.",
+            "No confidence calibration or statistical significance test is performed.",
+        ],
+    }
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(output, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+        encoding="utf-8"
+    )
+    return output
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Compare LS-1.2 and LS-1.3 on the frozen benchmark.")
+    parser.add_argument("--database", type=Path, required=True)
+    parser.add_argument("--benchmark", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    result = evaluate(args.database, args.benchmark, args.output)
+    print(json.dumps({
+        "status": result["status"],
+        "benchmark": result["benchmark"],
+        "ls_1_2": result["systems"]["ls_1_2"]["metrics"],
+        "ls_1_3": result["systems"]["ls_1_3"]["metrics"],
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
