@@ -21,7 +21,7 @@ def parse_data_record(fields:list[str],file_pos:str)->dict:
     if len(offset)!=8 or not offset.isdigit(): raise ValueError("Invalid synset byte offset")
     if ss_type not in VALID_POS: raise ValueError(f"Invalid synset type: {ss_type}")
     if file_pos=="a" and ss_type not in {"a","s"}: raise ValueError("Adjective data file contains a non-adjective synset")
-    if file_pos!="adj" and ss_type!=file_pos: raise ValueError(f"Synset type {ss_type} does not match data.{file_pos}")
+    if file_pos!="a" and ss_type!=file_pos: raise ValueError(f"Synset type {ss_type} does not match data.{file_pos}")
     try: word_count=int(fields[3],16)
     except ValueError as exc: raise ValueError("Invalid hexadecimal word count") from exc
     if word_count<1: raise ValueError("A synset must contain at least one word")
