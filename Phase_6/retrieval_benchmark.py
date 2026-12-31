@@ -44,7 +44,9 @@ def load_claims(capsule_paths: list[Path]) -> tuple[list[dict], dict[str, str]]:
             source_id, target_id = (a["value"]["target_id"] for a in args)
             linked = []
             evidence_refs = claim.get("evidence_refs", [])
-            if not isinstance(evidence_refs, list) or len(evidence_refs) != len(set(evidence_refs)):
+            if (not isinstance(evidence_refs, list)
+                    or any(not isinstance(ref, str) or not ref for ref in evidence_refs)
+                    or len(evidence_refs) != len(set(evidence_refs))):
                 raise ValueError(f"INVALID_EVIDENCE_REFERENCES:{claim.get('id')}")
             for evidence_id in evidence_refs:
                 ev = evidence.get(evidence_id)
@@ -60,7 +62,7 @@ def load_claims(capsule_paths: list[Path]) -> tuple[list[dict], dict[str, str]]:
                     "text": ex.get("text", ""), "source_id": ex.get("source_id")
                 })
             predicate_id = claim["predicate_ref"]
-            if predicate_id not in predicates:
+            if not isinstance(predicate_id, str) or predicate_id not in predicates:
                 raise ValueError(f"MISSING_PREDICATE_REFERENCE:{claim.get('id')}:{predicate_id}")
             claims.append({
                 "claim_id": claim["id"], "source_entity": source_id,
