@@ -1,0 +1,44 @@
+name: LS evaluation foundation
+on:
+  pull_request:
+    paths: ["Phase_LS_EVAL_1/**", ".github/workflows/ls-eval-foundation.yml"]
+  push:
+    branches: [main]
+    paths: ["Phase_LS_EVAL_1/**", ".github/workflows/ls-eval-foundation.yml"]
+  workflow_dispatch:
+    inputs:
+      capture_wikipedia:
+        description: Capture and freeze a revision-pinned Wikipedia benchmark artifact
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m compileall -q Phase_LS_EVAL_1
+      - run: python -m unittest discover -s Phase_LS_EVAL_1/tests -v
+  capture:
+    if: github.event_name == 'workflow_dispatch' && inputs.capture_wikipedia == true
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python Phase_LS_EVAL_1/capture_wikipedia.py --config Phase_LS_EVAL_1/config/wikipedia_pages.json --output Phase_LS_EVAL_1/output/wikipedia/snapshots.jsonl
+      - run: python Phase_LS_EVAL_1/wikipedia_link_adapter.py --snapshots Phase_LS_EVAL_1/output/wikipedia/snapshots.jsonl --output Phase_LS_EVAL_1/output/wikipedia/records.jsonl
+      - run: python Phase_LS_EVAL_1/benchmark_foundation.py --input Phase_LS_EVAL_1/output/wikipedia/records.jsonl --output-dir Phase_LS_EVAL_1/output/frozen_benchmark --seed 20261231 --max-per-stratum 100 --min-ambiguous 1 --min-held-out 1 --min-domains 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ls-eval-1-wikipedia-frozen
+          path: Phase_LS_EVAL_1/output/
+          if-no-files-found: error
+          retention-days: 90
