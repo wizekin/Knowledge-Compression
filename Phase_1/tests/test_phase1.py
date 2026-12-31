@@ -136,6 +136,8 @@ class PhaseOneTests(unittest.TestCase):
         ]
         obj["records"]["predicates"].append(predicate)
         obj["records"]["claims"].append(claim)
+        context = next(item for item in obj["records"]["contexts"] if item["id"] == claim["context_ref"])
+        context["claim_refs"].append(claim["id"])
         validate_capsule(obj)
 
     def test_role_reversal_rejected(self):
