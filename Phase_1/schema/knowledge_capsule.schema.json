@@ -696,7 +696,8 @@
         },
         {
           "required": [
-            "ordered_roles"
+            "ordered_roles",
+            "role_types"
           ],
           "properties": {
             "record_type": {
@@ -730,7 +731,8 @@
                   "decimal",
                   "integer",
                   "null",
-                  "string"
+                  "string",
+                  "ANY"
                 ]
               }
             }
