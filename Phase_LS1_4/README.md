@@ -33,6 +33,7 @@ No human annotation, correction, adjudication or LLM-generated labels are used.
 ## Evaluation protocol
 
 - Run LS-1.2 and LS-1.3 on the same instance text and exact target character span.
+- **Prevent direct example leakage:** before scoring, remove all double-quoted example spans from every candidate sense gloss. Retain the definition text and same-synset members. The benchmark targets are extracted from those quoted spans, so leaving them in the candidate gloss would expose the test sentence verbatim to the gold sense. This is a benchmark-only input wrapper; the LS-1.2 and LS-1.3 scoring rules, weights and thresholds remain unchanged.
 - Keep both systems' current thresholds and weights unchanged; no tuning on this benchmark.
 - Report total examples, selected decisions, coverage, abstention count, selective accuracy and accuracy with abstentions counted wrong.
 - Break down by POS, single-sense/polysemous target and LS-1.3's predicted target-role hypotheses.
@@ -45,7 +46,7 @@ The role breakdown is a diagnostic stratum based on LS-1.3's own hypotheses; it 
 
 This is an intrinsic benchmark derived from OEWN itself, not an independently authored natural-language corpus. The gloss definitions used by the systems and the examples/labels come from the same resource, so source overlap and construction bias are expected. A quoted example may be short, artificial, dated or unrepresentative. The labels only express the source's synset attachment, not an independently established interpretation of the example in all contexts.
 
-The benchmark therefore tests controlled behavior against machine-inherited lexical-resource labels. It cannot establish broad real-world WSD accuracy, semantic understanding, compositional correctness or human agreement. A stronger external evaluation would require a separately licensed corpus with machine-generated labels of known provenance; none is silently substituted here.
+The benchmark therefore tests controlled behavior against machine-inherited lexical-resource labels, with direct quoted-example leakage removed from candidate gloss signatures. It cannot establish broad real-world WSD accuracy, semantic understanding, compositional correctness or human agreement. A stronger external evaluation would require a separately licensed corpus with machine-generated labels of known provenance; none is silently substituted here.
 
 ## Run
 
