@@ -42,7 +42,7 @@ jobs:
             --input "ls17/examples.jsonl" \
             --registry Phase_LS1_7/source_registry.json \
             --output "ls17/benchmark.jsonl" \
-            --manifest "ls17/manifest.json" \\\n            --provenance "ls17/examples.jsonl.provenance.json"
+            --manifest "ls17/manifest.json" --provenance "ls17/examples.jsonl.provenance.json"
           python Phase_LS1_7/freeze_machine_benchmark.py \
             --benchmark "ls17/benchmark.jsonl" \
             --manifest "ls17/manifest.json" \
