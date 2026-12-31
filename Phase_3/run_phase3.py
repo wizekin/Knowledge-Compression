@@ -9,6 +9,7 @@ REPO = ROOT.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(REPO / "Phase_1"))
 sys.path.insert(0, str(REPO / "Phase_LS1"))
+sys.path.insert(0, str(REPO / "Phase_LS1_2"))
 from acquisition import acquire, verify_text_provenance, write_outputs
 from structured_import import acquire_structured, verify_structured_provenance, write_structured_outputs
 from knowledge_capsule import validate_capsule
