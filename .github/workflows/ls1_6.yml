@@ -22,4 +22,4 @@ jobs:
       - name: Run standard-library unit tests
         run: python -m unittest discover -s Phase_LS1_6/tests -v
       - name: Compile phase source
-        run: python -m py_compile Phase_LS1_6/benchmark_core.py Phase_LS1_6/build_benchmark.py Phase_LS1_6/evaluate_predictions.py Phase_LS1_6/import_wic.py Phase_LS1_6/import_mcl_wic.py
+        run: python -m py_compile Phase_LS1_6/benchmark_core.py Phase_LS1_6/build_benchmark.py Phase_LS1_6/evaluate_predictions.py Phase_LS1_6/import_wic.py Phase_LS1_6/import_mcl_wic.py Phase_LS1_6/freeze_benchmark.py Phase_LS1_6/predict_ls16.py
