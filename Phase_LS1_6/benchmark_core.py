@@ -288,6 +288,10 @@ def build_report(rows: list[dict], prediction_maps: dict[str, dict[str, bool | N
             gold, systems["development_majority"], systems[model])
         comparisons[model + "_vs_lemma_majority"] = paired_comparison(
             gold, systems["development_lemma_majority"], systems[model])
+    for left_index, first in enumerate(model_names):
+        for second in model_names[left_index + 1:]:
+            comparisons[first + "_vs_" + second] = paired_comparison(
+                gold, systems[first], systems[second])
     return {"format": FORMAT, "version": VERSION, "status": "evaluated",
             "counts": {"all_instances": len(rows), "development_train_validation": len(development),
                        "sealed_test": len(test)},
