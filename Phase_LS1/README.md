@@ -1,6 +1,6 @@
 # LS-1 — Versioned lexical foundation
 
-**Status:** implementation pending CI execution.
+**Status:** complete for the implemented WNDB lexical-index scope; source-count reconciliation remains open. See [verified results](RESULTS.md).
 
 ## Goal
 
@@ -14,7 +14,7 @@ Add a reusable, deterministic English lexical layer backed by Open English WordN
 - Publisher-reported core coverage: 136,018 words, 107,535 synsets, 348,517 relations.
 - OEWN is CC BY 4.0 and incorporates Princeton WordNet material; retain attribution to both Princeton WordNet and the Open English WordNet team. See `SOURCES.md`.
 
-The 9.6 MB archive is downloaded only when building the local SQLite database. It is not committed to this repository. A local copy can be supplied with `--source-zip` to avoid a download.
+The 9.6 MB archive is downloaded only when building the local SQLite database. It is not committed to this repository. A local copy can be supplied with `--source-zip` to avoid a download. The actual import reproduced the published synset count, but its lemma/POS and pointer counts did not match all publisher-reported totals; see [RESULTS.md](RESULTS.md).
 
 ## Capabilities
 
