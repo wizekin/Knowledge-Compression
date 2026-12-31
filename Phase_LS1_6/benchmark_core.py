@@ -204,7 +204,7 @@ def classification_metrics(gold: list[bool], predicted: list[bool | None]) -> di
     return {"instances": n, "selected": covered, "abstained": n - covered,
             "coverage": covered / n, "correct_selected": correct,
             "selective_accuracy": correct / covered if covered else None,
-            "accuracy_abstentions_count_wrong": accuracy,
+            "accuracy": accuracy, "accuracy_abstentions_count_wrong": accuracy,
             "accuracy_wilson_95_ci": _wilson(correct, n),
             "selective_accuracy_wilson_95_ci": _wilson(correct, covered),
             "balanced_accuracy_on_selected": (recall + tnr) / 2 if covered else None,
