@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "Phase_LS1_3"))
 sys.path.insert(0, str(ROOT / "Phase_LS1_4"))
 
 from build_benchmark import build_dataset
-from evaluate_benchmark import _metrics, _decision, CachedLexicon
+from evaluate_benchmark import _metrics, _decision, _wilson_interval, _paired_comparison, CachedLexicon
 
 
 def make_database(path: Path) -> None:
@@ -121,6 +121,27 @@ class EvaluationMetricTests(unittest.TestCase):
         self.assertAlmostEqual(result["coverage"], 2/3)
         self.assertEqual(result["selective_accuracy"], 0.5)
         self.assertAlmostEqual(result["accuracy_all_instances_abstentions_count_wrong"], 1/3)
+
+    def test_wilson_interval_and_paired_comparison(self):
+        interval = _wilson_interval(10, 10)
+        self.assertLess(interval[0], 1.0)
+        self.assertEqual(interval[1], 1.0)
+        left = [
+            {"id":"a","gold_synset_id":"s1","predicted_synset_id":"s1"},
+            {"id":"b","gold_synset_id":"s2","predicted_synset_id":None},
+            {"id":"c","gold_synset_id":"s3","predicted_synset_id":"wrong"},
+        ]
+        right = [
+            {"id":"a","gold_synset_id":"s1","predicted_synset_id":"s1"},
+            {"id":"b","gold_synset_id":"s2","predicted_synset_id":"s2"},
+            {"id":"c","gold_synset_id":"s3","predicted_synset_id":None},
+        ]
+        paired = _paired_comparison(left, right)
+        self.assertEqual(paired["selection_table"], {
+            "both_selected": 1, "ls_1_2_only_selected": 1,
+            "ls_1_3_only_selected": 1, "neither_selected": 0
+        })
+        self.assertEqual(paired["correctness_comparison"]["ls_1_3_only_correct"], 1)
 
     def test_only_selected_status_yields_prediction(self):
         result = {"status":"abstained_ambiguous_tie","ranked_senses":[{"synset_id":"s1"}]}
