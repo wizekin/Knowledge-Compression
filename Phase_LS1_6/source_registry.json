@@ -1,0 +1,40 @@
+{
+  "format": "KC-LS16-SOURCE-REGISTRY",
+  "version": "1.0.0",
+  "sources": {
+    "WiC-v1.0": {
+      "title": "WiC: the Word-in-Context Dataset (English), v1.0",
+      "license": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "project_url": "https://pilehvar.github.io/wic/",
+      "archive_url": "https://pilehvar.github.io/wic/package/WiC_dataset.zip",
+      "citation": "Pilehvar, M. T. and Camacho-Collados, J. (2019). WiC: the Word-in-Context Dataset for Evaluating Context-Sensitive Meaning Representations. NAACL-HLT 2019.",
+      "annotation_provenance": "Expert-curated upstream annotations; project inherits labels and performs no human annotation.",
+      "task": "English binary same/different contextual meaning discrimination",
+      "split_policy": "Official train/dev/test splits preserved",
+      "limitations": "Original WiC data construction uses external lexical resources; do not claim independence from all lexical inventories.",
+      "label_method": "upstream-human-annotated",
+      "machine_labelled": false,
+      "primary_eligibility": "secondary_external_reference_only"
+    },
+    "MCL-WiC-2021": {
+      "title": "SemEval-2021 Task 2: Multilingual and Cross-lingual Word-in-Context Disambiguation, English-English",
+      "license": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "project_url": "https://github.com/SapienzaNLP/mcl-wic",
+      "zenodo_url": "https://doi.org/10.5281/zenodo.5144515",
+      "data_archive_url": "https://raw.githubusercontent.com/SapienzaNLP/mcl-wic/master/SemEval-2021_MCL-WiC_all-datasets.zip",
+      "gold_archive_url": "https://raw.githubusercontent.com/SapienzaNLP/mcl-wic/master/SemEval-2021_MCL-WiC_test-gold-data.zip",
+      "citation": "Martelli, F., Kalach, N., Tola, G. and Navigli, R. (2021). SemEval-2021 Task 2: Multilingual and Cross-lingual Word-in-Context Disambiguation (MCL-WiC). SemEval 2021.",
+      "annotation_provenance": "Manually annotated upstream using reputable dictionaries; project inherits labels and performs no human annotation.",
+      "task": "English-English binary same/different contextual meaning discrimination without a fixed sense inventory",
+      "split_policy": "Official train/dev/test splits preserved",
+      "sentence_corpora": "United Nations Parallel Corpus and Wikipedia, each contributing approximately half of selected pairs",
+      "lexeme_selection": "BabelNet",
+      "limitations": "Sentence provenance is mixed at dataset level; per-instance UNPC versus Wikipedia provenance is not present in the normalized schema.",
+      "label_method": "upstream-human-annotated",
+      "machine_labelled": false,
+      "primary_eligibility": "secondary_external_reference_only"
+    }
+  }
+}
