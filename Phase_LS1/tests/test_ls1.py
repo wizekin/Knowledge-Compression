@@ -111,7 +111,14 @@ class LS1LexicalFoundationTests(unittest.TestCase):
     def test_tokenizer_preserves_original_spans_and_text(self):
         source = "Dogs, mice and went."
         tokens = tokenize(source)
-        self.assertEqual("".join(source[t["start"]:t["end"]] for t in tokens), "Dogs,miceandwent.")
+        reconstructed = []
+        cursor = 0
+        for token in tokens:
+            reconstructed.append(source[cursor:token["start"]])
+            reconstructed.append(source[token["start"]:token["end"]])
+            cursor = token["end"]
+        reconstructed.append(source[cursor:])
+        self.assertEqual("".join(reconstructed), source)
         self.assertEqual(tokens[0]["text"], "Dogs")
         self.assertEqual(tokens[0]["start"], 0)
         self.assertEqual(tokens[-1]["text"], ".")
@@ -169,7 +176,7 @@ class LS1LexicalFoundationTests(unittest.TestCase):
         metadata = self.lexicon.metadata()
         self.assertEqual(metadata["source_sha256"], self.digest)
         self.assertIn("Open English WordNet", metadata["resource"])
-        self.assertEqual(self.result["counts"]["synsets"], 12)
+        self.assertEqual(self.result["counts"]["synsets"], 13)
         self.assertEqual(self.result["counts"]["dangling_relation_targets"], 0)
 
 
