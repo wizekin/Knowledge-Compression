@@ -23,6 +23,24 @@ jobs:
           python-version: "3.12"
       - name: Run repository-wide checks
         run: python scripts/run_repository_tests.py --report-dir output_test/repository-tests
+      - name: Cache pinned Open English WordNet 2026 archive
+        uses: actions/cache@v4
+        with:
+          path: output_test/english-wordnet-2026.zip
+          key: oewn-2026-8a53511788bc8c93192bb4abb27a9a0bc257cebe09bfece2a1f6b364d350fb20
+      - name: Download pinned Open English WordNet 2026 archive
+        run: |
+          mkdir -p output_test
+          if [ ! -f output_test/english-wordnet-2026.zip ]; then
+            curl --fail --location --retry 3 --retry-delay 5 --retry-all-errors \
+              https://github.com/globalwordnet/english-wordnet/releases/download/2026-edition/english-wordnet-2026.zip \
+              --output output_test/english-wordnet-2026.zip
+          fi
+      - name: Build licensed lexical database and frozen machine-labelled benchmark
+        run: |
+          python -m pip install jsonschema==4.23.0
+          python Phase_LS1/run_ls1.py --source-zip output_test/english-wordnet-2026.zip --output-dir output_test
+          python Phase_LS1_4/build_benchmark.py --database output_test/lexicon.sqlite --output-dir output_test/benchmark
       - name: Run frozen adversarial hard-test archive
         if: always()
         run: python scripts/run_kc_hard_tests.py
@@ -36,5 +54,7 @@ jobs:
             output_test/kc-hard-tests/
             Phase_4/output/phase4_report.json
             Phase_0_2/phase02_report.json
+            output_test/ls1_report.json
+            output_test/benchmark/
           if-no-files-found: warn
           retention-days: 30
