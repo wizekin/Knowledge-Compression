@@ -14,7 +14,7 @@ This page is the navigation index for implemented, historical, and planned phase
 | Phase | Scope | Recorded status | Entry |
 |---|---|---|---|
 | LS-0 | Baseline audit of the existing language-to-knowledge path | Complete for bounded baseline characterization; 12 probes, 2 exact matches and 10 residuals; not semantic accuracy | [README](../../Phase_LS0/README.md) · [manifest](../../Phase_LS0/phase.json) |
-| LS-1 | Versioned lexical foundation from Open English WordNet 2026; normalization, morphology candidates, POS inventory, senses and lexical relations | Implementation added; full-resource and unit validation pending | [README](../../Phase_LS1/README.md) · [source attribution](../../Phase_LS1/SOURCES.md) · [manifest](../../Phase_LS1/phase.json) |
+| LS-1 | Versioned lexical foundation from Open English WordNet 2026; normalization, morphology candidates, POS inventory, senses and lexical relations | Complete for verified WNDB lexical-index scope (14/14 tests); publisher lexical-entry/relation count discrepancy remains open | [README](../../Phase_LS1/README.md) · [source attribution](../../Phase_LS1/SOURCES.md) · [manifest](../../Phase_LS1/phase.json) |
 | LS-1 | Versioned lexical foundation from Open English WordNet 2026; normalization, morphology candidates, POS inventory, senses and lexical relations | Implementation added; full-resource and unit validation pending | [README](../../Phase_LS1/README.md) · [source attribution](../../Phase_LS1/SOURCES.md) · [manifest](../../Phase_LS1/phase.json) |
 
 The lexical-semantic track is now the active priority. Compression-first Phase 7.2 work is paused until the system's ability to interpret and structure meaning has been improved and evaluated.
