@@ -80,7 +80,7 @@ report = {
     "visual_carrier_connection": "lexical annotations preserve candidate lemmas, distinct senses and source offsets as upstream units for a future mathematical visual grammar; no image encoding/decoding is implemented",
     "overall_limitations": [
         "both acquisition fixtures are synthetic and small",
-        "no general natural-language understanding or contextual word-sense disambiguation",
+        "no general natural-language understanding; contextual sense ranking is a limited lexical-overlap baseline",
         "no external-source fidelity or semantic truth is established",
         "no compression advantage or visual usefulness was measured"
     ]
