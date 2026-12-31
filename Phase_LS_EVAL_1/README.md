@@ -26,7 +26,7 @@ Create a reproducible evaluation system before further LS model development. Thi
 Use repeated --prior-dataset arguments to check cross-phase overlap. A prior manifest alone cannot prove non-overlap. Prediction JSONL rows contain id and prediction (or null for abstention); use evaluate_predictions.py to produce the report.
 
 ## Freeze and limitations
-The first capture resolves titles to current revisions, so it is time-dependent. The resulting raw snapshot and capture manifest are the frozen source inputs; reuse them rather than recapturing. The manual Actions workflow uploads the exact snapshot, derived records, benchmark and manifests. It does not run network capture on pull requests.
+The first capture resolves titles to current revisions, so it is time-dependent. The pull-request workflow captures once and uploads the exact raw snapshot, derived records, benchmark and manifests as an artifact; manual workflow dispatch can repeat the capture when explicitly selected. The resulting snapshot and capture manifest are the frozen source inputs. Reuse that artifact rather than recapturing when reproducing a benchmark.
 
 The Wikipedia track is entity disambiguation, not WSD, and cannot directly re-score LS-1.2–LS-1.6. An independent WSD-compatible corpus/adapter remains required. The page list is only a seed list; capture is rejected if the resulting sample lacks at least one ambiguous case, one held-out example or three domains. Weak link labels are not ground truth. The registered Wikidata track is not implemented. Near-duplicate detection cannot prove absence of paraphrase leakage.
 
