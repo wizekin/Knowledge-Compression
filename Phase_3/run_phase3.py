@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(REPO / "Phase_1"))
 sys.path.insert(0, str(REPO / "Phase_LS1"))
 sys.path.insert(0, str(REPO / "Phase_LS1_2"))
+sys.path.insert(0, str(REPO / "Phase_LS1_3"))
 from acquisition import acquire, verify_text_provenance, write_outputs
 from structured_import import acquire_structured, verify_structured_provenance, write_structured_outputs
 from knowledge_capsule import validate_capsule
@@ -72,16 +73,17 @@ report = {
         "status": "completed_diagnostic_sidecar",
         "counts": lexical_report["counts"],
         "contextual_wsd_summary": lexical_report["contextual_wsd_summary"],
+        "compositional_context_summary": lexical_report["compositional_context_summary"],
         "source_sha256": lexical_report["source_sha256"],
         "claim_generation": "disabled",
-        "sense_selection": "none; all lexicon-returned senses preserved"
+        "sense_selection": "all lexicon-returned senses preserved; LS-1.2 and LS-1.3 provide separate diagnostic rankings only"
     } if lexical_report else {
         "status": "not_requested", "claim_generation": "not_applicable"
     }),
     "visual_carrier_connection": "lexical annotations preserve candidate lemmas, distinct senses and source offsets as upstream units for a future mathematical visual grammar; no image encoding/decoding is implemented",
     "overall_limitations": [
         "both acquisition fixtures are synthetic and small",
-        "no general natural-language understanding; contextual sense ranking is a limited lexical-overlap baseline",
+        "no general natural-language understanding; contextual and role-aware sense ranking are limited lexical-overlap heuristics",
         "no external-source fidelity or semantic truth is established",
         "no compression advantage or visual usefulness was measured"
     ]
