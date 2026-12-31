@@ -1,5 +1,12 @@
 name: LS-1.1 — Lexical Coverage and Phase 3 Integration
 on:
+  push:
+    branches: [main]
+    paths:
+      - "Phase_LS1/**"
+      - "Phase_LS1_1/**"
+      - "Phase_3/**"
+      - ".github/workflows/ls1_1.yml"
   pull_request:
     paths:
       - "Phase_LS1/**"
