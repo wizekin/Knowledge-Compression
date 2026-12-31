@@ -198,7 +198,7 @@ def patch_archive(tests_dir: Path) -> None:
         """The documented manifest count must match the current repository inventory."""
         manifests = sorted(p.parent.name for p in REPO.glob("Phase_*/phase.json"))
         doc = read_doc("docs", "AUTOMATION.md")
-        match = re.search(r"there are (\\d+) phase manifests", doc)
+        match = re.search(r"there are (\d+) phase manifests", doc)
         self.assertIsNotNone(match, "AUTOMATION.md must state the phase manifest count")
         self.assertEqual(len(manifests), int(match.group(1)))
 '''
