@@ -13,7 +13,7 @@ Candidate external sources selected for independent evaluation:
 1. **WiC v1.0 (English)** — expert-curated binary same/different-meaning pairs, with official train/dev/test files and gold labels for test. License: CC BY-NC 4.0. Project page: https://pilehvar.github.io/wic/ . Dataset package: https://pilehvar.github.io/wic/package/WiC_dataset.zip . Paper: Pilehvar & Camacho-Collados (NAACL 2019), https://aclanthology.org/N19-1128/ .
 2. **MCL-WiC (SemEval-2021 Task 2)** — English-English slice of a multilingual/cross-lingual benchmark explicitly designed not to depend on a fixed sense inventory. License: CC BY-NC 4.0. Official repository: https://github.com/SapienzaNLP/mcl-wic . Dataset archive: https://raw.githubusercontent.com/SapienzaNLP/mcl-wic/master/SemEval-2021_MCL-WiC_all-datasets.zip . Gold test labels: https://raw.githubusercontent.com/SapienzaNLP/mcl-wic/master/SemEval-2021_MCL-WiC_test-gold-data.zip . Paper: Martelli et al. (SemEval 2021), https://aclanthology.org/2021.semeval-1.12/ .
 
-These sources are independent of the project's OEWN example-to-synset benchmark in annotation/task framing, but they are not asserted to be fully independent of all lexical resources or one another. The exact upstream version, file hashes, split names, and license notices must be captured in the source manifest before the benchmark is frozen. Do not silently substitute a mirror or newer revision.
+WiC provides expert-curated binary labels and official train/dev/test splits. MCL-WiC is explicitly inventory-independent and manually annotated upstream; its English-English task includes train/dev/test, with sentence pairs drawn from both the United Nations Parallel Corpus and Wikipedia, and labels justified using reputable dictionaries. Its target lexemes were selected with BabelNet. These sources are independent of the project's OEWN example-to-synset benchmark in annotation/task framing, but they are not asserted to be fully independent of all lexical resources or one another. The exact upstream archive hashes, split names, and license notices are computed by the importers and recorded in the manifest before the benchmark is frozen. Do not silently substitute a mirror or newer revision.
 
 GrainWiC is not a primary independent source for this phase: its fine-grained subset is explicitly constructed from WordNet 3.1, and its coarse subset derives from CoarseWSD-20. It may be added later as a separately reported corroboration stratum, never merged into an “independent” headline score.
 
@@ -27,12 +27,16 @@ The builder accepts normalized UTF-8 JSONL. Each row must contain:
 
 Allowed split values: `train`, `development`, `validation`, `test`. Labels must be explicit booleans or unambiguous True/False values. Preserve official source split assignments; do not move, sample, or shuffle official test rows. Each row needs a globally unique ID. Optional target spans use `target1_start`, `target1_end`, `target2_start`, and `target2_end` character offsets.
 
-Source-specific download/normalization adapters are deliberately separate from the canonical benchmark engine. Do not label raw data as normalized until its official schema and target offsets have been validated. The first implementation packet provides deterministic canonicalization, provenance hashes, split integrity checks, duplicate/leakage audit, metric computation, and paired tests; the official-source adapters and actual model runs remain pending.
+Source-specific download/normalization adapters are deliberately separate from the canonical benchmark engine. Do not label raw data as normalized until its official schema and target offsets have been validated. The initial implementation provides official WiC v1.0 and MCL-WiC English-English archive adapters, deterministic canonicalization, archive and normalized-file hashes, split integrity checks, duplicate/leakage audit, metric computation, and paired tests. External LS model predictions and the final frozen benchmark are still pending.
 
 ## Build and evaluate
 
+Download the official WiC v1.0 package and MCL-WiC `all-datasets` and `test-gold-data` archives from the URLs above. Keep the original archives unchanged and outside the Git repository; the importers record SHA-256 digests.
+
 ```powershell
 python -m unittest discover -s Phase_LS1_6/tests -v
+python Phase_LS1_6/import_wic.py --archive data/WiC_dataset.zip --output data/WiC.normalized.jsonl
+python Phase_LS1_6/import_mcl_wic.py --data-archive data/MCL-WiC_all-datasets.zip --gold-archive data/MCL-WiC_test-gold-data.zip --output data/MCL-WiC.en-en.normalized.jsonl
 python Phase_LS1_6/build_benchmark.py --input data/WiC.normalized.jsonl --input data/MCL-WiC.en-en.normalized.jsonl --output Phase_LS1_6/output/benchmark.jsonl --manifest Phase_LS1_6/output/manifest.json
 python Phase_LS1_6/evaluate_predictions.py --benchmark Phase_LS1_6/output/benchmark.jsonl --predictions Phase_LS1_6/output/ls12.jsonl --predictions Phase_LS1_6/output/ls13.jsonl --predictions Phase_LS1_6/output/ls15.jsonl --output Phase_LS1_6/output/evaluation.json
 ```
@@ -52,4 +56,4 @@ Prediction JSONL rows contain `id` and `prediction` (boolean). Every system must
 
 ## Current status
 
-Infrastructure only. No LS-1.2/1.3/1.5 external predictions have been evaluated yet. No independent generalization claim is permitted until the source adapters, frozen source hashes, leakage audit, and model predictions are complete.
+Source adapters and evaluation infrastructure are implemented and covered by standard-library unit tests. The benchmark has not yet been downloaded, built, frozen, or evaluated. No LS-1.2/1.3/1.5 external predictions have been evaluated. No independent generalization claim is permitted until the source archives and hashes are frozen, leakage audit passes, and all model predictions are evaluated on identical test IDs.
