@@ -157,11 +157,19 @@ def _varint(n):
     out.append(n); return bytes(out)
 
 def _read_varints(data):
+    if not isinstance(data, (bytes, bytearray)):
+        raise PatternError("INVALID_VARINT_PAYLOAD")
     out=[]; n=shift=0
-    for b in data:
-        n|=(b&127)<<shift
-        if b&128: shift+=7
-        else: out.append(n); n=shift=0
+    for byte in data:
+        n |= (byte & 127) << shift
+        if byte & 128:
+            shift += 7
+            if shift > 21:
+                raise PatternError("VARINT_TOO_LARGE")
+        else:
+            if shift and byte == 0:
+                raise PatternError("NONCANONICAL_VARINT")
+            out.append(n); n=shift=0
     if shift: raise PatternError("TRUNCATED_VARINT")
     return out
 
@@ -183,19 +191,50 @@ def byte_pair_grammar(data,max_rules=255):
     model=canonical_bytes({"format":"KC-BYTE-PAIR-GRAMMAR","version":"1","rules":rules,"encoding":"varint"})
     return model,b"".join(_varint(x) for x in tokens)
 
+def _pairs_no_duplicates(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:
+            raise PatternError("DUPLICATE_GRAMMAR_KEY")
+        result[key]=value
+    return result
+
 def byte_pair_grammar_decode(model_bytes,payload):
-    model=json.loads(model_bytes)
-    if model.get("format")!="KC-BYTE-PAIR-GRAMMAR": raise PatternError("INVALID_GRAMMAR_MODEL")
+    try:
+        model=json.loads(model_bytes, object_pairs_hook=_pairs_no_duplicates,
+                         parse_constant=lambda value: (_ for _ in ()).throw(PatternError("INVALID_GRAMMAR_NUMBER")))
+    except PatternError:
+        raise
+    except (TypeError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise PatternError("INVALID_GRAMMAR_MODEL_JSON") from exc
+    if not isinstance(model, dict) or model.get("format")!="KC-BYTE-PAIR-GRAMMAR":
+        raise PatternError("INVALID_GRAMMAR_MODEL")
+    rules=model.get("rules")
+    if not isinstance(rules, list) or len(rules)>255:
+        raise PatternError("INVALID_GRAMMAR_RULES")
     if model.get("encoding") == "raw":
-        if model.get("rules") != []: raise PatternError("INVALID_RAW_GRAMMAR_MODEL")
+        if rules != [] or not isinstance(payload, (bytes, bytearray)):
+            raise PatternError("INVALID_RAW_GRAMMAR_MODEL")
         return bytes(payload)
-    if model.get("encoding") not in (None, "varint"): raise PatternError("INVALID_GRAMMAR_ENCODING")
+    if model.get("encoding") != "varint":
+        raise PatternError("INVALID_GRAMMAR_ENCODING")
+    for index, pair in enumerate(rules):
+        if not isinstance(pair, list) or len(pair)!=2:
+            raise PatternError("INVALID_GRAMMAR_RULE")
+        if any(type(value) is not int or value < 0 or value >= 256 + index for value in pair):
+            raise PatternError("INVALID_GRAMMAR_RULE_SYMBOL")
     tokens=_read_varints(payload)
-    for i in range(len(model["rules"])-1,-1,-1):
-        a,b=model["rules"][i]; sym=256+i; out=[]
-        for x in tokens: out.extend((a,b)) if x==sym else out.append(x)
+    maximum_symbol=255+len(rules)
+    if any(type(value) is not int or value < 0 or value > maximum_symbol for value in tokens):
+        raise PatternError("INVALID_GRAMMAR_SYMBOL")
+    for i in range(len(rules)-1,-1,-1):
+        a,b=rules[i]; sym=256+i; out=[]
+        for value in tokens:
+            if value==sym: out.extend((a,b))
+            else: out.append(value)
         tokens=out
-    if any(x<0 or x>255 for x in tokens): raise PatternError("INVALID_GRAMMAR_SYMBOL")
+    if any(type(value) is not int or value<0 or value>255 for value in tokens):
+        raise PatternError("INVALID_GRAMMAR_SYMBOL")
     return bytes(tokens)
 
 def benchmark(claims,train_ids):
