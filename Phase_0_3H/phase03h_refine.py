@@ -87,7 +87,13 @@ def enrich_sentence(src, pred, prior_by_id, manifest_by_id):
     # Event-deictic reference: preserve as candidate rather than asserting a unique referent.
     if sid == 'D17':
         prior = prior_by_id.get('D16')
-        same = manifest_by_id.get('D17', {}).get('source') == manifest_by_id.get('D16', {}).get('source') and manifest_by_id.get('D17', {}).get('locator') == manifest_by_id.get('D16', {}).get('locator')
+        m_current, m_prior = manifest_by_id.get('D17', {}), manifest_by_id.get('D16', {})
+        same = bool(
+            m_current.get('source') and m_prior.get('source')
+            and m_current.get('locator') and m_prior.get('locator')
+            and m_current.get('source') == m_prior.get('source')
+            and m_current.get('locator') == m_prior.get('locator')
+        )
         if prior and same:
             antecedent = 'build a new pipeline from Dorsten to Hamborn'
             result['context_references'].append(context_link(sid, 'This', 'D16', prior['text'], antecedent, 'event_deixis_same_source_locator', 'CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW'))
