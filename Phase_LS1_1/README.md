@@ -24,7 +24,7 @@ python Phase_3/run_phase3.py --lexicon-db Phase_LS1/output/lexicon.sqlite
 
 This writes `Phase_3/output/lexical_analysis.json`. The sidecar contains token-level candidate lemmas, POS categories, sense IDs and definitions. It is not part of the canonical capsule.
 
-The adapter does not assign grammatical POS, choose a word sense from context, treat same-synset words as universally interchangeable, infer entity identity, expand declared aliases, parse sentence structure, compose word meanings, or emit/modify knowledge claims.
+LS-1.1's lexical candidate layer itself does not assign grammatical POS, choose a contextual sense, infer entity identity, expand declared aliases, parse sentence structure, compose word meanings or emit/modify knowledge claims. Later optional LS-1.2 and LS-1.3 diagnostics add lexical-overlap sense ranking and shallow role hypotheses, respectively; they remain separate sidecar annotations and do not modify canonical claims.
 
 ## Evaluation boundary
 
