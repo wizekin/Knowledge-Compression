@@ -4,6 +4,7 @@ ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT))
 from benchmark_foundation import build, audit, split_for, validate
 from evaluate_predictions import evaluate, wilson, mcnemar
 from wikipedia_link_adapter import render, build as build_wiki
+from capture_wikipedia import parse_payload
 
 def row(i,doc,text,target,start,labels,gold,source="fixture",domain="science"):
     return {"id":i,"source_id":source,"source_doc_id":doc,"domain":domain,"text":text,
@@ -69,6 +70,19 @@ class FoundationTests(unittest.TestCase):
             root=Path(t); x=row("x","doc","A bank stores money.","bank",2,["x","y"],"x")
             b=root/"b"; p=root/"p"; b.write_text(json.dumps(x)+"\n"); p.write_text(json.dumps({"id":"x","prediction":"z"})+"\n")
             with self.assertRaises(ValueError): evaluate(b,p,root/"r",1)
+
+    def test_batched_wikipedia_payload_pins_revisions_and_domains(self):
+        configured=[{"title":"Bank","domain":"economics"},{"title":"Java","domain":"geography"}]
+        payload={"query":{"pages":[
+          {"pageid":1,"title":"Bank","revisions":[{"revid":101,"timestamp":"2026-12-30T00:00:00Z","slots":{"main":{"content":"A [[bank]]"}}}]},
+          {"pageid":2,"title":"Java (island)","revisions":[{"revid":202,"timestamp":"2026-12-30T00:00:00Z","slots":{"main":{"content":"An island"}}}]}
+        ],"redirects":[{"from":"Java","to":"Java (island)"}]}}
+        pages,skipped=parse_payload(payload,configured)
+        self.assertEqual(len(pages),2)
+        self.assertEqual(pages[0]["revision_id"],101)
+        self.assertEqual(pages[1]["domain"],"geography")
+        self.assertEqual(skipped,[])
+
     def test_wikipedia_anchor_offsets(self):
         text,links=render("The [[Bank (finance)|bank]] lends money. A [[River bank|bank]] floods.")
         self.assertEqual(text,"The bank lends money. A bank floods.")
