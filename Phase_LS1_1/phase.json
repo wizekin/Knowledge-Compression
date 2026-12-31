@@ -2,5 +2,10 @@
   "phase_id": "Phase_LS1_1",
   "title": "WNDB Coverage Audit and Phase 3 Lexical Integration",
   "tests_dir": "Phase_LS1_1/tests",
-  "run_command": ["python", "Phase_LS1_1/audit_wndb.py"]
+  "run_command": [
+    "python", "Phase_LS1_1/audit_wndb.py",
+    "--source-zip", "Phase_LS1_1/output/english-wordnet-2026.zip",
+    "--database", "Phase_LS1_1/output/lexicon.sqlite",
+    "--output", "Phase_LS1_1/output/wndb_coverage_audit.json"
+  ]
 }

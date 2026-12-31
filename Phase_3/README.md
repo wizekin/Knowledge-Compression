@@ -50,7 +50,7 @@ From repository root:
     # Optional lexical sidecar (requires the LS-1 SQLite database):
     python Phase_3/run_phase3.py --lexicon-db Phase_LS1/output/lexicon.sqlite
 
-Python 3.12 standard library only. With the optional database, Phase 3 writes `output/lexical_analysis.json`: token-level candidate lemmas, POS categories, all available senses and exact source offsets. This sidecar does not modify claims, residuals, capsules or provenance; see [LS-1.1](../Phase_LS1_1/README.md).
+Python 3.12 standard library only. With the optional database, Phase 3 writes `output/lexical_analysis.json`: token-level candidate lemmas, POS categories, all available senses and exact source offsets. It also adds an explainable contextual sense ranking based on overlap with sense glosses and synset members; ties and weak evidence abstain. Scores are not probabilities. The sidecar does not modify claims, residuals, capsules or provenance; see [LS-1.1](../Phase_LS1_1/README.md) and [LS-1.2](../Phase_LS1_2/README.md).
 
 ## Connection to the visual-carrier objective
 

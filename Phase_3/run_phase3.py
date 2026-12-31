@@ -9,6 +9,7 @@ REPO = ROOT.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(REPO / "Phase_1"))
 sys.path.insert(0, str(REPO / "Phase_LS1"))
+sys.path.insert(0, str(REPO / "Phase_LS1_2"))
 from acquisition import acquire, verify_text_provenance, write_outputs
 from structured_import import acquire_structured, verify_structured_provenance, write_structured_outputs
 from knowledge_capsule import validate_capsule
@@ -70,6 +71,7 @@ report = {
     "lexical_analysis": ({
         "status": "completed_diagnostic_sidecar",
         "counts": lexical_report["counts"],
+        "contextual_wsd_summary": lexical_report["contextual_wsd_summary"],
         "source_sha256": lexical_report["source_sha256"],
         "claim_generation": "disabled",
         "sense_selection": "none; all lexicon-returned senses preserved"
@@ -79,7 +81,7 @@ report = {
     "visual_carrier_connection": "lexical annotations preserve candidate lemmas, distinct senses and source offsets as upstream units for a future mathematical visual grammar; no image encoding/decoding is implemented",
     "overall_limitations": [
         "both acquisition fixtures are synthetic and small",
-        "no general natural-language understanding or contextual word-sense disambiguation",
+        "no general natural-language understanding; contextual sense ranking is a limited lexical-overlap baseline",
         "no external-source fidelity or semantic truth is established",
         "no compression advantage or visual usefulness was measured"
     ]
