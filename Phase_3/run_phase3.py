@@ -73,6 +73,7 @@ report = {
         "status": "completed_diagnostic_sidecar",
         "counts": lexical_report["counts"],
         "contextual_wsd_summary": lexical_report["contextual_wsd_summary"],
+        "compositional_context_summary": lexical_report["compositional_context_summary"],
         "source_sha256": lexical_report["source_sha256"],
         "claim_generation": "disabled",
         "sense_selection": "all lexicon-returned senses preserved; LS-1.2 and LS-1.3 provide separate diagnostic rankings only"
