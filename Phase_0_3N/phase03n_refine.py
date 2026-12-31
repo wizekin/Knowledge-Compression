@@ -205,6 +205,7 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
     for measurement in m_model.get("measurements", []):
         sentence_id = measurement.get("sentence_id")
         field = measurement.get("field")
+        slot_path = measurement.get("slot_path")
         proposition = props.get(sentence_id)
 
         if proposition is None:
@@ -262,7 +263,7 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
         # Bind only qualifiers whose exact path equals this measurement field.
         qualifier_bindings = []
         for qualifier in proposition.get("qualifiers", []):
-            if qualifier.get("path") == field:
+            if qualifier.get("path") == slot_path:
                 qualifier_bindings.append({
                     "qualifier_id": qualifier.get("node_id"),
                     "operator": qualifier.get("operator"),
@@ -276,7 +277,7 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
         threshold_ids = [
             q["qualifier_id"]
             for q in qualifier_bindings
-            if q.get("operator") == "GT"
+            if q.get("operator") in {"GT", "GTE", "LT", "LTE"}
         ]
         approximate_ids = [
             q["qualifier_id"]
@@ -289,14 +290,7 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
         elif approximate_ids:
             measurement_role = "APPROXIMATE_SOURCE_VALUE"
 
-        component = next(
-            (
-                c for c in proposition.get("components", [])
-                if c.get("slot_path") == field
-                or c.get("slot_key") == field
-            ),
-            None,
-        )
+        component = components.get(measurement.get("component_id"))
 
         refined.append({
             **measurement,
@@ -307,7 +301,7 @@ def refine_measurements(l_model: dict, m_model: dict) -> list[dict]:
             "qualifier_bindings": qualifier_bindings,
             "numeric_interpretation": {
                 "role": measurement_role,
-                "exact_value_asserted": not bool(threshold_ids or approximate_ids or any(q.get("operator") in {"GT", "GTE", "LT", "LTE", "APPROX", "STARTING_FROM", "END_OF_YEAR", "MID_YEAR"} for q in proposition.get("qualifiers", []) if q.get("path") == field)),
+                "exact_value_asserted": not bool(threshold_ids or approximate_ids or any(q.get("operator") in {"GT", "GTE", "LT", "LTE", "APPROX", "STARTING_FROM", "END_OF_YEAR", "MID_YEAR"} for q in proposition.get("qualifiers", []) if q.get("path") == slot_path)),
                 "threshold_qualifier_ids": threshold_ids,
                 "approximation_qualifier_ids": approximate_ids,
             },
@@ -348,6 +342,7 @@ def refine_derived_checks(
             matches = [
                 item for item in candidates
                 if item.get("field") == expected_field
+                and type(item.get("value")) is type(value)
                 and item.get("value") == value
             ]
             links.append({
@@ -414,7 +409,7 @@ def refine_qualifiers(
             matches = [
                 measurement for measurement in measurements
                 if measurement.get("sentence_id") == proposition["sentence_id"]
-                and measurement.get("field") == path
+                and measurement.get("slot_path") == path
             ]
 
             results.append({
