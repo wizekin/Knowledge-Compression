@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "Phase_LS1_3"))
 sys.path.insert(0, str(ROOT / "Phase_LS1_4"))
 
 from build_benchmark import build_dataset
-from evaluate_benchmark import _metrics, _decision
+from evaluate_benchmark import _metrics, _decision, CachedLexicon
 
 
 def make_database(path: Path) -> None:
@@ -84,6 +84,27 @@ class BenchmarkBuilderTests(unittest.TestCase):
 
 
 class EvaluationMetricTests(unittest.TestCase):
+    def test_cached_lexicon_reuses_lookup_and_lemmatization_results(self):
+        class CountingLexicon:
+            def __init__(self):
+                self.lookup_calls = 0
+                self.lemma_calls = 0
+            def lookup(self, surface, pos=None):
+                self.lookup_calls += 1
+                return {"surface": surface, "pos": pos}
+            def lemmatize(self, surface, pos=None):
+                self.lemma_calls += 1
+                return [{"lemma": surface.casefold()}]
+            def metadata(self):
+                return {"resource": "fixture"}
+
+        raw = CountingLexicon()
+        cached = CachedLexicon(raw)
+        self.assertEqual(cached.lookup("Banks", "n"), cached.lookup("Banks", "n"))
+        self.assertEqual(cached.lemmatize("Banks", "n"), cached.lemmatize("Banks", "n"))
+        self.assertEqual(raw.lookup_calls, 1)
+        self.assertEqual(raw.lemma_calls, 1)
+
     def test_abstentions_reduce_coverage_and_all_instance_accuracy(self):
         rows = [
             {"gold_synset_id":"s1","predicted_synset_id":"s1"},
