@@ -1,5 +1,9 @@
 # LS-1.6 — Independent Lexical-Semantic Benchmark and Generalization Evaluation
 
+## Benchmark-label policy
+
+**Important:** WiC v1.0 and MCL-WiC contain upstream human-curated/manual labels. This phase does not create or adjudicate any labels, and all evaluation is fully automated, but these two sources are **not machine-labelled**. Their frozen result is a secondary external-reference benchmark, not the primary machine-labelled benchmark required by the project's evaluation policy. The source registry and frozen manifest mark them accordingly. A separate primary benchmark must use labels deterministically derived from independent machine-readable sense associations (with source provenance and overlap audits) before LS-1.6 can pass its full exit criteria.
+
 ## Research question
 
 Do the LS-1 lexical methods generalize to independently curated contextual-meaning data, rather than only the OEWN-derived example/synset associations used in LS-1.4 and LS-1.5?
