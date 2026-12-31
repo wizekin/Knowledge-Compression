@@ -96,9 +96,16 @@ def parse_data_record(fields: list[str], file_pos: str) -> dict:
             "synset_pointer_records": synset_count}
 
 
+def _lemma_from_word(word: str) -> str:
+    if len(word) > 3 and word[-3:] in ("(p)", "(a)"):
+        word = word[:-3]
+    return word.casefold()
+
+
 def source_counts(path: Path) -> dict:
     result = {"index_rows": 0, "distinct_lemma_pos": 0, "distinct_lemmas": 0,
-              "lemma_sense_links": 0, "synsets": 0, "member_slots": 0,
+              "lemma_sense_links": 0, "synsets": 0, "raw_member_slots": 0,
+              "member_slots": 0, "duplicate_member_slots": 0,
               "pointer_records": 0, "lexical_pointer_records": 0,
               "synset_pointer_records": 0, "by_pos": {}, "pointer_symbols": {}}
     all_lemmas, all_lemma_pos, pointers = set(), set(), Counter()
@@ -106,7 +113,7 @@ def source_counts(path: Path) -> dict:
         for filename, pos in DATA_FILES.items():
             idx = member(archive, f"index.{filename}")
             pos_rows = {"index_rows": 0, "lemma_sense_links": 0,
-                        "synsets": 0, "member_slots": 0, "pointer_records": 0}
+                        "synsets": 0, "raw_member_slots": 0, "member_slots": 0, "pointer_records": 0}
             for raw in archive.read(idx).decode("utf-8").splitlines():
                 if not raw or raw.startswith("  "):
                     continue
