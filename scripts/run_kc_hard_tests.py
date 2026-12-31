@@ -206,7 +206,7 @@ def patch_archive(tests_dir: Path) -> None:
     s = replace_once(
         s,
         '("Phase_1", 19), ("Phase_2", 14), ("Phase_3", 29), ("Phase_4", 22), ("Phase_5", 11), ("Phase_7", 9),',
-        '("Phase_1", 29), ("Phase_2", 14), ("Phase_3", 29), ("Phase_4", 26), ("Phase_5", 13), ("Phase_7", 13),',
+        '("Phase_1", 30), ("Phase_2", 14), ("Phase_3", 29), ("Phase_4", 26), ("Phase_5", 15), ("Phase_7", 13),',
         "phase-suite-counts",
     )
     s = replace_once(s, '("Phase_0_3N", 14)', '("Phase_0_3N", 17)', "phase03n-suite-count")
