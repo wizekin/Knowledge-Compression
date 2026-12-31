@@ -389,3 +389,15 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - The LS-1.1 GitHub Actions workflow now includes LS-1.2 tests and the full-resource Phase 3 integration. **Validation is pending; no LS-1.2 test or full-resource performance result is claimed as passed yet.**
 - Limitations: lexical-overlap baseline only; no syntax, compositional semantics, coreference, negation reasoning or factual verification. Scores are not calibrated confidence. Synthetic tests establish fixture behavior, not real-corpus semantic accuracy.
 - **Status: implementation complete; Actions validation pending.**
+
+
+## LS-1.3 — Grammatical roles and compositional context
+
+- Added `Phase_LS1_3/compositional_context.py`, a deterministic shallow analyzer using LS-1 lexical POS candidates and local word order.
+- It proposes subject, predicate, direct-object, prepositional-object, noun-modifier and simple copular-complement roles, preserving rule-level evidence and token indices.
+- Added a role-weighted sense scorer. Gloss/member overlaps receive heuristic weights: predicate 3; subject/direct object/prepositional object/complement 2; noun modifier/other context 1. Scores are not probabilities or learned parameters.
+- The optional Phase 3 lexical sidecar now carries the LS-1.3 analysis and summary alongside LS-1.2's unweighted baseline. Canonical claims, residuals, source bytes and provenance are unchanged.
+- Seven deterministic fixture tests cover basic roles, role-weighted sense ranking, abstention, offsets and determinism.
+- **Validation pending:** no test run, full-resource run, or semantic accuracy result is claimed as passed. A frozen, licensed machine-labelled benchmark comparison is still required to establish whether role-aware scoring improves over LS-1.2.
+- Limitations include weak handling of passive voice, coordination, relative/nested clauses and long-distance dependencies. The approach is not a dependency parser or full compositional semantic model.
+- **Status: implementation delivered; Actions validation pending.**
