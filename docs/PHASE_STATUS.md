@@ -374,7 +374,7 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - The lexical sidecar is explicitly diagnostic: it does not alter canonical claims, residuals, source bytes or provenance; it does not select senses, parse sentences, or infer semantic relations.
 - Added exact-byte/line-ending adapter tests and WNDB parser tests, including verb frames, omitted empty frame sections, adjective satellite records, duplicate normalized members and phase-manifest arguments.
 - PR #10 remains merged to `main`. The audit/parser corrections and additional tests are carried in the open LS-1.2/LS-1.3 pull-request branches.
-- GitHub Actions runs 52908195501 (LS-1.2 branch) and 52908198693 (LS-1.3 branch) both completed successfully. The LS-1.3 run passed Phase 3 29/29, LS-1.1 17/17, LS-1.2 7/7, LS-1.3 7/7 and LS-1 14/14 tests, then completed the pinned full-resource import, WNDB source audit, real Phase 3 sidecar integration and artifact upload.
+- GitHub Actions runs 52908195501 (LS-1.2 branch) and 52908198693 (LS-1.3 branch) both completed successfully. The LS-1.3 run passed Phase 3 29/29, LS-1.1 18/18, LS-1.2 7/7, LS-1.3 7/7 and LS-1 14/14 tests, then completed the pinned full-resource import, WNDB source audit, real Phase 3 sidecar integration and artifact upload.
 - The audit now compares distinct normalized synset-member rows, matching the importer’s unique `(synset_id, lemma)` storage. It separately reports raw word slots and duplicate normalized slots. WNDB-to-SQLite counts match; publisher cross-format totals remain unreconciled by 680 words and 10,825 relations.
 - **Status: implementation and full-resource Actions validation passed; publisher cross-format count reconciliation remains open.**
 
