@@ -163,7 +163,7 @@ def enrich_sentence(src, pred, prior_by_id, manifest_by_id):
             add_refinement('ROUTE_COMPONENT_RELATION', {
                 'converted_component_km':v1, 'newly_constructed_component_km':v2,
                 'component_sum_km':total, 'reported_total_operator':'GT', 'reported_total_threshold_km':50,
-                'arithmetic_status':f'{total} km is a derived component sum; compare it with the source threshold without asserting equality.'
+                'arithmetic_status':f'{total} km is a derived component sum; it is not asserted as the exact reported route total.'
             }, [c1,c2], 'Arithmetic is a derived consistency check, not a replacement for the source statement.')
 
     # Generic compound/relative-clause prompts retained as prompts, not automatic splits.
