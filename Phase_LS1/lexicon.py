@@ -34,6 +34,7 @@ RELATION_NAMES = {
     "$": "verb_group",
     "&": "similar_to",
     "<": "participle_of_verb",
+    "\\": "pertainym_or_derived_from_adjective",
 }
 
 
