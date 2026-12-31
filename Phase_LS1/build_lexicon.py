@@ -169,8 +169,9 @@ def build_database(source_zip: str | Path, database_path: str | Path, expected_s
         CREATE INDEX idx_exceptions_lookup ON exceptions(inflected, pos);
         """)
         counts = {
-            "lexeme_pos_entries": conn.execute("SELECT COUNT(*) FROM lexemes").fetchone()[0],
+            "lemma_sense_links": conn.execute("SELECT COUNT(*) FROM lexemes").fetchone()[0],
             "distinct_lemmas": conn.execute("SELECT COUNT(DISTINCT lemma) FROM lexemes").fetchone()[0],
+            "distinct_lemma_pos_entries": conn.execute("SELECT COUNT(*) FROM (SELECT DISTINCT lemma,pos FROM lexemes)").fetchone()[0],
             "synsets": conn.execute("SELECT COUNT(*) FROM synsets").fetchone()[0],
             "synset_memberships": conn.execute("SELECT COUNT(*) FROM members").fetchone()[0],
             "relations": conn.execute("SELECT COUNT(*) FROM relations").fetchone()[0],
