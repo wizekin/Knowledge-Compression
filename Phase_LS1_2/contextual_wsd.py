@@ -64,7 +64,7 @@ def _sense_signature(sense: dict, lexicon: Any) -> set[str]:
     return signature
 
 
-def analyze_contextual_senses(text: str, lexicon: Any) -> dict:
+def analyze_contextual_senses(text: str, lexicon: Any, target_pos_by_span: dict | None = None) -> dict:
     if not isinstance(text, str):
         raise TypeError("text must be str")
     results = []
@@ -74,7 +74,8 @@ def analyze_contextual_senses(text: str, lexicon: Any) -> dict:
         word_tokens = [t for t in tokens if t["kind"] == "word"]
         for target in word_tokens:
             surface = target["text"]
-            lookup = lexicon.lookup(surface)
+            pos_hint = (target_pos_by_span or {}).get((start + target["start"], start + target["end"]))
+            lookup = lexicon.lookup(surface, pos=pos_hint)
             senses = lookup.get("senses", [])
             context_counter: Counter[str] = Counter()
             context_surface = []
