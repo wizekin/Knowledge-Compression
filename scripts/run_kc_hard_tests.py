@@ -162,7 +162,7 @@ def patch_archive(tests_dir: Path) -> None:
         """The executable benchmark and regenerated report must agree field-for-field."""
         text = benchmark(TEXT_CAPSULE["records"]["claims"], {"CLM-00001", "CLM-00002", "CLM-00003"})["bytes"]
         struct = benchmark(STRUCT_CAPSULE["records"]["claims"], {"CLM-JSON-00001"})["bytes"]
-        report = load("Phase_4", "output", "phase4_report.json")
+        report = json.loads((REPO / "Phase_4" / "output" / "phase4_report.json").read_text(encoding="utf-8"))
         self.assertEqual(text, report["tracks"]["literal_surface_rules"]["bytes"])
         self.assertEqual(struct, report["tracks"]["structured_json"]["bytes"])
 '''
@@ -197,7 +197,7 @@ def patch_archive(tests_dir: Path) -> None:
             width, height = map(int, dimensions.split())
             self.assertEqual(width, 8)
             self.assertEqual(len(raster), height)
-            self.assertEqual(raster[-32:], hashlib.sha256(raster[:-32]).digest())
+            self.assertEqual(raster[-32:], __import__("hashlib").sha256(raster[:-32]).digest())
 '''
     s = replace_once(s, old_pbm, new_pbm, "pbm-v11-size-and-integrity")
     p5.write_text(s, encoding="utf-8")
