@@ -41,7 +41,7 @@ Start at the [Knowledge Compression Documentation Hub](documentation/README.md).
 
 ## Automation
 
-The current GitHub Actions workflow is a selected-phase runner triggered by a phase-manifest change or manual dispatch. It is not a repository-wide pull-request test workflow. See [the actual workflow contract and current gaps](docs/AUTOMATION.md).
+The generic GitHub Actions phase runner remains manifest-selected and is not repository-wide CI. Dedicated LS workflows now validate LS-0, LS-1 and the integrated LS-1.1–LS-EVAL-1 track on their configured pull-request/push triggers; the Wikipedia capture is manual and frozen-artifact based. See [the workflow inventory and current gaps](docs/AUTOMATION.md).
 
 ## Research integrity
 
