@@ -100,6 +100,15 @@ for idx,c in enumerate(new_claims,start=13):
  excerpt_id = 'S004_EX2' if later else 'S004_EX1'
  locator = 'lines 20-21' if later else 'lines 17-19'
  base['evidence'].append({'id':evid,'source_id':'S004','excerpt_id':excerpt_id,'locator':locator,'stance':'supports'})
+
+# Every source digest covers the exact ordered evidence-excerpt bundle used by
+# its provenance records, not merely the source's prose summary.
+for source_row in base['sources']:
+ rel=[e for e in base['evidence_excerpts'] if e['source_id']==source_row['id']]
+ source_row['evidence_notes_sha256']=hashlib.sha256(
+  json.dumps(rel,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
+ ).hexdigest()
+
 # Append only candidates that do not match an existing structured proposition.
 added=[]
 for c in new_claims:
