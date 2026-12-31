@@ -289,11 +289,11 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 ## Main Phase 5 automated execution record
 
 - GitHub Actions run 71: https://github.com/wizekin/Knowledge-Compression/actions/runs/52811023846 — **success**, Python 3.12, **11/11 tests passed**, runner completed. The final test also rejects noncanonical or altered symbol tables.
-- Grammar: KC-VISUAL-LANGUAGE 1.0.0. Nine unique 8×8 monochrome glyphs identify the nine canonical capsule collections.
+- Grammar: KC-VISUAL-LANGUAGE 1.1.0. Nine unique 8×8 monochrome glyphs identify the nine canonical capsule collections. The encoder appends an in-band SHA-256 stream digest; the independent decoder verifies it before parsing and retains backward read compatibility with 1.0.0.
 - Carrier: PBM P4 width 8; one serialized stream byte per raster row; raster byte count is represented by PBM height. No external sidecar.
 - Independent decoder: separate module, does not import the encoder; both Phase 4 synthetic capsules reconstructed exactly and passed the Phase 1 validator.
-- Text fixture: PBM **7,955 B**; canonical JSON **6,688 B**; XZ **1,716 B**. PBM is larger than both baselines.
-- Structured fixture: PBM **4,754 B**; canonical JSON **3,663 B**; XZ **1,236 B**. PBM is larger than both baselines.
+- The 1.0.0 byte totals previously recorded below are historical and do not describe the 1.1.0 encoder. A fresh Phase 5 run is required before publishing new size comparisons.
+- The 1.1.0 integrity digest adds storage overhead; no compression advantage is claimed.
 - Zstandard unavailable in runner. Exact canonical hashes and full PBM digests are in Phase_5/output/phase5_report.json.
 - No VISUAL_BINDING records were added. The Phase 4 candidate pattern remains proposed, not validated. The glyphs identify record collections only; record bodies remain canonical JSON bytes carried in the PBM raster.
 - Visual usefulness and natural-image semantics are not measured. No natural photographs, object recognition, semantic image decoding or task comparison was performed. Main Phase 6 remains conditional and is not authorized without a named task and evidence of advantage over IDs/graphs/synthetic alternatives.
