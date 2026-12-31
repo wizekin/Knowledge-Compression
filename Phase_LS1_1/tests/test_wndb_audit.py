@@ -15,6 +15,10 @@ class WNDBRecordParserTests(unittest.TestCase):
     def test_verb_without_pointers_can_have_frames(self):
         fields="00001740 00 v 01 breathe 00 0 1 + 01 00".split()
         self.assertEqual(parse_data_record(fields,"verb")["pointer_count"],0)
+    def test_verb_without_pointer_or_frame_section_is_valid(self):
+        fields = "00001740 00 v 01 breathe 00 0".split()
+        self.assertEqual(parse_data_record(fields, "verb")["pointer_count"], 0)
+
     def test_adjective_satellite_head_fields_are_accepted(self):
         fields="00000001 00 s 01 able 00 0 able 00".split()
         self.assertEqual(parse_data_record(fields,"adj")["word_count"],1)
