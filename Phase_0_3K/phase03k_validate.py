@@ -632,17 +632,31 @@ class GraphValidator:
                         context_id=cid,
                     )
 
+            allowed_statuses = {
+                "RESOLVED_CONTEXTUAL_CANDIDATE",
+                "UNRESOLVED",
+                "UNRESOLVED_MISSING_PRIOR_CONTEXT",
+                "UNRESOLVED_ATTACHMENT",
+                "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW",
+            }
+            if status not in allowed_statuses:
+                self.error("CONTEXT_STATUS_INVALID", "Context reference has an unknown status.", context_id=cid, status=status)
+
             if status in {
+                "UNRESOLVED",
                 "UNRESOLVED_MISSING_PRIOR_CONTEXT",
                 "UNRESOLVED_ATTACHMENT",
             } and antecedent_edges:
-
                 self.error(
                     "UNRESOLVED_CONTEXT_HAS_ANTECEDENT_EDGE",
                     "An explicitly unresolved reference has an antecedent edge.",
                     context_id=cid,
                     status=status,
                 )
+
+            if status == "RESOLVED_CONTEXTUAL_CANDIDATE" and antecedent_edges:
+                if any(edge.get("type") != "CANDIDATE_CONTEXT_ANTECEDENT" for edge in antecedent_edges):
+                    self.error("RESOLVED_CONTEXT_EDGE_TYPE_INVALID", "Resolved candidate must use candidate antecedent edges.", context_id=cid)
 
             if status == "CONTEXTUAL_EVENT_CANDIDATE_REQUIRES_REVIEW":
 
