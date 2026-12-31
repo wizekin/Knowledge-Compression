@@ -50,7 +50,7 @@ From repository root:
     # Optional lexical sidecar (requires the LS-1 SQLite database):
     python Phase_3/run_phase3.py --lexicon-db Phase_LS1/output/lexicon.sqlite
 
-Python 3.12 standard library only. With the optional database, Phase 3 writes `output/lexical_analysis.json`: token-level candidate lemmas, POS categories, all available senses and exact source offsets. It also adds an explainable contextual sense ranking based on overlap with sense glosses and synset members; ties and weak evidence abstain. Scores are not probabilities. The sidecar does not modify claims, residuals, capsules or provenance; see [LS-1.1](../Phase_LS1_1/README.md) and [LS-1.2](../Phase_LS1_2/README.md).
+Python 3.12 standard library only. With the optional database, Phase 3 writes `output/lexical_analysis.json`: token-level candidate lemmas, POS categories, all available senses and exact source offsets. It also adds LS-1.2 contextual lexical-overlap ranking and LS-1.3 shallow grammatical-role hypotheses with role-weighted gloss/member overlap. Both are diagnostic heuristics; their scores are not probabilities, and neither is a general parser or compositional semantic model. The sidecar does not modify claims, residuals, capsules or provenance; see [LS-1.1](../Phase_LS1_1/README.md), [LS-1.2](../Phase_LS1_2/README.md) and [LS-1.3](../Phase_LS1_3/README.md).
 
 ## Connection to the visual-carrier objective
 
@@ -60,5 +60,5 @@ Both acquisition tracks supply source-traceable, typed entities and ordered rela
 
 - Both conformance fixtures are synthetic and intentionally small.
 - Structured import requires a normalized, explicitly mapped JSON representation.
-- Text extraction supports one candidate statement per line and explicit literal two-slot rules only. Optional LS-1 diagnostics annotate tokens but do not parse or interpret sentences.
+- Text extraction supports one candidate statement per line and explicit literal two-slot rules only. Optional LS-1 diagnostics annotate tokens and propose limited local grammatical roles; they do not provide general sentence parsing or semantic interpretation.
 - No external publisher content, general prose understanding, semantic correctness, source truth, compression advantage, or visual usefulness is established.
