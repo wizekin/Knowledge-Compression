@@ -123,7 +123,7 @@ class Lexicon:
             ).fetchall()
             for row in rows:
                 sid = row["synset_id"]
-                members = [r["lemma"] for r in self.connection.execute(
+                members = [r["lemma"].replace("_", " ") for r in self.connection.execute(
                     "SELECT lemma FROM members WHERE synset_id=? ORDER BY lemma", (sid,)
                 )]
                 relations = []
@@ -141,7 +141,9 @@ class Lexicon:
                     })
                 senses.append({
                     "lemma": item["lemma"], "pos": row["pos"], "pos_name": POS_NAMES[row["pos"]],
-                    "sense_order": row["sense_order"], "synset_id": sid,
+                    "sense_order": row["sense_order"],
+                    "sense_id": item["pos"] + ":" + item["lemma"] + ":" + str(row["sense_order"]) + ":" + sid,
+                    "synset_id": sid,
                     "definition_gloss": row["gloss"], "members_same_sense": members,
                     "relations": relations, "morphology_method": item["method"],
                 })
