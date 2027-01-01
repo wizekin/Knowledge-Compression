@@ -54,9 +54,14 @@ def audit_filter(rows):
  audit["exact_duplicate_groups"]=sorted(exact_groups,key=lambda x:x["text_sha256"])
  templated=[r for r in rows if PLACEHOLDER.search(r["example"])]
  audit["template_records_removed"]=len(templated); rows=[r for r in rows if not PLACEHOLDER.search(r["example"])]
- token_sets={r["example_id"]:set(norm(r["example"]).split()) for r in rows}; lookup={r["example_id"]:r for r in rows}
+ # Index the smaller Wikidata/Wiktionary side, then stream DANTE candidates
+ # through that index. Avoid retaining token sets for all ~500k DANTE examples.
+ base_rows=[r for r in rows if r["source"]!="DANTE"]
+ dante_rows=[r for r in rows if r["source"]=="DANTE"]
+ token_sets={r["example_id"]:set(norm(r["example"]).split()) for r in base_rows}
+ lookup={r["example_id"]:r for r in base_rows}
  inverted=defaultdict(set)
- for r in rows:
+ for r in base_rows:
   tokens=sorted(token_sets[r["example_id"]])
   if len(tokens)<3: continue
   for shingle in {tuple(tokens[i:i+3]) for i in range(len(tokens)-2)}: inverted[shingle].add(r["example_id"])
@@ -68,10 +73,26 @@ def audit_filter(rows):
    for right in ids[i+1:]:
     if lookup[left]["source"]!=lookup[right]["source"]: candidates.add((left,right))
  near_pairs=[]; near_remove=set()
- for left,right in sorted(candidates):
-  a,b=token_sets[left],token_sets[right]; score=len(a&b)/len(a|b) if a|b else 1.0
+ def check_pair(left,right,left_tokens,right_tokens):
+  score=len(left_tokens&right_tokens)/len(left_tokens|right_tokens) if left_tokens|right_tokens else 1.0
   if score>=NEAR_THRESHOLD:
-   near_remove.update((left,right)); near_pairs.append({"left_example_id":left,"right_example_id":right,"jaccard":round(score,6),"sources":sorted({lookup[left]["source"],lookup[right]["source"]})})
+   near_remove.update((left,right))
+   near_pairs.append({"left_example_id":left,"right_example_id":right,"jaccard":round(score,6),
+    "sources":sorted({lookup[left]["source"],lookup[right]["source"]})})
+ for left,right in sorted(candidates):
+  check_pair(left,right,token_sets[left],token_sets[right])
+ for row in dante_rows:
+  right=row["example_id"]; right_tokens=set(norm(row["example"]).split())
+  if len(right_tokens)<3: continue
+  candidate_ids=set()
+  tokens=sorted(right_tokens)
+  for shingle in {tuple(tokens[i:i+3]) for i in range(len(tokens)-2)}:
+   posting=inverted.get(shingle,set())
+   if len(posting)>COMMON_SHINGLE_POSTING_CAP:
+    audit["common_shingles_skipped"]+=1; continue
+   candidate_ids.update(posting)
+  for left in candidate_ids:
+   check_pair(left,right,token_sets[left],right_tokens)
  audit["near_duplicate_pairs_removed"]=len(near_pairs); audit["near_duplicate_records_removed"]=len(near_remove)
  audit["near_duplicate_pairs"]=near_pairs
  filtered=[r for r in rows if r["example_id"] not in near_remove]
