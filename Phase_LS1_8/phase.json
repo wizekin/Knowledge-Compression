@@ -1,0 +1,17 @@
+{
+  "phase_id": "LS-1.8",
+  "title": "Independent Lexical-Source Expansion: DANTE Qualification",
+  "phase": "LS-1.8",
+  "status": "Source qualification in progress; XML schema inspection and sense-to-example linkage pending live acquisition",
+  "implementation_entrypoint": "Phase_LS1_8/inspect_dante_xml.py",
+  "tests_dir": "Phase_LS1_8/tests",
+  "run_command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Phase_LS1_8/tests",
+    "-v"
+  ]
+}
