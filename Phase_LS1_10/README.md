@@ -53,3 +53,10 @@ The task measures source-inventory same/different-sense discrimination. It does 
     python Phase_LS1_10/freeze_three_source_benchmark.py --manifest ls110/candidate_manifest.json --output ls110/freeze_report.json
 
 All tests use standard-library unittest, not pytest.
+
+
+## CI validation
+
+- LS-1.10 fixture tests: 9/9 passed (Actions run 53143230308).
+- Repository-wide validation: 47/47 unittest suites passed, 158 Python files compiled, 35 manifests validated, and the frozen hard-test archive passed 140/140 (run 53143230377).
+- Pull-request CI does not download the three live source archives. The full three-source acquisition/build runs after merge to main. The resulting source counts and qualification status are not yet observed.
