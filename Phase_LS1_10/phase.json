@@ -2,7 +2,7 @@
   "phase_id": "LS-1.10",
   "title": "Three-source machine-derived benchmark integration",
   "phase": "LS-1.10",
-  "status": "Implementation pending fixture validation; production acquisition and held-out qualification pending",
+  "status": "Implementation and fixture tests added; production source acquisition, duplicate audit, and held-out qualification pending",
   "implementation_entrypoint": "Phase_LS1_10/build_three_source_benchmark.py",
   "tests_dir": "Phase_LS1_10/tests",
   "run_command": [
