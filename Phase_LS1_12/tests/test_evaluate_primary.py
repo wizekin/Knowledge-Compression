@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 
 from Phase_LS1_12.evaluate_primary import (
-    BoundedCachedLexicon, majority_label, metrics, mcnemar_exact, resolve_target,
-    sha256_file, validate_primary, wilson,
+    BoundedCachedLexicon, majority_label, metrics, mcnemar_exact, normalize_pos,
+    resolve_target, sha256_file, validate_primary, wilson,
 )
 
 
@@ -14,9 +14,13 @@ class FakeLexicon:
     def __init__(self):
         self.lookup_calls = 0
         self.lemma_calls = 0
+        self.last_pos = "not-called"
 
     def lemmatize(self, surface, pos=None):
         self.lemma_calls += 1
+        self.last_pos = pos
+        if pos not in (None, "n", "v", "a", "r"):
+            raise ValueError("pos must be one of n, v, a, r or None")
         forms = {"banks": "bank", "ran": "run", "children": "child"}
         lemma = forms.get(surface.casefold())
         return [{"lemma": lemma}] if lemma else []
@@ -97,6 +101,29 @@ class EvaluationFoundationTests(unittest.TestCase):
                 [{"id": "a", "gold": True, "prediction": True}],
                 [{"id": "b", "gold": True, "prediction": True}],
             )
+
+
+    def test_source_pos_aliases_normalize_to_oewn_codes(self):
+        self.assertEqual(normalize_pos("noun"), "n")
+        self.assertEqual(normalize_pos("verb"), "v")
+        self.assertEqual(normalize_pos("adj"), "a")
+        self.assertEqual(normalize_pos("adjective."), "a")
+        self.assertEqual(normalize_pos("adv"), "r")
+        self.assertIsNone(normalize_pos("unknown-source-tag"))
+
+    def test_unknown_pos_uses_unconstrained_lemmatization_and_is_reported(self):
+        base = FakeLexicon()
+        span, status = resolve_target("The banks rose.", "bank", "unknown-tag", base)
+        self.assertEqual(span, (4, 9))
+        self.assertEqual(status, "unique_target_pos_unconstrained")
+        self.assertIsNone(base.last_pos)
+
+    def test_abbreviated_pos_uses_valid_oewn_code(self):
+        base = FakeLexicon()
+        span, status = resolve_target("The banks rose.", "bank", "adj.", base)
+        self.assertEqual(span, (4, 9))
+        self.assertEqual(status, "unique_target")
+        self.assertEqual(base.last_pos, "a")
 
     def test_target_resolution_accepts_only_unique_lemma_match(self):
         span, status = resolve_target("The banks rose.", "bank", "noun", FakeLexicon())
