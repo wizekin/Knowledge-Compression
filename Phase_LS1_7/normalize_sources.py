@@ -44,28 +44,40 @@ def read_wiktionary(path):
     return out
 
 def _read_wikidata_sparql_xml(path):
-    """Read SPARQL Results XML, which some Wikidata mirrors return despite TSV negotiation."""
+    """Read one or more concatenated SPARQL Results XML page documents."""
     import xml.etree.ElementTree as ET
     namespace={"s":"http://www.w3.org/2005/sparql-results#"}
-    out=[]; seen=set()
-    try:
-        root=ET.parse(path).getroot()
-    except ET.ParseError as exc:
-        raise ValueError(f"Wikidata response is neither valid TSV nor SPARQL Results XML: {exc}") from exc
-    variables={node.attrib.get("name") for node in root.findall(".//s:head/s:variable",namespace)}
     required={"lexeme","lemma","pos","sense","example"}
-    if not required.issubset(variables):
-        raise ValueError("Wikidata SPARQL XML must declare lexeme, lemma, pos, sense, example variables")
-    for result in root.findall(".//s:results/s:result",namespace):
-        row={}
-        for binding in result.findall("s:binding",namespace):
-            name=binding.attrib.get("name")
-            value=next(iter(binding),None)
-            if name and value is not None:
-                row[name]=value.text or ""
-        if required.issubset(row):
-            emit("Wikidata-Lexemes",row["sense"],row["lemma"],row["pos"],row["example"],
-                 row["lexeme"],out,seen)
+    out=[]; seen=set()
+    raw=Path(path).read_text(encoding="utf-8-sig")
+    # The acquisition endpoint returns one complete XML document per page,
+    # concatenated directly when pagination is used. Wrap those documents in
+    # a synthetic root after removing each optional XML declaration.
+    documents=re.sub(r"<\\?xml[^?]*\\?>", "", raw, flags=re.IGNORECASE).strip()
+    try:
+        root=ET.fromstring("<kc_sparql_pages>"+documents+"</kc_sparql_pages>")
+    except ET.ParseError as exc:
+        raise ValueError(f"Wikidata response is not valid concatenated SPARQL Results XML: {exc}") from exc
+    pages=root.findall("s:sparql",namespace)
+    if not pages:
+        raise ValueError("Wikidata SPARQL XML contains no SPARQL result documents")
+    for page_no,page in enumerate(pages,1):
+        variables={node.attrib.get("name") for node in page.findall("./s:head/s:variable",namespace)}
+        if not required.issubset(variables):
+            raise ValueError(
+                f"Wikidata SPARQL XML page {page_no} must declare "
+                "lexeme, lemma, pos, sense, example variables"
+            )
+        for result in page.findall("./s:results/s:result",namespace):
+            row={}
+            for binding in result.findall("s:binding",namespace):
+                name=binding.attrib.get("name")
+                value=next(iter(binding),None)
+                if name and value is not None:
+                    row[name]=value.text or ""
+            if required.issubset(row):
+                emit("Wikidata-Lexemes",row["sense"],row["lemma"],row["pos"],row["example"],
+                     row["lexeme"],out,seen)
     return out
 
 def read_wikidata_tsv(path):
