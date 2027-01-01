@@ -38,7 +38,7 @@ def normalize(base_examples,base_provenance,dante_examples,dante_provenance,outp
      # LS-1.7 uses an upstream sense ID when present and a deterministic
      # word:POS:sense-array-ordinal fallback otherwise. Preserve that distinction.
      record_word,separator,ordinal=row["source_record_id"].rpartition("#")
-     fallback=f"{record_word}:{row['pos']}:{ordinal}" if separator and ordinal.isdigit() else None
+     fallback=f"{record_word}:{clean(row['pos']).casefold()}:{ordinal}" if separator and ordinal.isdigit() else None
      row["sense_id_kind"]="project-generated-sense-array-ordinal" if row["sense_id"]==fallback else "wiktionary-source-sense-id"
     add(row)
  with dante_path.open(encoding="utf-8") as stream:
