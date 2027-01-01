@@ -99,6 +99,8 @@ jobs:
             --manifest ls110/candidate_manifest.json
           python Phase_LS1_10/freeze_three_source_benchmark.py \
             --manifest ls110/candidate_manifest.json \
+            --benchmark ls110/candidate.jsonl \
+            --registry Phase_LS1_10/source_registry.json \
             --output ls110/freeze_report.json
       - name: Upload source snapshots, audits, and candidate
         if: always()
