@@ -1,0 +1,9 @@
+{
+  "phase_id": "LS-1.12",
+  "title": "Primary machine-labelled lexical-semantic evaluation",
+  "phase": "LS-1.12",
+  "status": "Implementation and fixture validation; production evaluation awaits a successful LS-1.11 artifact",
+  "implementation_entrypoint": "Phase_LS1_12/evaluate_primary.py",
+  "tests_dir": "Phase_LS1_12/tests",
+  "run_command": ["python", "-m", "unittest", "discover", "-s", "Phase_LS1_12/tests", "-v"]
+}
