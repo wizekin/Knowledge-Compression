@@ -1,0 +1,9 @@
+{
+  "phase_id": "LS-1.11",
+  "title": "Source-qualified primary machine-labelled benchmark",
+  "phase": "LS-1.11",
+  "status": "8/8 LS-1.11 tests passed (Actions run 53151576846); repository-wide 48/48 suites, 162 Python files compiled, 36 manifests validated, and 140/140 hard tests passed (run 53151576840); live production qualification pending after merge",
+  "implementation_entrypoint": "Phase_LS1_11/qualify_sources.py",
+  "tests_dir": "Phase_LS1_11/tests",
+  "run_command": ["python", "-m", "unittest", "discover", "-s", "Phase_LS1_11/tests", "-v"]
+}

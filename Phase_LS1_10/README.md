@@ -59,4 +59,4 @@ All tests use standard-library unittest, not pytest.
 
 - LS-1.10 fixture tests: 9/9 passed (Actions run 53143230308).
 - Repository-wide validation: 47/47 unittest suites passed, 158 Python files compiled, 35 manifests validated, and the frozen hard-test archive passed 140/140 (run 53143230377).
-- Pull-request CI does not download the three live source archives. The full three-source acquisition/build runs after merge to main. The resulting source counts and qualification status are not yet observed.
+- Pull-request CI does not download the three live source archives. Production Actions run 53147688956 completed the full three-source build and uploaded artifact `LS-1.10-three-source-evidence` (artifact ID 18405243155; 239,179,848 bytes). The candidate has 874,850 pairs, but the freeze gate returned `candidate_not_frozen`: DANTE and Simple English Wiktionary meet the declared test minimums; Wikidata does not. See the LS-1.10 production audit in `docs/PHASE_STATUS.md` and the source-qualified follow-on phase LS-1.11.
