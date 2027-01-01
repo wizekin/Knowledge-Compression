@@ -35,6 +35,23 @@ VERSION = "1.0.0"
 
 EXAMPLE_SPAN_RE = re.compile(r'"[^"]*"')
 
+# Normalize source POS vocabulary to the four POS tags supported by OEWN.
+# Unknown labels deliberately become None (unconstrained lookup), never an
+# invalid value passed into Lexicon.lemmatize().
+POS_ALIASES = {
+    "noun": "n", "n": "n",
+    "verb": "v", "v": "v",
+    "adjective": "a", "adj": "a", "adjective satellite": "a", "a": "a",
+    "adverb": "r", "adv": "r", "r": "r",
+}
+
+
+def normalize_pos(value: str | None) -> str | None:
+    if value is None:
+        return None
+    key = re.sub(r"\\s+", " ", str(value).casefold().strip()).rstrip(".")
+    return POS_ALIASES.get(key)
+
 
 class BoundedCachedLexicon:
     """Bounded memoization wrapper; also removes quoted source examples from glosses."""
@@ -85,7 +102,7 @@ def target_analysis(sentence: str, start: int, end: int, pos: str,
     if key in cache:
         cache.move_to_end(key)
         return cache[key]
-    pos_hint = {(start, end): POS_CODES.get(str(pos).casefold())}
+    pos_hint = {(start, end): normalize_pos(pos)}
     if method == "ls12":
         analysis = analyze_contextual_senses(sentence, lexicon, pos_hint)
         result = next((r for r in analysis["results"]
@@ -196,7 +213,8 @@ def validate_primary(benchmark: Path, qualification_report: Path) -> tuple[list[
 def resolve_target(sentence: str, lemma: str, pos: str, lexicon) -> tuple[tuple[int, int] | None, str]:
     """Resolve only a unique lexical target occurrence; never guess among repeats."""
     target = normalize_lemma(lemma)
-    pos_code = POS_CODES.get(str(pos).casefold(), str(pos).casefold() or None)
+    pos_code = normalize_pos(pos)
+    unconstrained_pos = pos_code is None
     matches = []
     for token in tokenize(sentence):
         if token.get("kind") != "word":
@@ -211,7 +229,8 @@ def resolve_target(sentence: str, lemma: str, pos: str, lexicon) -> tuple[tuple[
         if target in forms:
             matches.append((token["start"], token["end"]))
     if len(matches) == 1:
-        return matches[0], "unique_target"
+        return matches[0], ("unique_target_pos_unconstrained"
+                            if unconstrained_pos else "unique_target")
     if not matches:
         return None, "target_not_found"
     return None, "ambiguous_repeated_target"
