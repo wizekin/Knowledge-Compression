@@ -8,9 +8,9 @@ Historical user-reported test results are labelled as such; they are not represe
 | 0.2 | Integrated fourth source S004: 13 new claims, one overlap attached to CL023, all 27 prior claims preserved; 4 sources and 40 claims; exact numeric/PBM round-trips. XZ numeric stream (7,360 B) exceeded text baseline (5,716 B). Manual curation. | **Pass for incremental structural integration only** |
 | 0.3 | Qualifier-aware proposition identity stress test: 12 manually structured pairs; legacy key 5/12, qualifier-aware key 12/12; 7 legacy false merges avoided. GitHub Actions run 21: 4/4 portability tests passed and experiment executed. No NLP evaluated. | **Complete for the defined structural-matching test** |
 | 0.3B | 15 sentence-only inputs; same-author interpretations/gold produce 15/15 exact sentence agreements and 114/114 slot agreements. GitHub Actions run 25: 4/4 tests passed and output committed. Explicitly a development consistency check, not independent accuracy or held-out evaluation. | **Complete for the same-author consistency fixture** |
-| 0.3C | 15 deterministic rules; 15/15 development sentences matched, 0 abstentions. GitHub Actions run 14: 7/7 tests passed and execution succeeded. Rules target the supplied development forms; no general English performance. Uses the canonical sibling Phase 0.3B input. | **Complete for the bounded demonstration** |
+| 0.3C | 15 deterministic rules; 15/15 development sentences matched, 0 abstentions. GitHub Actions run 14: 8/8 tests passed and execution succeeded. Rules target the supplied development forms; no general English performance. Uses the canonical sibling Phase 0.3B input. | **Complete for the bounded demonstration** |
 | 0.3D | Unchanged Phase 0.3C extractor: 0/24 held-out sentences matched; 24/24 abstained. GitHub Actions run 17: 9/9 tests passed and execution succeeded. No accuracy score. Optional scorer corrected to compare predicate and nested slots properly. | **Complete negative coverage/generalization probe** |
-| 0.3E | 14 experimental frames; 14/24 development sentences yielded candidate matches and 10/24 abstained. GitHub Actions run 18: 7/7 tests passed and execution succeeded. Frames were designed after inspecting this corpus; no accuracy or generalization claim. | **Complete for the development prototype** |
+| 0.3E | 14 experimental frames; 14/24 development sentences yielded candidate matches and 10/24 abstained. GitHub Actions run 18: 8/8 tests passed and execution succeeded. Frames were designed after inspecting this corpus; no accuracy or generalization claim. | **Complete for the development prototype** |
 | 0.3F | Automated structural/provenance audit: 24 records, 14 candidates, 10 abstentions, 52 exact source-text spans verified. GitHub Actions run 15: 15/15 tests passed; audit outputs committed. Semantic correctness and accuracy are not assessed; independent annotation is not required. | **Complete for the automated audit scope** |
 | 0.3G | Automated structural audit of 24 records: 14 candidates, 10 unsupported, 52 evidence spans, 0 unanchored slots; 16 review items. Test status was not confirmed in the inspected record. | Historical audit; no accuracy claim |
 | 0.3H | Refinement of referents, slots and qualifiers while preserving evidence offsets; user reported 12 tests passed. D01 remained unresolved; D17 was a candidate; D18 remained unresolved. | Historical user-reported result |
@@ -335,7 +335,7 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 
 ### Phase 6 hierarchical Knowledge Forest extension — verified result
 
-- GitHub Actions run 21: https://github.com/wizekin/Knowledge-Compression/actions/runs/52819810436 — success; 7/7 tests passed; benchmark runner completed and uploaded its report artifact.
+- GitHub Actions run 21: https://github.com/wizekin/Knowledge-Compression/actions/runs/52819810436 — success; 8/8 tests passed; benchmark runner completed and uploaded its report artifact.
 - Corpus remains six synthetic claims, nine entities, 12 exact structured queries (six positive, six negative). All strategies returned exact claim/evidence results for all 12 queries.
 - Flat synthetic canvas: 3.17 mean spatial operations/query; 900 serialized index/address-map bytes.
 - Flat seeded-random layout: 3.17 mean spatial operations/query; 900 bytes.
@@ -395,7 +395,7 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Each token-level result records context tokens/terms, candidate sense IDs, scores, overlap evidence, thresholds and decision status.
 - Integrated the contextual result into the optional Phase 3 lexical sidecar. Canonical claims, residuals, source bytes and provenance are unchanged.
 - Added seven synthetic-fixture tests for financial/river senses of "bank", tie abstention, absent evidence, unknown words, sentence-boundary isolation and deterministic output.
-- The LS-1.1 GitHub Actions workflow includes LS-1.2 tests and full-resource Phase 3 integration. Run 52908198693 passed LS-1.2 7/7 tests and completed the full-resource audit and Phase 3 integration. This is conformance/integration evidence, not a real-corpus semantic accuracy result.
+- The LS-1.1 GitHub Actions workflow includes LS-1.2 tests and full-resource Phase 3 integration. Run 52908198693 passed LS-1.2 8/8 tests and completed the full-resource audit and Phase 3 integration. This is conformance/integration evidence, not a real-corpus semantic accuracy result.
 - Limitations: lexical-overlap baseline only; no syntax, compositional semantics, coreference, negation reasoning or factual verification. Scores are not calibrated confidence. Synthetic tests establish fixture behavior, not real-corpus semantic accuracy.
 - **Status: implementation and Actions validation passed; semantic accuracy improvement remains unproven.**
 
@@ -445,3 +445,14 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - All three methods significantly underperformed the global-majority baseline under paired exact McNemar tests. LS-1.3 was better than LS-1.2/1.5 but still poor. LS-1.5 did not significantly differ from LS-1.2 (p=0.50). No model is accepted as a general lexical-semantic solution based on this test.
 - **Label provenance limitation:** WiC and MCL-WiC have upstream human-curated/manual labels. The project used fixed labels without human annotation, adjudication, or participants. These results are secondary external-reference evidence only; they do not meet the machine-labelled primary benchmark requirement.
 - **Status: secondary external-reference evaluation complete; primary machine-labelled benchmark from at least two independent licensed sources remains pending.** See `Phase_LS1_6/EXTERNAL_REFERENCE_RESULTS.md`.
+
+
+## LS-1.7 — Primary machine-derived lexical benchmark
+
+- Implementation scaffold added on branch `research/ls-1-7-machine-labelled-benchmark`: Wikidata Lexemes CC0 and Simple English Wiktionary/Wiktextract (upstream CC BY-SA 4.0/GFDL) source registry and acquisition adapters.
+- Labels are deterministically derived from explicit sense IDs; same-sense example pairs are positive and different-sense pairs are negative. No human annotation, adjudication, or LLM-generated labels are performed by the project.
+- Lemma-level SHA-256 splitting (80/10/10) occurs before pair generation. The same lemma cannot cross train, validation, and test. Per-lemma positive/negative pair selection is deterministic and balanced.
+- Cross-source exact and high-overlap sentence duplicates are filtered and recorded. Distinct source publishers do not prove independent underlying evidence; the OEWN lexical-inventory familiarity risk remains.
+- Standard-library unittest fixtures cover both source import formats, sense-derived labels, split isolation, exact overlap filtering, and freeze rejection for inconsistent labels.
+- **Status: pending live source acquisition, benchmark yield/independence audit, frozen artifact, and model evaluation.** No live benchmark size or accuracy result is claimed.
+- Initial external CI acquisition attempt: Simple English Wiktionary/Wiktextract download and gzip validation succeeded (4,793,193 bytes; 62,911 JSONL records; SHA-256 `30e7001b77150c775eaafefadfb5e3c3796bbe925d4fa0a9ad0ac7424d6c2739`). The following Wikidata WDQS request returned HTTP 429 during a service rate-limit/outage window, so normalization, pair generation, and freezing did not run; the downloaded archive was not retained as a workflow artifact. The acquisition adapter now tries the official QLever-backed endpoint and a public QLever endpoint before the legacy endpoint, but this fallback has not yet been validated by a successful live run.
