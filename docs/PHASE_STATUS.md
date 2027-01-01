@@ -486,4 +486,23 @@ A fresh external acquisition/normalization run is required after the SPARQL Resu
 - LS-1.10 adds source-specific licensing metadata, three-source normalization, exact duplicate removal across contexts, cross-source high-overlap filtering, template exclusion, globally deterministic lemma splits, per-source metrics, and a freeze gate requiring minimum held-out yield for every source. This is candidate generation, not a frozen benchmark or semantic-performance evaluation.
 - The generic selected-phase runner failed on the LS-1.9 merge because its manifest selector incorrectly escaped the dot and newline. LS-1.10 includes a narrow selector correction; its behavior must be confirmed by CI on merge.
 
-- LS-1.10 validation: Actions run 53143230308 passed 9/9 phase fixtures. Repository-wide run 53143230377 passed 47/47 unittest suites, compiled 158 Python files, validated 35 phase manifests, and passed 140/140 frozen hard tests. Live three-source acquisition is not run on pull requests and remains pending after merge.
+- LS-1.10 validation: Actions run 53143230308 passed 9/9 phase fixtures. Repository-wide run 53143230377 passed 47/47 unittest suites, compiled 158 Python files, validated 35 phase manifests, and passed 140/140 frozen hard tests. Live production run 53147688956 completed all acquisition, normalization, candidate, freeze-gate, and artifact-upload steps successfully; its three-source candidate remained not frozen because Wikidata failed the declared held-out minimums.
+
+
+## LS-1.10 production qualification audit — 1 January 2027
+
+- Merged license-download repair PR #29 (merge commit `651aea94622a9804177f15a2263cad49675537f8`) removed the earlier GNU license endpoint failure. In production run 53147688956, DANTE acquisition/extraction, production audit, Wiktionary/Wikidata acquisition, both license downloads, three-source normalization, candidate build, freeze gate, and evidence artifact upload all completed successfully.
+- Candidate size: 874,850 pairs — DANTE 864,354 (18,252 pair-producing lemmas), Simple English Wiktionary/Wiktextract 10,402 (1,424 pair-producing lemmas), and Wikidata Lexemes 94 (26 pair-producing lemmas).
+- Held-out yields: DANTE 82,856 pairs (41,428 positive / 41,428 negative; 1,776 lemmas); Wiktionary 1,038 (519 / 519; 140 lemmas); Wikidata 2 (1 / 1; 1 lemma). The declared minimum is 30 pairs per label and 10 lemmas per source. Wikidata fails; the three-source freeze report is correctly `candidate_not_frozen` / `not_qualified`.
+- Duplicate/template audit: 529,012 input examples; 315 same-sense exact duplicates collapsed; 4,893 cross-context exact-duplicate groups and 12,457 records removed; 11,272 template records removed; zero near-duplicate pairs removed at Jaccard 0.90; 504,968 examples retained (DANTE 477,745; Wiktionary 26,007; Wikidata 1,216). A zero detector count is not proof of zero near-duplicate or paraphrase leakage.
+- The Wikidata snapshot normalized to 1,319 usable examples and produced 94 pairs across 26 pair-producing lemmas. Its acquisition provenance row counter is not directly comparable with XML result counts. This is a task-specific observed yield limitation, not a claim about all Wikidata Lexemes.
+- Repository-wide Actions run 53147688888 succeeded: 47/47 discovered unittest suites, 160 Python files compiled, 35 manifests validated, and 140/140 frozen hard tests passed. This run predates LS-1.11 additions.
+
+
+## LS-1.11 — Source-qualified primary benchmark
+
+- Purpose: retain the LS-1.10 minimums unchanged, include every source independently meeting them in a primary benchmark, and preserve underqualified source pairs in separate supplementary files. At least two source families must qualify or the phase fails closed.
+- The observed snapshot supports DANTE and Simple English Wiktionary independently. Wikidata's 94 total candidate pairs and one held-out lemma are insufficient; it remains supplementary and must not be pooled into primary metrics.
+- Implementation validates candidate/registry hashes, source-family/license consistency, label agreement with explicit sense IDs, unique pair IDs, evidence/source-record references, non-empty distinct sentences, and global lemma split isolation. It recomputes source/split metrics from candidate rows rather than trusting only the prior manifest.
+- Initial local standard-library unittest fixtures: 8 tests for qualification, exclusion, fail-closed behavior, split leakage, candidate/registry hash mismatch, licensing, label integrity, and class presence across splits. PR CI and live production qualification are pending.
+- No semantic performance is measured by LS-1.11; this phase establishes a benchmark artifact and provenance boundary only.
