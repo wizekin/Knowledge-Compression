@@ -161,4 +161,12 @@ class BenchmarkTests(unittest.TestCase):
    self.assertEqual(rejected["status"],"not_frozen")
    self.assertIn("candidate benchmark file hash mismatch",rejected["reasons"])
 
+
+ def test_missing_source_stratum_is_reported_not_silently_pooled(self):
+  rows=[r for r in make_rows(12) if r["source"]!="Wikidata-Lexemes"]
+  pairs,audit=build(rows,REGISTRY)
+  sr,reasons=report(pairs,audit)
+  self.assertEqual(sr["Wikidata-Lexemes"]["pairs"],0)
+  self.assertTrue(any("Wikidata-Lexemes" in reason for reason in reasons))
+
 if __name__=="__main__": unittest.main()
