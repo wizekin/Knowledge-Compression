@@ -8,9 +8,9 @@ Can DANTE join Wikidata Lexemes and Simple English Wiktionary/Wiktextract in a r
 
 - Wikidata Lexemes: CC0-1.0, explicit Lexeme Sense identifiers and usage examples.
 - Simple English Wiktionary via Wiktextract: upstream CC BY-SA 4.0 and GFDL terms; contributor-created lexical content. Preserve attribution and source terms.
-- DANTE / Foras na Gaeilge: CC BY 4.0. LS-1.9 maps EX examples through their containing FwkSenCnt and uses project-generated structural sense IDs, not upstream DANTE IDs.
+- DANTE / Foras na Gaeilge: CC BY 4.0. LS-1.9 maps EX examples through their containing FwkSenCnt and uses project-generated structural sense IDs, not upstream DANTE IDs. Wikidata sense URIs are retained; Wiktionary source sense IDs are retained when present, and LS-1.7's deterministic word/POS/sense-ordinal fallback is explicitly marked as project-generated.
 
-Each acquisition snapshot, source commit/hash, normalized input, registry, and output is recorded. The aggregate is not assigned a blanket license. Keep per-source license metadata and review CC BY-SA/GFDL obligations before redistributing combined data.
+Each acquisition snapshot, source commit/hash, normalized input, registry, and output is recorded. Pair records preserve the kind of sense identifier used for each example, so upstream IDs are not confused with structural fallbacks. The aggregate is not assigned a blanket license. Keep per-source license metadata and review CC BY-SA/GFDL obligations before redistributing combined data.
 
 ## Candidate construction
 
