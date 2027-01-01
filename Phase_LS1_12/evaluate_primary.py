@@ -226,11 +226,17 @@ def predict(benchmark_rows: list[dict], database: Path) -> tuple[dict, dict]:
     with Lexicon(database) as base:
         lexicon = BoundedCachedLexicon(base)
         caches = {name: OrderedDict() for name in SYSTEMS}
+        span_cache = {}
         for row in test_rows:
             targets = []
             for field, sentence in (("sentence1", row["sentence1"]),
                                     ("sentence2", row["sentence2"])):
-                span, status = resolve_target(sentence, row["lemma"], row["pos"], lexicon)
+                span_key = (sentence, row["lemma"], row["pos"])
+                if span_key not in span_cache:
+                    span_cache[span_key] = resolve_target(
+                        sentence, row["lemma"], row["pos"], lexicon
+                    )
+                span, status = span_cache[span_key]
                 resolution[field][status] += 1
                 if span is None:
                     targets.append(None)
