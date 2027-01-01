@@ -2,7 +2,7 @@
   "phase_id": "LS-1.9",
   "title": "DANTE Schema Mapping and Sense-Example Extraction",
   "phase": "LS-1.9",
-  "status": "Extractor and structural fixture tests implemented; full pinned DANTE extraction and production audit pending",
+  "status": "5/5 fixture tests passed; full pinned DANTE extraction and production audit pending",
   "implementation_entrypoint": "Phase_LS1_9/extract_dante_examples.py",
   "tests_dir": "Phase_LS1_9/tests",
   "run_command": ["python", "-m", "unittest", "discover", "-s", "Phase_LS1_9/tests", "-v"]
