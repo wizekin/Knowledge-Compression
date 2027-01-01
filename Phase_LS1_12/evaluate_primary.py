@@ -23,7 +23,7 @@ from lexicon import Lexicon, tokenize, normalize_lemma
 from contextual_wsd import analyze_contextual_senses
 from compositional_context import analyze_compositional_context
 from contrastive_wsd import analyze_contrastive_senses
-from predict_ls16 import pair_decision, target_result_or_abstain, POS_CODES
+from predict_ls16 import pair_decision, target_result_or_abstain
 
 SYSTEMS = {
     "ls12": "selected_by_lexical_overlap",
