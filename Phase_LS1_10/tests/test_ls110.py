@@ -43,14 +43,14 @@ class NormalizationTests(unittest.TestCase):
    out=root/"all.jsonl"; result=normalize(base,bp,dante,dp,out)
    rows=[json.loads(x) for x in out.read_text(encoding="utf-8").splitlines()]
    self.assertEqual({r["source"] for r in rows},set(SOURCES))
-   self.assertEqual(rows[-1]["source_family"],SOURCES["DANTE"])
+   self.assertEqual(next(r for r in rows if r["source"]=="DANTE")["source_family"],SOURCES["DANTE"])
    self.assertEqual(result["source_record_counts"]["DANTE"],1)
    self.assertEqual(result["sources"]["DANTE"]["source_commit"],"commit")
 
  def test_rejects_dante_hash_mismatch(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d); base=root/"base.jsonl"; base.write_text("",encoding="utf-8")
-   dante=root/"dante.jsonl"; dante.write_text("",encoding="utf-8")
+   dante=root/"dante.jsonl"; dante.write_text(json.dumps({"source_sha256":"b"*64,"sense_id":"s","sense_id_kind":"project-generated-structural-id-not-upstream-id","lemma":"bank","pos":"n","example_normalized":"The bank is closed.","source_record_id":"r","meaning":"m","example_path":"ExCnt/EX"})+"\n",encoding="utf-8")
    bp=root/"b.json";bp.write_text(json.dumps({"sources":{
     "Wikidata-Lexemes":{},"Simple-Wiktionary-Wiktextract":{}}}),encoding="utf-8")
    dp=root/"d.json";dp.write_text(json.dumps({"status":"extracted_with_structural_sense_links",
