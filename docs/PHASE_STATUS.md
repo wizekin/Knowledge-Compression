@@ -468,3 +468,11 @@ A fresh external acquisition/normalization run is required after the SPARQL Resu
 - LS-1.7 live Actions run completed acquisition, normalization, benchmark generation and artifact upload. Candidate benchmark size: 10,920 pairs. Source contribution: Simple English Wiktionary/Wiktextract 10,808 pairs; Wikidata Lexemes 112 pairs. The held-out test contains 1,416 Wiktionary pairs and only 6 Wikidata pairs. This is a substantial source imbalance; a successful pipeline run is not evidence of balanced independent-source generalization. Preserve source-stratified reporting and do not pool this as a representative two-source test.
 - LS-1.8 adds a DANTE source-qualification workflow and streaming XML structural inspector. DANTE is published by Foras na Gaeilge under CC BY 4.0; its repository uses Git LFS for the 138,822,981-byte XML object. The phase does not yet assert that DANTE's schema is understood or that it contributes benchmark-ready examples.
 - LS-1.8 current evidence: three standard-library unittest fixtures are implemented; the actual external DANTE XML inspection runs only after the LS-1.8 branch is merged to main. No DANTE records, sense/example mapping, labels, or benchmark counts are claimed until that artifact is inspected.
+
+
+## LS-1.9 implementation checkpoint — 1 January 2027
+
+- Added a streaming DANTE extractor mapping headwords from `DEnt/HwdGp/HWD`, sense candidates from `DEnt/FwkSenCnt`, POS from `FwkSenCnt/POS @code`, meanings from `FwkSenCnt/MEANING`, and examples from `EX` descendants under `ExCnt` within the same sense node.
+- No upstream sense/example ID attributes were observed in the LS-1.8 inspection. The extractor creates project-local structural IDs from the source SHA-256 and XML ordinals and explicitly labels them as non-upstream IDs.
+- Ambiguous/incomplete senses are rejected; example paths, mixed text, and explicit `<b>` offsets are retained; duplicates are not removed at extraction time.
+- Added five standard-library fixture tests and a PR/push workflow. **No LS-1.9 tests or full-source extraction are claimed as executed yet.** Production extraction counts, rejected-record review, output hash, and duplicate/leakage audit remain pending.
