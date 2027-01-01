@@ -1,0 +1,137 @@
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from Phase_LS1_12.evaluate_primary import (
+    majority_label, metrics, mcnemar_exact, resolve_target,
+    sha256_file, validate_primary, wilson,
+)
+
+
+class FakeLexicon:
+    def lemmatize(self, surface, pos=None):
+        forms = {"banks": "bank", "ran": "run", "children": "child"}
+        lemma = forms.get(surface.casefold())
+        return [{"lemma": lemma}] if lemma else []
+
+
+class EvaluationFoundationTests(unittest.TestCase):
+    def test_metrics_count_abstentions_as_wrong_for_all_instance_accuracy(self):
+        rows = [
+            {"id": "1", "gold": True, "prediction": True},
+            {"id": "2", "gold": False, "prediction": False},
+            {"id": "3", "gold": True, "prediction": None},
+            {"id": "4", "gold": False, "prediction": True},
+        ]
+        result = metrics(rows)
+        self.assertEqual(result["instances"], 4)
+        self.assertEqual(result["selected"], 3)
+        self.assertEqual(result["abstentions"], 1)
+        self.assertEqual(result["correct_all_abstentions_wrong"], 2)
+        self.assertEqual(result["accuracy_all_abstentions_wrong"], 0.5)
+        self.assertAlmostEqual(result["balanced_accuracy_abstentions_wrong"], 0.5)
+
+    def test_wilson_interval_bounds(self):
+        interval = wilson(5, 10)
+        self.assertEqual(len(interval), 2)
+        self.assertLessEqual(interval[0], 0.5)
+        self.assertGreaterEqual(interval[1], 0.5)
+        self.assertIsNone(wilson(0, 0))
+
+    def test_majority_tie_breaks_false(self):
+        self.assertFalse(majority_label([
+            {"label": True}, {"label": False}
+        ]))
+        self.assertTrue(majority_label([
+            {"label": True}, {"label": True}, {"label": False}
+        ]))
+
+    def test_exact_mcnemar_uses_paired_correctness_and_abstentions_as_wrong(self):
+        left = [
+            {"id": "1", "gold": True, "prediction": True},
+            {"id": "2", "gold": False, "prediction": None},
+            {"id": "3", "gold": True, "prediction": False},
+        ]
+        right = [
+            {"id": "1", "gold": True, "prediction": False},
+            {"id": "2", "gold": False, "prediction": False},
+            {"id": "3", "gold": True, "prediction": True},
+        ]
+        result = mcnemar_exact(left, right)
+        self.assertEqual(result["left_correct_only"], 1)
+        self.assertEqual(result["right_correct_only"], 2)
+        self.assertAlmostEqual(result["two_sided_exact_p"], 1.0)
+
+    def test_exact_mcnemar_rejects_unpaired_ids(self):
+        with self.assertRaises(ValueError):
+            mcnemar_exact(
+                [{"id": "a", "gold": True, "prediction": True}],
+                [{"id": "b", "gold": True, "prediction": True}],
+            )
+
+    def test_target_resolution_accepts_only_unique_lemma_match(self):
+        span, status = resolve_target("The banks rose.", "bank", "noun", FakeLexicon())
+        self.assertEqual(status, "unique_target")
+        self.assertEqual(span, (4, 9))
+
+    def test_target_resolution_abstains_on_repeated_occurrences(self):
+        span, status = resolve_target("A bank beside the bank.", "bank", "noun", FakeLexicon())
+        self.assertIsNone(span)
+        self.assertEqual(status, "ambiguous_repeated_target")
+
+    def test_target_resolution_reports_missing_target(self):
+        span, status = resolve_target("The river flooded.", "bank", "noun", FakeLexicon())
+        self.assertIsNone(span)
+        self.assertEqual(status, "target_not_found")
+
+    def test_primary_benchmark_hash_and_source_licences_are_checked(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            benchmark = root / "primary.jsonl"
+            rows = []
+            for source, license_name in (("A", "CC0"), ("B", "CC-BY")):
+                for split in ("train", "validation", "test"):
+                    rows.append({
+                        "id": f"{source}-{split}", "source": source, "license": license_name,
+                        "split": split, "lemma": f"{source}-{split}", "pos": "noun",
+                        "sentence1": "A sample sentence.", "sentence2": "Another sample.",
+                        "label": True, "sense_ids": ["sense-x", "sense-x"],
+                    })
+            benchmark.write_text("".join(json.dumps(x) + "\n" for x in rows), encoding="utf-8")
+            report = {
+                "format": "KC-LS111-SOURCE-QUALIFIED-BENCHMARK", "status": "frozen",
+                "qualified": True,
+                "primary_benchmark": {
+                    "sha256": sha256_file(benchmark), "sources": ["A", "B"],
+                    "source_specific_licenses": {"A": "CC0", "B": "CC-BY"},
+                },
+            }
+            report_path = root / "qualification.json"
+            report_path.write_text(json.dumps(report), encoding="utf-8")
+            loaded, verified = validate_primary(benchmark, report_path)
+            self.assertEqual(len(loaded), 6)
+            self.assertEqual(verified["status"], "frozen")
+
+    def test_primary_benchmark_rejects_hash_mismatch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            benchmark = root / "primary.jsonl"
+            benchmark.write_text('{"id":"x"}\n', encoding="utf-8")
+            report = {
+                "format": "KC-LS111-SOURCE-QUALIFIED-BENCHMARK", "status": "frozen",
+                "qualified": True,
+                "primary_benchmark": {
+                    "sha256": "0" * 64, "sources": ["A", "B"],
+                    "source_specific_licenses": {"A": "CC0", "B": "CC-BY"},
+                },
+            }
+            report_path = root / "qualification.json"
+            report_path.write_text(json.dumps(report), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                validate_primary(benchmark, report_path)
+
+
+if __name__ == "__main__":
+    unittest.main()
