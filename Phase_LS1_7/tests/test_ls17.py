@@ -58,6 +58,35 @@ class NormalizationTests(unittest.TestCase):
             self.assertEqual(rows[0]["sense_id"],"http://www.wikidata.org/entity/L1-S1")
             self.assertEqual(rows[0]["example"],"The bank closed yesterday.")
 
+    def test_wikidata_concatenated_xml_pages_are_all_normalized(self):
+        page = lambda lemma, lexeme, sense, example: f"""<sparql xmlns='http://www.w3.org/2005/sparql-results#'>
+  <head><variable name='lexeme'/><variable name='lemma'/><variable name='pos'/>
+    <variable name='sense'/><variable name='example'/></head>
+  <results><result>
+    <binding name='lexeme'><uri>http://www.wikidata.org/entity/{lexeme}</uri></binding>
+    <binding name='lemma'><literal xml:lang='en'>{lemma}</literal></binding>
+    <binding name='pos'><uri>http://www.wikidata.org/entity/Q1084</uri></binding>
+    <binding name='sense'><uri>http://www.wikidata.org/entity/{sense}</uri></binding>
+    <binding name='example'><literal xml:lang='en'>{example}</literal></binding>
+  </result></results>
+</sparql>"""
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"pages.xml"
+            p.write_text(
+                "<?xml version='1.0' encoding='UTF-8'?>\n"
+                + page("bank","L1","L1-S1","The bank closed yesterday.") + "\n"
+                + "<?xml version='1.0' encoding='UTF-8'?>\n"
+                + page("river","L2","L2-S1","The river flooded yesterday.") + "\n"
+                + "<sparql xmlns='http://www.w3.org/2005/sparql-results#'>"
+                  "<head><variable name='lexeme'/><variable name='lemma'/>"
+                  "<variable name='pos'/><variable name='sense'/>"
+                  "<variable name='example'/></head><results/></sparql>",
+                encoding="utf-8"
+            )
+            rows=read_wikidata_tsv(p)
+            self.assertEqual(len(rows),2)
+            self.assertEqual({row["lemma"] for row in rows},{"bank","river"})
+
     def test_wiktionary_sense_examples_are_extracted(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"data.jsonl"
