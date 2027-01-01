@@ -10,8 +10,9 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import sys
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,8 +20,10 @@ for folder in ("Phase_LS1", "Phase_LS1_2", "Phase_LS1_3", "Phase_LS1_4", "Phase_
     sys.path.insert(0, str(ROOT / folder))
 
 from lexicon import Lexicon, tokenize, normalize_lemma
-from evaluate_benchmark import CachedLexicon
-from predict_ls16 import _sentence_targets, pair_decision, target_result_or_abstain, POS_CODES
+from contextual_wsd import analyze_contextual_senses
+from compositional_context import analyze_compositional_context
+from contrastive_wsd import analyze_contrastive_senses
+from predict_ls16 import pair_decision, target_result_or_abstain, POS_CODES
 
 SYSTEMS = {
     "ls12": "selected_by_lexical_overlap",
@@ -29,6 +32,78 @@ SYSTEMS = {
 }
 FORMAT = "KC-LS112-PRIMARY-BENCHMARK-EVALUATION"
 VERSION = "1.0.0"
+
+EXAMPLE_SPAN_RE = re.compile(r'"[^"]*"')
+
+
+class BoundedCachedLexicon:
+    """Bounded memoization wrapper; also removes quoted source examples from glosses."""
+    def __init__(self, lexicon, max_entries: int = 100000):
+        self._lexicon = lexicon
+        self._max_entries = max_entries
+        self._lookup_cache = OrderedDict()
+        self._lemma_cache = OrderedDict()
+
+    def _cached(self, cache, key, loader):
+        if key in cache:
+            cache.move_to_end(key)
+            return cache[key]
+        value = loader()
+        cache[key] = value
+        if len(cache) > self._max_entries:
+            cache.popitem(last=False)
+        return value
+
+    def lookup(self, surface: str, pos: str | None = None) -> dict:
+        key = (surface, pos)
+        def load():
+            raw = self._lexicon.lookup(surface, pos=pos)
+            result = dict(raw)
+            result["senses"] = [
+                {**sense, "definition_gloss": EXAMPLE_SPAN_RE.sub(
+                    " ", sense.get("definition_gloss", "")
+                ).strip()}
+                for sense in raw.get("senses", [])
+            ]
+            return result
+        return self._cached(self._lookup_cache, key, load)
+
+    def lemmatize(self, surface: str, pos: str | None = None) -> list[dict]:
+        return self._cached(
+            self._lemma_cache, (surface, pos),
+            lambda: self._lexicon.lemmatize(surface, pos=pos),
+        )
+
+    def metadata(self) -> dict:
+        return self._lexicon.metadata()
+
+
+def target_analysis(sentence: str, start: int, end: int, pos: str,
+                    method: str, lexicon, cache: OrderedDict,
+                    max_entries: int = 50000):
+    key = (sentence, start, end, pos)
+    if key in cache:
+        cache.move_to_end(key)
+        return cache[key]
+    pos_hint = {(start, end): POS_CODES.get(str(pos).casefold())}
+    if method == "ls12":
+        analysis = analyze_contextual_senses(sentence, lexicon, pos_hint)
+        result = next((r for r in analysis["results"]
+                       if (r["char_start"], r["char_end"]) == (start, end)), None)
+    elif method == "ls13":
+        analysis = analyze_compositional_context(sentence, lexicon)
+        result = next((token for sent in analysis["sentences"] for token in sent["tokens"]
+                       if (token["char_start"], token["char_end"]) == (start, end)), None)
+    elif method == "ls15":
+        analysis = analyze_contrastive_senses(sentence, lexicon, pos_hint)
+        result = next((r for r in analysis["results"]
+                       if (r["char_start"], r["char_end"]) == (start, end)), None)
+    else:
+        raise ValueError(f"Unknown system: {method}")
+    cache[key] = result
+    if len(cache) > max_entries:
+        cache.popitem(last=False)
+    return result
 
 
 def sha256_file(path: Path) -> str:
@@ -149,8 +224,8 @@ def predict(benchmark_rows: list[dict], database: Path) -> tuple[dict, dict]:
     predictions = {name: [] for name in SYSTEMS}
     resolution = {name: Counter() for name in ("sentence1", "sentence2")}
     with Lexicon(database) as base:
-        lexicon = CachedLexicon(base)
-        caches = {name: {} for name in SYSTEMS}
+        lexicon = BoundedCachedLexicon(base)
+        caches = {name: OrderedDict() for name in SYSTEMS}
         for row in test_rows:
             targets = []
             for field, sentence in (("sentence1", row["sentence1"]),
@@ -168,8 +243,8 @@ def predict(benchmark_rows: list[dict], database: Path) -> tuple[dict, dict]:
                         results.append(None)
                         continue
                     sentence, start, end = target
-                    result = _sentence_targets(sentence, start, end, row["pos"],
-                                               name, lexicon, caches[name])
+                    result = target_analysis(sentence, start, end, row["pos"],
+                                             name, lexicon, caches[name])
                     results.append(target_result_or_abstain(result))
                 if None in results:
                     decision, sense1, sense2 = None, None, None
