@@ -103,12 +103,17 @@ class BenchmarkTests(unittest.TestCase):
 
  def test_freeze_gate_reports_insufficient_source_yield_instead_of_freezing(self):
   rows=make_rows(10);pairs,audit=build(rows,REGISTRY);sr,reasons=report(pairs,audit)
-  manifest={"status":"candidate_not_frozen","benchmark_sha256":"a"*64,
-   "source_provenance":{"normalized_sha256":"b"*64},"qualification":{"reasons":["Wikidata test yield too low"]},
+  manifest={"status":"candidate_not_frozen","benchmark_sha256":"a"*64,"source_registry_sha256":"b"*64,
+   "source_provenance":{"normalized_sha256":"c"*64},"qualification":{"reasons":["Wikidata test yield too low"]},
    "source_report":sr,"duplicate_and_template_audit":audit}
   with tempfile.TemporaryDirectory() as d:
-   p=Path(d)/"manifest.json";p.write_text(json.dumps(manifest),encoding="utf-8")
-   out=Path(d)/"freeze.json";result=freeze(p,out)
+   root=Path(d);p=root/"manifest.json";p.write_text(json.dumps(manifest),encoding="utf-8")
+   bench=root/"candidate.jsonl";bench.write_text("candidate",encoding="utf-8")
+   registry=root/"registry.json";registry.write_text("{}",encoding="utf-8")
+   manifest["benchmark_sha256"]=hashlib.sha256(bench.read_bytes()).hexdigest()
+   manifest["source_registry_sha256"]=hashlib.sha256(registry.read_bytes()).hexdigest()
+   p.write_text(json.dumps(manifest),encoding="utf-8")
+   out=root/"freeze.json";result=freeze(p,bench,registry,out)
    self.assertEqual(result["status"],"not_frozen")
    self.assertIn("Wikidata test yield too low",result["reasons"])
 
