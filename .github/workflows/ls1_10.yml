@@ -1,0 +1,116 @@
+name: LS-1.10 — Three-source benchmark integration
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ls1_10.yml"
+      - "Phase_LS1_10/**"
+      - "Phase_LS1_9/**"
+      - "Phase_LS1_7/**"
+      - "documentation/ROADMAP.md"
+      - "documentation/PHASES/README.md"
+      - "docs/PHASE_STATUS.md"
+      - "docs/AUTOMATION.md"
+      - "README.md"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ls1_10.yml"
+      - "Phase_LS1_10/**"
+      - "Phase_LS1_9/**"
+      - "Phase_LS1_7/**"
+  workflow_dispatch:
+    inputs:
+      acquire_external_data:
+        description: "Acquire all three source snapshots and build the LS-1.10 candidate"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  ls110-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile LS-1.10
+        run: python -m py_compile Phase_LS1_10/*.py
+      - name: Run LS-1.10 unit tests
+        run: python -m unittest discover -s Phase_LS1_10/tests -v
+  three-source-build:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.acquire_external_data)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Git LFS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git-lfs
+          git lfs install
+      - name: Acquire pinned DANTE snapshot and extract
+        run: |
+          git clone --depth 1 https://github.com/lexicalcomputing/dante.git dante-source
+          git -C dante-source lfs pull --include="dante.xml"
+          ! grep -q "^version https://git-lfs.github.com/spec/v1$" dante-source/dante.xml
+          git -C dante-source rev-parse HEAD > dante-source.commit
+          cp dante-source/CITATION.cff dante-citation.cff
+          cp dante-source/LICENSE LICENSE-DANTE-CC-BY-4.0.txt
+          mkdir -p ls19
+          python Phase_LS1_9/extract_dante_examples.py \
+            --input dante-source/dante.xml \
+            --output ls19/dante_examples.jsonl \
+            --provenance ls19/dante_examples.provenance.json \
+            --source-commit "$(cat dante-source.commit)"
+      - name: Audit production DANTE extraction
+        run: |
+          python Phase_LS1_10/audit_dante_extraction.py \
+            --input ls19/dante_examples.jsonl \
+            --output ls110/dante_production_audit.json
+      - name: Acquire Wiktionary and Wikidata snapshots
+        run: |
+          mkdir -p ls17
+          python Phase_LS1_7/acquire_wiktionary.py --output ls17/simplewiktionary.jsonl.gz
+          python Phase_LS1_7/acquire_wikidata.py --output ls17/wikidata.tsv --limit 15000 --max-pages 5
+          python Phase_LS1_7/normalize_sources.py \
+            --wiktionary ls17/simplewiktionary.jsonl.gz \
+            --wikidata-tsv ls17/wikidata.tsv \
+            --output ls17/examples.jsonl
+      - name: Normalize all three licensed sources
+        run: |
+          python Phase_LS1_10/normalize_three_sources.py \
+            --base-examples ls17/examples.jsonl \
+            --base-provenance ls17/examples.jsonl.provenance.json \
+            --dante-examples ls19/dante_examples.jsonl \
+            --dante-provenance ls19/dante_examples.provenance.json \
+            --output ls110/examples.jsonl
+      - name: Build source-stratified candidate and qualification report
+        run: |
+          python Phase_LS1_10/build_three_source_benchmark.py \
+            --input ls110/examples.jsonl \
+            --registry Phase_LS1_10/source_registry.json \
+            --provenance ls110/examples.jsonl.provenance.json \
+            --output ls110/candidate.jsonl \
+            --manifest ls110/candidate_manifest.json
+          python Phase_LS1_10/freeze_three_source_benchmark.py \
+            --manifest ls110/candidate_manifest.json \
+            --output ls110/freeze_report.json
+      - name: Upload source snapshots, audits, and candidate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LS-1.10-three-source-evidence
+          path: |
+            ls17/
+            ls19/
+            ls110/
+            dante-source.commit
+            dante-citation.cff
+            LICENSE-DANTE-CC-BY-4.0.txt
+          if-no-files-found: warn
+          retention-days: 30
