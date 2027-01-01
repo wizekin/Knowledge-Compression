@@ -45,6 +45,8 @@ class NormalizationTests(unittest.TestCase):
    self.assertEqual({r["source"] for r in rows},set(SOURCES))
    self.assertEqual(next(r for r in rows if r["source"]=="DANTE")["source_family"],SOURCES["DANTE"])
    self.assertEqual(result["source_record_counts"]["DANTE"],1)
+   self.assertEqual(next(r for r in rows if r["source"]=="DANTE")["sense_id_kind"],"project-generated-structural-id-not-upstream-id")
+   self.assertEqual(next(r for r in rows if r["source"]=="Wikidata-Lexemes")["sense_id_kind"],"wikidata-sense-uri")
    self.assertEqual(result["sources"]["DANTE"]["source_commit"],"commit")
 
  def test_rejects_dante_hash_mismatch(self):
@@ -135,5 +137,25 @@ class BenchmarkTests(unittest.TestCase):
    self.assertEqual(result["unique_sense_ids"],2)
    self.assertEqual(result["exact_duplicate_strings_across_distinct_sense_contexts"],1)
    self.assertEqual(result["status"],"pass")
+
+
+ def test_freeze_gate_accepts_only_hash_matched_qualified_candidate(self):
+  rows=make_rows();pairs,audit=build(rows,REGISTRY);sr,reasons=report(pairs,audit)
+  self.assertEqual(reasons,[])
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);bench=root/"candidate.jsonl"
+   bench.write_text("".join(json.dumps(x,sort_keys=True,separators=(",",":"))+"\n" for x in pairs),encoding="utf-8")
+   registry=root/"registry.json";registry.write_text(json.dumps(REGISTRY,sort_keys=True),encoding="utf-8")
+   manifest={"status":"candidate_not_frozen","benchmark_sha256":hashlib.sha256(bench.read_bytes()).hexdigest(),
+    "source_registry_sha256":hashlib.sha256(registry.read_bytes()).hexdigest(),
+    "source_provenance":{"normalized_sha256":"c"*64},"qualification":{"reasons":reasons},
+    "source_report":sr,"duplicate_and_template_audit":audit}
+   mp=root/"manifest.json";mp.write_text(json.dumps(manifest),encoding="utf-8")
+   result=freeze(mp,bench,registry,root/"frozen.json")
+   self.assertEqual(result["status"],"frozen")
+   bench.write_text("tampered",encoding="utf-8")
+   rejected=freeze(mp,bench,registry,root/"rejected.json")
+   self.assertEqual(rejected["status"],"not_frozen")
+   self.assertIn("candidate benchmark file hash mismatch",rejected["reasons"])
 
 if __name__=="__main__": unittest.main()
