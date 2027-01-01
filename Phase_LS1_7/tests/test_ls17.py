@@ -73,9 +73,9 @@ class NormalizationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"pages.xml"
             p.write_text(
-                "<?xml version='1.0' encoding='UTF-8'?>\\n"
+                "<?xml version='1.0' encoding='UTF-8'?>\n"
                 + page("bank","L1","L1-S1","The bank closed yesterday.") + "\\n"
-                + "<?xml version='1.0' encoding='UTF-8'?>\\n"
+                + "<?xml version='1.0' encoding='UTF-8'?>\n"
                 + page("river","L2","L2-S1","The river flooded yesterday.") + "\\n"
                 + "<sparql xmlns='http://www.w3.org/2005/sparql-results#'>"
                   "<head><variable name='lexeme'/><variable name='lemma'/>"
