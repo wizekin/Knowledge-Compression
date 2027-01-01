@@ -58,11 +58,11 @@ These should be addressed in a separate workflow-hardening change. Until then, t
 
 ## 6. Current manifest coverage
 
-As of 1 January 2027, there are 36 phase manifests:
+As of 1 January 2027, there are 37 phase manifests:
 - `Phase_0_3/`, `Phase_0_3B/` through `Phase_0_3F/`
 - `Phase_0_3N/` through `Phase_0_3T/`, `Phase_0_3V_K/`, `Phase_0_3W/`, and `Phase_0_3X/`
 - `Phase_1/` through `Phase_7/`
-- `Phase_LS0/` and `Phase_LS1/` through `Phase_LS1_11/`
+- `Phase_LS0/` and `Phase_LS1/` through `Phase_LS1_12/`
 
 Phases 0 and 0.2 are historical/manual baselines and are not manifest-backed. Phases 0.3G–0.3M retain historical phase-local runners without activation manifests. A missing manifest does not imply that a phase has no files or historical test result; it means this workflow does not automatically select it.
 
