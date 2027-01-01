@@ -5,6 +5,7 @@ sys.path.insert(0,str(ROOT))
 from normalize_three_sources import normalize
 from build_three_source_benchmark import build,report,SOURCES
 from freeze_three_source_benchmark import freeze
+from audit_dante_extraction import audit
 
 REGISTRY=json.loads((ROOT/"source_registry.json").read_text(encoding="utf-8"))
 def make_rows(lemmas=160):
@@ -79,7 +80,7 @@ class BenchmarkTests(unittest.TestCase):
  def test_removes_cross_context_exact_duplicates_and_placeholder_templates(self):
   rows=make_rows(10)
   rows.append(dict(rows[0],example="A shared sentence across multiple source contexts.",example_id="duplicate-a"))
-  rows.append(dict(rows[1],example="A shared sentence across multiple source contexts.",example_id="duplicate-b"))
+  rows.append(dict(rows[3],example="A shared sentence across multiple source contexts.",example_id="duplicate-b"))
   rows.append(dict(rows[2],example="Where is x?",example_id="placeholder-a"))
   kept,audit=__import__("build_three_source_benchmark").audit_filter(rows)
   ids={r["example_id"] for r in kept}
@@ -116,5 +117,23 @@ class BenchmarkTests(unittest.TestCase):
    out=root/"freeze.json";result=freeze(p,bench,registry,out)
    self.assertEqual(result["status"],"not_frozen")
    self.assertIn("Wikidata test yield too low",result["reasons"])
+
+
+ def test_dante_audit_checks_ids_and_exact_cross_context_duplicates(self):
+  import zipfile
+  with tempfile.TemporaryDirectory() as d:
+   root=Path(d);archive=root/"fixture.zip"
+   common={"source_sha256":"a"*64,"source":"DANTE","example_path":"ExCnt/EX","marked_spans":[]}
+   rows=[
+    dict(common,sense_id="s1",source_record_id="r1",lemma="bank",pos="n",example="The bank closed.",example_normalized="The bank closed."),
+    dict(common,sense_id="s2",source_record_id="r2",lemma="riverbank",pos="n",example="The bank closed.",example_normalized="The bank closed."),
+   ]
+   with zipfile.ZipFile(archive,"w") as z:
+    z.writestr("ls19/dante_examples.jsonl","".join(json.dumps(x)+"\n" for x in rows))
+   result=audit(archive)
+   self.assertEqual(result["records"],2)
+   self.assertEqual(result["unique_sense_ids"],2)
+   self.assertEqual(result["exact_duplicate_strings_across_distinct_sense_contexts"],1)
+   self.assertEqual(result["status"],"pass")
 
 if __name__=="__main__": unittest.main()
