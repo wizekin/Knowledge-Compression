@@ -81,8 +81,16 @@ jobs:
             --wiktionary ls17/simplewiktionary.jsonl.gz \
             --wikidata-tsv ls17/wikidata.tsv \
             --output ls17/examples.jsonl
-          curl -fL https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt -o LICENSE-WIKTIONARY-CC-BY-SA-4.0.txt
-          curl -fL https://www.gnu.org/licenses/fdl-1.3.txt -o LICENSE-WIKTIONARY-GFDL-1.3.txt
+          python Phase_LS1_10/download_license_text.py \
+            --url https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt \
+            --output LICENSE-WIKTIONARY-CC-BY-SA-4.0.txt \
+            --require "Attribution-ShareAlike 4.0 International"
+          python Phase_LS1_10/download_license_text.py \
+            --url https://www.gnu.org/licenses/fdl-1.3.txt \
+            --url https://raw.githubusercontent.com/spdx/license-list-XML/v3.27.0/src/GFDL-1.3.xml \
+            --output LICENSE-WIKTIONARY-GFDL-1.3.xml \
+            --require "GNU Free Documentation License" \
+            --require "Version 1.3"
       - name: Normalize all three licensed sources
         run: |
           python Phase_LS1_10/normalize_three_sources.py \
@@ -117,6 +125,6 @@ jobs:
             dante-citation.cff
             LICENSE-DANTE-CC-BY-4.0.txt
             LICENSE-WIKTIONARY-CC-BY-SA-4.0.txt
-            LICENSE-WIKTIONARY-GFDL-1.3.txt
+            LICENSE-WIKTIONARY-GFDL-1.3.xml
           if-no-files-found: warn
           retention-days: 30
