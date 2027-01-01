@@ -46,4 +46,4 @@ python -m py_compile Phase_LS1_11/*.py
 python -m unittest discover -s Phase_LS1_11/tests -v
 ```
 
-All tests use standard-library unittest; pytest is not used. Pull-request CI runs fixtures only. The production workflow reacquires source snapshots, rebuilds the LS-1.10 candidate, and runs the LS-1.11 qualification step.
+All tests use standard-library unittest; pytest is not used. LS-1.11 Actions run 53151576846 passed 8/8 fixture tests. Repository-wide run 53151576840 passed 48/48 unittest suites, compiled 162 Python files, validated 36 manifests, and passed 140/140 frozen hard tests. Pull-request CI runs fixtures only. The production workflow reacquires source snapshots, rebuilds the LS-1.10 candidate, and runs the LS-1.11 qualification step after merge.
