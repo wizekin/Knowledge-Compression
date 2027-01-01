@@ -456,3 +456,8 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 - Standard-library unittest fixtures cover both source import formats, sense-derived labels, split isolation, exact overlap filtering, and freeze rejection for inconsistent labels.
 - **Status: pending live source acquisition, benchmark yield/independence audit, frozen artifact, and model evaluation.** No live benchmark size or accuracy result is claimed.
 - Initial external CI acquisition attempt: Simple English Wiktionary/Wiktextract download and gzip validation succeeded (4,793,193 bytes; 62,911 JSONL records; SHA-256 `30e7001b77150c775eaafefadfb5e3c3796bbe925d4fa0a9ad0ac7424d6c2739`). The following Wikidata WDQS request returned HTTP 429 during a service rate-limit/outage window, so normalization, pair generation, and freezing did not run; the downloaded archive was not retained as a workflow artifact. The acquisition adapter now tries the official QLever-backed endpoint and a public QLever endpoint before the legacy endpoint, but this fallback has not yet been validated by a successful live run.
+
+
+### LS-1.7 live verification trigger
+
+A fresh external acquisition/normalization run is required after the SPARQL Results XML parser fix. The LS-1.7 push workflow now watches `Phase_LS1_7/**` as well as its workflow file, so merging a phase-source update launches the live acquisition path. Do not treat the benchmark as frozen or evaluation-ready until that run and the source-quality audit succeed.
