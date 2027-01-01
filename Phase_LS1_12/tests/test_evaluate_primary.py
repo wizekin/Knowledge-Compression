@@ -76,6 +76,21 @@ class EvaluationFoundationTests(unittest.TestCase):
         self.assertEqual(result["right_correct_only"], 2)
         self.assertAlmostEqual(result["two_sided_exact_p"], 1.0)
 
+
+    def test_exact_mcnemar_handles_large_test_sets_without_integer_overflow(self):
+        left = [
+            {"id": str(i), "gold": True, "prediction": True}
+            for i in range(40000)
+        ]
+        right = [
+            {"id": str(i), "gold": True, "prediction": False}
+            for i in range(40000)
+        ]
+        result = mcnemar_exact(left, right)
+        self.assertEqual(result["discordant_pairs"], 40000)
+        self.assertEqual(result["two_sided_exact_p"], 0.0)
+        self.assertLess(result["two_sided_exact_p_log10"], -1000)
+
     def test_exact_mcnemar_rejects_unpaired_ids(self):
         with self.assertRaises(ValueError):
             mcnemar_exact(
