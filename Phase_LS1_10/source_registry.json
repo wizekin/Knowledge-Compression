@@ -16,10 +16,10 @@
       "source_family": "simple-english-wiktionary",
       "publisher": "Wiktionary contributors; Wiktextract extraction by Tatu Ylonen",
       "license": "CC-BY-SA-4.0 AND GFDL (upstream content terms)",
-      "license_url": "https://kaikki.org/dictionary/",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/ ; https://www.gnu.org/licenses/fdl-1.3.html",
       "source_url": "https://kaikki.org/simplewiktionary/rawdata.html",
       "machine_labelled": true,
-      "label_method": "Labels derived from explicit Wiktionary sense records containing usage examples.",
+      "label_method": "Labels derive from source-provided sense IDs when present; the LS-1.7 normalizer otherwise uses a deterministic word/POS/sense-array-ordinal fallback, which LS-1.10 marks as project-generated.",
       "upstream_human_annotation": "Contributor-created lexicographic content; no project human annotation or adjudication."
     },
     "DANTE": {
