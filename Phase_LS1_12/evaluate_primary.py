@@ -72,7 +72,13 @@ def validate_primary(benchmark: Path, qualification_report: Path) -> tuple[list[
         raise ValueError("Primary benchmark must contain at least two qualifying sources")
     if set(primary.get("source_specific_licenses", {})) != expected_sources:
         raise ValueError("Source-specific license registry is incomplete")
+    source_report = report.get("source_report", {})
+    for source in expected_sources:
+        if not source_report.get(source, {}).get("qualified"):
+            raise ValueError(f"primary source is not marked qualified: {source}")
     rows = load_jsonl(benchmark)
+    if primary.get("rows") != len(rows):
+        raise ValueError("Primary benchmark row count does not match qualification report")
     ids, lemma_splits, source_counts = set(), {}, Counter()
     for index, row in enumerate(rows, 1):
         required = ("id", "source", "license", "split", "lemma", "pos",
@@ -98,6 +104,8 @@ def validate_primary(benchmark: Path, qualification_report: Path) -> tuple[list[
             raise ValueError(f"label/sense ID mismatch: {row['id']}")
         if not str(row["sentence1"]).strip() or not str(row["sentence2"]).strip():
             raise ValueError(f"empty sentence: {row['id']}")
+        if str(row["sentence1"]).strip().casefold() == str(row["sentence2"]).strip().casefold():
+            raise ValueError(f"identical paired sentences: {row['id']}")
         lemma = str(row["lemma"]).casefold()
         previous = lemma_splits.setdefault(lemma, row["split"])
         if previous != row["split"]:
