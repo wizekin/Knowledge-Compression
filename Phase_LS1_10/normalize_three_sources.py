@@ -31,7 +31,16 @@ def normalize(base_examples,base_provenance,dante_examples,dante_provenance,outp
    if line.strip():
     try: row=dict(json.loads(line))
     except json.JSONDecodeError as exc: raise ValueError(f"{base_path}:{line_no}: invalid JSON") from exc
-    row["example_id"]=f"{row['source']}:{row['example_id']}"; row["source_record_id"]=str(row["source_record_id"]); add(row)
+    row["example_id"]=f"{row['source']}:{row['example_id']}"; row["source_record_id"]=str(row["source_record_id"])
+    if row["source"]=="Wikidata-Lexemes":
+     row["sense_id_kind"]="wikidata-sense-uri"
+    elif row["source"]=="Simple-Wiktionary-Wiktextract":
+     # LS-1.7 uses an upstream sense ID when present and a deterministic
+     # word:POS:sense-array-ordinal fallback otherwise. Preserve that distinction.
+     record_word,separator,ordinal=row["source_record_id"].rpartition("#")
+     fallback=f"{record_word}:{row['pos']}:{ordinal}" if separator and ordinal.isdigit() else None
+     row["sense_id_kind"]="project-generated-sense-array-ordinal" if row["sense_id"]==fallback else "wiktionary-source-sense-id"
+    add(row)
  with dante_path.open(encoding="utf-8") as stream:
   for line_no,line in enumerate(stream,1):
    if not line.strip(): continue
