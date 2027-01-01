@@ -16,6 +16,22 @@ The completed LS-1.10 production run (Actions run 53147688956) produced 874,850 
 
 The original LS-1.10 three-source freeze gate correctly returned candidate_not_frozen. LS-1.11 does not lower that gate. It applies the same minimums independently and freezes a narrower primary benchmark only from sources that meet them.
 
+## Post-merge production result — 1 January 2027
+
+Production Actions run 53154059966 completed successfully. Artifact `LS-1.11-source-qualified-benchmark` (artifact ID 18407464625; archive SHA-256 `c2d337f3e1cbfce34f66d2e01025cccb3cbb1ebbdf40ff0eb38a136e538c19f9`) contains the rebuilt candidate, qualification report, primary benchmark, supplementary Wikidata rows, source snapshots, and license evidence.
+
+The actual primary benchmark is frozen with 874,756 rows and SHA-256 `4312cdec5feeb6f2856af22a88d616ce55a430387617df24cc6f3e783870673e`. It contains exactly the two independently qualifying sources:
+
+| Source | Primary pairs | Test pairs | Positive / negative test | Test lemmas | Decision |
+|---|---:|---:|---:|---:|---|
+| DANTE | 864,354 | 82,856 | 41,428 / 41,428 | 1,776 | Primary |
+| Simple English Wiktionary/Wiktextract | 10,402 | 1,038 | 519 / 519 | 140 | Primary |
+| Wikidata Lexemes | 0 | 0 | — | — | Supplementary only |
+
+Wikidata's 94 candidate pairs (one positive and one negative test pair, one test lemma) are retained in `ls111/supplementary/wikidata-lexemes.jsonl` and excluded from the primary. The original LS-1.10 three-source candidate remains `candidate_not_frozen`; LS-1.11 does not relax its gates.
+
+Independent artifact inspection recomputed the primary SHA-256 and all 874,756 rows. It found no duplicate pair IDs, label/sense-ID mismatches, label-method mismatches, missing two-item evidence/source-record references, identical sentence pairs, or cross-split lemma leakage. Per-source train/validation/test labels and the required held-out pair/lemma minimums were present. Source-specific license metadata is preserved: DANTE CC-BY-4.0; Wiktionary CC-BY-SA-4.0 and GFDL terms. This is an artifact-integrity and qualification result, not semantic-performance evidence.
+
 ## Method
 
 1. Verify the LS-1.10 candidate SHA-256, candidate manifest format/status, exact source-registry SHA-256, and normalized-source provenance hash.
