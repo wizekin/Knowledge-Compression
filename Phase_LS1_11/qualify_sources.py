@@ -148,10 +148,10 @@ def qualify(candidate, manifest_path, registry_path, primary, supplementary_dir,
     candidate_sha = file_hash(candidate)
     if candidate_sha != manifest.get("benchmark_sha256"):
         raise ValueError("candidate benchmark hash mismatch")
-    if set(manifest.get("source_report", {})) != set(registry.get("sources", {})):
-        raise ValueError("candidate source report and registry differ")
     if file_hash(registry_path) != manifest.get("source_registry_sha256"):
         raise ValueError("source registry hash mismatch")
+    if set(manifest.get("source_report", {})) != set(registry.get("sources", {})):
+        raise ValueError("candidate source report and registry differ")
     if not manifest.get("source_provenance", {}).get("normalized_sha256"):
         raise ValueError("normalized source provenance hash missing")
 
