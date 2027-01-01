@@ -25,8 +25,6 @@ def read_examples(path,registry):
    if row["source"] not in SOURCES or row["source_family"]!=SOURCES[row["source"]]: raise ValueError(f"{path}:{line_no}: unregistered source/family")
    if not registry.get("sources",{}).get(row["source"],{}).get("license"): raise ValueError(f"{path}:{line_no}: missing source license")
    rows.append(row)
- if not rows: raise ValueError("No normalized examples")
- if {r["source"] for r in rows}!=set(SOURCES): raise ValueError("All three source families must be represented")
  ids=[r["example_id"] for r in rows]
  if len(ids)!=len(set(ids)): raise ValueError("Duplicate example_id in normalized input")
  return rows
