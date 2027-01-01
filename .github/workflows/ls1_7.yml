@@ -1,5 +1,10 @@
 name: LS-1.7 — Machine-Derived Primary Benchmark
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/ls1_7.yml"
   pull_request:
     paths:
       - "Phase_LS1_7/**"
@@ -29,7 +34,7 @@ jobs:
       - name: Run LS-1.7 unit tests
         run: python -m unittest discover -s Phase_LS1_7/tests -v
       - name: Acquire and build machine-derived benchmark (manual opt-in)
-        if: github.event_name == 'workflow_dispatch' && inputs.acquire_external_data
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.acquire_external_data)
         run: |
           mkdir -p "ls17"
           python Phase_LS1_7/acquire_wiktionary.py --output "ls17/simplewiktionary.jsonl.gz"
