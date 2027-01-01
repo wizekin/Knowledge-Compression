@@ -44,7 +44,8 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/lexicalcomputing/dante.git dante-source
           git -C dante-source lfs pull --include="dante.xml"
-          test "$(head -c 40 dante-source/dante.xml)" != "version https://git-lfs.github.com/spec/v1"
+          ! grep -q "^version https://git-lfs.github.com/spec/v1$" dante-source/dante.xml
+          git -C dante-source rev-parse HEAD | tee dante-source.commit
           sha256sum dante-source/dante.xml | tee dante-source.sha256
           cp dante-source/CITATION.cff dante-citation.cff
           cp dante-source/LICENSE LICENSE-DANTE-CC-BY-4.0.txt
@@ -61,6 +62,7 @@ jobs:
           path: |
             dante_structure.json
             dante-source.sha256
+            dante-source.commit
             dante-citation.cff
             LICENSE-DANTE-CC-BY-4.0.txt
           if-no-files-found: warn
