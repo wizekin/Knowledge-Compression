@@ -78,7 +78,7 @@ def audit_filter(rows):
   if score>=NEAR_THRESHOLD:
    near_remove.update((left,right))
    near_pairs.append({"left_example_id":left,"right_example_id":right,"jaccard":round(score,6),
-    "sources":sorted({lookup[left]["source"],lookup[right]["source"]})})
+    "sources":sorted({lookup[left]["source"],lookup[right]["source"] if right in lookup else "DANTE"})})
  for left,right in sorted(candidates):
   check_pair(left,right,token_sets[left],token_sets[right])
  for row in dante_rows:
