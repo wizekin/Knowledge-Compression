@@ -25,6 +25,7 @@ def inspect_xml(source, output, samples_per_path=3, max_text=240):
     counts = Counter()
     samples = {}
     stack = []
+    element_stack = []
     root_name = None
     elements = 0
     try:
@@ -32,6 +33,7 @@ def inspect_xml(source, output, samples_per_path=3, max_text=240):
             name = local_name(element.tag)
             if event == "start":
                 stack.append(name)
+                element_stack.append(element)
                 if root_name is None:
                     root_name = name
                 elements += 1
@@ -47,6 +49,9 @@ def inspect_xml(source, output, samples_per_path=3, max_text=240):
                 if attrs or text:
                     samples.setdefault(path, []).append(candidate)
             element.clear()
+            if len(element_stack) > 1:
+                element_stack[-2].remove(element)
+            element_stack.pop()
             stack.pop()
     except ET.ParseError as exc:
         raise ValueError(f"Invalid or truncated DANTE XML: {exc}") from exc
