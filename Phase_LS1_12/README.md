@@ -22,7 +22,7 @@ No supplementary LS-1.11 candidate is pooled into the primary score.
 ## Prediction protocol
 
 1. Preserve LS-1.11's global lemma train/validation/test assignments.
-2. Resolve a target occurrence only when exactly one token in the sentence matches the row lemma using the pinned OEWN lemmatizer. Missing or repeated target occurrences are not guessed; they count as abstentions.
+2. Resolve a target occurrence only when exactly one token in the sentence matches the row lemma using the pinned OEWN lemmatizer. Source POS labels are normalized to OEWN's `n/v/a/r` codes; unrecognized source labels use an unconstrained lookup and are explicitly counted as `unique_target_pos_unconstrained` when a unique target is found. Missing or repeated target occurrences are not guessed; they count as abstentions.
 3. Run LS-1.2 lexical overlap, LS-1.3 role-weighted overlap and LS-1.5 candidate-contrastive overlap with their existing fixed thresholds and weights.
 4. Each method predicts SAME only when both occurrences are selected and their predicted OEWN synset IDs are equal; it predicts DIFFERENT when both are selected and the IDs differ. If either occurrence abstains, the pair abstains.
 5. Use validation labels only to estimate global-majority and per-source-majority baselines. Do not tune or select methods using test labels.
