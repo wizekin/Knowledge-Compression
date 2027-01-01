@@ -53,7 +53,7 @@ def _read_wikidata_sparql_xml(path):
     # The acquisition endpoint returns one complete XML document per page,
     # concatenated directly when pagination is used. Wrap those documents in
     # a synthetic root after removing each optional XML declaration.
-    documents=re.sub(r"<\\?xml[^?]*\\?>", "", raw, flags=re.IGNORECASE).strip()
+    documents=re.sub(r"<\?xml[^?]*\?>", "", raw, flags=re.IGNORECASE).strip()
     try:
         root=ET.fromstring("<kc_sparql_pages>"+documents+"</kc_sparql_pages>")
     except ET.ParseError as exc:
