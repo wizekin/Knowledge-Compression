@@ -461,3 +461,10 @@ GitHub Actions run 65 (https://github.com/wizekin/Knowledge-Compression/actions/
 ### LS-1.7 live verification trigger
 
 A fresh external acquisition/normalization run is required after the SPARQL Results XML parser fix. The LS-1.7 push workflow now watches `Phase_LS1_7/**` as well as its workflow file, so merging a phase-source update launches the live acquisition path. Do not treat the benchmark as frozen or evaluation-ready until that run and the source-quality audit succeed.
+
+
+## LS-1.7 / LS-1.8 lexical-source adequacy checkpoint — 1 January 2027
+
+- LS-1.7 live Actions run completed acquisition, normalization, benchmark generation and artifact upload. Candidate benchmark size: 10,920 pairs. Source contribution: Simple English Wiktionary/Wiktextract 10,808 pairs; Wikidata Lexemes 112 pairs. The held-out test contains 1,416 Wiktionary pairs and only 6 Wikidata pairs. This is a substantial source imbalance; a successful pipeline run is not evidence of balanced independent-source generalization. Preserve source-stratified reporting and do not pool this as a representative two-source test.
+- LS-1.8 adds a DANTE source-qualification workflow and streaming XML structural inspector. DANTE is published by Foras na Gaeilge under CC BY 4.0; its repository uses Git LFS for the 138,822,981-byte XML object. The phase does not yet assert that DANTE's schema is understood or that it contributes benchmark-ready examples.
+- LS-1.8 current evidence: three standard-library unittest fixtures are implemented; the actual external DANTE XML inspection runs only after the LS-1.8 branch is merged to main. No DANTE records, sense/example mapping, labels, or benchmark counts are claimed until that artifact is inspected.
