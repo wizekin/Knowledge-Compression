@@ -28,8 +28,8 @@ class NormalizationTests(unittest.TestCase):
    base_rows=[]
    for source in ("Wikidata-Lexemes","Simple-Wiktionary-Wiktextract"):
     sid="Bank:noun:0" if source=="Simple-Wiktionary-Wiktextract" else "s1"
-   rid="Bank#0" if source=="Simple-Wiktionary-Wiktextract" else "r-"+source
-   base_rows.append({"source":source,"sense_id":sid,"lemma":"Bank","pos":"Noun","example":"The bank closed today.",
+    rid="Bank#0" if source=="Simple-Wiktionary-Wiktextract" else "r-"+source
+    base_rows.append({"source":source,"sense_id":sid,"lemma":"Bank","pos":"Noun","example":"The bank closed today.",
      "source_record_id":rid,"example_id":"e-"+source})
    base.write_text("".join(json.dumps(x)+"\n" for x in base_rows),encoding="utf-8")
    dante_row={"source_sha256":"d"*64,"sense_id":"struct-sense","sense_id_kind":"project-generated-structural-id-not-upstream-id",
