@@ -1,0 +1,71 @@
+name: LS-1.12 — Primary benchmark evaluation
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ls1_12.yml"
+      - "Phase_LS1_12/**"
+  workflow_run:
+    workflows: ["LS-1.11 — Source-qualified primary benchmark"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful LS-1.11 Actions run ID containing the frozen primary benchmark artifact
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile LS-1.12
+        run: python -m py_compile Phase_LS1_12/evaluate_primary.py
+      - name: Run LS-1.12 unit tests
+        run: python -m unittest discover -s Phase_LS1_12/tests -v
+
+  primary-evaluation:
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download frozen LS-1.11 benchmark artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: LS-1.11-source-qualified-benchmark
+          run-id: ${{ github.event.workflow_run.id || inputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ls111-artifact
+      - name: Build pinned OEWN lexical database
+        run: python Phase_LS1/run_ls1.py
+      - name: Validate and evaluate primary test split
+        run: |
+          python Phase_LS1_12/evaluate_primary.py \
+            --benchmark ls111-artifact/ls111/primary_benchmark.jsonl \
+            --qualification-report ls111-artifact/ls111/qualification_report.json \
+            --database Phase_LS1/output/lexicon.sqlite \
+            --output-dir ls112
+      - name: Upload LS-1.12 predictions and evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: LS-1.12-primary-evaluation
+          path: |
+            ls112/
+            Phase_LS1/output/ls1_report.json
+          if-no-files-found: error
+          retention-days: 90

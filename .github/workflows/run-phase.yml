@@ -35,6 +35,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          phase=""
+          phase_dir=""
           if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
             phase="${{ inputs.phase }}"
             if [[ -f "phases/$phase/phase.json" ]]; then
@@ -49,9 +51,10 @@ jobs:
             changed="$(git diff --name-only HEAD^ HEAD)"
             mapfile -t manifests < <(printf '%s\n' "$changed" | grep -E '^(phases/[^/]+|Phase_[^/]+)/phase[.]json$' || true)
             if [[ "${#manifests[@]}" -ne 1 ]]; then
-              echo "Expected exactly one changed phase manifest; found ${#manifests[@]}."
+              echo "Skipping automatic phase execution: expected exactly one changed phase manifest; found ${#manifests[@]}."
               printf '%s\n' "$changed"
-              exit 1
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
             fi
             manifest_path="${manifests[0]}"
             if [[ "$manifest_path" == phases/* ]]; then
@@ -66,16 +69,19 @@ jobs:
             echo "Invalid phase identifier: $phase"
             exit 1
           fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
           echo "phase=$phase" >> "$GITHUB_OUTPUT"
           echo "phase_dir=$phase_dir" >> "$GITHUB_OUTPUT"
           echo "Selected phase: $phase ($phase_dir)"
 
       - name: Set up Python
+        if: steps.select.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Validate phase manifest
+        if: steps.select.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -102,6 +108,7 @@ jobs:
           PY
 
       - name: Run selected phase tests
+        if: steps.select.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -117,6 +124,7 @@ jobs:
           python -m unittest discover -s "$tests_dir" -v 2>&1 | tee "outputs/$phase/test.log"
 
       - name: Execute selected phase
+        if: steps.select.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -132,6 +140,7 @@ jobs:
           PY
 
       - name: Commit regenerated phase outputs
+        if: steps.select.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -139,16 +148,11 @@ jobs:
           phase_dir="${{ steps.select.outputs.phase_dir }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          # Some phases (including LS-1.8) produce workflow artifacts rather
-          # than a checked-in output/ directory. Only stage outputs when real
-          # files exist; absence of that optional directory is not a failure.
           if [[ -d "$phase_dir/output" ]] && find "$phase_dir/output" -type f -print -quit | grep -q .; then
             git add "$phase_dir/output/"
           else
             echo "No checked-in generated outputs for $phase; skipping output commit."
           fi
-
           if git diff --cached --quiet; then
             echo "Generated phase outputs are unchanged or not applicable."
           else
@@ -157,7 +161,7 @@ jobs:
           fi
 
       - name: Write run metadata
-        if: always()
+        if: always() && steps.select.outputs.skip != 'true'
         shell: bash
         run: |
           phase="${{ steps.select.outputs.phase }}"
@@ -183,7 +187,7 @@ jobs:
           fi
 
       - name: Upload phase logs and outputs
-        if: always()
+        if: always() && steps.select.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.select.outputs.phase || 'phase-run' }}-${{ github.run_id }}

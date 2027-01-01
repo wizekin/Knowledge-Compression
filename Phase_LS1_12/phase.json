@@ -1,0 +1,9 @@
+{
+  "phase_id": "LS-1.12",
+  "title": "Primary machine-labelled lexical-semantic evaluation",
+  "phase": "LS-1.12",
+  "status": "13/13 LS-1.12 unittest cases passed (Actions run 53156104134); repository-wide 49/49 suites, 164 Python files compiled, 37 manifests validated, and 140/140 hard tests passed (run 53156104002); production evaluation awaits merge-triggered workflow",
+  "implementation_entrypoint": "Phase_LS1_12/evaluate_primary.py",
+  "tests_dir": "Phase_LS1_12/tests",
+  "run_command": ["python", "-m", "unittest", "discover", "-s", "Phase_LS1_12/tests", "-v"]
+}

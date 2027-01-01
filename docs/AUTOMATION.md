@@ -10,7 +10,7 @@ The workflow currently runs for:
 
 Ordinary source/test/documentation changes do **not** trigger the workflow unless a matching phase manifest also changes. There is no `pull_request` trigger in this workflow.
 
-On a push, the selector expects exactly one changed phase manifest in the commit. A commit that changes multiple manifests fails the selection step rather than running a matrix.
+On a push, the selector runs only when exactly one phase manifest changed. If zero or multiple manifests changed, it records a successful skip rather than failing an unrelated multi-phase merge; manual dispatch still requires one explicit phase identifier.
 
 ## 2. Supported directory layouts
 
@@ -58,11 +58,11 @@ These should be addressed in a separate workflow-hardening change. Until then, t
 
 ## 6. Current manifest coverage
 
-As of 1 January 2027, there are 36 phase manifests:
+As of 1 January 2027, there are 37 phase manifests:
 - `Phase_0_3/`, `Phase_0_3B/` through `Phase_0_3F/`
 - `Phase_0_3N/` through `Phase_0_3T/`, `Phase_0_3V_K/`, `Phase_0_3W/`, and `Phase_0_3X/`
 - `Phase_1/` through `Phase_7/`
-- `Phase_LS0/` and `Phase_LS1/` through `Phase_LS1_11/`
+- `Phase_LS0/` and `Phase_LS1/` through `Phase_LS1_12/`
 
 Phases 0 and 0.2 are historical/manual baselines and are not manifest-backed. Phases 0.3G–0.3M retain historical phase-local runners without activation manifests. A missing manifest does not imply that a phase has no files or historical test result; it means this workflow does not automatically select it.
 
@@ -75,7 +75,7 @@ The target should separate:
 
 Do not claim this separation is implemented until the workflow files and their actual run behavior have been changed and verified.
 
-Additional workflows present in this repository include ls0.yml, ls1.yml, ls1_1.yml, ls1_6.yml, ls1_7.yml, ls1_8.yml, ls1_9.yml, ls1_10.yml, ls1_11.yml, phase6.yml, phase7.yml, repository-tests.yml, and phase03j-n.yml; they are separate from the selected-phase runner described above. The LS-1.6 workflow runs its standard-library tests and compilation checks. The LS-1.7 workflow compiles its source and runs standard-library tests on pull requests; live source acquisition is available only through manual dispatch with an explicit opt-in input. LS-1.8 performs DANTE XML structural inspection on pushes to main. LS-1.9 compiles its extractor and runs standard-library fixture tests on pull requests; DANTE Git LFS acquisition and sense-example extraction run on pushes to main. LS-1.10 compiles and tests three-source normalization, duplicate filtering, candidate construction, and the three-source freeze gate on pull requests; its production run uploaded the source-stratified candidate and audit, but correctly did not freeze because Wikidata lacked held-out yield. LS-1.11 compiles and tests source qualification on pull requests; pushes to main reacquire the licensed snapshots, rebuild the LS-1.10 candidate, include only sources independently meeting the existing minimums in the primary benchmark, and retain underqualified sources in separate supplementary files. The LS workflow also downloads the registered WiC/MCL-WiC archives, builds and freezes the external-reference benchmark, runs LS-1.2/1.3/1.5 predictions, and uploads the evaluation report.
+Additional workflows present in this repository include ls0.yml, ls1.yml, ls1_1.yml, ls1_6.yml, ls1_7.yml, ls1_8.yml, ls1_9.yml, ls1_10.yml, ls1_11.yml, ls1_12.yml, phase6.yml, phase7.yml, repository-tests.yml, and phase03j-n.yml; they are separate from the selected-phase runner described above. The LS-1.6 workflow runs its standard-library tests and compilation checks. The LS-1.7 workflow compiles its source and runs standard-library tests on pull requests; live source acquisition is available only through manual dispatch with an explicit opt-in input. LS-1.8 performs DANTE XML structural inspection on pushes to main. LS-1.9 compiles its extractor and runs standard-library fixture tests on pull requests; DANTE Git LFS acquisition and sense-example extraction run on pushes to main. LS-1.10 compiles and tests three-source normalization, duplicate filtering, candidate construction, and the three-source freeze gate on pull requests; its production run uploaded the source-stratified candidate and audit, but correctly did not freeze because Wikidata lacked held-out yield. LS-1.11 compiles and tests source qualification on pull requests; pushes to main reacquire the licensed snapshots, rebuild the LS-1.10 candidate, include only sources independently meeting the existing minimums in the primary benchmark, and retain underqualified sources in separate supplementary files. LS-1.12 tests the primary evaluator on pull requests and, after a successful LS-1.11 push workflow, downloads its frozen benchmark artifact, rebuilds the pinned OEWN database, evaluates the untouched primary test split, and uploads predictions and source-aware metrics. The LS workflow also downloads the registered WiC/MCL-WiC archives, builds and freezes the external-reference benchmark, runs LS-1.2/1.3/1.5 predictions, and uploads the evaluation report.
 
 ## 8. Repository-wide pull-request validation
 
