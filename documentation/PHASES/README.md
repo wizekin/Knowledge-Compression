@@ -107,4 +107,4 @@ For every implemented phase, inspect its design/README, manifest when present, t
 
 | 7 | Experimental integer/frame carrier | Experimental; 15/15 current unittest cases cover frame decoding and metadata validation; no compression claim | [README](../../Phase_7/README.md) |
 
-| LS-1.10 | Integrate DANTE, Wikidata Lexemes, and Simple English Wiktionary into a source-stratified machine-derived benchmark candidate | Implementation validated: 9/9 LS-1.10 tests; repository-wide 47/47 suites and 140/140 hard tests passed. Live three-source acquisition and held-out qualification pending. | [README](../../Phase_LS1_10/README.md) · [builder](../../Phase_LS1_10/build_three_source_benchmark.py) · [manifest](../../Phase_LS1_10/phase.json) |
+
