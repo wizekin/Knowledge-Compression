@@ -1,0 +1,67 @@
+name: LS-1.8 — DANTE Source Qualification
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ls1_8.yml"
+      - "Phase_LS1_8/**"
+  pull_request:
+    paths:
+      - ".github/workflows/ls1_8.yml"
+      - "Phase_LS1_8/**"
+      - "documentation/ROADMAP.md"
+      - "documentation/PHASES/README.md"
+      - "docs/PHASE_STATUS.md"
+permissions:
+  contents: read
+jobs:
+  ls18-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile LS-1.8
+        run: python -m py_compile Phase_LS1_8/*.py
+      - name: Run LS-1.8 unit tests
+        run: python -m unittest discover -s Phase_LS1_8/tests -v
+  dante-source-inspection:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Git LFS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git-lfs
+          git lfs install
+      - name: Acquire DANTE public source snapshot
+        run: |
+          git clone --depth 1 https://github.com/lexicalcomputing/dante.git dante-source
+          git -C dante-source lfs pull --include="dante.xml"
+          test "$(head -c 40 dante-source/dante.xml)" != "version https://git-lfs.github.com/spec/v1"
+          sha256sum dante-source/dante.xml | tee dante-source.sha256
+          cp dante-source/CITATION.cff dante-citation.cff
+          cp dante-source/LICENSE LICENSE-DANTE-CC-BY-4.0.txt
+      - name: Inspect actual DANTE XML structure
+        run: |
+          python Phase_LS1_8/inspect_dante_xml.py \
+            --input dante-source/dante.xml \
+            --output dante_structure.json
+      - name: Upload source qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LS-1.8-DANTE-source-inspection
+          path: |
+            dante_structure.json
+            dante-source.sha256
+            dante-citation.cff
+            LICENSE-DANTE-CC-BY-4.0.txt
+          if-no-files-found: warn
+          retention-days: 30
