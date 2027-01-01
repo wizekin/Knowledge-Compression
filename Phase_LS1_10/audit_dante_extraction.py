@@ -50,7 +50,7 @@ def audit(path,member=None):
   "top_exact_duplicate_strings":[{"text_sha256":hashlib.sha256(k.encode()).hexdigest(),
    "records":v["records"],"contexts":len(v["contexts"]),"sources":sorted(v["sources"])}
    for k,v in sorted(exact.items(),key=lambda kv:kv[1]["records"],reverse=True)[:25]],
-  "status":"pass" if records and not duplicate_ids and not empty and not bad_spans else "review_required"
+  "status":"pass" if records and not duplicate_ids and not empty and not bad_spans and len(source_hashes)==1 else "review_required"
  }
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("--input",required=True);p.add_argument("--member")
