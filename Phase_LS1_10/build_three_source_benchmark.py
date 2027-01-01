@@ -134,6 +134,7 @@ def build(rows,registry,per_sense_cap=8,per_lemma_cap=80):
      "sentence1":left["example"],"sentence2":right["example"],"label":label_value,
      "label_method":"same_sense_id" if label_value else "different_sense_ids",
      "sense_ids":[left["sense_id"],right["sense_id"]],
+     "sense_id_kinds":[left.get("sense_id_kind","unspecified"),right.get("sense_id_kind","unspecified")],
      "sense_evidence_ids":[left["example_id"],right["example_id"]],
      "source_record_ids":[left["source_record_id"],right["source_record_id"]]})
  output.sort(key=lambda r:(r["source"],r["split"],r["lemma"],r["id"]))
