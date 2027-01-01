@@ -4,7 +4,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from qualify_sources import qualify
+from Phase_LS1_11.qualify_sources import qualify
 
 SOURCES = {
     "DANTE": {"license": "CC-BY-4.0", "publisher": "Foras na Gaeilge"},
