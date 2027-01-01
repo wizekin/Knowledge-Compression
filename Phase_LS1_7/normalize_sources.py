@@ -43,18 +43,53 @@ def read_wiktionary(path):
                          item.get("word")+"#"+str(si),out,seen)
     return out
 
-def read_wikidata_tsv(path):
-    import csv
+def _read_wikidata_sparql_xml(path):
+    """Read SPARQL Results XML, which some Wikidata mirrors return despite TSV negotiation."""
+    import xml.etree.ElementTree as ET
+    namespace={"s":"http://www.w3.org/2005/sparql-results#"}
     out=[]; seen=set()
-    with Path(path).open("r",encoding="utf-8",newline="") as stream:
-        reader=csv.DictReader(stream,delimiter="\t")
-        required={"lexeme","lemma","pos","sense","example"}
-        if not reader.fieldnames or not required.issubset({name.lstrip("?") for name in reader.fieldnames}):
-            raise ValueError("Wikidata TSV must contain lexeme, lemma, pos, sense, example columns")
-        for raw in reader:
-            row={key.lstrip("?"):value for key,value in raw.items()}
+    try:
+        root=ET.parse(path).getroot()
+    except ET.ParseError as exc:
+        raise ValueError(f"Wikidata response is neither valid TSV nor SPARQL Results XML: {exc}") from exc
+    variables={node.attrib.get("name") for node in root.findall(".//s:head/s:variable",namespace)}
+    required={"lexeme","lemma","pos","sense","example"}
+    if not required.issubset(variables):
+        raise ValueError("Wikidata SPARQL XML must declare lexeme, lemma, pos, sense, example variables")
+    for result in root.findall(".//s:results/s:result",namespace):
+        row={}
+        for binding in result.findall("s:binding",namespace):
+            name=binding.attrib.get("name")
+            value=next(iter(binding),None)
+            if name and value is not None:
+                row[name]=value.text or ""
+        if required.issubset(row):
             emit("Wikidata-Lexemes",row["sense"],row["lemma"],row["pos"],row["example"],
                  row["lexeme"],out,seen)
+    return out
+
+def read_wikidata_tsv(path):
+    import csv
+    path=Path(path)
+    with path.open("r",encoding="utf-8-sig",newline="") as stream:
+        prefix=stream.read(512).lstrip()
+    if prefix.startswith("<?xml") or prefix.startswith("<sparql"):
+        return _read_wikidata_sparql_xml(path)
+    out=[]; seen=set()
+    with path.open("r",encoding="utf-8-sig",newline="") as stream:
+        reader=csv.DictReader(stream,delimiter="\t")
+        required={"lexeme","lemma","pos","sense","example"}
+        headers={str(name).lstrip("?").strip() for name in (reader.fieldnames or [])}
+        if not required.issubset(headers):
+            raise ValueError(
+                "Wikidata response must be TSV with lexeme, lemma, pos, sense, example "
+                "columns or SPARQL Results XML; received headers: "
+                + repr(reader.fieldnames)
+            )
+        for raw in reader:
+            row={str(key).lstrip("?").strip():value for key,value in raw.items() if key is not None}
+            emit("Wikidata-Lexemes",row.get("sense"),row.get("lemma"),row.get("pos"),row.get("example"),
+                 row.get("lexeme"),out,seen)
     return out
 
 def normalize(wiktionary, wikidata_tsv, output):
