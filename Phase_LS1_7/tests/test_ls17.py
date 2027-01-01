@@ -35,6 +35,29 @@ class NormalizationTests(unittest.TestCase):
             self.assertEqual(len(rows),1)
             self.assertEqual(rows[0]["source"],"Wikidata-Lexemes")
 
+    def test_wikidata_sparql_xml_response_is_normalized(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"data.tsv"
+            p.write_text("""<?xml version='1.0' encoding='UTF-8'?>
+<sparql xmlns='http://www.w3.org/2005/sparql-results#'>
+  <head>
+    <variable name='lexeme'/><variable name='lemma'/><variable name='pos'/>
+    <variable name='sense'/><variable name='example'/>
+  </head>
+  <results><result>
+    <binding name='sense'><uri>http://www.wikidata.org/entity/L1-S1</uri></binding>
+    <binding name='lexeme'><uri>http://www.wikidata.org/entity/L1</uri></binding>
+    <binding name='example'><literal xml:lang='en'>The bank closed yesterday.</literal></binding>
+    <binding name='pos'><uri>http://www.wikidata.org/entity/Q1084</uri></binding>
+    <binding name='lemma'><literal xml:lang='en'>bank</literal></binding>
+  </result></results>
+</sparql>""",encoding="utf-8")
+            rows=read_wikidata_tsv(p)
+            self.assertEqual(len(rows),1)
+            self.assertEqual(rows[0]["lemma"],"bank")
+            self.assertEqual(rows[0]["sense_id"],"http://www.wikidata.org/entity/L1-S1")
+            self.assertEqual(rows[0]["example"],"The bank closed yesterday.")
+
     def test_wiktionary_sense_examples_are_extracted(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"data.jsonl"
