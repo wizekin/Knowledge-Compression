@@ -1,0 +1,39 @@
+{
+  "format": "KC-LS110-SOURCE-REGISTRY",
+  "version": "1.0.0",
+  "sources": {
+    "Wikidata-Lexemes": {
+      "source_family": "wikidata-lexicographical-data",
+      "publisher": "Wikimedia Foundation / Wikidata community",
+      "license": "CC0-1.0",
+      "license_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "source_url": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "machine_labelled": true,
+      "label_method": "Labels derived from explicit Wikidata Lexeme Sense IDs attached to usage examples (P5831).",
+      "upstream_human_annotation": "Unknown/mixed; no claim lexical content was created without humans."
+    },
+    "Simple-Wiktionary-Wiktextract": {
+      "source_family": "simple-english-wiktionary",
+      "publisher": "Wiktionary contributors; Wiktextract extraction by Tatu Ylonen",
+      "license": "CC-BY-SA-4.0 AND GFDL (upstream content terms)",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/ ; https://www.gnu.org/licenses/fdl-1.3.html",
+      "source_url": "https://kaikki.org/simplewiktionary/rawdata.html",
+      "machine_labelled": true,
+      "label_method": "Labels derive from source-provided sense IDs when present; the LS-1.7 normalizer otherwise uses a deterministic word/POS/sense-array-ordinal fallback, which LS-1.10 marks as project-generated.",
+      "upstream_human_annotation": "Contributor-created lexicographic content; no project human annotation or adjudication."
+    },
+    "DANTE": {
+      "source_family": "dante-foras-na-gaeilge",
+      "publisher": "Foras na Gaeilge / DANTE",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://github.com/lexicalcomputing/dante",
+      "machine_labelled": true,
+      "label_method": "Labels derived from project-generated structural IDs for EX records nested under the same FwkSenCnt node; these are not upstream DANTE IDs.",
+      "upstream_human_annotation": "Human lexicographic source; no project human annotation or adjudication."
+    }
+  },
+  "independence_policy": "Distinct source families do not prove independent underlying evidence. Exact duplicate examples across distinct sense contexts are removed; high-overlap cross-source examples are audited and removed. Remaining overlap does not prove complete independence.",
+  "label_policy": "Deterministic labels from explicit source sense identity only; no human annotation, adjudication, or model-generated labels.",
+  "redistribution_policy": "Do not apply a blanket license to the aggregate. Preserve row-level source attribution and license terms; review CC BY-SA/GFDL obligations before redistributing Wiktionary-derived combined material."
+}

@@ -476,3 +476,14 @@ A fresh external acquisition/normalization run is required after the SPARQL Resu
 - No upstream sense/example ID attributes were observed in the LS-1.8 inspection. The extractor creates project-local structural IDs from the source SHA-256 and XML ordinals and explicitly labels them as non-upstream IDs.
 - Ambiguous/incomplete senses are rejected; example paths, mixed text, and explicit `<b>` offsets are retained; duplicates are not removed at extraction time.
 - Added five standard-library fixture tests and a PR/push workflow. GitHub Actions run 53139270195 passed 5/5 LS-1.9 tests. Repository-wide run 53139270067 passed 46/46 unittest suites, compiled 153 Python files, validated 34 manifests, and passed 140/140 frozen hard tests. The full DANTE extraction is intentionally skipped on pull requests and runs only after a push to main. Production extraction counts, rejected-record review, output hash, and duplicate/leakage audit remain pending.
+
+
+## LS-1.9 production extraction and LS-1.10 checkpoint — 1 January 2027
+
+- PR #27 was merged as bc2109e7c87945e4aa7b9226df1b65da4a505652. Its LS-1.9 tests passed and repository-wide CI passed.
+- Push workflow run 53141022043 acquired DANTE commit 975bcae6bfc541a21d7b7903a162e16a634ba0d6, source SHA-256 f10ad12d0543a136ab63e86e8f6ade350f05cd5b22fb3bda5ade0715e669785b, and extracted 501,127 examples. Output SHA-256: 5ae44ddaadd14a58e46c5597b66c454dad2f9a7d67aaa4d634562dc39926f221.
+- Reproducible production audit: 98,577 distinct structural sense IDs; 501,127 unique example record IDs; 4,718 exact strings reused across distinct sense contexts (12,102 records); 13,765 records match the explicit placeholder/template exclusion rule; no empty normalized examples or invalid marked-span offsets. See Phase_LS1_10/production_evidence/ls19_dante_audit.json.
+- LS-1.10 adds source-specific licensing metadata, three-source normalization, exact duplicate removal across contexts, cross-source high-overlap filtering, template exclusion, globally deterministic lemma splits, per-source metrics, and a freeze gate requiring minimum held-out yield for every source. This is candidate generation, not a frozen benchmark or semantic-performance evaluation.
+- The generic selected-phase runner failed on the LS-1.9 merge because its manifest selector incorrectly escaped the dot and newline. LS-1.10 includes a narrow selector correction; its behavior must be confirmed by CI on merge.
+
+- LS-1.10 validation: Actions run 53143230308 passed 9/9 phase fixtures. Repository-wide run 53143230377 passed 47/47 unittest suites, compiled 158 Python files, validated 35 phase manifests, and passed 140/140 frozen hard tests. Live three-source acquisition is not run on pull requests and remains pending after merge.

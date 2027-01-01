@@ -1,0 +1,78 @@
+{
+  "format": "KC-LS110-LS19-PRODUCTION-EVIDENCE",
+  "observed_at": "2027-01-01",
+  "acquisition": {
+    "workflow_run_id": 53141022043,
+    "artifact_id": 18402471233,
+    "artifact_sha256": "1a5ffb3c1869213f7ce834760ea4e9826e4742effd848715d094396c277c0539",
+    "repository_merge_commit": "bc2109e7c87945e4aa7b9226df1b65da4a505652",
+    "dante_repository": "https://github.com/lexicalcomputing/dante",
+    "dante_commit": "975bcae6bfc541a21d7b7903a162e16a634ba0d6",
+    "dante_source_sha256": "f10ad12d0543a136ab63e86e8f6ade350f05cd5b22fb3bda5ade0715e669785b",
+    "dante_license": "CC-BY-4.0"
+  },
+  "extraction": {
+    "entries_seen": 41776,
+    "dictionary_entries_seen": 40298,
+    "senses_seen": 102401,
+    "examples_seen": 501604,
+    "examples_extracted": 501127,
+    "examples_rejected": 477,
+    "senses_rejected": 52,
+    "rejected_examples_by_reason": {
+      "empty_example_text": 174,
+      "meaning_count_not_one_or_empty": 10,
+      "pos_count_not_one_or_empty": 293
+    },
+    "output_bytes": 683645474,
+    "output_sha256": "5ae44ddaadd14a58e46c5597b66c454dad2f9a7d67aaa4d634562dc39926f221"
+  },
+  "integrity_audit": {
+    "status": "pass",
+    "records": 501127,
+    "unique_sense_ids": 98577,
+    "unique_source_record_ids": 501127,
+    "duplicate_source_record_ids": 0,
+    "distinct_normalized_example_strings": 493436,
+    "exact_duplicate_strings_across_distinct_sense_contexts": 4718,
+    "records_in_cross_context_exact_duplicate_groups": 12102,
+    "duplicate_context_count_excess": 7376,
+    "template_records_matching_ls110_placeholder_rule": 13765,
+    "empty_normalized_examples": 0,
+    "invalid_marked_span_offsets": 0,
+    "source_hash_count": 1
+  },
+  "interpretation": [
+    "The 4,718 repeated exact strings span distinct lexical sense contexts; these records must not be treated as independent unique contexts in the primary benchmark.",
+    "The template rule detects explicit x/y/z/sth/sb/someone/something placeholders, ellipses, and selected bracketed placeholders. The 13,765 count is an exclusion flag for the primary usage-context candidate, not a claim that the source records are erroneous.",
+    "The extraction preserves duplicates and does not itself perform cross-source deduplication.",
+    "This audit covers the pinned DANTE extraction only. Cross-source overlap against the live Wiktionary and Wikidata snapshots remains pending.",
+    "DANTE's structural sense IDs are project-generated from source hash and XML position, not upstream DANTE identifiers."
+  ],
+  "examples_by_xml_path": {
+    "ChunkCnt/ExCnt/EX": 21725,
+    "ExCnt/EX": 197673,
+    "FwkCollocCnt/ChunkCnt/ExCnt/EX": 360,
+    "FwkCollocCnt/ExCnt/EX": 57466,
+    "FwkCorPattCnt/ChunkCnt/ExCnt/EX": 573,
+    "FwkCorPattCnt/ExCnt/EX": 9756,
+    "FwkItemCnt/ExCnt/EX": 742,
+    "FwkStrCnt/ChunkCnt/ExCnt/EX": 3310,
+    "FwkStrCnt/ExCnt/EX": 142007,
+    "FwkStrCnt/FwkCollocCnt/ChunkCnt/ExCnt/EX": 112,
+    "FwkStrCnt/FwkCollocCnt/ExCnt/EX": 56007,
+    "FwkStrCnt/FwkCorPattCnt/ChunkCnt/ExCnt/EX": 72,
+    "FwkStrCnt/FwkCorPattCnt/ExCnt/EX": 4570,
+    "FwkStrCnt/FwkSupPrepCnt/ChunkCnt/ExCnt/EX": 20,
+    "FwkStrCnt/FwkSupPrepCnt/ExCnt/EX": 89,
+    "FwkStrCnt/FwkSupPrepCnt/FwkCollocCnt/ExCnt/EX": 1,
+    "FwkStrCnt/FwkSuppVbCnt/ExCnt/EX": 54,
+    "FwkSupPrepCnt/ChunkCnt/ExCnt/EX": 425,
+    "FwkSupPrepCnt/ExCnt/EX": 4913,
+    "FwkSupPrepCnt/FwkCollocCnt/ExCnt/EX": 66,
+    "FwkSupPrepCnt/FwkCorPattCnt/ExCnt/EX": 23,
+    "FwkSuppVbCnt/ChunkCnt/ExCnt/EX": 49,
+    "FwkSuppVbCnt/ExCnt/EX": 1078,
+    "FwkSuppVbCnt/FwkCorPattCnt/ExCnt/EX": 36
+  }
+}

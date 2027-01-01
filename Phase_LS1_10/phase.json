@@ -1,0 +1,17 @@
+{
+  "phase_id": "LS-1.10",
+  "title": "Three-source machine-derived benchmark integration",
+  "phase": "LS-1.10",
+  "status": "9/9 LS-1.10 fixture tests passed; repository-wide CI passed 47/47 suites, 140/140 hard tests, 158 Python compilations, and 35 manifests; live three-source build pending",
+  "implementation_entrypoint": "Phase_LS1_10/build_three_source_benchmark.py",
+  "tests_dir": "Phase_LS1_10/tests",
+  "run_command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Phase_LS1_10/tests",
+    "-v"
+  ]
+}
