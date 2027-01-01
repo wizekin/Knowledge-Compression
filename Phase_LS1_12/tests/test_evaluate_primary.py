@@ -5,16 +5,28 @@ import unittest
 from pathlib import Path
 
 from Phase_LS1_12.evaluate_primary import (
-    majority_label, metrics, mcnemar_exact, resolve_target,
+    BoundedCachedLexicon, majority_label, metrics, mcnemar_exact, resolve_target,
     sha256_file, validate_primary, wilson,
 )
 
 
 class FakeLexicon:
+    def __init__(self):
+        self.lookup_calls = 0
+        self.lemma_calls = 0
+
     def lemmatize(self, surface, pos=None):
+        self.lemma_calls += 1
         forms = {"banks": "bank", "ran": "run", "children": "child"}
         lemma = forms.get(surface.casefold())
         return [{"lemma": lemma}] if lemma else []
+
+    def lookup(self, surface, pos=None):
+        self.lookup_calls += 1
+        return {"senses": [{"definition_gloss": 'definition "leaky example" tail'}]}
+
+    def metadata(self):
+        return {"format": "fake"}
 
 
 class EvaluationFoundationTests(unittest.TestCase):
@@ -85,6 +97,25 @@ class EvaluationFoundationTests(unittest.TestCase):
         span, status = resolve_target("The river flooded.", "bank", "noun", FakeLexicon())
         self.assertIsNone(span)
         self.assertEqual(status, "target_not_found")
+
+
+    def test_bounded_lexicon_cache_strips_quoted_examples_and_evicts_old_entries(self):
+        base = FakeLexicon()
+        lexicon = BoundedCachedLexicon(base, max_entries=1)
+        first = lexicon.lookup("bank")
+        self.assertEqual(first["senses"][0]["definition_gloss"], "definition  tail")
+        lexicon.lookup("bank")
+        self.assertEqual(base.lookup_calls, 1)
+        lexicon.lookup("river")
+        lexicon.lookup("bank")
+        self.assertEqual(base.lookup_calls, 3)
+
+    def test_bounded_lexicon_caches_lemmatization(self):
+        base = FakeLexicon()
+        lexicon = BoundedCachedLexicon(base, max_entries=2)
+        lexicon.lemmatize("banks")
+        lexicon.lemmatize("banks")
+        self.assertEqual(base.lemma_calls, 1)
 
     def test_primary_benchmark_hash_and_source_licences_are_checked(self):
         with tempfile.TemporaryDirectory() as temp:
