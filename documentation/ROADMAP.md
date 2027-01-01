@@ -345,4 +345,4 @@ Overall LS-1.5 selected 86/800 (10.75%), 69 correct and 17 incorrect; selective 
 - No explicit sense/example ID attributes were observed. LS-1.9 generates reproducible project-local IDs from the source SHA-256 and structural ordinals; these are not upstream DANTE IDs.
 - The extractor retains example XML paths and explicit `<b>` spans, preserves duplicates for later leakage audits, and rejects senses without exactly one non-empty headword, POS code, and meaning.
 - Pull-request CI uses standard-library unittest fixtures. Push-to-main workflow acquires the DANTE Git LFS object, runs extraction, and uploads JSONL plus source/license provenance.
-- **Status:** implementation and fixture tests added; full extraction, production edge-case review, duplicate/leakage audit, and benchmark qualification remain pending.
+- **Status:** 5/5 LS-1.9 fixture tests passed; repository-wide CI passed 46/46 unittest suites and 140/140 hard tests. Full extraction, production edge-case review, duplicate/leakage audit, and benchmark qualification remain pending.
