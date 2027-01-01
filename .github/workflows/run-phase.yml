@@ -47,10 +47,10 @@ jobs:
             fi
           else
             changed="$(git diff --name-only HEAD^ HEAD)"
-            mapfile -t manifests < <(printf '%s\\n' "$changed" | grep -E '^(phases/[^/]+|Phase_[^/]+)/phase\\.json$' || true)
+            mapfile -t manifests < <(printf '%s\n' "$changed" | grep -E '^(phases/[^/]+|Phase_[^/]+)/phase[.]json$' || true)
             if [[ "${#manifests[@]}" -ne 1 ]]; then
               echo "Expected exactly one changed phase manifest; found ${#manifests[@]}."
-              printf '%s\\n' "$changed"
+              printf '%s\n' "$changed"
               exit 1
             fi
             manifest_path="${manifests[0]}"
