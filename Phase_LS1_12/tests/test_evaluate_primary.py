@@ -135,7 +135,7 @@ class EvaluationFoundationTests(unittest.TestCase):
                 "format": "KC-LS111-SOURCE-QUALIFIED-BENCHMARK", "status": "frozen",
                 "qualified": True,
                 "primary_benchmark": {
-                    "sha256": sha256_file(benchmark), "sources": ["A", "B"],
+                    "sha256": sha256_file(benchmark), "rows": 6, "sources": ["A", "B"],
                     "source_specific_licenses": {"A": "CC0", "B": "CC-BY"},
                 },
                 "source_report": {"A": {"qualified": True}, "B": {"qualified": True}},
