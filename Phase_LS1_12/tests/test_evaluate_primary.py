@@ -103,7 +103,7 @@ class EvaluationFoundationTests(unittest.TestCase):
         base = FakeLexicon()
         lexicon = BoundedCachedLexicon(base, max_entries=1)
         first = lexicon.lookup("bank")
-        self.assertEqual(first["senses"][0]["definition_gloss"], "definition  tail")
+        self.assertEqual(first["senses"][0]["definition_gloss"], "definition   tail")
         lexicon.lookup("bank")
         self.assertEqual(base.lookup_calls, 1)
         lexicon.lookup("river")
@@ -138,6 +138,7 @@ class EvaluationFoundationTests(unittest.TestCase):
                     "sha256": sha256_file(benchmark), "sources": ["A", "B"],
                     "source_specific_licenses": {"A": "CC0", "B": "CC-BY"},
                 },
+                "source_report": {"A": {"qualified": True}, "B": {"qualified": True}},
             }
             report_path = root / "qualification.json"
             report_path.write_text(json.dumps(report), encoding="utf-8")
