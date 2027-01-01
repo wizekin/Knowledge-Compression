@@ -47,10 +47,10 @@ jobs:
             fi
           else
             changed="$(git diff --name-only HEAD^ HEAD)"
-            mapfile -t manifests < <(printf '%s\n' "$changed" | grep -E '^(phases/[^/]+|Phase_[^/]+)/phase\.json$' || true)
+            mapfile -t manifests < <(printf '%s\\n' "$changed" | grep -E '^(phases/[^/]+|Phase_[^/]+)/phase\\.json$' || true)
             if [[ "${#manifests[@]}" -ne 1 ]]; then
               echo "Expected exactly one changed phase manifest; found ${#manifests[@]}."
-              printf '%s\n' "$changed"
+              printf '%s\\n' "$changed"
               exit 1
             fi
             manifest_path="${manifests[0]}"
@@ -98,7 +98,7 @@ jobs:
           forbidden = {"pytest", "py.test"}
           if any(pathlib.Path(token).name.lower() in forbidden for token in data["run_command"]):
               raise SystemExit("pytest execution is disabled in this repository; use the phase unittest suite")
-          print(f"Manifest valid; pytest is disabled")
+          print("Manifest valid; pytest is disabled")
           PY
 
       - name: Run selected phase tests
@@ -139,9 +139,18 @@ jobs:
           phase_dir="${{ steps.select.outputs.phase_dir }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$phase_dir/output/"
+
+          # Some phases (including LS-1.8) produce workflow artifacts rather
+          # than a checked-in output/ directory. Only stage outputs when real
+          # files exist; absence of that optional directory is not a failure.
+          if [[ -d "$phase_dir/output" ]] && find "$phase_dir/output" -type f -print -quit | grep -q .; then
+            git add "$phase_dir/output/"
+          else
+            echo "No checked-in generated outputs for $phase; skipping output commit."
+          fi
+
           if git diff --cached --quiet; then
-            echo "Generated phase outputs are unchanged."
+            echo "Generated phase outputs are unchanged or not applicable."
           else
             git commit -m "Update generated outputs for $phase"
             git push
@@ -169,7 +178,7 @@ jobs:
               "python_version": platform.python_version(),
               "file_sha256": files,
           }
-          (root / "run_metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+          (root / "run_metadata.json").write_text(json.dumps(metadata, indent=2) + "\\n", encoding="utf-8")
           PY
           fi
 
