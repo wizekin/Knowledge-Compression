@@ -27,8 +27,10 @@ class NormalizationTests(unittest.TestCase):
    root=Path(d); base=root/"base.jsonl"; dante=root/"dante.jsonl"
    base_rows=[]
    for source in ("Wikidata-Lexemes","Simple-Wiktionary-Wiktextract"):
-    base_rows.append({"source":source,"sense_id":"s1","lemma":"Bank","pos":"Noun","example":"The bank closed today.",
-     "source_record_id":"r-"+source,"example_id":"e-"+source})
+    sid="Bank:noun:0" if source=="Simple-Wiktionary-Wiktextract" else "s1"
+   rid="Bank#0" if source=="Simple-Wiktionary-Wiktextract" else "r-"+source
+   base_rows.append({"source":source,"sense_id":sid,"lemma":"Bank","pos":"Noun","example":"The bank closed today.",
+     "source_record_id":rid,"example_id":"e-"+source})
    base.write_text("".join(json.dumps(x)+"\n" for x in base_rows),encoding="utf-8")
    dante_row={"source_sha256":"d"*64,"sense_id":"struct-sense","sense_id_kind":"project-generated-structural-id-not-upstream-id",
     "lemma":"Bank","pos":"noun","example_normalized":"A river bank is steep.","source_record_id":"dante-r1",
@@ -47,6 +49,7 @@ class NormalizationTests(unittest.TestCase):
    self.assertEqual(result["source_record_counts"]["DANTE"],1)
    self.assertEqual(next(r for r in rows if r["source"]=="DANTE")["sense_id_kind"],"project-generated-structural-id-not-upstream-id")
    self.assertEqual(next(r for r in rows if r["source"]=="Wikidata-Lexemes")["sense_id_kind"],"wikidata-sense-uri")
+   self.assertEqual(next(r for r in rows if r["source"]=="Simple-Wiktionary-Wiktextract")["sense_id_kind"],"project-generated-sense-array-ordinal")
    self.assertEqual(result["sources"]["DANTE"]["source_commit"],"commit")
 
  def test_rejects_dante_hash_mismatch(self):
