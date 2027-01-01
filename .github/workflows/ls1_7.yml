@@ -5,6 +5,7 @@ on:
       - main
     paths:
       - ".github/workflows/ls1_7.yml"
+      - "Phase_LS1_7/**"
   pull_request:
     paths:
       - "Phase_LS1_7/**"
