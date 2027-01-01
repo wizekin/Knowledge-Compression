@@ -354,17 +354,24 @@ def mcnemar_exact(left: list[dict], right: list[dict]) -> dict:
             right_only += 1
     n = left_only + right_only
     if n == 0:
-        p = 1.0
+        log_p = 0.0
     else:
+        # Stable log-space binomial tail:
+        # p = 2 * sum(C(n, i) / 2**n, i=0..min(b,c)).
         k = min(left_only, right_only)
-        term = 1
-        cumulative = 1
-        for i in range(k):
-            term = term * (n - i) // (i + 1)
-            cumulative += term
-        p = min(1.0, 2.0 * cumulative / (1 << n))
+        log_term = (math.lgamma(n + 1) - math.lgamma(k + 1)
+                    - math.lgamma(n - k + 1) - n * math.log(2.0))
+        log_sum = log_term
+        for i in range(k, 0, -1):
+            log_term += math.log(i) - math.log(n - i + 1)
+            high = max(log_sum, log_term)
+            low = min(log_sum, log_term)
+            log_sum = high + math.log1p(math.exp(low - high))
+        log_p = min(0.0, log_sum + math.log(2.0))
+    p = math.exp(log_p) if log_p > -745.0 else 0.0
     return {"left_correct_only": left_only, "right_correct_only": right_only,
             "discordant_pairs": n, "two_sided_exact_p": p,
+            "two_sided_exact_p_log10": log_p / math.log(10.0),
             "abstentions_count_incorrect": True}
 
 
