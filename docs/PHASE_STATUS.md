@@ -543,8 +543,5 @@ A fresh external acquisition/normalization run is required after the SPARQL Resu
 - Deterministic sampled exact-pointer retrieval matched 1,500/1,500 edges (100%). This is structural conformance against the same resource, not independent semantic accuracy, contextual word-sense disambiguation, entailment, or factual truth.
 - Source archive SHA-256: `8a53511788bc8c93192bb4abb27a9a0bc257cebe09bfece2a1f6b364d350fb20`. Built SQLite database SHA-256: `2834d13249eeadaa0580904dbd6349f5b5d701bd2a23aa1d26d28494a012e4d9`.
 
-
-## LS-1.16
-
-Implementation and production evaluation pending. See `Phase_LS1_16/README.md`. The pinned SemCor reannotation is a single-source external reference with inherited upstream labels; no project labels are created.
-\n\n| LS-1.15 | Integrated LS-1.12 predictions with LS-1.14 typed graph diagnostics | Production run 53278276989 succeeded after direct-execution repair; artifact 18457976103. |\n| LS-1.16 | Context-sensitive WSD on pinned SemCor/OEWN; deterministic MFS and gloss-Lesk baselines | Implementation and production evaluation pending; one-source external reference with inherited upstream labels. |
+| LS-1.15 | Integrated LS-1.12 predictions with LS-1.14 typed graph diagnostics | Production run 53278276989 succeeded after direct-execution repair; artifact 18457976103. |
+| LS-1.16 | Context-sensitive WSD on pinned SemCor/OEWN; deterministic MFS and gloss-Lesk baselines | Implementation and production evaluation pending; one-source external reference with inherited upstream labels. |
