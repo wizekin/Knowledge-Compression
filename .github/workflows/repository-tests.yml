@@ -23,6 +23,8 @@ jobs:
           python-version: "3.12"
       - name: Install pinned JPEG decoder for Phase 6
         run: python -m pip install Pillow==11.1.0
+      - name: Install pinned YAML parser for LS-1.16
+        run: python -m pip install PyYAML==6.0.2
       - name: Run repository-wide checks
         run: python scripts/run_repository_tests.py --report-dir output_test/repository-tests
       - name: Cache pinned Open English WordNet 2026 archive
