@@ -526,3 +526,11 @@ A fresh external acquisition/normalization run is required after the SPARQL Resu
 - The evaluator requires LS-1.12 prediction files to cover exactly the frozen LS-1.11 test IDs, then reports per-system metrics, per-source strata, paired exact McNemar comparisons, benchmark/prediction hashes, and slice-membership hashes.
 - **Not measured:** semantic-domain generalization and syntactic-construction ambiguity. The frozen LS-1.11 benchmark has no licensed, source-attributed domain labels or construction labels. POS/source family are not used as substitute domain labels.
 - No production result or test result is claimed until CI and the post-LS-1.12 production workflow complete.
+
+
+## LS-1.13 production result and LS-1.14 implementation — 2 January 2027
+
+- LS-1.13 production run 53275923162 completed successfully after PR #38 fixed the repository-root import path. Artifact `LS-1.13-generalization-evaluation` (ID 18455789993) contains the report and slice membership hashes; benchmark SHA-256 remains `4312cdec5feeb6f2856af22a88d616ce55a430387617df24cc6f3e783870673e`.
+- The frozen test set contains 83,894 pairs: 82,856 DANTE and 1,038 Simple English Wiktionary. The rare-sense frequency proxy selected all 83,894; the polysemous-lemma slice contained zero rows. These two strata do not support rare/common or polysemy comparisons. Source outputs are per-source strata for zero-shot lexical methods, not training-based source-held-out transfer. Semantic-domain and grammatical-construction labels remain unavailable.
+- Overall LS-1.12-derived results in LS-1.13: LS-1.2 coverage 3.08%, selective accuracy 62.62%; LS-1.3 coverage 40.60%, selective accuracy 51.47%; LS-1.5 coverage 3.05%, selective accuracy 62.59%. With abstentions counted as wrong, all-instance accuracy was 1.93%, 20.89%, and 1.91%, respectively. The validation majority baselines achieved 50% overall accuracy at 100% coverage. These are source-sense equality task results, not broad semantic understanding.
+- LS-1.14 implementation adds exact lemma/POS resolution, ambiguity-preserving seed senses, typed OEWN pointer traversal up to three hops, deterministic output, and sampled exact-pointer conformance. Its production result is pending; structural conformance against the same OEWN graph is not independent semantic accuracy.

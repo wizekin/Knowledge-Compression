@@ -6,9 +6,15 @@ Do the existing lexical-semantic methods retain performance on source-held-out l
 
 LS-1.13 reuses the frozen LS-1.11 benchmark and the untouched LS-1.12 predictions. It does not retrain, retune, or select a method using test labels.
 
+## Production result and evidence boundary
+
+The production report (Actions run 53275923162; artifact `LS-1.13-generalization-evaluation`) evaluated 83,894 held-out pairs. LS-1.2 coverage was 3.08% with 62.62% selective accuracy; LS-1.3 coverage was 40.60% with 51.47% selective accuracy; LS-1.5 coverage was 3.05% with 62.59% selective accuracy. Counting abstentions as wrong, all-instance accuracy was 1.93%, 20.89%, and 1.91%, respectively. The validation majority baselines achieved 50% overall accuracy at full coverage. These results describe the binary source-sense equality task only.
+
+The rare-sense proxy selected all 83,894 test pairs, so it does not separate rare from frequent cases. The polysemous-lemma slice contained zero rows, so no polysemy comparison is available. Per-source reports are source-stratified results for zero-shot lexical methods; because the methods are not trained on benchmark sources, these are not supervised source-held-out transfer experiments. Semantic-domain and grammatical-construction labels are absent. The high-/low-overlap slices are lexical stress subsets, not newly authored adversarial contexts.
+
 ## Implemented evaluation slices
 
-- **Source-held-out:** report each primary source separately. The LS methods are zero-shot lexical methods, not models trained on one source and fine-tuned on another; the report therefore calls this source-stratified zero-shot transfer, not supervised transfer learning.
+- **Source-stratified zero-shot:** report each primary source separately. The LS methods are not trained on benchmark sources; these are source-wise performance strata, not supervised transfer learning or a training-source holdout.
 - **Rare sense:** mark a test pair rare when at least one source sense ID has no more than five occurrences in the LS-1.11 training pairs for that source and lemma. This is a benchmark-frequency proxy, not a claim about true publisher frequency.
 - **Polysemous lemma:** use more than one distinct source sense ID for the lemma in training. This is lexical polysemy, not grammatical-construction ambiguity.
 - **High-overlap different-sense:** select the upper 10% by token-set Jaccard overlap among negative (different-source-sense) test pairs.

@@ -2,7 +2,7 @@
   "phase_id": "LS-1.13",
   "title": "Cross-source generalization and adversarial lexical-semantic evaluation",
   "phase": "LS-1.13",
-  "status": "Implementation in progress; deterministic source-held-out, rare-sense, polysemous-lemma, and lexical-overlap stress-slice evaluator added. Cross-domain labels are absent from LS-1.11 and are explicitly not inferred from POS or source family.",
+  "status": "Production evaluation completed (run 53275923162). Data limitations: rare-sense proxy selected all 83,894 test pairs; polysemous-lemma slice was empty; no semantic-domain or grammatical-construction labels are available. Source results are source-stratified zero-shot, not supervised source-held-out transfer.",
   "implementation_entrypoint": "Phase_LS1_13/build_generalization_report.py",
   "tests_dir": "Phase_LS1_13/tests",
   "run_command": ["python", "-m", "unittest", "discover", "-s", "Phase_LS1_13/tests", "-v"]
