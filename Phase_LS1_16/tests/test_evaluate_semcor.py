@@ -11,7 +11,7 @@ import yaml
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from Phase_LS1_16.evaluate_semcor import (
-    evaluate, load_semcor, split_document, validate_sentence, mcnemar, inventory_synset_id, inventory_synset_ids, score
+    evaluate, load_semcor, split_document, validate_sentence, mcnemar, inventory_synset_id, inventory_synset_ids, score, audit_gold_alignment
 )
 
 def doc_for(split):
@@ -65,6 +65,26 @@ class ContextualWSDTests(unittest.TestCase):
         self.assertEqual(report["multi_gold_instances"], 1)
         self.assertEqual(report["mfs"]["accuracy"], 1.0)
         self.assertEqual(report["gloss_lesk"]["accuracy"], 1.0)
+
+    def test_gold_alignment_audit_separates_missing_ids_from_lemma_mismatch(self):
+        rows = [
+            {"lemma":"bank","pos":"n","gold_synset_id":"oewn-00000001-n",
+             "gold_inventory_synset_ids":["noun:00000001"]},
+            {"lemma":"shore","pos":"n","gold_synset_id":"oewn-00000002-n",
+             "gold_inventory_synset_ids":["noun:00000002"]},
+            {"lemma":"river","pos":"v","gold_synset_id":"oewn-00000003-v",
+             "gold_inventory_synset_ids":["verb:00000003"]},
+        ]
+        inv = {
+            ("bank","n"):{"noun:00000001":{}},
+            ("shore","n"):{"noun:00000099":{}},
+            ("river","v"):{"verb:00000003":{}},
+        }
+        audit = audit_gold_alignment(rows, inv, {"noun:00000001","noun:00000002"})
+        self.assertEqual(audit["gold_id_found_anywhere_in_database"], 2)
+        self.assertEqual(audit["gold_id_absent_from_database"], 1)
+        self.assertEqual(audit["gold_id_found_but_not_associated_with_lemma_pos"], 1)
+        self.assertEqual(audit["by_pos"]["v"]["global_id_absent"], 1)
 
     def test_document_split_is_deterministic_and_complete(self):
         values={split_document("fiction_general/doc.yaml") for _ in range(5)}
