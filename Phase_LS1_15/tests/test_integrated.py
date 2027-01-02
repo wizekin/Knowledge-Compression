@@ -11,6 +11,7 @@ class IntegratedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             db = Path(folder) / "graph.sqlite"
             con = sqlite3.connect(db)
+            con.row_factory = sqlite3.Row
             con.executescript("""
                 CREATE TABLE synsets(synset_id TEXT PRIMARY KEY, pos TEXT, ss_type TEXT, gloss TEXT);
                 CREATE TABLE members(synset_id TEXT, lemma TEXT);
