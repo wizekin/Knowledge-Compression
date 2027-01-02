@@ -56,6 +56,10 @@ def make_fixture_archive(path: Path) -> str:
             + _index_line("happy", "a", ["00000012"])
         ),
         "dict/index.adv": "  WordNet test fixture\n",
+        "dict/index.sense": (
+            "bank%1:03:00:: 00000001 1 0\n"
+            "bank%1:17:00:: 00000002 2 0\n"
+        ),
         "dict/data.noun": (
             "  WordNet test fixture\n"
             + _data_line("00000001", "n", ["bank"], "a financial institution", [("@", "00000013", "n", "0000")])
@@ -91,6 +95,20 @@ def make_fixture_archive(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def make_fixture_yaml_archive(path: Path) -> str:
+    payload = """bank:
+  n:
+    sense:
+    - id: 'bank%1:03:00::'
+      synset: 00000001-n
+    - id: 'bank%1:17:00::'
+      synset: 00000002-n
+"""
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("src/yaml/entries-b.yaml", payload)
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 class LS1LexicalFoundationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -104,6 +122,22 @@ class LS1LexicalFoundationTests(unittest.TestCase):
     def tearDown(self):
         self.lexicon.close()
         self.temp.cleanup()
+
+
+    def test_stable_oewn_ids_are_mapped_to_wndb_storage_offsets(self):
+        yaml_archive = self.root / "fixture-yaml.zip"
+        yaml_digest = make_fixture_yaml_archive(yaml_archive)
+        build_database(
+            self.archive,
+            self.root / "alias-lexicon.sqlite",
+            expected_sha256=self.digest,
+            synset_yaml_zip=yaml_archive,
+            expected_yaml_sha256=yaml_digest,
+        )
+        with sqlite3.connect(self.root / "alias-lexicon.sqlite") as db:
+            aliases = dict(db.execute("SELECT alias_id, synset_id FROM synset_aliases"))
+        self.assertEqual(aliases["oewn-00000001-n"], "noun:00000001")
+        self.assertEqual(aliases["oewn-00000002-n"], "noun:00000002")
 
     def test_normalization_is_unicode_aware_and_non_destructive(self):
         self.assertEqual(normalize_lemma("  ＤＯＧ  "), "dog")

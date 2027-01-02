@@ -252,6 +252,7 @@ def patch_archive(tests_dir: Path) -> None:
 
     p01 = tests_dir / "test_01_documentation.py"
     s = p01.read_text(encoding="utf-8")
+    s = replace_once(s, '("Phase_LS1", 14)', '("Phase_LS1", 15)', "ls1-suite-count")
     old_manifest = '''def test_manifest_count_matches_automation_doc(self):
         """CLAIM[docs/AUTOMATION.md#L61]: 'As of 30 December 2026, there are 14 phase manifests'"""
         manifests = sorted(p.parent.name for p in REPO.glob("Phase_*/phase.json"))

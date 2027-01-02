@@ -2,5 +2,11 @@
   "phase_id": "Phase_LS1",
   "title": "Versioned Lexical Foundation",
   "tests_dir": "Phase_LS1/tests",
-  "run_command": ["python", "Phase_LS1/run_ls1.py"]
+  "run_command": [
+    "python",
+    "Phase_LS1/run_ls1.py"
+  ],
+  "requirements": [
+    "PyYAML==6.0.2"
+  ]
 }

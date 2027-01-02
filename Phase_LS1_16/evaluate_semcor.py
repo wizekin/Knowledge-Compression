@@ -26,23 +26,23 @@ def penn_to_oewn(pos):
 
 
 def inventory_synset_id(oewn_key):
- """Translate Global WordNet's oewn-offset-POS key to the local WNDB key.
+ """Validate and retain a stable Global WordNet synset identifier.
 
- The OEWN build stores synsets as <data-file>:<8-digit WordNet offset>,
- not as Global WordNet's oewn-<offset>-<POS> identifier.
+ The numeric component is an OEWN synset ID, not a WNDB byte offset.
+ A separately built, source-versioned alias table resolves it to the
+ local WNDB storage key.
  """
- match=re.fullmatch(r"oewn-(\d{8})-([navrs])",str(oewn_key))
+ match=re.fullmatch(r"oewn-(\d{8}-[navrs])",str(oewn_key))
  if not match: raise ValueError(f"unsupported OEWN synset key: {oewn_key!r}")
- offset,pos=match.groups()
- filename={"n":"noun","v":"verb","a":"adj","s":"adj","r":"adv"}[pos]
- return f"{filename}:{offset}"
+ return f"oewn-{match.group(1)}"
 
 
 def inventory_synset_ids(oewn_keys):
- """Return the complete normalized gold set for a possibly multi-key label."""
+ """Return stable source IDs for a possibly multi-key gold annotation."""
  parts=[part.strip() for part in str(oewn_keys).split(";")]
  if not parts or any(not part for part in parts): raise ValueError(f"malformed multi-key OEWN annotation: {oewn_keys!r}")
  return tuple(sorted({inventory_synset_id(part) for part in parts}))
+
 
 def words(text): return [x.casefold().replace("’","'") for x in TOKEN_RE.findall(text)]
 def validate_sentence(doc_id,sentence_id,item):
@@ -64,7 +64,7 @@ def validate_sentence(doc_id,sentence_id,item):
   if not lemma or pos is None: continue
   context=[normalize_lemma(str(x)) for j,x in enumerate(lemmas) if j!=index]
   context=[x for x in context if x and x not in STOP]
-  out.append({"document_id":doc_id,"sentence_id":sentence_id,"genre":doc_id.split("/",1)[0],"split":split_document(doc_id),"sentence":text,"target_index":index,"target_start":start,"target_end":end,"target_surface":text[start:end],"lemma":lemma,"pos":pos,"gold_synset_id":synset,"gold_inventory_synset_ids":list(inventory_synset_ids(synset)),"context_tokens":context})
+  out.append({"document_id":doc_id,"sentence_id":sentence_id,"genre":doc_id.split("/",1)[0],"split":split_document(doc_id),"sentence":text,"target_index":index,"target_start":start,"target_end":end,"target_surface":text[start:end],"lemma":lemma,"pos":pos,"gold_synset_id":synset,"gold_synset_aliases":list(inventory_synset_ids(synset)),"gold_inventory_synset_ids":list(inventory_synset_ids(synset)),"context_tokens":context})
  return out
 def load_semcor(root):
  files=sorted(root.rglob("*.yaml"))
@@ -85,32 +85,47 @@ def inventory(db):
   gloss=r["gloss"] or ""
   result[(r["lemma"],r["pos"])][r["synset_id"]]={"sense_order":r["sense_order"],"gloss_tokens":[x for x in words(gloss) if x not in STOP]}
  return result
-def audit_gold_alignment(rows, inventory_by_lemma_pos, database_synset_ids):
- """Separate global ID absence from lemma/POS association mismatch."""
+def audit_gold_alignment(rows, inventory_by_lemma_pos, database_synset_ids, alias_map):
+ """Audit stable source IDs separately from lemma/POS candidate association."""
  global_ids=set(database_synset_ids)
- summary={"test_annotations":len(rows),"gold_id_found_anywhere_in_database":0,
-          "gold_id_absent_from_database":0,"gold_id_found_but_not_associated_with_lemma_pos":0,
+ summary={"test_annotations":len(rows),"annotations_with_all_gold_aliases_mapped":0,
+          "annotations_with_unmapped_gold_aliases":0,"gold_aliases_mapped":0,
+          "gold_aliases_unmapped":0,"gold_id_found_anywhere_in_database":0,
+          "gold_id_absent_from_database":0,
+          "gold_id_found_but_not_associated_with_lemma_pos":0,
           "by_pos":{},"missing_id_examples":[]}
  by_pos=defaultdict(Counter)
  for row in rows:
-  gold=set(row["gold_inventory_synset_ids"])
-  global_match=bool(gold & global_ids)
-  local_match=bool(gold & set(inventory_by_lemma_pos.get((row["lemma"],row["pos"]),{})))
+  aliases=set(row.get("gold_synset_aliases",row.get("gold_inventory_synset_ids",[])))
+  mapped={alias_map[x] for x in aliases if x in alias_map}
+  unmapped=aliases-set(alias_map)
+  complete=not unmapped and len(mapped)==len(aliases)
+  global_match=complete and bool(mapped & global_ids)
+  local_match=global_match and bool(mapped & set(inventory_by_lemma_pos.get((row["lemma"],row["pos"]),{})))
   pos=row["pos"]
   by_pos[pos]["annotations"]+=1
+  by_pos[pos]["annotations_with_all_aliases_mapped"]+=int(complete)
+  by_pos[pos]["annotations_with_unmapped_aliases"]+=int(not complete)
+  by_pos[pos]["gold_aliases_mapped"]+=len(aliases & set(alias_map))
+  by_pos[pos]["gold_aliases_unmapped"]+=len(unmapped)
   by_pos[pos]["global_id_match"]+=int(global_match)
   by_pos[pos]["global_id_absent"]+=int(not global_match)
   by_pos[pos]["global_but_lemma_pos_mismatch"]+=int(global_match and not local_match)
-  if global_match: summary["gold_id_found_anywhere_in_database"]+=1
+  summary["gold_aliases_mapped"]+=len(aliases & set(alias_map))
+  summary["gold_aliases_unmapped"]+=len(unmapped)
+  if complete: summary["annotations_with_all_gold_aliases_mapped"]+=1
   else:
-   summary["gold_id_absent_from_database"]+=1
+   summary["annotations_with_unmapped_gold_aliases"]+=1
    if len(summary["missing_id_examples"])<25:
     summary["missing_id_examples"].append({"lemma":row["lemma"],"pos":pos,
-      "source_gold_key":row["gold_synset_id"],"normalized_gold_ids":sorted(gold)})
+      "source_gold_key":row["gold_synset_id"],"unmapped_aliases":sorted(unmapped)})
+  if global_match: summary["gold_id_found_anywhere_in_database"]+=1
+  else: summary["gold_id_absent_from_database"]+=1
   if global_match and not local_match:
    summary["gold_id_found_but_not_associated_with_lemma_pos"]+=1
  summary["by_pos"]={pos:dict(counts) for pos,counts in sorted(by_pos.items())}
  return summary
+
 
 def wilson(k,n):
  if not n:return None
@@ -120,6 +135,7 @@ def score(rows,inv,train_counts):
  evaluated=[]; excluded=Counter()
  for row in rows:
   key=(row["lemma"],row["pos"]); senses=inv.get(key,{})
+  if not row.get("gold_alias_mapping_complete",True):excluded["gold_synset_alias_mapping_incomplete"]+=1;continue
   if not senses:excluded["lemma_pos_missing_from_oewn"]+=1;continue
   if len(senses)<2:excluded["unambiguous_in_oewn"]+=1;continue
   gold_ids=set(row["gold_inventory_synset_ids"])
@@ -146,10 +162,17 @@ def evaluate(database,semcor_root,output_dir):
   if not metadata.get("resource","").startswith("Open English WordNet 2026"):raise ValueError("requires pinned Open English WordNet 2026 database")
   inv=inventory(db)
   database_synset_ids={r[0] for r in db.execute("SELECT synset_id FROM synsets")}
-  alignment_audit=audit_gold_alignment([r for r in rows if r["split"]=="test"],inv,database_synset_ids)
+  alias_map={r["alias_id"]:r["synset_id"] for r in db.execute("SELECT alias_id,synset_id FROM synset_aliases")}
+  if not alias_map:raise ValueError("OEWN database has no stable synset-ID alias map; refusing WNDB-offset comparison")
+  for row in rows:
+   source_aliases=row["gold_synset_aliases"]
+   mapped=[alias_map[x] for x in source_aliases if x in alias_map]
+   row["gold_inventory_synset_ids"]=sorted(set(mapped))
+   row["gold_alias_mapping_complete"]=len(mapped)==len(source_aliases)
+  alignment_audit=audit_gold_alignment([r for r in rows if r["split"]=="test"],inv,database_synset_ids,alias_map)
   counts=defaultdict(Counter)
   for r in rows:
-   if r["split"]=="train":
+   if r["split"]=="train" and r["gold_alias_mapping_complete"]:
     key=(r["lemma"],r["pos"]); available=[sid for sid in r["gold_inventory_synset_ids"] if sid in inv.get(key,{})]
     if available:
      weight=1.0/len(available)
@@ -161,7 +184,9 @@ def evaluate(database,semcor_root,output_dir):
   report={"format":"KC-LS116-CONTEXTUAL-WSD","version":"1.0.0","status":"completed" if test_report["evaluated_ambiguous_instances"]>0 else "invalid_zero_evaluation","source":source,
    "split":{"method":"SHA-256 document-level split; all sentences from a Brown document stay together","seed":SPLIT_SEED,"counts":{"train_annotations":len(train),"validation_annotations":len(dev),"test_annotations":len(test)},"documents_by_split":{s:len({r["document_id"] for r in rows if r["split"]==s}) for s in ("train","validation","test")}},
    "test":test_report,"gold_alignment_audit":alignment_audit,"by_pos":by_pos,"by_genre":by_genre,"paired_comparison":mcnemar(scored),
-   "oewn":{"resource":metadata.get("resource"),"database_sha256":sha256_file(database),"inventory_lemma_pos_count":len(inv)},
+   "oewn":{"resource":metadata.get("resource"),"database_sha256":sha256_file(database),"inventory_lemma_pos_count":len(inv),
+           "stable_synset_alias_count":len(alias_map),"synset_id_map_source":metadata.get("synset_id_map_source"),
+           "synset_id_map_sha256":metadata.get("synset_id_map_sha256")},
    "methods":{"mfs":"Most-frequent training synset for lemma/POS; ties use OEWN sense_order then synset ID.","gloss_lesk":"Maximum overlap between context lemmas excluding target and OEWN gloss; ties use training frequency, sense_order, then synset ID."},
    "interpretation_limits":["SemCor labels are inherited upstream; this project creates or adjudicates no labels.","One source family only: secondary external-reference evaluation, not the multi-source machine-labelled primary benchmark.","The deterministic document split is new for this phase, not an official SemCor split.","Only ambiguous lemma/POS items with an OEWN inventory and an in-inventory gold sense enter accuracy.","Lesk is a deterministic overlap baseline, not a learned contextual model.","Results do not establish broad semantic understanding or performance outside Brown Corpus domains."]}
  (output_dir/"ls116_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8")
