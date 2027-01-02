@@ -176,6 +176,16 @@ class ContextualWSDTests(unittest.TestCase):
         self.assertGreater(int(numerator),0)
         self.assertGreater(int(denominator),int(numerator))
 
+    def test_mcnemar_balanced_discordance_caps_two_sided_probability_at_one(self):
+        rows=[
+            {"mfs_prediction":"gold","lesk_prediction":"wrong","gold_synset_id":"gold"},
+            {"mfs_prediction":"gold","lesk_prediction":"wrong","gold_synset_id":"gold"},
+            {"mfs_prediction":"wrong","lesk_prediction":"gold","gold_synset_id":"gold"},
+            {"mfs_prediction":"wrong","lesk_prediction":"gold","gold_synset_id":"gold"},
+        ]
+        result=mcnemar(rows)
+        self.assertEqual(result["exact_two_sided_p"],1.0)
+        self.assertEqual(result["exact_two_sided_p_fraction"],"1/1")
     def test_mcnemar_identical_predictions(self):
         rows=[{"mfs_prediction":"s1","lesk_prediction":"s1","gold_synset_id":"s1","gold_inventory_synset_ids":["s1"]}]
         self.assertEqual(mcnemar(rows)["exact_two_sided_p"],1.0)
