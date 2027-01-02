@@ -161,7 +161,7 @@ def mcnemar(rows):
  numerator=1 if not n else min(denominator,2*sum(math.comb(n,k) for k in range(min(a,b)+1)))
  divisor=math.gcd(numerator,denominator)
  numerator//=divisor; denominator//=divisor
- log10_p=0.0 if not n else math.log10(numerator)-n*math.log10(2)
+ log10_p=0.0 if not n else math.log10(numerator)-math.log10(denominator)
  p_value=10.0**log10_p if log10_p>=-323.0 else None
  return {"mfs_only_correct":a,"lesk_only_correct":b,
          "exact_two_sided_p":p_value,
