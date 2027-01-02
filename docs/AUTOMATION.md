@@ -104,3 +104,6 @@ GitHub branch protection and required checks remain enabled. The repository sett
 
 
 LS-1.13 production evaluation succeeded on main after its package import path was fixed in PR #38. Its report records 83,894 test pairs, source-stratified results, a rare-sense proxy that selected all test pairs, an empty polysemous-lemma slice, and unavailable semantic-domain labels. LS-1.14 runs fixture tests on pull requests; main pushes and manual dispatch build the checksum-pinned OEWN 2026 SQLite resource, run typed relation retrieval probes, and upload the semantic-network report.
+
+
+LS-1.14 production run 53276398411 completed successfully and uploaded artifact `LS-1.14-semantic-network-evaluation` (ID 18457276629). The report records 107,535 synsets, 185,181 lexeme-sense links, 185,133 memberships, 337,692 typed relation edges, zero dangling targets, and 1,500/1,500 exact sampled pointer-retrieval matches. The 100% figure is same-resource structural conformance, not independent semantic accuracy.
