@@ -31,6 +31,8 @@ This page is the navigation index for implemented, historical, and planned phase
 | LS-1.14 | Typed OEWN semantic-relation network and deterministic one-to-three-hop retrieval, preserving ambiguous seed senses | Production run 53276398411 succeeded: 107,535 synsets, 337,692 typed relation edges, zero dangling targets, and 1,500/1,500 sampled pointer lookups matched. Structural conformance only, not independent semantic accuracy. | [README](../../Phase_LS1_14/README.md) · [implementation](../../Phase_LS1_14/build_semantic_network.py) · [manifest](../../Phase_LS1_14/phase.json) |
 | LS-1.15 | Integrated diagnostics joining LS-1.12 lexical predictions with LS-1.14 typed OEWN graph connectivity on the unchanged LS-1.11 test set | Implementation and production evaluation pending; graph features are diagnostic only and do not alter predictions or gold labels. | [README](../../Phase_LS1_15/README.md) · [evaluator](../../Phase_LS1_15/evaluate_integrated.py) · [manifest](../../Phase_LS1_15/phase.json) |
 
+| LS-1.16 | Context-sensitive single-occurrence WSD using pinned SemCor/OEWN annotations; MFS and gloss-overlap Lesk baselines | Implementation and production evaluation pending; inherited upstream labels, one-source external reference only. | [README](../../Phase_LS1_16/README.md) · [evaluator](../../Phase_LS1_16/evaluate_semcor.py) · [manifest](../../Phase_LS1_16/phase.json) |
+
 The lexical-semantic track is now the active priority. Compression-first Phase 7.2 work is paused until the system's ability to interpret and structure meaning has been improved and evaluated.
 
 ## Implemented and historical phases
