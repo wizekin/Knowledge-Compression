@@ -376,3 +376,8 @@ LS-1.14 exposes the typed pointer relations already present in the pinned OEWN 2
 The production report records the resource and database hashes, counts by relation type, dangling relation targets, and a deterministic sample of exact pointer-retrieval probes. The probe checks structural retrieval against edges from the same OEWN resource; it is not an independent semantic-accuracy benchmark. Multi-hop paths are navigational evidence, not automatically valid transitive entailments. No relation is inferred beyond the source pointers.
 
 The relation graph supplies candidate typed structures for later mathematical or nature-image path representations, but LS-1.14 does not encode forest images or demonstrate a visual storage advantage. See [LS-1.14 implementation](../Phase_LS1_14/README.md).
+
+
+## LS-1.15 — Integrated lexical-semantic evaluation
+
+LS-1.15 joins the frozen LS-1.11 benchmark, unchanged LS-1.12 predictions (LS-1.2/1.3/1.5), and the pinned OEWN semantic graph from LS-1.14. For each held-out pair it inspects predicted synset identity, direct typed relation presence, and directed reachability within three recorded edges. It reports availability and source/POS strata while preserving prediction and input hashes. Graph features remain diagnostic: no new classifier, test-set tuning, label changes, or semantic-accuracy claim is introduced. OEWN paths are resource-internal navigation evidence, not independent gold semantics or transitive entailments. Production results remain pending until the workflow succeeds and its artifact is inspected.
