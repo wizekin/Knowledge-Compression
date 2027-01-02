@@ -44,7 +44,7 @@ class ContextualWSDTests(unittest.TestCase):
         )
         item = sentence("process continues", ["process", "continue"], ["NN", "VBZ"], 0, keys)
         rows = validate_sentence("fiction_general/doc.yaml", "s1", item)
-        self.assertEqual(rows[0]["gold_inventory_synset_ids"], ["noun:00029976", "noun:01025762"])
+        self.assertEqual(rows[0]["gold_inventory_synset_ids"], ["oewn-00029976-n", "oewn-01025762-n"])
 
     def test_multi_gold_accuracy_accepts_either_aligned_sense(self):
         row = {
