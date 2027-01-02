@@ -1,0 +1,14 @@
+{
+  "phase_id": "LS-1.14",
+  "title": "Typed semantic connections and deterministic retrieval",
+  "phase": "LS-1.14",
+  "status": "Implementation in progress; typed OEWN relation traversal, ambiguity-preserving lemma lookup, bounded multi-hop retrieval, and deterministic pointer-conformance evaluation added.",
+  "implementation_entrypoint": "Phase_LS1_14/build_semantic_network.py",
+  "tests_dir": "Phase_LS1_14/tests",
+  "run_command": [
+    "python",
+    "Phase_LS1_14/run_ls114.py",
+    "--output-dir",
+    "Phase_LS1_14/output"
+  ]
+}
