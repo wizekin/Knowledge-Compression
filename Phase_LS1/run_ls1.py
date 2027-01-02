@@ -12,15 +12,15 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(ROOT))
 
-from build_lexicon import SOURCE_SHA256, SOURCE_URL, SOURCE_RELEASE, build_database
+from build_lexicon import (SOURCE_SHA256, SOURCE_URL, SOURCE_RELEASE, SOURCE_YAML_SHA256, SOURCE_YAML_URL, build_database)
 from lexicon import Lexicon, tokenize
 
 MINIMUM_COUNTS = {"distinct_lemma_pos_entries": 130_000, "synsets": 100_000, "relations": 300_000}
 
 
-def download_source(destination: Path) -> None:
+def download_source(destination: Path, url: str = SOURCE_URL, expected_sha256: str = SOURCE_SHA256) -> None:
     request = urllib.request.Request(
-        SOURCE_URL,
+        url,
         headers={"User-Agent": "Knowledge-Compression-LS1/1.0"},
     )
     digest = hashlib.sha256()
@@ -32,23 +32,27 @@ def download_source(destination: Path) -> None:
             output.write(chunk)
             digest.update(chunk)
     actual = digest.hexdigest()
-    if actual != SOURCE_SHA256:
+    if actual != expected_sha256:
         destination.unlink(missing_ok=True)
         raise ValueError(f"OEWN release asset SHA-256 mismatch: {actual}")
 
 
-def run(source_zip: Path | None = None, output_dir: Path | None = None) -> dict:
+def run(source_zip: Path | None = None, output_dir: Path | None = None, synset_yaml_zip: Path | None = None) -> dict:
     output_dir = output_dir or ROOT / "output"
     output_dir.mkdir(parents=True, exist_ok=True)
     database_path = output_dir / "lexicon.sqlite"
 
-    if source_zip is not None:
-        build = build_database(source_zip, database_path)
+    if source_zip is not None and synset_yaml_zip is not None:
+        build = build_database(source_zip, database_path, synset_yaml_zip=synset_yaml_zip)
     else:
         with tempfile.TemporaryDirectory(prefix="kc-ls1-") as temp:
-            archive_path = Path(temp) / "english-wordnet-2026.zip"
-            download_source(archive_path)
-            build = build_database(archive_path, database_path)
+            archive_path = source_zip or (Path(temp) / "english-wordnet-2026.zip")
+            yaml_archive_path = synset_yaml_zip or (Path(temp) / "english-wordnet-2026-yaml.zip")
+            if source_zip is None:
+                download_source(archive_path, SOURCE_URL, SOURCE_SHA256)
+            if synset_yaml_zip is None:
+                download_source(yaml_archive_path, SOURCE_YAML_URL, SOURCE_YAML_SHA256)
+            build = build_database(archive_path, database_path, synset_yaml_zip=yaml_archive_path)
 
     for key, minimum in MINIMUM_COUNTS.items():
         actual = build["counts"][key]
@@ -76,7 +80,7 @@ def run(source_zip: Path | None = None, output_dir: Path | None = None) -> dict:
             "phase": "LS-1",
             "title": "Versioned Lexical Foundation",
             "status": "completed",
-            "method": "deterministic import of a checksum-pinned Open English WordNet 2026 WNDB release into SQLite",
+            "method": "deterministic import of checksum-pinned OEWN 2026 WNDB plus its matching YAML source; stable synset IDs are bridged to WNDB storage offsets by lexical-entry sense order",
             "source": build["source"],
             "publisher_reported_core_coverage": {
                 "words": 136018, "synsets": 107535, "relations": 348517,
@@ -102,7 +106,7 @@ def run(source_zip: Path | None = None, output_dir: Path | None = None) -> dict:
                 "sense_handling": "all senses returned separately with sense-specific synset IDs and glosses",
                 "synonyms": "same-synset members only; not assumed universally interchangeable",
                 "lexical_relations": "raw WordNet pointer symbol, normalized relation label, target synset and lexical source/target field retained",
-                "provenance": "source release tag, URL, archive SHA-256 and license metadata recorded in SQLite and this report",
+                "provenance": "WNDB and YAML source release tags, URLs, SHA-256 digests and license metadata recorded in SQLite and this report; stable OEWN synset IDs are preserved as aliases",
             },
             "sample_lookups": samples,
             "tokenization_probe": {
@@ -138,9 +142,10 @@ def _sha256(path: Path) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build the LS-1 OEWN lexical database and report.")
     parser.add_argument("--source-zip", type=Path, help="Use an existing OEWN 2026 WNDB archive.")
+    parser.add_argument("--synset-yaml-zip", type=Path, help="Use the matching OEWN 2026 YAML source archive.")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "output")
     args = parser.parse_args()
-    report = run(args.source_zip, args.output_dir)
+    report = run(args.source_zip, args.output_dir, args.synset_yaml_zip)
     print(json.dumps({
         "phase": report["phase"],
         "status": report["status"],
