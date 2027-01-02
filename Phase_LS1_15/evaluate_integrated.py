@@ -211,7 +211,7 @@ def evaluate(benchmark: Path, qualification: Path, predictions_dir: Path,
             system: {"sha256": sha256_file(predictions_dir / f"{system}.jsonl")}
             for system in SYSTEMS
         },
-        "oe wn_database_sha256": sha256_file(database),
+        "oewn_database_sha256": sha256_file(database),
         "oe wn_resource": metadata.get("resource"),
         "systems": per_system,
         "interpretation": {
