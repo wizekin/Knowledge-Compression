@@ -50,3 +50,6 @@ The repository contains a repository-wide pull-request test workflow (`repositor
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+
+The active lexical-semantic sequence now includes LS-1.15, an integrated diagnostic that joins existing lexical predictions with typed OEWN graph connectivity. It does not alter predictions or claim independent semantic accuracy; see [LS-1.15](Phase_LS1_15/README.md).
