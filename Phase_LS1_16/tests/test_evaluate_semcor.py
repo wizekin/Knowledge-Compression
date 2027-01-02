@@ -1,0 +1,91 @@
+import json
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT))
+from Phase_LS1_16.evaluate_semcor import (
+    evaluate, load_semcor, split_document, validate_sentence, mcnemar
+)
+
+def doc_for(split):
+    for i in range(10000):
+        name=f"doc{i:05d}.yaml"
+        if split_document("fiction_general/"+name)==split:
+            return name
+    raise AssertionError("could not construct split fixture")
+
+def sentence(text, lemmas, poses, target_index, synset):
+    tokens=[]; cursor=0
+    for token in text.split():
+        start=text.index(token,cursor); end=start+len(token); tokens.append([start,end]); cursor=end
+    return {"text":text,"tokens":tokens,"lemmas":lemmas,"pos":poses,"oewn_key":[[target_index,synset]]}
+
+class ContextualWSDTests(unittest.TestCase):
+    def test_document_split_is_deterministic_and_complete(self):
+        values={split_document("fiction_general/doc.yaml") for _ in range(5)}
+        self.assertEqual(len(values),1)
+        self.assertIn(values.pop(),{"train","validation","test"})
+
+    def test_penn_pos_and_context_exclusion(self):
+        item=sentence("river bank erodes","river bank erode".split(),["NN","NN","VBZ"],1,"oewn-0002-n")
+        rows=validate_sentence("fiction_general/doc.yaml","s1",item)
+        self.assertEqual(rows[0]["pos"],"n")
+        self.assertNotIn("bank",rows[0]["context_tokens"])
+        self.assertEqual(rows[0]["target_surface"],"bank")
+
+    def test_invalid_annotation_offset_fails_closed(self):
+        item={"text":"bank","tokens":[[0,99]],"lemmas":["bank"],"pos":["NN"],"oewn_key":[[0,"oewn-0001-n"]]}
+        with self.assertRaises(ValueError):
+            validate_sentence("fiction_general/doc.yaml","s1",item)
+
+    def test_end_to_end_mfs_and_gloss_lesk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); data=root/"semcor"; genre=data/"fiction_general"; genre.mkdir(parents=True)
+            train_name=doc_for("train"); test_name=doc_for("test")
+            train_sentences={}
+            for i in range(3):
+                train_sentences[f"tr{i}"]=sentence("bank money deposit","bank money deposit".split(),["NN","NN","NN"],0,"oewn-0001-n")
+            train_sentences["tr3"]=sentence("river bank shore","river bank shore".split(),["NN","NN","NN"],1,"oewn-0002-n")
+            test_sentences={"te0":sentence("river bank shore","river bank shore".split(),["NN","NN","NN"],1,"oewn-0002-n")}
+            for name,docs in ((train_name,train_sentences),(test_name,test_sentences)):
+                payload={"_meta":{"text":{"type":"characters"},"tokens":{"type":"span","base":"text"},"lemmas":{"type":"seq","base":"tokens","data":"string"},"pos":{"type":"seq","base":"tokens","data":"string"},"oewn_key":{"type":"element","base":"tokens","data":"string"}},**docs}
+                (genre/name).write_text(yaml.safe_dump(payload,sort_keys=False),encoding="utf-8")
+            dbpath=root/"lexicon.sqlite"
+            with sqlite3.connect(dbpath) as db:
+                db.executescript("""
+                CREATE TABLE metadata(key TEXT,value TEXT);
+                CREATE TABLE synsets(synset_id TEXT PRIMARY KEY,pos TEXT,gloss TEXT);
+                CREATE TABLE lexemes(lemma TEXT,pos TEXT,sense_order INTEGER,synset_id TEXT);
+                INSERT INTO metadata VALUES('resource','Open English WordNet 2026 core test fixture');
+                INSERT INTO synsets VALUES('oewn-0001-n','n','financial institution deposit money');
+                INSERT INTO synsets VALUES('oewn-0002-n','n','river edge shore land');
+                INSERT INTO lexemes VALUES('bank','n',1,'oewn-0001-n');
+                INSERT INTO lexemes VALUES('bank','n',2,'oewn-0002-n');
+                """)
+            report=evaluate(dbpath,data,root/"out")
+            self.assertEqual(report["status"],"completed")
+            self.assertEqual(report["test"]["mfs"]["instances"],1)
+            self.assertEqual(report["test"]["mfs"]["correct"],0)
+            self.assertEqual(report["test"]["gloss_lesk"]["correct"],1)
+            self.assertTrue((root/"out"/"ls116_report.json").is_file())
+
+    def test_mcnemar_identical_predictions(self):
+        rows=[{"mfs_prediction":"s1","lesk_prediction":"s1","gold_synset_id":"s1"}]
+        self.assertEqual(mcnemar(rows)["exact_two_sided_p"],1.0)
+
+    def test_direct_script_help_from_unrelated_directory(self):
+        script=ROOT/"Phase_LS1_16"/"evaluate_semcor.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            result=subprocess.run([sys.executable,str(script),"--help"],cwd=tmp,capture_output=True,text=True,timeout=30)
+        self.assertEqual(result.returncode,0,msg=result.stderr)
+        self.assertIn("--semcor-root",result.stdout)
+
+if __name__=="__main__":
+    unittest.main()
