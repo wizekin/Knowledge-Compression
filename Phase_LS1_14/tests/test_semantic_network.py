@@ -119,6 +119,10 @@ class SemanticNetworkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 retrieve_from_synset(connection, "n:0001", limit=0)
 
+    def test_production_report_rejects_unpinned_fixture_resource(self):
+        with self.assertRaises(ValueError):
+            build_report(self.database, self.root / "strict", require_official_source=True)
+
     def test_report_records_source_and_pointer_conformance(self):
         output = self.root / "out"
         report = build_report(
