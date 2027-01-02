@@ -65,7 +65,7 @@ jobs:
             echo "::error::Provide a successful LS-1.12 production run ID."
             exit 1
           fi
-          gh run view "${source_run_id}" --repo "${GH_REPO}" --json conclusion,headBranch,event --jq 'select(.conclusion == "success" and .headBranch == "main" and .event == "workflow_run" or .event == "push")' >/dev/null
+          gh run view "${source_run_id}" --repo "${GH_REPO}" --json conclusion,headBranch,event --jq 'select(.conclusion == "success" and .headBranch == "main" and (.event == "workflow_run" or .event == "push")) | .conclusion' | grep -qx success
           echo "source_run_id=${source_run_id}" >> "${GITHUB_OUTPUT}"
       - name: Select successful LS-1.11 benchmark run
         id: benchmark-run
