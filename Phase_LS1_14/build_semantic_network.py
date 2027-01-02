@@ -351,18 +351,15 @@ def build_report(
         }
     report_path = output_dir / "semantic_network_report.json"
     report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    sample_query = retrieve(
-        connection_for_query(database), "bank", relation_types={"hypernym", "hyponym"},
-        max_depth=1, limit=20,
-    )
+    with connect_database(database) as query_connection:
+        sample_query = retrieve(
+            query_connection, "bank", relation_types={"hypernym", "hyponym"},
+            max_depth=1, limit=20,
+        )
     (output_dir / "sample_query_bank.json").write_text(
         json.dumps(sample_query, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     return report
-
-
-def connection_for_query(database: Path) -> sqlite3.Connection:
-    return connect_database(database)
 
 
 def main() -> None:
