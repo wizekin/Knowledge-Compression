@@ -115,7 +115,7 @@ class GeneralizationSliceTests(unittest.TestCase):
             {"id": "c", "surface_jaccard": 0.2},
         ]
         self.assertEqual(
-            [r["id"] for r in stable_tail(values, largest=True, fraction=0.34)],
+            [r["id"] for r in stable_tail(values, largest=True, fraction=0.33)],
             ["b"],
         )
 
