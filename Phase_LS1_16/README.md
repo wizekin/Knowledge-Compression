@@ -22,9 +22,9 @@ The source annotations identify senses by stable OEWN synset IDs such as `oewn-0
 
 ## Split and leakage policy
 
-All sentences from a Brown Corpus document remain in one split. A fixed SHA-256 hash of the document path and declared seed assigns documents to 80% train, 10% validation and 10% test. This split is deterministic and is not an official SemCor split. Test labels are never used to build training sense frequencies. Candidate senses and glosses come from the pinned OEWN database, not test annotations.
+All sentences from a Brown Corpus document remain in one split. A fixed SHA-256 hash of the document path and declared seed assigns documents to 80% train, 10% validation and 10% test. This split is deterministic and is not an official SemCor split. Test labels are never used to build training sense frequencies. Candidate senses and glosses come from the pinned OEWN database, not test annotations. The validation documents are reserved and unused in this fixed-baseline phase; no tuning or model selection is performed.
 
-Only ambiguous lemma/POS occurrences with a matching OEWN inventory and an in-inventory gold synset enter the primary accuracy denominator. Unambiguous and out-of-inventory counts are reported separately. The report also audits every test gold ID against the complete database synset table, distinguishing IDs absent globally from IDs present globally but not linked to the annotated lemma/POS. This is necessary because a non-zero matched count alone does not establish adequate inventory alignment.
+Only ambiguous lemma/POS occurrences with a matching OEWN inventory and an in-inventory gold synset enter the primary accuracy denominator. Unambiguous and out-of-inventory counts are reported separately. The report audits source-alias completeness separately from database presence and lemma/POS association. An annotation with an unmapped alias is classified as unresolved due to that alias, not falsely counted as an ID absent from the database; unmapped alias frequencies are retained for diagnosis. This is necessary because a non-zero matched count alone does not establish adequate inventory alignment.
 
 ## Methods and metrics
 
@@ -64,9 +64,9 @@ The full-resource evaluation completed successfully using the pinned SemCor comm
 | Gold senses seen in training | 19,531 |
 | Gold senses unseen in training | 1,958 |
 
-The paired comparison recorded 3,698 MFS-only correct cases and 1,025 Lesk-only correct cases (exact two-sided McNemar p reported as 0.0 by the evaluator). MFS is the stronger of these two baselines on this split; this is not evidence that a learned contextual model has been developed.
+The paired comparison recorded 3,698 MFS-only correct cases and 1,025 Lesk-only correct cases. The original floating-point McNemar field underflowed to 0.0; the follow-up evaluator repair now preserves the exact rational probability and its base-10 logarithm instead of reporting an underflowed zero. MFS is the stronger of these two baselines on this split; this is not evidence that a learned contextual model has been developed.
 
-The stable-ID alignment audit found all gold aliases mapped for 26,108/26,311 test annotations (99.23%); 203 annotations had at least one unmapped gold alias and were excluded. Seven annotations had a mapped gold synset absent from the OEWN inventory and six had no matching lemma/POS inventory. A further 16 annotations had at least one mapped gold ID not associated with the annotated lemma/POS; multi-gold alternatives and candidate matching are handled by the evaluator. The full report retains POS- and Brown-genre breakdowns, source hashes, and exclusion counts.
+The stable-ID alignment audit found all gold aliases mapped for 26,108/26,311 test annotations (99.23%); 203 annotations had at least one unmapped gold alias and were excluded. Seven annotations had a mapped gold synset absent from the OEWN inventory and six had no matching lemma/POS inventory. A further 16 annotations had at least one mapped gold ID not associated with the annotated lemma/POS; multi-gold alternatives and candidate matching are handled by the evaluator. The full report retains POS- and Brown-genre breakdowns, source hashes, exclusion counts, and the frequency of each unmapped source alias. The validation split is recorded for reproducibility but is not used by either fixed baseline.
 
 SemCor source tree SHA-256: `52b286a7d96cc64ea437b0a2d510fb557cb1cf1cbbc144d95983f3ae032b68ea`.  
 OEWN database SHA-256: `43af28d173ca974c4a7c5bee79e68a8bc3d103b48fbb6ddac91ab5e56e84ddf6`.  

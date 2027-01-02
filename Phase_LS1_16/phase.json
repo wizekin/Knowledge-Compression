@@ -2,7 +2,7 @@
   "phase_id": "LS-1.16",
   "title": "Context-sensitive word-sense evaluation",
   "phase": "LS-1.16",
-  "status": "Complete for the bounded SemCor/OEWN contextual-WSD baseline evaluation; production run 53288819786 succeeded. MFS 64.78%, gloss-Lesk 52.34% on 21,489/26,311 held-out test annotations; alignment audit and limitations documented.",
+  "status": "Production baseline evaluation completed; follow-up audit and exact-statistics corrections implemented and covered by unit tests. Awaiting rerun of full production evaluation against pinned resources.",
   "implementation_entrypoint": "Phase_LS1_16/evaluate_semcor.py",
   "tests_dir": "Phase_LS1_16/tests",
   "requirements": [

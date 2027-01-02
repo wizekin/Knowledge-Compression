@@ -146,6 +146,46 @@ class ContextualWSDTests(unittest.TestCase):
             self.assertEqual(report["test"]["gloss_lesk"]["correct"],1)
             self.assertTrue((root/"out"/"ls116_report.json").is_file())
 
+    def test_unmapped_gold_aliases_are_not_misreported_as_absent_database_ids(self):
+        rows=[{
+            "lemma":"bank","pos":"n","gold_synset_id":"oewn-00000001-n;oewn-99999999-n",
+            "gold_synset_aliases":["oewn-00000001-n","oewn-99999999-n"],
+        }]
+        audit=audit_gold_alignment(
+            rows,
+            {("bank","n"):{"noun:00000001":{}}},
+            {"noun:00000001"},
+            {"oewn-00000001-n":"noun:00000001"},
+        )
+        self.assertEqual(audit["annotations_with_unmapped_gold_aliases"],1)
+        self.assertEqual(audit["gold_id_not_resolved_due_to_unmapped_alias"],1)
+        self.assertEqual(audit["gold_id_absent_from_database"],0)
+        self.assertEqual(audit["gold_id_found_anywhere_in_database"],0)
+        self.assertEqual(audit["unmapped_alias_frequency"],{"oewn-99999999-n":1})
+        self.assertEqual(audit["by_pos"]["n"]["global_id_unresolved_due_to_unmapped_alias"],1)
+
+    def test_mcnemar_preserves_exact_probability_when_float_underflows(self):
+        rows=[]
+        rows.extend({"mfs_prediction":"gold","lesk_prediction":"wrong","gold_synset_id":"gold"} for _ in range(3698))
+        rows.extend({"mfs_prediction":"wrong","lesk_prediction":"gold","gold_synset_id":"gold"} for _ in range(1025))
+        result=mcnemar(rows)
+        self.assertIsNone(result["exact_two_sided_p"])
+        self.assertTrue(result["float_p_value_underflow"])
+        self.assertLess(result["log10_exact_two_sided_p"],-300)
+        numerator,denominator=result["exact_two_sided_p_fraction"].split("/")
+        self.assertGreater(int(numerator),0)
+        self.assertGreater(int(denominator),int(numerator))
+
+    def test_mcnemar_balanced_discordance_caps_two_sided_probability_at_one(self):
+        rows=[
+            {"mfs_prediction":"gold","lesk_prediction":"wrong","gold_synset_id":"gold"},
+            {"mfs_prediction":"gold","lesk_prediction":"wrong","gold_synset_id":"gold"},
+            {"mfs_prediction":"wrong","lesk_prediction":"gold","gold_synset_id":"gold"},
+            {"mfs_prediction":"wrong","lesk_prediction":"gold","gold_synset_id":"gold"},
+        ]
+        result=mcnemar(rows)
+        self.assertEqual(result["exact_two_sided_p"],1.0)
+        self.assertEqual(result["exact_two_sided_p_fraction"],"1/1")
     def test_mcnemar_identical_predictions(self):
         rows=[{"mfs_prediction":"s1","lesk_prediction":"s1","gold_synset_id":"s1","gold_inventory_synset_ids":["s1"]}]
         self.assertEqual(mcnemar(rows)["exact_two_sided_p"],1.0)

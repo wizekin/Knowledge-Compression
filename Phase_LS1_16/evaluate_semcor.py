@@ -86,15 +86,16 @@ def inventory(db):
   result[(r["lemma"],r["pos"])][r["synset_id"]]={"sense_order":r["sense_order"],"gloss_tokens":[x for x in words(gloss) if x not in STOP]}
  return result
 def audit_gold_alignment(rows, inventory_by_lemma_pos, database_synset_ids, alias_map):
- """Audit stable source IDs separately from lemma/POS candidate association."""
+ """Audit source-ID mapping, database presence and lemma/POS association separately."""
  global_ids=set(database_synset_ids)
  summary={"test_annotations":len(rows),"annotations_with_all_gold_aliases_mapped":0,
           "annotations_with_unmapped_gold_aliases":0,"gold_aliases_mapped":0,
           "gold_aliases_unmapped":0,"gold_id_found_anywhere_in_database":0,
           "gold_id_absent_from_database":0,
+          "gold_id_not_resolved_due_to_unmapped_alias":0,
           "gold_id_found_but_not_associated_with_lemma_pos":0,
-          "by_pos":{},"missing_id_examples":[]}
- by_pos=defaultdict(Counter)
+          "unmapped_alias_frequency":{},"by_pos":{},"missing_id_examples":[]}
+ by_pos=defaultdict(Counter); unmapped_frequency=Counter()
  for row in rows:
   aliases=set(row.get("gold_synset_aliases",row.get("gold_inventory_synset_ids",[])))
   mapped={alias_map[x] for x in aliases if x in alias_map}
@@ -109,23 +110,26 @@ def audit_gold_alignment(rows, inventory_by_lemma_pos, database_synset_ids, alia
   by_pos[pos]["gold_aliases_mapped"]+=len(aliases & set(alias_map))
   by_pos[pos]["gold_aliases_unmapped"]+=len(unmapped)
   by_pos[pos]["global_id_match"]+=int(global_match)
-  by_pos[pos]["global_id_absent"]+=int(not global_match)
+  by_pos[pos]["global_id_absent"]+=int(complete and not global_match)
+  by_pos[pos]["global_id_unresolved_due_to_unmapped_alias"]+=int(not complete)
   by_pos[pos]["global_but_lemma_pos_mismatch"]+=int(global_match and not local_match)
   summary["gold_aliases_mapped"]+=len(aliases & set(alias_map))
   summary["gold_aliases_unmapped"]+=len(unmapped)
   if complete: summary["annotations_with_all_gold_aliases_mapped"]+=1
   else:
    summary["annotations_with_unmapped_gold_aliases"]+=1
+   summary["gold_id_not_resolved_due_to_unmapped_alias"]+=1
+   unmapped_frequency.update(unmapped)
    if len(summary["missing_id_examples"])<25:
     summary["missing_id_examples"].append({"lemma":row["lemma"],"pos":pos,
       "source_gold_key":row["gold_synset_id"],"unmapped_aliases":sorted(unmapped)})
   if global_match: summary["gold_id_found_anywhere_in_database"]+=1
-  else: summary["gold_id_absent_from_database"]+=1
+  elif complete: summary["gold_id_absent_from_database"]+=1
   if global_match and not local_match:
    summary["gold_id_found_but_not_associated_with_lemma_pos"]+=1
+ summary["unmapped_alias_frequency"]=dict(sorted(unmapped_frequency.items()))
  summary["by_pos"]={pos:dict(counts) for pos,counts in sorted(by_pos.items())}
  return summary
-
 
 def wilson(k,n):
  if not n:return None
@@ -151,9 +155,19 @@ def score(rows,inv,train_counts):
  return {"input_instances":len(rows),"evaluated_ambiguous_instances":len(evaluated),"multi_gold_instances":sum(len(x["gold_inventory_synset_ids"])>1 for x in evaluated),"excluded":dict(sorted(excluded.items())),"gold_sense_seen_in_training":sum(x["gold_seen_in_training"] for x in evaluated),"gold_sense_unseen_in_training":sum(not x["gold_seen_in_training"] for x in evaluated),"mfs":metric("mfs_prediction"),"gloss_lesk":metric("lesk_prediction")},evaluated
 def mcnemar(rows):
  a=sum(x["mfs_prediction"] in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) and x["lesk_prediction"] not in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) for x in rows)
- b=sum(x["mfs_prediction"] not in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) and x["lesk_prediction"] in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) for x in rows);n=a+b
- p=1.0 if not n else min(1.0,2*sum(math.comb(n,k) for k in range(min(a,b)+1))/(2**n))
- return {"mfs_only_correct":a,"lesk_only_correct":b,"exact_two_sided_p":p}
+ b=sum(x["mfs_prediction"] not in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) and x["lesk_prediction"] in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) for x in rows)
+ n=a+b
+ denominator=1 if not n else 1<<n
+ numerator=1 if not n else min(denominator,2*sum(math.comb(n,k) for k in range(min(a,b)+1)))
+ divisor=math.gcd(numerator,denominator)
+ numerator//=divisor; denominator//=divisor
+ log10_p=0.0 if not n else math.log10(numerator)-math.log10(denominator)
+ p_value=10.0**log10_p if log10_p>=-323.0 else None
+ return {"mfs_only_correct":a,"lesk_only_correct":b,
+         "exact_two_sided_p":p_value,
+         "exact_two_sided_p_fraction":f"{numerator}/{denominator}",
+         "log10_exact_two_sided_p":log10_p,
+         "float_p_value_underflow":p_value is None}
 def evaluate(database,semcor_root,output_dir):
  rows,source=load_semcor(semcor_root);output_dir.mkdir(parents=True,exist_ok=True)
  with sqlite3.connect(str(database)) as db:
@@ -182,7 +196,7 @@ def evaluate(database,semcor_root,output_dir):
   by_pos={p:score([r for r in test if r["pos"]==p],inv,counts)[0] for p in sorted({r["pos"] for r in test})}
   by_genre={g:score([r for r in test if r["genre"]==g],inv,counts)[0] for g in sorted({r["genre"] for r in test})}
   report={"format":"KC-LS116-CONTEXTUAL-WSD","version":"1.0.0","status":"completed" if test_report["evaluated_ambiguous_instances"]>0 else "invalid_zero_evaluation","source":source,
-   "split":{"method":"SHA-256 document-level split; all sentences from a Brown document stay together","seed":SPLIT_SEED,"counts":{"train_annotations":len(train),"validation_annotations":len(dev),"test_annotations":len(test)},"documents_by_split":{s:len({r["document_id"] for r in rows if r["split"]==s}) for s in ("train","validation","test")}},
+   "split":{"method":"SHA-256 document-level split; all sentences from a Brown document stay together","seed":SPLIT_SEED,"counts":{"train_annotations":len(train),"validation_annotations":len(dev),"test_annotations":len(test),"validation_role":"reserved holdout; not used for tuning or model selection in this fixed-baseline evaluation"},"documents_by_split":{s:len({r["document_id"] for r in rows if r["split"]==s}) for s in ("train","validation","test")}},
    "test":test_report,"gold_alignment_audit":alignment_audit,"by_pos":by_pos,"by_genre":by_genre,"paired_comparison":mcnemar(scored),
    "oewn":{"resource":metadata.get("resource"),"database_sha256":sha256_file(database),"inventory_lemma_pos_count":len(inv),
            "stable_synset_alias_count":len(alias_map),"synset_id_map_source":metadata.get("synset_id_map_source"),
