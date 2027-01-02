@@ -79,11 +79,13 @@ class SemanticNetworkTests(unittest.TestCase):
 
     def test_ambiguous_lemma_preserves_all_senses(self):
         with sqlite3.connect(self.database) as connection:
+            connection.row_factory = sqlite3.Row
             seeds = resolve_seed_synsets(connection, "BANK", "noun")
         self.assertEqual([item["synset_id"] for item in seeds], ["n:0001", "n:0002"])
 
     def test_typed_direct_retrieval_filters_relation(self):
         with sqlite3.connect(self.database) as connection:
+            connection.row_factory = sqlite3.Row
             results = retrieve(
                 connection, "bank", "n", {"hypernym"}, max_depth=1, limit=20
             )
@@ -94,6 +96,7 @@ class SemanticNetworkTests(unittest.TestCase):
 
     def test_two_hop_retrieval_preserves_typed_path(self):
         with sqlite3.connect(self.database) as connection:
+            connection.row_factory = sqlite3.Row
             results = retrieve_from_synset(
                 connection, "n:0001", {"hypernym"}, max_depth=2, limit=20
             )
@@ -103,12 +106,14 @@ class SemanticNetworkTests(unittest.TestCase):
 
     def test_unknown_lemma_returns_no_seed_or_results(self):
         with sqlite3.connect(self.database) as connection:
+            connection.row_factory = sqlite3.Row
             results = retrieve(connection, "unlisted-term")
         self.assertEqual(results["seed_sense_count"], 0)
         self.assertEqual(results["results"], [])
 
     def test_depth_and_limit_are_bounded(self):
         with sqlite3.connect(self.database) as connection:
+            connection.row_factory = sqlite3.Row
             with self.assertRaises(ValueError):
                 retrieve_from_synset(connection, "n:0001", max_depth=4)
             with self.assertRaises(ValueError):
