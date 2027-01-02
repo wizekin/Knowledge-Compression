@@ -1,0 +1,110 @@
+name: LS-1.15 — Integrated lexical-semantic evaluation
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ls1_15.yml"
+      - "Phase_LS1_15/**"
+      - "Phase_LS1_12/**"
+      - "Phase_LS1_14/**"
+  workflow_run:
+    workflows: ["LS-1.12 — Primary benchmark evaluation"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful LS-1.12 production Actions run ID
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile LS-1.15
+        run: python -m py_compile Phase_LS1_15/evaluate_integrated.py
+      - name: Run LS-1.15 tests
+        run: python -m unittest discover -s Phase_LS1_15/tests -v
+
+  integrated-evaluation:
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Select successful LS-1.12 production run
+        id: source
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
+          INPUT_RUN_ID: ${{ inputs.source_run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "workflow_run" ]; then
+            source_run_id="${UPSTREAM_RUN_ID}"
+          else
+            source_run_id="${INPUT_RUN_ID}"
+          fi
+          if [ -z "${source_run_id}" ]; then
+            echo "::error::Provide a successful LS-1.12 production run ID."
+            exit 1
+          fi
+          gh run view "${source_run_id}" --repo "${GH_REPO}" --json conclusion,headBranch,event --jq 'select(.conclusion == "success" and .headBranch == "main" and .event == "workflow_run" or .event == "push")' >/dev/null
+          echo "source_run_id=${source_run_id}" >> "${GITHUB_OUTPUT}"
+      - name: Select successful LS-1.11 benchmark run
+        id: benchmark-run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          run_id="$(gh run list --repo "${GH_REPO}" --workflow ls1_11.yml --branch main --status success --limit 20 --json databaseId,headBranch,event --jq '[.[] | select(.headBranch == "main" and .event == "push")][0].databaseId // empty')"
+          test -n "${run_id}" || { echo "::error::No successful LS-1.11 main production run."; exit 1; }
+          echo "run_id=${run_id}" >> "${GITHUB_OUTPUT}"
+      - name: Download frozen LS-1.11 benchmark
+        uses: actions/download-artifact@v4
+        with:
+          name: LS-1.11-source-qualified-benchmark
+          run-id: ${{ steps.benchmark-run.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ls111-artifact
+      - name: Download LS-1.12 predictions
+        uses: actions/download-artifact@v4
+        with:
+          name: LS-1.12-primary-evaluation
+          run-id: ${{ steps.source.outputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ls112-artifact
+      - name: Build pinned OEWN lexical database
+        run: python Phase_LS1/run_ls1.py
+      - name: Run integrated evaluation
+        run: |
+          python Phase_LS1_15/evaluate_integrated.py \
+            --benchmark ls111-artifact/ls111/primary_benchmark.jsonl \
+            --qualification-report ls111-artifact/ls111/qualification_report.json \
+            --predictions-dir ls112-artifact/ls112 \
+            --database Phase_LS1/output/lexicon.sqlite \
+            --output-dir ls115
+      - name: Upload LS-1.15 integrated report
+        uses: actions/upload-artifact@v4
+        with:
+          name: LS-1.15-integrated-evaluation
+          path: ls115/
+          if-no-files-found: error
+          retention-days: 90
