@@ -4,9 +4,9 @@ import argparse, hashlib, json, re
 from collections import Counter
 from pathlib import Path
 from typing import Any
-FORMAT="KC-LS117-ARGUMENT-STRUCTURE"; VERSION="1.0.0"
+FORMAT="KC-LS117-ARGUMENT-STRUCTURE"; VERSION="1.1.0"
 NOUN={"NN","NNS","NNP","NNPS","PRP","PRP$"}; VERB={"VB","VBD","VBG","VBN","VBP","VBZ"}
-AUX={"be","am","is","are","was","were","been","being","get","gets","got"}
+AUX={"be","am","is","are","was","were","been","being","get","gets","got","have","has","had","having","do","does","did"}
 MODAL={"can","could","may","might","must","shall","should","will","would"}
 NEG={"not","n't","never","no"}; COORD={"and","or","but","nor","yet"}
 PREP=set("about above across after against along among around at before behind below beneath beside between beyond by despite down during for from in inside into near of off on onto over through to toward under until upon with within".split())
@@ -29,7 +29,11 @@ def analyze_sentence(text,spans,lemmas,penn_pos):
  ranges=clauses(w)
  for cid,(start,end) in enumerate(ranges):
   for i in range(start,end): clause_ids[i]=cid
-  verbs=[i for i in range(start,end) if tags[i] in VERB and not ((lem[i] in AUX or w[i] in AUX) and any(tags[j]=="VBN" for j in range(i+1,min(end,i+3))))]
+  verbs=[i for i in range(start,end) if tags[i] in VERB
+   and w[i] not in PREP and lem[i] not in PREP
+   and not ((lem[i] in AUX or w[i] in AUX) and any(
+    tags[j]=="VBN" or (w[i] in {"do","does","did"} and tags[j]=="VB")
+    for j in range(i+1,min(end,i+4))))]
   for vi in verbs:
    prev=max((v for v in verbs if v<vi),default=start-1); nxt=min((v for v in verbs if v>vi),default=end)
    left=[i for i in range(prev+1,vi) if tags[i] in NOUN and w[i] not in DET]
@@ -84,8 +88,8 @@ def analyze_document(root:Path,output:Path):
    if len(examples)<20 and result["predicate_frames"]: examples.append({"document":rel,"sentence_id":str(sid),"text":item["text"],"analysis":result})
  report={"format":FORMAT,"version":VERSION,"status":"completed" if sentences else "invalid_empty_corpus",
  "source":{"url":"https://github.com/globalwordnet/semcor","commit":"8512d600358e22e383a777d22872b42f4487bcaf","license":"CC BY 4.0","attribution":"Princeton WordNet and Open English Wordnet team","yaml_file_count":len(files),"sentence_count":sentences,"dataset_tree_sha256":digest.hexdigest(),"file_sha256":hashes},
- "method":"Penn-tag/local-order clause and argument candidate extraction; deterministic, no trained parser","counts":dict(sorted(counts.items())),"examples":examples,
- "limitations":["Roles are rule-derived hypotheses, not gold argument annotations or verified syntax.","Nearest-nominal attachment does not robustly handle nested clauses, control, raising, ellipsis, coordination scope, long-distance dependencies, or complex noun phrases.","Passive morphology can misclassify adjectival participles.","Prepositional objects are not assigned semantic roles except a candidate agent in a local passive by-phrase.","No role accuracy, semantic accuracy, or causal/entailment interpretation is measured.","SemCor labels are inherited; this phase adds no human annotation, adjudication, participants, or LLM labels."]}
+ "method":"Penn-tag/local-order clause and argument candidate extraction with preposition, auxiliary and copular guards; deterministic, no trained parser","counts":dict(sorted(counts.items())),"examples":examples,
+ "limitations":["Roles are rule-derived hypotheses, not gold argument annotations or verified syntax.","Nearest-nominal attachment does not robustly handle nested clauses, control, raising, ellipsis, coordination scope, long-distance dependencies, or complex noun phrases.","Passive morphology can misclassify adjectival participles.","Copular nominal complements are separated from direct objects; adjective complements and complex copular constructions remain unmodelled.","Auxiliary detection is local and can miss long-distance or unusual auxiliary chains.","Prepositional objects are not assigned semantic roles except a candidate agent in a local passive by-phrase.","No role accuracy, semantic accuracy, or causal/entailment interpretation is measured.","SemCor labels are inherited; this phase adds no human annotation, adjudication, participants, or LLM labels."]}
  output.mkdir(parents=True,exist_ok=True); (output/"ls117_argument_structure_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8")
  return report
 def main():
