@@ -53,3 +53,8 @@ Phases 0.3Q and 0.3R analyse the same 0.3P raster along parallel branches. The 0
 - No semantic decoding from natural photographs or end-to-end natural-image compression is demonstrated.
 
 Update this ledger only from actual generated reports, verified tests, and run metadata. Do not turn a planned criterion into a result.
+
+
+## LS-1.16 — corrected contextual word-sense evaluation
+
+Production Actions run 53295429595 succeeded; artifact 18465302242 (SHA-256 `de8a77ca91fce7174f5f4ac790fc9528cfdf591a01c1f373aeb19a921629ed95`). On 21,489 eligible ambiguous held-out SemCor occurrences, MFS scored 64.78% (13,920 correct) and gloss-overlap Lesk 52.34% (11,247 correct); coverage was 81.67% of 26,311 test annotations. The document split was 174,904 train, 28,356 reserved validation, and 26,311 test annotations. The corrected alignment audit reports 26,108 annotations with all aliases mapped, 203 with an unmapped alias, zero confirmed database-absent IDs, and 16 global-ID/lemma-POS mismatches. The paired exact McNemar result is retained as a rational; log10 p = -350.1763862348762 and floating-point underflow is explicitly flagged. This is a single-source Brown-domain baseline comparison, not broad semantic understanding or cross-domain generalization.
