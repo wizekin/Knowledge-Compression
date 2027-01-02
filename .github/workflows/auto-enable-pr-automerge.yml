@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 concurrency:
   group: pr-automation-${{ github.event.pull_request.number || github.ref }}
@@ -23,19 +24,11 @@ jobs:
   update-and-enable-auto-merge:
     if: github.event_name != 'pull_request_target' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
-      - name: Require the automation token
-        env:
-          PR_AUTOMATION_TOKEN: ${{ secrets.PR_AUTOMATION_TOKEN }}
-        run: |
-          if [ -z "${PR_AUTOMATION_TOKEN}" ]; then
-            echo "::error::Create the repository Actions secret PR_AUTOMATION_TOKEN. It must be a fine-grained PAT with Contents (read/write) and Pull requests (read/write) access. GITHUB_TOKEN cannot retrigger the required PR CI after an automated branch update."
-            exit 1
-          fi
-
       - name: Update stale PR branches and enable native auto-merge
         env:
-          GH_TOKEN: ${{ secrets.PR_AUTOMATION_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           EVENT_NAME: ${{ github.event_name }}
           EVENT_PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -56,7 +49,7 @@ jobs:
 
           process_pr() {
             local number="$1"
-            local state head_sha attempt
+            local state head_sha head_branch run_id attempt
 
             state="$(gh pr view "${number}" --repo "${GH_REPO}" --json state,isDraft --jq 'if .state == "OPEN" and .isDraft == false then "OPEN" else "SKIP" end')"
             if [ "${state}" != "OPEN" ]; then
@@ -71,7 +64,7 @@ jobs:
               gh api --method PUT "repos/${GH_REPO}/pulls/${number}/update-branch" -f expected_head_sha="${head_sha}"
 
               # The update endpoint is asynchronous. Wait for GitHub to calculate
-              # the merge state before enabling auto-merge.
+              # the new PR head and merge state before dispatching required CI.
               for attempt in $(seq 1 30); do
                 sleep 5
                 state="$(gh pr view "${number}" --repo "${GH_REPO}" --json mergeStateStatus --jq .mergeStateStatus)"
@@ -79,19 +72,42 @@ jobs:
                   break
                 fi
               done
+
+              if [ "${state}" = "BEHIND" ] || [ "${state}" = "UNKNOWN" ]; then
+                echo "::error::PR #${number} is still not confirmed up to date (state: ${state})."
+                return 1
+              fi
+
+              if [ "${state}" = "DIRTY" ]; then
+                echo "::warning::PR #${number} has merge conflicts; leaving it open for conflict resolution."
+                return 0
+              fi
+
+              # GITHUB_TOKEN-created synchronize events do not start another
+              # workflow. Explicit workflow_dispatch is exempt from that rule.
+              head_sha="$(gh pr view "${number}" --repo "${GH_REPO}" --json headRefOid --jq .headRefOid)"
+              head_branch="$(gh pr view "${number}" --repo "${GH_REPO}" --json headRefName --jq .headRefName)"
+              echo "PR #${number}: dispatching the required repository test suite for updated head ${head_sha}."
+              gh workflow run repository-tests.yml --repo "${GH_REPO}" --ref "${head_branch}"
+
+              run_id=""
+              for attempt in $(seq 1 30); do
+                run_id="$(gh run list --repo "${GH_REPO}" --workflow repository-tests.yml --branch "${head_branch}" --event workflow_dispatch --limit 10 --json databaseId,headSha --jq ".[] | select(.headSha == \"${head_sha}\") | .databaseId" | head -n 1)"
+                if [ -n "${run_id}" ]; then
+                  break
+                fi
+                sleep 2
+              done
+              if [ -z "${run_id}" ]; then
+                echo "::error::Could not find the dispatched repository test run for PR #${number} at ${head_sha}."
+                return 1
+              fi
+
+              echo "PR #${number}: waiting for required test run ${run_id}."
+              gh run watch "${run_id}" --repo "${GH_REPO}" --exit-status
             fi
 
-            if [ "${state}" = "BEHIND" ] || [ "${state}" = "UNKNOWN" ]; then
-              echo "::error::PR #${number} is still not confirmed up to date (state: ${state})."
-              return 1
-            fi
-
-            if [ "${state}" = "DIRTY" ]; then
-              echo "::warning::PR #${number} has merge conflicts; leaving it open for conflict resolution."
-              return 0
-            fi
-
-            echo "PR #${number}: enabling GitHub native Squash Auto-merge (state: ${state})."
+            echo "PR #${number}: enabling GitHub native Squash Auto-merge (merge state: ${state})."
             gh pr merge "${number}" --repo "${GH_REPO}" --auto --squash
           }
 
