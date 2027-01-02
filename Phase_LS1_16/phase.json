@@ -6,6 +6,6 @@
   "implementation_entrypoint": "Phase_LS1_16/evaluate_semcor.py",
   "tests_dir": "Phase_LS1_16/tests",
   "run_command": [
-    "python -m unittest discover -s Phase_LS1_16/tests -v"
+    "python", "-m", "unittest", "discover", "-s", "Phase_LS1_16/tests", "-v"
   ]
 }
