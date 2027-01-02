@@ -1,0 +1,47 @@
+name: LS-1.17 — Grammatical roles and argument structure
+on:
+  pull_request:
+    paths: [".github/workflows/ls1_17.yml", "Phase_LS1_17/**"]
+  push:
+    branches: [main]
+    paths: [".github/workflows/ls1_17.yml", "Phase_LS1_17/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Compile and test LS-1.17
+        run: |
+          python -m py_compile Phase_LS1_17/argument_structure.py
+          python -m unittest discover -s Phase_LS1_17/tests -v
+  production-analysis:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Acquire pinned SemCor snapshot
+        run: |
+          git init semcor
+          git -C semcor remote add origin https://github.com/globalwordnet/semcor.git
+          git -C semcor fetch --depth 1 origin 8512d600358e22e383a777d22872b42f4487bcaf
+          git -C semcor checkout --detach FETCH_HEAD
+          test "$(git -C semcor rev-parse HEAD)" = "8512d600358e22e383a777d22872b42f4487bcaf"
+      - name: Run argument-structure extraction
+        run: python Phase_LS1_17/argument_structure.py --semcor-root semcor/data --output-dir ls117
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LS-1.17-argument-structure
+          path: ls117/
+          if-no-files-found: error
+          retention-days: 90

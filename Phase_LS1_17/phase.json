@@ -1,0 +1,8 @@
+{
+ "phase_id":"LS-1.17","title":"Grammatical roles and argument structure","phase":"LS-1.17",
+ "status":"Implementation and fixture validation pending; production corpus run required.",
+ "implementation_entrypoint":"Phase_LS1_17/argument_structure.py","tests_dir":"Phase_LS1_17/tests",
+ "requirements":["PyYAML==6.0.2"],
+ "run_command":["python","-m","unittest","discover","-s","Phase_LS1_17/tests","-v"],
+ "source":{"url":"https://github.com/globalwordnet/semcor","commit":"8512d600358e22e383a777d22872b42f4487bcaf","license":"CC BY 4.0"}
+}
