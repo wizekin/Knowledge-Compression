@@ -1,0 +1,84 @@
+name: LS-1.13 — Cross-source and adversarial semantic evaluation
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ls1_13.yml"
+      - "Phase_LS1_13/**"
+      - "Phase_LS1_12/**"
+  workflow_run:
+    workflows: ["LS-1.12 — Primary benchmark evaluation"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile LS-1.13
+        run: python -m py_compile Phase_LS1_13/build_generalization_report.py
+      - name: Run LS-1.13 unit tests
+        run: python -m unittest discover -s Phase_LS1_13/tests -v
+
+  production-evaluation:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download successful LS-1.12 predictions
+        uses: actions/download-artifact@v4
+        with:
+          name: LS-1.12-primary-evaluation
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ls112-artifact
+      - name: Select latest successful LS-1.11 benchmark run on main
+        id: source-run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_run_id="$(gh run list --repo "${GH_REPO}" --workflow ls1_11.yml --branch main --event push --status success --limit 20 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -z "${source_run_id}" ]; then
+            echo "::error::No successful LS-1.11 production run on main."
+            exit 1
+          fi
+          echo "source_run_id=${source_run_id}" >> "${GITHUB_OUTPUT}"
+      - name: Download frozen LS-1.11 benchmark
+        uses: actions/download-artifact@v4
+        with:
+          name: LS-1.11-source-qualified-benchmark
+          run-id: ${{ steps.source-run.outputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ls111-artifact
+      - name: Build source-held-out and lexical stress reports
+        run: |
+          python Phase_LS1_13/build_generalization_report.py \
+            --benchmark ls111-artifact/ls111/primary_benchmark.jsonl \
+            --qualification-report ls111-artifact/ls111/qualification_report.json \
+            --predictions-dir ls112-artifact/ls112 \
+            --output-dir ls113
+      - name: Upload LS-1.13 evaluation
+        uses: actions/upload-artifact@v4
+        with:
+          name: LS-1.13-generalization-evaluation
+          path: ls113/
+          if-no-files-found: error
+          retention-days: 90
