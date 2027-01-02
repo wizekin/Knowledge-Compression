@@ -4,9 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from Phase_LS1_15.evaluate_integrated import (
-    graph_features, summarize, validate_inputs,
-)
+from Phase_LS1_15.evaluate_integrated import graph_features, summarize, validate_inputs
 
 class IntegratedTests(unittest.TestCase):
     def test_graph_features_same_and_direct_and_path(self):
@@ -14,11 +12,12 @@ class IntegratedTests(unittest.TestCase):
             db = Path(folder) / "graph.sqlite"
             con = sqlite3.connect(db)
             con.executescript("""
-                CREATE TABLE metadata(key TEXT, value TEXT);
-                CREATE TABLE synsets(synset_id TEXT PRIMARY KEY);
-                CREATE TABLE relations(source_synset_id TEXT, symbol TEXT, target_synset_id TEXT);
-                INSERT INTO synsets VALUES ('a'), ('b'), ('c');
-                INSERT INTO relations VALUES ('a', '@', 'b'), ('b', '@', 'c');
+                CREATE TABLE synsets(synset_id TEXT PRIMARY KEY, pos TEXT, ss_type TEXT, gloss TEXT);
+                CREATE TABLE members(synset_id TEXT, lemma TEXT);
+                CREATE TABLE relations(source_synset_id TEXT, symbol TEXT, target_synset_id TEXT,
+                                       target_pos TEXT, source_target TEXT);
+                INSERT INTO synsets VALUES ('a','n','n','A'), ('b','n','n','B'), ('c','n','n','C');
+                INSERT INTO relations VALUES ('a','@','b','n',''), ('b','@','c','n','');
             """)
             same = graph_features(con, "a", "a")
             direct = graph_features(con, "a", "b")
