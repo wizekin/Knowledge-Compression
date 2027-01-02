@@ -85,6 +85,33 @@ def inventory(db):
   gloss=r["gloss"] or ""
   result[(r["lemma"],r["pos"])][r["synset_id"]]={"sense_order":r["sense_order"],"gloss_tokens":[x for x in words(gloss) if x not in STOP]}
  return result
+def audit_gold_alignment(rows, inventory_by_lemma_pos, database_synset_ids):
+ """Separate global ID absence from lemma/POS association mismatch."""
+ global_ids=set(database_synset_ids)
+ summary={"test_annotations":len(rows),"gold_id_found_anywhere_in_database":0,
+          "gold_id_absent_from_database":0,"gold_id_found_but_not_associated_with_lemma_pos":0,
+          "by_pos":{},"missing_id_examples":[]}
+ by_pos=defaultdict(Counter)
+ for row in rows:
+  gold=set(row["gold_inventory_synset_ids"])
+  global_match=bool(gold & global_ids)
+  local_match=bool(gold & set(inventory_by_lemma_pos.get((row["lemma"],row["pos"]),{})))
+  pos=row["pos"]
+  by_pos[pos]["annotations"]+=1
+  by_pos[pos]["global_id_match"]+=int(global_match)
+  by_pos[pos]["global_id_absent"]+=int(not global_match)
+  by_pos[pos]["global_but_lemma_pos_mismatch"]+=int(global_match and not local_match)
+  if global_match: summary["gold_id_found_anywhere_in_database"]+=1
+  else:
+   summary["gold_id_absent_from_database"]+=1
+   if len(summary["missing_id_examples"])<25:
+    summary["missing_id_examples"].append({"lemma":row["lemma"],"pos":pos,
+      "source_gold_key":row["gold_synset_id"],"normalized_gold_ids":sorted(gold)})
+  if global_match and not local_match:
+   summary["gold_id_found_but_not_associated_with_lemma_pos"]+=1
+ summary["by_pos"]={pos:dict(counts) for pos,counts in sorted(by_pos.items())}
+ return summary
+
 def wilson(k,n):
  if not n:return None
  z=1.959963984540054;p=k/n;d=1+z*z/n;c=(p+z*z/(2*n))/d;m=z*math.sqrt((p*(1-p)+z*z/(4*n))/n)/d
@@ -117,7 +144,10 @@ def evaluate(database,semcor_root,output_dir):
   db.row_factory=sqlite3.Row
   metadata={r["key"]:r["value"] for r in db.execute("SELECT key,value FROM metadata")}
   if not metadata.get("resource","").startswith("Open English WordNet 2026"):raise ValueError("requires pinned Open English WordNet 2026 database")
-  inv=inventory(db);counts=defaultdict(Counter)
+  inv=inventory(db)
+  database_synset_ids={r[0] for r in db.execute("SELECT synset_id FROM synsets")}
+  alignment_audit=audit_gold_alignment([r for r in rows if r["split"]=="test"],inv,database_synset_ids)
+  counts=defaultdict(Counter)
   for r in rows:
    if r["split"]=="train":
     key=(r["lemma"],r["pos"]); available=[sid for sid in r["gold_inventory_synset_ids"] if sid in inv.get(key,{})]
@@ -130,7 +160,7 @@ def evaluate(database,semcor_root,output_dir):
   by_genre={g:score([r for r in test if r["genre"]==g],inv,counts)[0] for g in sorted({r["genre"] for r in test})}
   report={"format":"KC-LS116-CONTEXTUAL-WSD","version":"1.0.0","status":"completed" if test_report["evaluated_ambiguous_instances"]>0 else "invalid_zero_evaluation","source":source,
    "split":{"method":"SHA-256 document-level split; all sentences from a Brown document stay together","seed":SPLIT_SEED,"counts":{"train_annotations":len(train),"validation_annotations":len(dev),"test_annotations":len(test)},"documents_by_split":{s:len({r["document_id"] for r in rows if r["split"]==s}) for s in ("train","validation","test")}},
-   "test":test_report,"by_pos":by_pos,"by_genre":by_genre,"paired_comparison":mcnemar(scored),
+   "test":test_report,"gold_alignment_audit":alignment_audit,"by_pos":by_pos,"by_genre":by_genre,"paired_comparison":mcnemar(scored),
    "oewn":{"resource":metadata.get("resource"),"database_sha256":sha256_file(database),"inventory_lemma_pos_count":len(inv)},
    "methods":{"mfs":"Most-frequent training synset for lemma/POS; ties use OEWN sense_order then synset ID.","gloss_lesk":"Maximum overlap between context lemmas excluding target and OEWN gloss; ties use training frequency, sense_order, then synset ID."},
    "interpretation_limits":["SemCor labels are inherited upstream; this project creates or adjudicates no labels.","One source family only: secondary external-reference evaluation, not the multi-source machine-labelled primary benchmark.","The deterministic document split is new for this phase, not an official SemCor split.","Only ambiguous lemma/POS items with an OEWN inventory and an in-inventory gold sense enter accuracy.","Lesk is a deterministic overlap baseline, not a learned contextual model.","Results do not establish broad semantic understanding or performance outside Brown Corpus domains."]}
