@@ -120,5 +120,21 @@ class GeneralizationSliceTests(unittest.TestCase):
         )
 
 
+    def test_prediction_rows_validate_gold_and_reject_non_boolean_decisions(self):
+        benchmark = [row("a", "test", True, ["s1", "s1"],
+                         "bank funds", "bank capital")]
+        good = {"system": [{
+            "id": "a", "gold": True, "prediction": None,
+            "source": "DANTE", "lemma": "bank", "pos": "noun",
+        }]}
+        validate_prediction_rows(good, benchmark)
+        bad_gold = {"system": [{**good["system"][0], "gold": False}]}
+        with self.assertRaises(ValueError):
+            validate_prediction_rows(bad_gold, benchmark)
+        bad_value = {"system": [{**good["system"][0], "prediction": 1}]}
+        with self.assertRaises(ValueError):
+            validate_prediction_rows(bad_value, benchmark)
+
+
 if __name__ == "__main__":
     unittest.main()
