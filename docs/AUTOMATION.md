@@ -45,13 +45,12 @@ The run metadata file is written later under `outputs/<Phase_ID>/run_metadata.js
 ## 5. Security and reproducibility gaps
 
 The following are known limitations of the current workflow, not intended features:
-
 - **No PR validation:** code and test changes alone do not run this workflow.
 - **Direct main writes:** `contents: write` and automatic output commits mix experiment execution with source-branch mutation.
 - **Single-manifest constraint:** a push touching multiple manifests is rejected.
 - **Dispatch input interpolation:** the selected phase is interpolated into a shell script before the later identifier validation. Pass it through an environment variable and validate before using it as a path.
 - **Input hashes missing:** the artifact metadata does not include hashes of all declared inputs.
-- **No manifest revision/command record:** the artifact metadata does not fully identify the contract that ran.
+- **Manifest revision/command record missing:** the artifact metadata does not fully identify the contract that ran.
 - **No explicit undeclared-input/output mutation check:** the current workflow does not prove that an implementation left upstream files untouched.
 
 These should be addressed in a separate workflow-hardening change. Until then, treat the Actions workflow as a convenient selected-phase execution runner, not as complete CI assurance.
@@ -82,7 +81,6 @@ Additional workflows present in this repository include ls0.yml, ls1.yml, ls1_1.
 The repository-wide workflow is implemented in `.github/workflows/repository-tests.yml` and its standard-library runner is `scripts/run_repository_tests.py`.
 
 It runs on every pull request, pushes to `main`, and manual dispatch. It performs three independent checks:
-
 1. Compiles every repository Python source file in memory (no bytecode output).
 2. Validates every present `phase.json`: JSON shape, in-repository tests directory, non-empty command, and the repository's unittest-only policy.
 3. Discovers every directory containing `test*.py` and runs each directory's tests in a separate Python process with `unittest discover`. Separate processes prevent same-named test modules in different phases from contaminating one another.
@@ -91,7 +89,14 @@ The workflow uploads JSON and Markdown reports even when checks fail. Each suite
 
 This is software regression validation, not a semantic-accuracy evaluation. Network-dependent research experiments are deliberately not launched by this workflow; their deterministic unit tests are included, while live external-source availability remains in the phase-specific workflows. A suite failure, timeout, syntax error, or invalid manifest fails the repository-wide check. The workflow does not automatically fix or suppress failures.
 
+## 9. Fully automatic pull-request branch update and merge
 
-## 9. Automatic pull-request Auto-merge
+The `.github/workflows/auto-enable-pr-automerge.yml` workflow is the trusted automation entry point. It:
+- processes non-draft PRs targeting `main` when opened, reopened, synchronized, or marked ready;
+- scans all open non-draft PRs after every push to `main` and every 15 minutes, so a later base-branch update cannot leave an auto-merge request stranded;
+- uses the GitHub update-branch API to merge the current `main` into a stale PR branch;
+- waits for GitHub to recalculate the merge state, then enables native **Squash Auto-merge**;
+- leaves conflicted PRs open without bypassing checks; and
+- never checks out or executes PR code.
 
-The `.github/workflows/auto-enable-pr-automerge.yml` workflow listens for `opened`, `reopened`, and `ready_for_review` events on pull requests targeting `main`. It skips draft pull requests and invokes GitHub CLI to enable GitHub's native **Squash Auto-merge**. The workflow does not check out or execute pull-request code. It requests only `contents: write` and `pull-requests: write` permissions for the repository token. GitHub's branch protection and required status checks remain authoritative: Auto-merge waits for those conditions and does not bypass a failing or pending check. The repository setting **Allow auto-merge** must remain enabled.
+GitHub branch protection and required checks remain enabled. The repository setting **Allow auto-merge** must remain enabled. The repository Actions secret `PR_AUTOMATION_TOKEN` must contain a fine-grained personal access token with **Contents: read/write** and **Pull requests: read/write** permissions. This token is required because branch updates made with the default `GITHUB_TOKEN` do not trigger the follow-on pull-request workflow events needed to rerun required CI. The workflow fails with an explicit setup message if the secret is absent; it does not silently fall back to a token that would leave updated PRs untested.
