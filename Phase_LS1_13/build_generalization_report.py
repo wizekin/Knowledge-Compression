@@ -123,13 +123,8 @@ def read_predictions(directory: Path, expected_ids: set[str]) -> dict[str, list[
     return predictions
 
 
-def evaluate_slices(benchmark: Path, qualification_report: Path,
-                    predictions_dir: Path, output_dir: Path,
-                    seed: str = "KC-LS113-stress-slices-v1") -> dict:
-    rows, qualification = validate_primary(benchmark, qualification_report)
-    test_rows = [row for row in rows if row["split"] == "test"]
-    test_ids = {str(row["id"]) for row in test_rows}
-    predictions = read_predictions(predictions_dir, test_ids)
+def validate_prediction_rows(predictions: dict[str, list[dict]],
+                            test_rows: list[dict]) -> None:
     benchmark_by_id = {str(row["id"]): row for row in test_rows}
     for system, values in predictions.items():
         for prediction in values:
@@ -139,8 +134,19 @@ def evaluate_slices(benchmark: Path, qualification_report: Path,
             for field in ("source", "lemma", "pos"):
                 if str(prediction.get(field)) != str(source_row[field]):
                     raise ValueError(f"Prediction {field} mismatch: {system}/{prediction['id']}")
-            if prediction.get("prediction") not in (True, False, None):
+            value = prediction.get("prediction")
+            if value is not True and value is not False and value is not None:
                 raise ValueError(f"Invalid prediction value: {system}/{prediction['id']}")
+
+
+def evaluate_slices(benchmark: Path, qualification_report: Path,
+                    predictions_dir: Path, output_dir: Path,
+                    seed: str = "KC-LS113-stress-slices-v1") -> dict:
+    rows, qualification = validate_primary(benchmark, qualification_report)
+    test_rows = [row for row in rows if row["split"] == "test"]
+    test_ids = {str(row["id"]) for row in test_rows}
+    predictions = read_predictions(predictions_dir, test_ids)
+    validate_prediction_rows(predictions, test_rows)
     slices = build_slices(rows, seed)
     by_id = {
         name: {str(row["id"]): row for row in values}
