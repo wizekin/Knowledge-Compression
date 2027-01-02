@@ -31,7 +31,7 @@ def inventory_synset_id(oewn_key):
  The OEWN build stores synsets as <data-file>:<8-digit WordNet offset>,
  not as Global WordNet's oewn-<offset>-<POS> identifier.
  """
- match=re.fullmatch(r"oewn-(\\d{8})-([navrs])",str(oewn_key))
+ match=re.fullmatch(r"oewn-(\d{8})-([navrs])",str(oewn_key))
  if not match: raise ValueError(f"unsupported OEWN synset key: {oewn_key!r}")
  offset,pos=match.groups()
  filename={"n":"noun","v":"verb","a":"adj","s":"adj","r":"adv"}[pos]
