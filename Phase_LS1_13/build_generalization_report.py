@@ -130,6 +130,17 @@ def evaluate_slices(benchmark: Path, qualification_report: Path,
     test_rows = [row for row in rows if row["split"] == "test"]
     test_ids = {str(row["id"]) for row in test_rows}
     predictions = read_predictions(predictions_dir, test_ids)
+    benchmark_by_id = {str(row["id"]): row for row in test_rows}
+    for system, values in predictions.items():
+        for prediction in values:
+            source_row = benchmark_by_id[str(prediction["id"])]
+            if prediction.get("gold") is not source_row["label"]:
+                raise ValueError(f"Prediction gold label mismatch: {system}/{prediction['id']}")
+            for field in ("source", "lemma", "pos"):
+                if str(prediction.get(field)) != str(source_row[field]):
+                    raise ValueError(f"Prediction {field} mismatch: {system}/{prediction['id']}")
+            if prediction.get("prediction") not in (True, False, None):
+                raise ValueError(f"Invalid prediction value: {system}/{prediction['id']}")
     slices = build_slices(rows, seed)
     by_id = {
         name: {str(row["id"]): row for row in values}
@@ -164,6 +175,14 @@ def evaluate_slices(benchmark: Path, qualification_report: Path,
             }
             for system in SYSTEMS
         }
+        pos_metrics = {
+            system: {
+                pos: metrics([row for row in predictions[system]
+                              if str(row["id"]) in ids and str(row["pos"]) == pos])
+                for pos in sorted({str(r["pos"]) for r in members})
+            }
+            for system in SYSTEMS
+        }
         slice_reports[slice_name] = {
             "instances": len(ids),
             "label_counts": {
@@ -172,6 +191,7 @@ def evaluate_slices(benchmark: Path, qualification_report: Path,
             },
             "systems": system_reports,
             "by_source": source_metrics,
+            "by_pos": pos_metrics,
             "paired_exact_mcnemar": paired,
         }
 
