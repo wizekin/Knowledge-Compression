@@ -251,7 +251,7 @@ def build_report(
             row["key"]: row["value"]
             for row in connection.execute("SELECT key, value FROM metadata ORDER BY key")
         }
-        if require_official_source and metadata.get("resource") != "Open English WordNet 2026":
+        if require_official_source and not metadata.get("resource", "").startswith("Open English WordNet 2026"):
             raise ValueError("Production requires the pinned Open English WordNet 2026 database")
         required_tables = {"synsets", "members", "relations", "lexemes", "metadata"}
         present_tables = {
