@@ -78,6 +78,11 @@ class GeneralizationSliceTests(unittest.TestCase):
         self.assertIn("te5", rare_ids)  # sense never observed in train
         self.assertNotIn("te4", rare_ids)  # common s1 in train
 
+    def test_positive_training_pair_counts_each_sense_once(self):
+        slices = build_slices(self.fixture_rows())
+        common = next(r for r in slices["all_test"] if r["id"] == "te4")
+        self.assertEqual(common["training_sense_pair_frequency"], [6, 6])
+
     def test_polysemous_lemma_uses_distinct_training_sense_ids(self):
         slices = build_slices(self.fixture_rows())
         poly_ids = {r["id"] for r in slices["polysemous_lemma"]}
