@@ -57,7 +57,7 @@ These should be addressed in a separate workflow-hardening change. Until then, t
 
 ## 6. Current manifest coverage
 
-As of 1 January 2027, there are 37 phase manifests:
+As of 2 January 2027, there are 38 phase manifests:
 - `Phase_0_3/`, `Phase_0_3B/` through `Phase_0_3F/`
 - `Phase_0_3N/` through `Phase_0_3T/`, `Phase_0_3V_K/`, `Phase_0_3W/`, and `Phase_0_3X/`
 - `Phase_1/` through `Phase_7/`
