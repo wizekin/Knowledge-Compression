@@ -47,6 +47,31 @@ python Phase_LS1_16/evaluate_semcor.py --database Phase_LS1/output/lexicon.sqlit
 
 The output maps a word occurrence and its sentence context to an OEWN synset, with candidate inventory and scoring evidence. These structured records may later be represented as mathematical paths for the natural-image carrier research. This phase does not encode images or claim visual reversibility.
 
+## Production results — 2 January 2027
+
+Production Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/53288819786  
+Artifact: `LS-1.16-contextual-wsd-evaluation` (artifact ID `18461129843`).
+
+The full-resource evaluation completed successfully using the pinned SemCor commit and the OEWN 2026 lexical database. The deterministic document-level split contains 174,904 training annotations across 278 documents, 28,356 validation annotations across 39 documents, and 26,311 test annotations across 35 documents. Test documents were held out from training.
+
+| Held-out test measure | Result |
+|---|---:|
+| Test annotations | 26,311 |
+| Ambiguous, in-inventory evaluated occurrences | 21,489 |
+| Coverage of test annotations | 81.67% |
+| MFS accuracy | 64.78% (13,920/21,489; Wilson 95% CI 64.14–65.41%) |
+| Gloss-Lesk accuracy | 52.34% (11,247/21,489; Wilson 95% CI 51.67–53.01%) |
+| Gold senses seen in training | 19,531 |
+| Gold senses unseen in training | 1,958 |
+
+The paired comparison recorded 3,698 MFS-only correct cases and 1,025 Lesk-only correct cases (exact two-sided McNemar p reported as 0.0 by the evaluator). MFS is the stronger of these two baselines on this split; this is not evidence that a learned contextual model has been developed.
+
+The stable-ID alignment audit found all gold aliases mapped for 26,108/26,311 test annotations (99.23%); 203 annotations had at least one unmapped gold alias and were excluded. Seven annotations had a mapped gold synset absent from the OEWN inventory and six had no matching lemma/POS inventory. A further 16 annotations had at least one mapped gold ID not associated with the annotated lemma/POS; multi-gold alternatives and candidate matching are handled by the evaluator. The full report retains POS- and Brown-genre breakdowns, source hashes, and exclusion counts.
+
+SemCor source tree SHA-256: `52b286a7d96cc64ea437b0a2d510fb557cb1cf1cbbc144d95983f3ae032b68ea`.  
+OEWN database SHA-256: `43af28d173ca974c4a7c5bee79e68a8bc3d103b48fbb6ddac91ab5e56e84ddf6`.  
+Stable synset-alias map source SHA-256: `3b235f5ab39737a4cd9d6decf70369744ebaea66a674db823cc904cdaacf469a`.
+
 ## Interpretation limits
 
 SemCor is one corpus and one source family. Its upstream annotations are curated sense labels, not machine-generated labels. Results characterize these deterministic baselines on this corpus only; they do not establish broad language understanding, compositional inference, or general-domain WSD.

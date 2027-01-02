@@ -2,7 +2,7 @@
   "phase_id": "LS-1.16",
   "title": "Context-sensitive word-sense evaluation",
   "phase": "LS-1.16",
-  "status": "Stable OEWN synset-ID alias resolution implemented; production validation pending.",
+  "status": "Complete for the bounded SemCor/OEWN contextual-WSD baseline evaluation; production run 53288819786 succeeded. MFS 64.78%, gloss-Lesk 52.34% on 21,489/26,311 held-out test annotations; alignment audit and limitations documented.",
   "implementation_entrypoint": "Phase_LS1_16/evaluate_semcor.py",
   "tests_dir": "Phase_LS1_16/tests",
   "requirements": [
