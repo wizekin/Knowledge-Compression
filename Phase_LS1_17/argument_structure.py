@@ -14,6 +14,16 @@ BREAK={",",";",":",".","?","!"}; DET={"a","an","the","this","that","these","thos
 def norm(x): return str(x or "").casefold().replace("’","'")
 def head(ids,tags):
  x=[i for i in ids if tags[i] in NOUN]; return x[-1] if x else None
+def is_auxiliary(i,end,w,lem,tags):
+ form=lem[i] or w[i]
+ lookahead=range(i+1,min(end,i+5))
+ if form in {"be","am","is","are","was","were","been","being","get","gets","got"}:
+  return any(tags[j] in {"VBG","VBN"} for j in lookahead)
+ if form in {"have","has","had","having"}:
+  return any(tags[j]=="VBN" for j in lookahead)
+ if form in {"do","does","did"}:
+  return any(tags[j]=="VB" for j in lookahead)
+ return False
 def add(roles,i,role,predicate,rule):
  roles[i].append({"role":role,"predicate_token_index":predicate,"rule":rule,"confidence":"heuristic_candidate"})
 def clauses(words):
@@ -31,9 +41,7 @@ def analyze_sentence(text,spans,lemmas,penn_pos):
   for i in range(start,end): clause_ids[i]=cid
   verbs=[i for i in range(start,end) if tags[i] in VERB
    and w[i] not in PREP and lem[i] not in PREP
-   and not ((lem[i] in AUX or w[i] in AUX) and any(
-    tags[j]=="VBN" or (w[i] in {"do","does","did"} and tags[j]=="VB")
-    for j in range(i+1,min(end,i+4))))]
+   and not is_auxiliary(i,end,w,lem,tags)]
   for vi in verbs:
    prev=max((v for v in verbs if v<vi),default=start-1); nxt=min((v for v in verbs if v>vi),default=end)
    left=[i for i in range(prev+1,vi) if tags[i] in NOUN and w[i] not in DET]
