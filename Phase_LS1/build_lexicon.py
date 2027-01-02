@@ -185,6 +185,22 @@ def build_database(
                         )
                 conn.executemany("INSERT OR IGNORE INTO exceptions VALUES(?,?,?,?)", rows)
 
+            # WNDB's index.sense maps each official WordNet sense key to its
+            # storage offset. This is the authoritative bridge used below.
+            sense_key_offsets = {}
+            sense_member = _member_name(archive, "index.sense")
+            for raw_line in _text_lines(archive, sense_member):
+                fields = raw_line.split()
+                if not fields:
+                    continue
+                if len(fields) < 4:
+                    raise ValueError(f"Malformed {sense_member} row: {raw_line[:120]!r}")
+                sense_key, offset = fields[0], fields[1]
+                previous = sense_key_offsets.get(sense_key)
+                if previous is not None and previous != offset:
+                    raise ValueError(f"Conflicting WNDB offsets for sense key {sense_key}")
+                sense_key_offsets[sense_key] = offset
+
         # WNDB offsets are storage addresses, not stable OEWN synset identifiers.
         # Bridge stable IDs to the imported WNDB IDs through ordered lexical senses.
         alias_rows = []
@@ -214,19 +230,20 @@ def build_database(
                             senses = props.get("sense") or []
                             if not senses:
                                 continue
-                            offsets = index_offsets.get((lemma_key, pos))
-                            if offsets is None:
-                                unmapped_lexical_senses += len(senses)
-                                continue
-                            if len(offsets) != len(senses):
-                                raise ValueError(
-                                    f"OEWN YAML/WNDB sense-order mismatch for {lemma_key}/{pos}: "
-                                    f"{len(senses)} YAML senses vs {len(offsets)} WNDB offsets"
-                                )
-                            for sense, offset in zip(senses, offsets):
+                            for sense in senses:
                                 stable_id = sense.get("synset") if isinstance(sense, dict) else None
+                                sense_key = sense.get("id") if isinstance(sense, dict) else None
                                 if not isinstance(stable_id, str) or not re.fullmatch(r"\d{8}-[navrs]", stable_id):
                                     raise ValueError(f"Malformed OEWN synset ID for {lemma_key}/{pos}: {stable_id!r}")
+                                if not isinstance(sense_key, str) or "%" not in sense_key:
+                                    raise ValueError(f"Malformed OEWN sense key for {lemma_key}/{pos}: {sense_key!r}")
+                                sense_lemma = sense_key.split("%", 1)[0].casefold().replace(" ", "_")
+                                if sense_lemma != lemma_key:
+                                    raise ValueError(f"OEWN sense-key lemma mismatch for {lemma_key}/{pos}: {sense_key}")
+                                offset = sense_key_offsets.get(sense_key)
+                                if offset is None:
+                                    unmapped_lexical_senses += 1
+                                    continue
                                 stable_pos = stable_id[-1]
                                 if (stable_pos == "s" and pos != "a") or (stable_pos != "s" and stable_pos != pos):
                                     raise ValueError(f"OEWN synset POS mismatch for {lemma_key}/{pos}: {stable_id}")
