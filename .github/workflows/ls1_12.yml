@@ -5,6 +5,11 @@ on:
     paths:
       - ".github/workflows/ls1_12.yml"
       - "Phase_LS1_12/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ls1_12.yml"
+      - "Phase_LS1_12/**"
   workflow_run:
     workflows: ["LS-1.11 — Source-qualified primary benchmark"]
     types: [completed]
@@ -12,8 +17,8 @@ on:
   workflow_dispatch:
     inputs:
       source_run_id:
-        description: Successful LS-1.11 Actions run ID containing the frozen primary benchmark artifact
-        required: true
+        description: Successful LS-1.11 Actions run ID containing the frozen primary benchmark artifact (leave blank to select latest successful main push)
+        required: false
         type: string
 
 permissions:
@@ -35,7 +40,7 @@ jobs:
         run: python -m unittest discover -s Phase_LS1_12/tests -v
 
   primary-evaluation:
-    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -45,11 +50,41 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Select successful LS-1.11 production run
+        id: source-run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
+          INPUT_RUN_ID: ${{ inputs.source_run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "workflow_run" ]; then
+            source_run_id="${UPSTREAM_RUN_ID}"
+          elif [ -n "${INPUT_RUN_ID}" ]; then
+            source_run_id="${INPUT_RUN_ID}"
+          else
+            source_run_id="$(gh run list --repo "${GH_REPO}" --workflow ls1_11.yml --branch main --event push --status success --limit 20 --json databaseId --jq '.[0].databaseId // empty')"
+          fi
+          if [ -z "${source_run_id}" ]; then
+            echo "::error::No successful LS-1.11 production run on main was found."
+            exit 1
+          fi
+          conclusion="$(gh run view "${source_run_id}" --repo "${GH_REPO}" --json conclusion,headBranch,event --jq 'select(.conclusion == "success" and .headBranch == "main" and .event == "push") | .conclusion // empty')"
+          if [ "${conclusion}" != "success" ]; then
+            echo "::error::Selected run ${source_run_id} is not a successful LS-1.11 push on main."
+            exit 1
+          fi
+          echo "source_run_id=${source_run_id}" >> "${GITHUB_OUTPUT}"
+          echo "Using successful LS-1.11 production run ${source_run_id}."
+
       - name: Download frozen LS-1.11 benchmark artifact
         uses: actions/download-artifact@v4
         with:
           name: LS-1.11-source-qualified-benchmark
-          run-id: ${{ github.event.workflow_run.id || inputs.source_run_id }}
+          run-id: ${{ steps.source-run.outputs.source_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ls111-artifact
       - name: Build pinned OEWN lexical database
