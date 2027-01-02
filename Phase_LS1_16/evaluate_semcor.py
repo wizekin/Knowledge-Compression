@@ -169,6 +169,6 @@ def evaluate(database,semcor_root,output_dir):
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("--database",type=Path,required=True);p.add_argument("--semcor-root",type=Path,required=True);p.add_argument("--output-dir",type=Path,required=True);a=p.parse_args()
  r=evaluate(a.database,a.semcor_root,a.output_dir)
- print(json.dumps({"status":r["status"],"source":{k:r["source"][k] for k in ("yaml_file_count","sentence_count","annotated_token_count","dataset_tree_sha256")},"split":r["split"],"test":r["test"]},indent=2))
+ print(json.dumps({"status":r["status"],"source":{k:r["source"][k] for k in ("yaml_file_count","sentence_count","annotated_token_count","dataset_tree_sha256")},"split":r["split"],"test":r["test"],"gold_alignment_audit":r["gold_alignment_audit"]},indent=2))
  if r["status"]!="completed": raise SystemExit("LS-1.16 invalid: no ambiguous test instances matched the OEWN inventory")
 if __name__=="__main__":main()
