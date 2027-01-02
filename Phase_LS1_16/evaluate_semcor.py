@@ -1,0 +1,117 @@
+"""Context-sensitive OEWN WSD evaluation on pinned, reannotated SemCor."""
+from __future__ import annotations
+import argparse, hashlib, json, math, re, sqlite3, sys
+from collections import Counter, defaultdict
+from pathlib import Path
+import yaml
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
+from Phase_LS1.lexicon import normalize_lemma
+SOURCE_COMMIT="8512d600358e22e383a777d22872b42f4487bcaf"
+SOURCE_URL="https://github.com/globalwordnet/semcor"
+SPLIT_SEED="KC-LS116-SEMCor-doc-split-v1"
+STOP=frozenset("a an the and or but if as at by for from in into of on onto to with without is are was were be been being do does did have has had it its this that these those he she they we you i me my our your their".split())
+TOKEN_RE=re.compile(r"[^\\W_]+(?:['’][^\\W_]+)?",re.UNICODE)
+def sha256_file(path):
+ h=hashlib.sha256()
+ with Path(path).open("rb") as f:
+  for block in iter(lambda:f.read(1024*1024),b""): h.update(block)
+ return h.hexdigest()
+def split_document(document_id):
+ n=int(hashlib.sha256((SPLIT_SEED+"|"+document_id).encode()).hexdigest()[:8],16)%100
+ return "train" if n<80 else ("validation" if n<90 else "test")
+def penn_to_oewn(pos):
+ if not pos:return None
+ return {"n":"n","v":"v","j":"a","r":"r"}.get(pos[0].casefold())
+def words(text): return [x.casefold().replace("’","'") for x in TOKEN_RE.findall(text)]
+def validate_sentence(doc_id,sentence_id,item):
+ text=item.get("text"); tokens=item.get("tokens"); lemmas=item.get("lemmas"); poses=item.get("pos")
+ annotations=item.get("oewn_key",[])
+ if not isinstance(text,str) or not all(isinstance(x,list) for x in (tokens,lemmas,poses)): raise ValueError(f"{doc_id}/{sentence_id}: missing text/token layers")
+ if not(len(tokens)==len(lemmas)==len(poses)): raise ValueError(f"{doc_id}/{sentence_id}: token/lemma/POS lengths differ")
+ seen=set(); out=[]
+ for pair in annotations:
+  if not isinstance(pair,list) or len(pair)!=2: raise ValueError(f"{doc_id}/{sentence_id}: malformed OEWN annotation")
+  index,synset=pair
+  if not isinstance(index,int) or index<0 or index>=len(tokens) or index in seen: raise ValueError(f"{doc_id}/{sentence_id}: invalid/duplicate annotation index")
+  seen.add(index); span=tokens[index]
+  if not isinstance(span,list) or len(span)!=2: raise ValueError(f"{doc_id}/{sentence_id}: malformed token span")
+  start,end=span
+  if not isinstance(start,int) or not isinstance(end,int) or start<0 or end<=start or end>len(text): raise ValueError(f"{doc_id}/{sentence_id}: token span out of bounds")
+  if not isinstance(synset,str) or not synset.startswith("oewn-"): raise ValueError(f"{doc_id}/{sentence_id}: invalid OEWN synset")
+  pos=penn_to_oewn(poses[index]); lemma=normalize_lemma(str(lemmas[index]))
+  if not lemma or pos is None: continue
+  context=[normalize_lemma(str(x)) for j,x in enumerate(lemmas) if j!=index]
+  context=[x for x in context if x and x not in STOP]
+  out.append({"document_id":doc_id,"sentence_id":sentence_id,"genre":doc_id.split("/",1)[0],"split":split_document(doc_id),"sentence":text,"target_index":index,"target_start":start,"target_end":end,"target_surface":text[start:end],"lemma":lemma,"pos":pos,"gold_synset_id":synset,"context_tokens":context})
+ return out
+def load_semcor(root):
+ files=sorted(root.rglob("*.yaml"))
+ if not files: raise ValueError(f"no SemCor YAML files under {root}")
+ rows=[]; digest=hashlib.sha256(); hashes={}; sentence_count=0
+ for path in files:
+  rel=path.relative_to(root).as_posix(); raw=path.read_bytes(); hashes[rel]=hashlib.sha256(raw).hexdigest(); digest.update(rel.encode()+b"\\0"+raw)
+  payload=yaml.safe_load(raw)
+  if not isinstance(payload,dict) or not isinstance(payload.get("_meta"),dict): raise ValueError(f"{rel}: invalid Teanga YAML")
+  for sid,item in payload.items():
+   if sid=="_meta":continue
+   if not isinstance(item,dict):raise ValueError(f"{rel}/{sid}: sentence must be a mapping")
+   sentence_count+=1; rows.extend(validate_sentence(rel,str(sid),item))
+ return rows,{"repository":SOURCE_URL,"commit":SOURCE_COMMIT,"license":"CC BY 4.0","attribution":"Princeton WordNet and Open English Wordnet team","yaml_file_count":len(files),"sentence_count":sentence_count,"annotated_token_count":len(rows),"dataset_tree_sha256":digest.hexdigest(),"file_sha256":hashes}
+def inventory(db):
+ result=defaultdict(dict)
+ for r in db.execute("SELECT l.lemma,l.pos,l.synset_id,l.sense_order,s.gloss FROM lexemes l JOIN synsets s ON s.synset_id=l.synset_id ORDER BY l.lemma,l.pos,l.sense_order,l.synset_id"):
+  gloss=r["gloss"] or ""
+  result[(r["lemma"],r["pos"])][r["synset_id"]]={"sense_order":r["sense_order"],"gloss_tokens":[x for x in words(gloss) if x not in STOP]}
+ return result
+def wilson(k,n):
+ if not n:return None
+ z=1.959963984540054;p=k/n;d=1+z*z/n;c=(p+z*z/(2*n))/d;m=z*math.sqrt((p*(1-p)+z*z/(4*n))/n)/d
+ return [round(c-m,6),round(c+m,6)]
+def score(rows,inv,train_counts):
+ evaluated=[]; excluded=Counter()
+ for row in rows:
+  key=(row["lemma"],row["pos"]); senses=inv.get(key,{})
+  if not senses:excluded["lemma_pos_missing_from_oewn"]+=1;continue
+  if len(senses)<2:excluded["unambiguous_in_oewn"]+=1;continue
+  if row["gold_synset_id"] not in senses:excluded["gold_synset_missing_from_oewn_inventory"]+=1;continue
+  counts=train_counts.get(key,Counter())
+  ordered=sorted(senses,key=lambda sid:(-counts.get(sid,0),senses[sid]["sense_order"],sid))
+  context=set(row["context_tokens"])
+  lesk=sorted(senses,key=lambda sid:(-len(context.intersection(senses[sid]["gloss_tokens"])),-counts.get(sid,0),senses[sid]["sense_order"],sid))
+  evaluated.append({**row,"candidate_count":len(senses),"mfs_prediction":ordered[0],"lesk_prediction":lesk[0],"gold_seen_in_training":counts.get(row["gold_synset_id"],0)>0})
+ def metric(field):
+  n=len(evaluated);k=sum(x[field]==x["gold_synset_id"] for x in evaluated)
+  return {"instances":n,"correct":k,"accuracy":k/n if n else None,"wilson_95":wilson(k,n),"coverage":n/len(rows) if rows else 0.0}
+ return {"input_instances":len(rows),"evaluated_ambiguous_instances":len(evaluated),"excluded":dict(sorted(excluded.items())),"gold_sense_seen_in_training":sum(x["gold_seen_in_training"] for x in evaluated),"gold_sense_unseen_in_training":sum(not x["gold_seen_in_training"] for x in evaluated),"mfs":metric("mfs_prediction"),"gloss_lesk":metric("lesk_prediction")},evaluated
+def mcnemar(rows):
+ a=sum(x["mfs_prediction"]==x["gold_synset_id"] and x["lesk_prediction"]!=x["gold_synset_id"] for x in rows)
+ b=sum(x["mfs_prediction"]!=x["gold_synset_id"] and x["lesk_prediction"]==x["gold_synset_id"] for x in rows);n=a+b
+ p=1.0 if not n else min(1.0,2*sum(math.comb(n,k) for k in range(min(a,b)+1)/(2**n))
+ return {"mfs_only_correct":a,"lesk_only_correct":b,"exact_two_sided_p":p}
+def evaluate(database,semcor_root,output_dir):
+ rows,source=load_semcor(semcor_root);output_dir.mkdir(parents=True,exist_ok=True)
+ with sqlite3.connect(str(database)) as db:
+  db.row_factory=sqlite3.Row
+  metadata={r["key"]:r["value"] for r in db.execute("SELECT key,value FROM metadata")}
+  if not metadata.get("resource","").startswith("Open English WordNet 2026"):raise ValueError("requires pinned Open English WordNet 2026 database")
+  inv=inventory(db);counts=defaultdict(Counter)
+  for r in rows:
+   if r["split"]=="train":counts[(r["lemma"],r["pos"])][r["gold_synset_id"]]+=1
+  train=[r for r in rows if r["split"]=="train"];dev=[r for r in rows if r["split"]=="validation"];test=[r for r in rows if r["split"]=="test"]
+  test_report,scored=score(test,inv,counts)
+  by_pos={p:score([r for r in test if r["pos"]==p],inv,counts)[0] for p in sorted({r["pos"] for r in test})}
+  by_genre={g:score([r for r in test if r["genre"]==g],inv,counts)[0] for g in sorted({r["genre"] for r in test})}
+  report={"format":"KC-LS116-CONTEXTUAL-WSD","version":"1.0.0","status":"completed","source":source,
+   "split":{"method":"SHA-256 document-level split; all sentences from a Brown document stay together","seed":SPLIT_SEED,"counts":{"train_annotations":len(train),"validation_annotations":len(dev),"test_annotations":len(test)},"documents_by_split":{s:len({r["document_id"] for r in rows if r["split"]==s}) for s in ("train","validation","test")}},
+   "test":test_report,"by_pos":by_pos,"by_genre":by_genre,"paired_comparison":mcnemar(scored),
+   "oewn":{"resource":metadata.get("resource"),"database_sha256":sha256_file(database),"inventory_lemma_pos_count":len(inv)},
+   "methods":{"mfs":"Most-frequent training synset for lemma/POS; ties use OEWN sense_order then synset ID.","gloss_lesk":"Maximum overlap between context lemmas excluding target and OEWN gloss; ties use training frequency, sense_order, then synset ID."},
+   "interpretation_limits":["SemCor labels are inherited upstream; this project creates or adjudicates no labels.","One source family only: secondary external-reference evaluation, not the multi-source machine-labelled primary benchmark.","The deterministic document split is new for this phase, not an official SemCor split.","Only ambiguous lemma/POS items with an OEWN inventory and an in-inventory gold sense enter accuracy.","Lesk is a deterministic overlap baseline, not a learned contextual model.","Results do not establish broad semantic understanding or performance outside Brown Corpus domains."]}
+ (output_dir/"ls116_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+ return report
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument("--database",type=Path,required=True);p.add_argument("--semcor-root",type=Path,required=True);p.add_argument("--output-dir",type=Path,required=True);a=p.parse_args()
+ r=evaluate(a.database,a.semcor_root,a.output_dir)
+ print(json.dumps({"status":r["status"],"source":{k:r["source"][k] for k in ("yaml_file_count","sentence_count","annotated_token_count","dataset_tree_sha256")},"split":r["split"],"test":r["test"]},indent=2))
+if __name__=="__main__":main()
