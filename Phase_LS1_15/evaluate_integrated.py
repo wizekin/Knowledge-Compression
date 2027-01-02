@@ -240,7 +240,7 @@ def evaluate(benchmark: Path, qualification: Path, predictions_dir: Path,
         },
         "oewn_database_sha256": sha256_file(database),
         "graph_feature_cache_entries": len(graph_cache),
-        "oe wn_resource": metadata.get("resource"),
+        "oewn_resource": metadata.get("resource"),
         "systems": per_system,
         "interpretation": {
             "same_synset": "Equality of the two LS-1.12 predicted OEWN synset IDs; not independent source-sense alignment.",
