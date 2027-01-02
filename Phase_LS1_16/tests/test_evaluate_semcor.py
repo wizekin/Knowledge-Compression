@@ -11,7 +11,7 @@ import yaml
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from Phase_LS1_16.evaluate_semcor import (
-    evaluate, load_semcor, split_document, validate_sentence, mcnemar, inventory_synset_id, inventory_synset_ids
+    evaluate, load_semcor, split_document, validate_sentence, mcnemar, inventory_synset_id, inventory_synset_ids, score
 )
 
 def doc_for(split):
@@ -45,6 +45,26 @@ class ContextualWSDTests(unittest.TestCase):
         item = sentence("process continues", ["process", "continue"], ["NN", "VBZ"], 0, keys)
         rows = validate_sentence("fiction_general/doc.yaml", "s1", item)
         self.assertEqual(rows[0]["gold_inventory_synset_ids"], ["noun:00029976", "noun:01025762"])
+
+    def test_multi_gold_accuracy_accepts_either_aligned_sense(self):
+        row = {
+            "lemma": "process",
+            "pos": "n",
+            "gold_synset_id": "oewn-00029976-n;oewn-01025762-n",
+            "gold_inventory_synset_ids": ["noun:00029976", "noun:01025762"],
+            "context_tokens": [],
+        }
+        inventory = {
+            ("process", "n"): {
+                "noun:00029976": {"sense_order": 1, "gloss_tokens": []},
+                "noun:01025762": {"sense_order": 2, "gloss_tokens": []},
+            }
+        }
+        report, _ = score([row], inventory, {})
+        self.assertEqual(report["evaluated_ambiguous_instances"], 1)
+        self.assertEqual(report["multi_gold_instances"], 1)
+        self.assertEqual(report["mfs"]["accuracy"], 1.0)
+        self.assertEqual(report["gloss_lesk"]["accuracy"], 1.0)
 
     def test_document_split_is_deterministic_and_complete(self):
         values={split_document("fiction_general/doc.yaml") for _ in range(5)}
