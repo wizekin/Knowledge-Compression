@@ -50,7 +50,7 @@ def load_semcor(root):
  if not files: raise ValueError(f"no SemCor YAML files under {root}")
  rows=[]; digest=hashlib.sha256(); hashes={}; sentence_count=0
  for path in files:
-  rel_bytes=rel.encode("utf-8"); digest.update(len(rel_bytes).to_bytes(8,"big")+rel_bytes+raw)
+  rel=path.relative_to(root).as_posix(); raw=path.read_bytes(); hashes[rel]=hashlib.sha256(raw).hexdigest(); rel_bytes=rel.encode("utf-8"); digest.update(len(rel_bytes).to_bytes(8,"big")+rel_bytes+len(raw).to_bytes(8,"big")+raw)
   payload=yaml.safe_load(raw)
   if not isinstance(payload,dict) or not isinstance(payload.get("_meta"),dict): raise ValueError(f"{rel}: invalid Teanga YAML")
   for sid,item in payload.items():
