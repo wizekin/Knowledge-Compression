@@ -56,6 +56,10 @@ def make_fixture_archive(path: Path) -> str:
             + _index_line("happy", "a", ["00000012"])
         ),
         "dict/index.adv": "  WordNet test fixture\n",
+        "dict/index.sense": (
+            "bank%1:03:00:: 00000001 1 0\n"
+            "bank%1:17:00:: 00000002 2 0\n"
+        ),
         "dict/data.noun": (
             "  WordNet test fixture\n"
             + _data_line("00000001", "n", ["bank"], "a financial institution", [("@", "00000013", "n", "0000")])
