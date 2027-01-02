@@ -117,3 +117,6 @@ flowchart TD
 3. Every planned phase must state objective, inputs, outputs, tests, dependencies, risks, and exit criteria.
 4. Commit a phase manifest only after implementation, tests, and documentation are ready.
 5. Do not claim natural-image semantics, lossless knowledge recovery, or compression without a direct, controlled measurement.
+
+
+Current lexical-semantic phase: [LS-1.15 — Integrated lexical-semantic evaluation](../Phase_LS1_15/README.md). It is an evaluation-only integration of the frozen benchmark, existing lexical predictions and typed OEWN graph evidence; production verification is pending.

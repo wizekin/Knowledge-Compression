@@ -1,0 +1,9 @@
+{
+  "phase_id": "LS-1.15",
+  "title": "Integrated lexical-semantic evaluation",
+  "phase": "LS-1.15",
+  "status": "Implementation and production evaluation pending.",
+  "implementation_entrypoint": "Phase_LS1_15/evaluate_integrated.py",
+  "tests_dir": "Phase_LS1_15/tests",
+  "run_command": ["python", "-m", "unittest", "discover", "-s", "Phase_LS1_15/tests", "-v"]
+}
