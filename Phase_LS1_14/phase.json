@@ -2,7 +2,7 @@
   "phase_id": "LS-1.14",
   "title": "Typed semantic connections and deterministic retrieval",
   "phase": "LS-1.14",
-  "status": "Implementation in progress; typed OEWN relation traversal, ambiguity-preserving lemma lookup, bounded multi-hop retrieval, and deterministic pointer-conformance evaluation added.",
+  "status": "Production evaluation completed successfully (Actions run 53276398411; artifact 18457276629). Pinned OEWN database: 107,535 synsets, 185,181 lexeme-sense links, 185,133 memberships, 337,692 typed relation edges, zero dangling targets; 1,500/1,500 sampled pointer-retrieval probes matched.",
   "implementation_entrypoint": "Phase_LS1_14/build_semantic_network.py",
   "tests_dir": "Phase_LS1_14/tests",
   "run_command": [
