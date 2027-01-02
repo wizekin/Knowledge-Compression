@@ -1,9 +1,9 @@
 # Knowledge Compression — Authoritative Roadmap
 
-**Revision:** LS-1.12 primary machine-labelled evaluation implementation added after LS-1.11 merge (1 January 2027).  
+**Revision:** LS-1.13 source-held-out and lexical stress-evaluation implementation in progress (2 January 2027).  
 **Current implementation stage:** Main Phases 1–7 remain preserved as bounded artifacts. Phase 7.1 did not establish a storage advantage over the strongest tested baseline. LS-0 completed its baseline audit. LS-1's checksum-pinned Open English WordNet 2026 WNDB import and SQLite lexical index passed 14/14 fixture tests and a full-resource Actions run. It provides normalization, validated lemma candidates, possible POS, sense enumeration and typed lexical pointers. The synset count matches the publisher's core figure; lexical-entry and relation counts do not, and remain explicitly unreconciled.  
 **Current research status:** The current Phase 3 text path uses exact, case-sensitive, explicitly configured full-line patterns with declared entity aliases and two slots. The structured JSON path maps declared fields but does not infer missing meanings. Canonical capsules can represent typed entities, predicates, ordered roles, claims, qualifiers, polarity and modality; representational capacity is not language interpretation. General compositional semantics, robust grammatical analysis, coreference and paraphrase recognition remain unimplemented. LS-1.2 adds a Lesk-style lexical-overlap baseline; LS-1.3 adds shallow POS-guided role hypotheses and role-weighted lexical evidence, not a full parser.  
-**Next action:** Run LS-1.12 against the inspected LS-1.11 primary benchmark artifact. Compare LS-1.2/1.3/1.5 on the untouched test split with source-aware metrics, validation-only majority baselines, confidence intervals and paired exact comparisons. Do not tune on test or claim broad semantic understanding from binary same/different-sense discrimination. Phase 7.2 remains paused; natural images remain a downstream carrier goal.
+**Next action:** Finish and inspect the LS-1.12 production evaluation before interpreting LS-1.13 results. LS-1.13 reuses the frozen LS-1.11 test set and LS-1.12 predictions for source-held-out zero-shot, rare-sense, polysemous-lemma and lexical-overlap stress slices. The current benchmark has no licensed semantic-domain metadata, so cross-domain and grammatical-construction ambiguity evaluation remain unmeasured until a qualified dataset is added. Do not tune on test or claim broad semantic understanding from binary same/different-sense discrimination. Phase 7.2 remains paused; natural images remain a downstream carrier goal.
 
 ## 1. Authority and scope
 
@@ -356,3 +356,14 @@ Overall LS-1.5 selected 86/800 (10.75%), 69 correct and 17 incorrect; selective 
 - Lemmas are assigned globally to one deterministic 80/10/10 split across all sources. Pair labels are derived only from explicit sense identifiers. Reports remain source-stratified.
 - Freeze requires each source to contribute both labels in every split, at least 30 test pairs per label, and at least 10 distinct test lemmas. The gate writes not_frozen when any source lacks sufficient held-out yield.
 - **Status:** LS-1.10 production acquisition and candidate build completed successfully (Actions run 53147688956). The three-source freeze gate correctly returned `candidate_not_frozen`: DANTE and Simple English Wiktionary independently met the held-out gates; Wikidata did not. LS-1.11 now implements a source-qualified primary benchmark with underqualified sources retained separately. No three-source freeze or semantic-accuracy claim is made.
+
+
+## LS-1.13 — Cross-source generalization and lexical stress evaluation
+
+LS-1.13 consumes the frozen LS-1.11 primary benchmark and the actual LS-1.12 prediction files. It does not generate or alter gold labels, train a new model, or tune methods on the test set.
+
+The implemented evaluator reports per-source zero-shot results, rare source-sense pairs (at most five training-pair occurrences for either sense), lemmas with multiple training sense IDs, high lexical-overlap different-sense pairs, and low lexical-overlap same-sense pairs. Stress slices are selected deterministically using token-set Jaccard similarity and stable ID tie-breaking. Every prediction file must cover exactly the LS-1.11 test IDs; benchmark and prediction hashes are recorded.
+
+**Important gap:** the LS-1.11 benchmark contains source-family and POS fields, but no licensed, source-attributed semantic-domain labels. POS and source family are not substituted for domains. Cross-domain generalization and syntactic-construction ambiguity are therefore explicitly unavailable in the current production data. Adding them requires a separately qualified licensed dataset with documented domain labels and provenance.
+
+No human annotation, adjudication, LLM-generated labels, or human studies are used. See [LS-1.13 implementation](../Phase_LS1_13/README.md).

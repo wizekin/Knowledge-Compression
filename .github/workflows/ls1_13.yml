@@ -1,0 +1,104 @@
+name: LS-1.13 — Cross-source and adversarial semantic evaluation
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ls1_13.yml"
+      - "Phase_LS1_13/**"
+      - "Phase_LS1_12/**"
+  workflow_run:
+    workflows: ["LS-1.12 — Primary benchmark evaluation"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ls1_13.yml"
+      - "Phase_LS1_13/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile LS-1.13
+        run: python -m py_compile Phase_LS1_13/build_generalization_report.py
+      - name: Run LS-1.13 unit tests
+        run: python -m unittest discover -s Phase_LS1_13/tests -v
+
+  production-evaluation:
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Select successful LS-1.12 and LS-1.11 production runs
+        id: source-runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          UPSTREAM_LS112_RUN_ID: ${{ github.event.workflow_run.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "workflow_run" ]; then
+            ls112_run_id="${UPSTREAM_LS112_RUN_ID}"
+          else
+            ls112_run_id="$(gh run list --repo "${GH_REPO}" --workflow ls1_12.yml --branch main --event push --status success --limit 20 --json databaseId --jq '.[0].databaseId // empty')"
+          fi
+          ls111_run_id="$(gh run list --repo "${GH_REPO}" --workflow ls1_11.yml --branch main --event push --status success --limit 20 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -z "${ls112_run_id}" ] || [ -z "${ls111_run_id}" ]; then
+            echo "::error::Successful LS-1.12 and LS-1.11 production runs on main are both required."
+            exit 1
+          fi
+          ls112_conclusion="$(gh run view "${ls112_run_id}" --repo "${GH_REPO}" --json conclusion,headBranch,event --jq 'select(.conclusion == "success" and .headBranch == "main" and .event == "push") | .conclusion // empty')"
+          ls111_conclusion="$(gh run view "${ls111_run_id}" --repo "${GH_REPO}" --json conclusion,headBranch,event --jq 'select(.conclusion == "success" and .headBranch == "main" and .event == "push") | .conclusion // empty')"
+          if [ "${ls112_conclusion}" != "success" ] || [ "${ls111_conclusion}" != "success" ]; then
+            echo "::error::Selected source runs must be successful main-branch pushes."
+            exit 1
+          fi
+          echo "ls112_run_id=${ls112_run_id}" >> "${GITHUB_OUTPUT}"
+          echo "ls111_run_id=${ls111_run_id}" >> "${GITHUB_OUTPUT}"
+      - name: Download successful LS-1.12 predictions
+        uses: actions/download-artifact@v4
+        with:
+          name: LS-1.12-primary-evaluation
+          run-id: ${{ steps.source-runs.outputs.ls112_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ls112-artifact
+      - name: Download frozen LS-1.11 benchmark
+        uses: actions/download-artifact@v4
+        with:
+          name: LS-1.11-source-qualified-benchmark
+          run-id: ${{ steps.source-runs.outputs.ls111_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ls111-artifact
+      - name: Build source-held-out and lexical stress reports
+        run: |
+          python Phase_LS1_13/build_generalization_report.py \
+            --benchmark ls111-artifact/ls111/primary_benchmark.jsonl \
+            --qualification-report ls111-artifact/ls111/qualification_report.json \
+            --predictions-dir ls112-artifact/ls112 \
+            --output-dir ls113
+      - name: Upload LS-1.13 evaluation
+        uses: actions/upload-artifact@v4
+        with:
+          name: LS-1.13-generalization-evaluation
+          path: ls113/
+          if-no-files-found: error
+          retention-days: 90

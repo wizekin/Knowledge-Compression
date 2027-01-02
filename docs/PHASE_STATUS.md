@@ -518,3 +518,11 @@ A fresh external acquisition/normalization run is required after the SPARQL Resu
 - Repository-wide Actions run 53154059960 completed successfully, including repository checks, pinned OEWN resource build and frozen hard tests. LS-1.11 phase tests also passed. The generic phase runner failed on the multi-manifest merge because it required exactly one manifest; LS-1.12 includes a safe skip for ambiguous multi-manifest pushes.
 - LS-1.12 implements an evaluator for LS-1.2, LS-1.3 and LS-1.5 on the untouched LS-1.11 test split. It verifies the benchmark artifact, resolves only unique target occurrences, reports coverage and selective/all-instance metrics, Wilson intervals, per-source/per-POS results, validation-only majority baselines and paired exact McNemar tests.
 - Predictions compare equality of OEWN synset IDs against equality of source-specific gold sense IDs. This is cross-inventory binary transfer, not direct sense-ID alignment. LS-1.12 Actions run 53156104134 passed 13/13 phase tests. Repository-wide run 53156104002 passed 49/49 unittest suites, compiled 164 Python files, validated 37 phase manifests, and passed 140/140 frozen hard tests. Production evaluation has not yet run; no semantic-performance result is claimed.
+
+
+## LS-1.13 — Cross-source generalization and lexical stress evaluation
+
+- Implementation added on branch `phase/ls1-13-cross-domain-adversarial`: deterministic source-held-out, rare-sense, polysemous-lemma, high-overlap different-sense, and low-overlap same-sense slices. Gold labels are unchanged LS-1.11 source-sense identity labels.
+- The evaluator requires LS-1.12 prediction files to cover exactly the frozen LS-1.11 test IDs, then reports per-system metrics, per-source strata, paired exact McNemar comparisons, benchmark/prediction hashes, and slice-membership hashes.
+- **Not measured:** semantic-domain generalization and syntactic-construction ambiguity. The frozen LS-1.11 benchmark has no licensed, source-attributed domain labels or construction labels. POS/source family are not used as substitute domain labels.
+- No production result or test result is claimed until CI and the post-LS-1.12 production workflow complete.
