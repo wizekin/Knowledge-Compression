@@ -38,17 +38,25 @@ def analyze_sentence(text,spans,lemmas,penn_pos):
    prev=max((v for v in verbs if v<vi),default=start-1); nxt=min((v for v in verbs if v>vi),default=end)
    left=[i for i in range(prev+1,vi) if tags[i] in NOUN and w[i] not in DET]
    subj=head(left,tags)
-   aux=any((lem[i] in AUX or w[i] in AUX) for i in range(max(start,vi-2),vi) if tags[i] in VERB)
-   passive=tags[vi]=="VBN" and aux
+   aux=any((lem[i] in AUX or w[i] in AUX) for i in range(max(start,vi-3),vi))
+   passive_aux={"be","am","is","are","was","were","been","being","get","gets","got"}
+   passive=tags[vi]=="VBN" and any((lem[i] in passive_aux or w[i] in passive_aux) for i in range(max(start,vi-3),vi))
+   copular=(lem[vi]=="be" or w[vi] in {"am","is","are","was","were","be","been","being"}) and not passive
    if subj is not None: add(roles,subj,"passive_patient" if passive else "subject",vi,"nearest_preverbal_nominal_head")
    add(roles,vi,"predicate",vi,"Penn_verb_tag")
    boundary=next((i for i in range(vi+1,nxt) if w[i] in PREP or w[i] in COORD),nxt)
    right=[i for i in range(vi+1,boundary) if tags[i] in NOUN and w[i] not in DET]
    obj=head(right,tags)
-   if obj is not None and not passive: add(roles,obj,"direct_object",vi,"nearest_postverbal_nominal_head")
+   complement=obj if copular else None
+   if complement is not None:
+    add(roles,complement,"predicative_complement",vi,"nominal_complement_after_copula")
+   elif obj is not None and not passive:
+    add(roles,obj,"direct_object",vi,"nearest_postverbal_nominal_head")
    frames.append({"predicate_token_index":vi,"predicate":words[vi],"lemma":lem[vi],"clause_index":cid,
-    "subject_token_index":subj,"object_token_index":obj if not passive else None,
-    "passive_patient_token_index":subj if passive else None,"voice":"passive_candidate" if passive else "active_or_unknown",
+    "subject_token_index":subj,"object_token_index":obj if not passive and not copular else None,
+    "predicative_complement_token_index":complement,
+    "passive_patient_token_index":subj if passive else None,
+    "voice":"passive_candidate" if passive else ("copular_candidate" if copular else "active_or_unknown"),
     "modal_token_indices":[i for i in range(start,vi) if w[i] in MODAL],
     "negation_token_indices":[i for i in range(start,end) if w[i] in NEG],
     "coordination_status":"clause_split_at_coordinator" if any(x in COORD for x in w[start:end]) else "none_detected",
