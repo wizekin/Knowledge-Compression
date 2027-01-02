@@ -2,11 +2,19 @@
   "phase_id": "LS-1.16",
   "title": "Context-sensitive word-sense evaluation",
   "phase": "LS-1.16",
-  "status": "Production evaluation pending validation of synset-ID alignment and multi-key gold handling.",
+  "status": "Stable OEWN synset-ID alias resolution implemented; production validation pending.",
   "implementation_entrypoint": "Phase_LS1_16/evaluate_semcor.py",
   "tests_dir": "Phase_LS1_16/tests",
-  "requirements": ["PyYAML==6.0.2"],
+  "requirements": [
+    "PyYAML==6.0.2"
+  ],
   "run_command": [
-    "python", "-m", "unittest", "discover", "-s", "Phase_LS1_16/tests", "-v"
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Phase_LS1_16/tests",
+    "-v"
   ]
 }
