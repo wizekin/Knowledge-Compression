@@ -1,0 +1,9 @@
+{
+  "phase_id": "LS-1.13",
+  "title": "Cross-source generalization and adversarial lexical-semantic evaluation",
+  "phase": "LS-1.13",
+  "status": "Implementation in progress; deterministic source-held-out, rare-sense, polysemous-lemma, and lexical-overlap stress-slice evaluator added. Cross-domain labels are absent from LS-1.11 and are explicitly not inferred from POS or source family.",
+  "implementation_entrypoint": "Phase_LS1_13/build_generalization_report.py",
+  "tests_dir": "Phase_LS1_13/tests",
+  "run_command": ["python", "-m", "unittest", "discover", "-s", "Phase_LS1_13/tests", "-v"]
+}
