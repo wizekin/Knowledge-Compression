@@ -43,6 +43,19 @@ The production runner combines the pinned OEWN build and report generation:
 python Phase_LS1_14/run_ls114.py --output-dir Phase_LS1_14/output
 ```
 
+## Production result
+
+The main-branch production run (Actions run 53276398411; artifact `LS-1.14-semantic-network-evaluation`, ID 18457276629) completed successfully. It rebuilt the pinned Open English WordNet 2026 core and reported:
+
+- 107,535 synsets;
+- 185,181 lemma-to-sense links;
+- 185,133 synset memberships;
+- 337,692 typed relation edges across 24 relation types;
+- zero dangling relation targets;
+- 1,500 of 1,500 deterministic sampled pointer-retrieval probes matched exactly (100% structural conformance).
+
+The OEWN source archive SHA-256 is `8a53511788bc8c93192bb4abb27a9a0bc257cebe09bfece2a1f6b364d350fb20`; the built database SHA-256 is `2834d13249eeadaa0580904dbd6349f5b5d701bd2a23aa1d26d28494a012e4d9`.
+
 ## Evaluation boundary
 
 The production conformance probe deterministically samples recorded OEWN pointer edges and checks whether the retrieval interface returns the exact target for the requested source synset and relation. It measures structural retrieval conformance within the same resource, not independent semantic accuracy, factual truth, or contextual word-sense disambiguation.
