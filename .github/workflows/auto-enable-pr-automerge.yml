@@ -1,29 +1,103 @@
-name: Automatically enable PR auto-merge
+name: Fully automatic PR branch update and merge
 
 on:
   pull_request_target:
-    branches:
-      - main
-    types:
-      - opened
-      - reopened
-      - ready_for_review
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
 
-# This workflow deliberately does not check out or execute pull-request code.
-# pull_request_target runs the trusted workflow from the base branch and is
-# used only to enable GitHub's native auto-merge for the PR.
+# Trusted base-branch automation only. Never check out or execute PR code.
 permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: pr-automation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  enable-auto-merge:
-    name: Enable squash auto-merge
-    if: github.event.pull_request.draft == false
+  update-and-enable-auto-merge:
+    if: github.event_name != 'pull_request_target' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
-      - name: Enable GitHub native auto-merge
+      - name: Require the automation token
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-        run: gh pr merge "$PR_URL" --auto --squash
+          PR_AUTOMATION_TOKEN: ${{ secrets.PR_AUTOMATION_TOKEN }}
+        run: |
+          if [ -z "${PR_AUTOMATION_TOKEN}" ]; then
+            echo "::error::Create the repository Actions secret PR_AUTOMATION_TOKEN. It must be a fine-grained PAT with Contents (read/write) and Pull requests (read/write) access. GITHUB_TOKEN cannot retrigger the required PR CI after an automated branch update."
+            exit 1
+          fi
+
+      - name: Update stale PR branches and enable native auto-merge
+        env:
+          GH_TOKEN: ${{ secrets.PR_AUTOMATION_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ "${EVENT_NAME}" = "pull_request_target" ]; then
+            PR_NUMBERS="${EVENT_PR_NUMBER}"
+          else
+            PR_NUMBERS="$(gh pr list --repo "${GH_REPO}" --base main --state open --json number,isDraft --jq '.[] | select(.isDraft == false) | .number')"
+          fi
+
+          if [ -z "${PR_NUMBERS}" ]; then
+            echo "No eligible open pull requests."
+            exit 0
+          fi
+
+          process_pr() {
+            local number="$1"
+            local state head_sha attempt
+
+            state="$(gh pr view "${number}" --repo "${GH_REPO}" --json state,isDraft --jq 'if .state == "OPEN" and .isDraft == false then "OPEN" else "SKIP" end')"
+            if [ "${state}" != "OPEN" ]; then
+              echo "PR #${number}: skipped (closed or draft)."
+              return 0
+            fi
+
+            state="$(gh pr view "${number}" --repo "${GH_REPO}" --json mergeStateStatus --jq .mergeStateStatus)"
+            if [ "${state}" = "BEHIND" ]; then
+              head_sha="$(gh pr view "${number}" --repo "${GH_REPO}" --json headRefOid --jq .headRefOid)"
+              echo "PR #${number}: updating branch from main (head ${head_sha})."
+              gh api --method PUT "repos/${GH_REPO}/pulls/${number}/update-branch" -f expected_head_sha="${head_sha}"
+
+              # The update endpoint is asynchronous. Wait for GitHub to calculate
+              # the merge state before enabling auto-merge.
+              for attempt in $(seq 1 30); do
+                sleep 5
+                state="$(gh pr view "${number}" --repo "${GH_REPO}" --json mergeStateStatus --jq .mergeStateStatus)"
+                if [ "${state}" != "BEHIND" ] && [ "${state}" != "UNKNOWN" ]; then
+                  break
+                fi
+              done
+            fi
+
+            if [ "${state}" = "BEHIND" ] || [ "${state}" = "UNKNOWN" ]; then
+              echo "::error::PR #${number} is still not confirmed up to date (state: ${state})."
+              return 1
+            fi
+
+            if [ "${state}" = "DIRTY" ]; then
+              echo "::warning::PR #${number} has merge conflicts; leaving it open for conflict resolution."
+              return 0
+            fi
+
+            echo "PR #${number}: enabling GitHub native Squash Auto-merge (state: ${state})."
+            gh pr merge "${number}" --repo "${GH_REPO}" --auto --squash
+          }
+
+          result=0
+          while IFS= read -r number; do
+            [ -z "${number}" ] && continue
+            process_pr "${number}" || result=1
+          done <<< "${PR_NUMBERS}"
+          exit "${result}"
