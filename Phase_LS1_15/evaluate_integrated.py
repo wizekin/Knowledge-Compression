@@ -84,42 +84,68 @@ def validate_inputs(benchmark: Path, qualification: Path,
 
 
 def graph_features(connection: sqlite3.Connection, left: str | None,
-                   right: str | None) -> dict:
+                   right: str | None, cache: dict | None = None) -> dict:
+    key = (left, right)
+    if cache is not None and key in cache:
+        return cache[key]
     if not left or not right:
-        return {"available": False, "same_synset": None,
-                "direct_relation": None, "reachable_within_three_hops": None,
-                "relation_types": [], "minimum_path_depth": None}
-    exists = connection.execute(
-        "SELECT 1 FROM synsets WHERE synset_id = ?", (left,)
-    ).fetchone()
-    target_exists = connection.execute(
-        "SELECT 1 FROM synsets WHERE synset_id = ?", (right,)
-    ).fetchone()
-    if exists is None or target_exists is None:
-        return {"available": False, "same_synset": left == right,
-                "direct_relation": None, "reachable_within_three_hops": None,
-                "relation_types": [], "minimum_path_depth": None}
-    if left == right:
-        return {"available": True, "same_synset": True, "direct_relation": False,
-                "reachable_within_three_hops": True, "relation_types": [],
-                "minimum_path_depth": 0}
-    direct = connection.execute(
-        "SELECT symbol FROM relations WHERE source_synset_id = ? AND target_synset_id = ? ORDER BY symbol",
-        (left, right),
-    ).fetchall()
-    paths = retrieve_from_synset(connection, left, max_depth=MAX_DEPTH, limit=100000)
-    matching = [item for item in paths if item["target"]["synset_id"] == right]
-    depths = [item["depth"] for item in matching]
-    symbols = sorted({step["symbol"] for item in matching for step in item["path"]})
-    return {
-        "available": True, "same_synset": False,
-        "direct_relation": bool(direct),
-        "reachable_within_three_hops": bool(matching),
-        "relation_types": sorted({RELATION_NAMES.get(row["symbol"], "unknown") for row in direct}),
-        "path_relation_symbols": symbols,
-        "minimum_path_depth": min(depths) if depths else None,
-    }
-
+        result = {"available": False, "same_synset": None,
+                  "direct_relation": None, "reachable_within_three_hops": None,
+                  "relation_types": [], "minimum_path_depth": None}
+    else:
+        exists = connection.execute(
+            "SELECT 1 FROM synsets WHERE synset_id = ?", (left,)
+        ).fetchone()
+        target_exists = connection.execute(
+            "SELECT 1 FROM synsets WHERE synset_id = ?", (right,)
+        ).fetchone()
+        if exists is None or target_exists is None:
+            result = {"available": False, "same_synset": left == right,
+                      "direct_relation": None, "reachable_within_three_hops": None,
+                      "relation_types": [], "minimum_path_depth": None}
+        elif left == right:
+            result = {"available": True, "same_synset": True, "direct_relation": False,
+                      "reachable_within_three_hops": True, "relation_types": [],
+                      "minimum_path_depth": 0, "path_relation_symbols": []}
+        else:
+            direct = connection.execute(
+                "SELECT symbol FROM relations WHERE source_synset_id = ? AND target_synset_id = ? ORDER BY symbol",
+                (left, right),
+            ).fetchall()
+            frontier = [(left, ())]
+            seen = {left}
+            paths = []
+            for depth in range(1, MAX_DEPTH + 1):
+                next_frontier = []
+                for node, symbols in frontier:
+                    edges = connection.execute(
+                        "SELECT symbol, target_synset_id FROM relations WHERE source_synset_id = ? ORDER BY symbol, target_synset_id",
+                        (node,),
+                    ).fetchall()
+                    for edge in edges:
+                        target = edge["target_synset_id"]
+                        path_symbols = symbols + (edge["symbol"],)
+                        if target == right:
+                            paths.append(path_symbols)
+                        elif target not in seen:
+                            seen.add(target)
+                            next_frontier.append((target, path_symbols))
+                if paths:
+                    break
+                frontier = next_frontier
+                if not frontier:
+                    break
+            result = {
+                "available": True, "same_synset": False,
+                "direct_relation": bool(direct),
+                "reachable_within_three_hops": bool(paths),
+                "relation_types": sorted({RELATION_NAMES.get(row["symbol"], "unknown") for row in direct}),
+                "path_relation_symbols": sorted({symbol for path in paths for symbol in path}),
+                "minimum_path_depth": len(paths[0]) if paths else None,
+            }
+    if cache is not None:
+        cache[key] = result
+    return result
 
 def summarize(rows: list[dict]) -> dict:
     total = len(rows)
@@ -169,12 +195,13 @@ def evaluate(benchmark: Path, qualification: Path, predictions_dir: Path,
             "SELECT name FROM sqlite_master WHERE type='table'")}
         if not required.issubset(present):
             raise ValueError("OEWN database is missing required graph tables")
+        graph_cache = {}
         for system in SYSTEMS:
             records = []
             for row in test_rows:
                 prediction = predictions[system][str(row["id"])]
                 graph = graph_features(connection, prediction.get("target1_sense_id"),
-                                       prediction.get("target2_sense_id"))
+                                       prediction.get("target2_sense_id"), graph_cache)
                 record = {
                     "id": str(row["id"]), "source": row["source"], "pos": row["pos"],
                     "gold": row["label"], "lexical_prediction": prediction.get("prediction"),
@@ -212,6 +239,7 @@ def evaluate(benchmark: Path, qualification: Path, predictions_dir: Path,
             for system in SYSTEMS
         },
         "oewn_database_sha256": sha256_file(database),
+        "graph_feature_cache_entries": len(graph_cache),
         "oe wn_resource": metadata.get("resource"),
         "systems": per_system,
         "interpretation": {
