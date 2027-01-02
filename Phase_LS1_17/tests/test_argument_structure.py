@@ -36,6 +36,11 @@ class ArgumentStructureTests(unittest.TestCase):
   self.assertEqual(f["lemma"],"lead")
   self.assertEqual(f["subject_token_index"],0)
   self.assertEqual(f["object_token_index"],4)
+ def test_be_progressive_auxiliary_does_not_create_extra_predicate(self):
+  r=make("They are running quickly.",[("They","they","PRP"),("are","be","VBP"),("running","run","VBG"),("quickly","quickly","RB"),(".",".",".")])
+  self.assertEqual(len(r["predicate_frames"]),1)
+  self.assertEqual(r["predicate_frames"][0]["lemma"],"run")
+  self.assertEqual(r["predicate_frames"][0]["subject_token_index"],0)
  def test_modal_and_negation(self):
   r=make("She may not approve loans.",[("She","she","PRP"),("may","may","MD"),("not","not","RB"),("approve","approve","VB"),("loans","loan","NNS"),(".",".",".")]);f=r["predicate_frames"][0]
   self.assertEqual(f["modal_token_indices"],[1]);self.assertEqual(f["negation_token_indices"],[2])
