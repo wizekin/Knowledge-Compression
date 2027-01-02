@@ -27,7 +27,7 @@ The two pinned archives are downloaded only when building the local SQLite datab
 
 ## Stable synset identifiers
 
-The numeric identifier in an OEWN YAML synset key (for example `00031563-n`) is not interchangeable with the byte offset used internally by a WNDB `data.*` file. The SQLite lexical graph retains WNDB offsets as its internal keys, but also builds a source-versioned `synset_aliases` table. It pairs each YAML lexical entry's ordered sense list with the corresponding WNDB `index.*` offset list, checks the list lengths and targets, and rejects conflicting mappings. Downstream datasets such as SemCor must resolve their stable `oewn-...` IDs through this table; direct numeric substitution is invalid.
+The numeric identifier in an OEWN YAML synset key (for example `00031563-n`) is not interchangeable with the byte offset used internally by a WNDB `data.*` file. The SQLite lexical graph retains WNDB offsets as its internal keys, but also builds a source-versioned `synset_aliases` table. It joins each YAML lexical entry's official sense key to WNDB `index.sense`, checks the lemma, POS and target synset, and rejects conflicting mappings. Downstream datasets such as SemCor must resolve their stable `oewn-...` IDs through this table; direct numeric substitution is invalid.
 
 The alias mapping records the YAML release URL and SHA-256 in database metadata. The builder reports lexical senses that have no corresponding core WNDB index entry separately rather than silently inventing a target.
 
