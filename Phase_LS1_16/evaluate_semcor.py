@@ -11,7 +11,7 @@ SOURCE_COMMIT="8512d600358e22e383a777d22872b42f4487bcaf"
 SOURCE_URL="https://github.com/globalwordnet/semcor"
 SPLIT_SEED="KC-LS116-SEMCor-doc-split-v1"
 STOP=frozenset("a an the and or but if as at by for from in into of on onto to with without is are was were be been being do does did have has had it its this that these those he she they we you i me my our your their".split())
-TOKEN_RE=re.compile(r"[^\\W_]+(?:['’][^\\W_]+)?",re.UNICODE)
+TOKEN_RE=re.compile(r"[^\W_]+(?:['’][^\W_]+)?",re.UNICODE)
 def sha256_file(path):
  h=hashlib.sha256()
  with Path(path).open("rb") as f:
@@ -50,7 +50,7 @@ def load_semcor(root):
  if not files: raise ValueError(f"no SemCor YAML files under {root}")
  rows=[]; digest=hashlib.sha256(); hashes={}; sentence_count=0
  for path in files:
-  rel=path.relative_to(root).as_posix(); raw=path.read_bytes(); hashes[rel]=hashlib.sha256(raw).hexdigest(); digest.update(rel.encode()+b"\\0"+raw)
+  rel_bytes=rel.encode("utf-8"); digest.update(len(rel_bytes).to_bytes(8,"big")+rel_bytes+raw)
   payload=yaml.safe_load(raw)
   if not isinstance(payload,dict) or not isinstance(payload.get("_meta"),dict): raise ValueError(f"{rel}: invalid Teanga YAML")
   for sid,item in payload.items():
@@ -87,7 +87,7 @@ def score(rows,inv,train_counts):
 def mcnemar(rows):
  a=sum(x["mfs_prediction"]==x["gold_synset_id"] and x["lesk_prediction"]!=x["gold_synset_id"] for x in rows)
  b=sum(x["mfs_prediction"]!=x["gold_synset_id"] and x["lesk_prediction"]==x["gold_synset_id"] for x in rows);n=a+b
- p=1.0 if not n else min(1.0,2*sum(math.comb(n,k) for k in range(min(a,b)+1)/(2**n))
+ p=1.0 if not n else min(1.0,2*sum(math.comb(n,k) for k in range(min(a,b)+1))/(2**n))
  return {"mfs_only_correct":a,"lesk_only_correct":b,"exact_two_sided_p":p}
 def evaluate(database,semcor_root,output_dir):
  rows,source=load_semcor(semcor_root);output_dir.mkdir(parents=True,exist_ok=True)
@@ -108,7 +108,7 @@ def evaluate(database,semcor_root,output_dir):
    "oewn":{"resource":metadata.get("resource"),"database_sha256":sha256_file(database),"inventory_lemma_pos_count":len(inv)},
    "methods":{"mfs":"Most-frequent training synset for lemma/POS; ties use OEWN sense_order then synset ID.","gloss_lesk":"Maximum overlap between context lemmas excluding target and OEWN gloss; ties use training frequency, sense_order, then synset ID."},
    "interpretation_limits":["SemCor labels are inherited upstream; this project creates or adjudicates no labels.","One source family only: secondary external-reference evaluation, not the multi-source machine-labelled primary benchmark.","The deterministic document split is new for this phase, not an official SemCor split.","Only ambiguous lemma/POS items with an OEWN inventory and an in-inventory gold sense enter accuracy.","Lesk is a deterministic overlap baseline, not a learned contextual model.","Results do not establish broad semantic understanding or performance outside Brown Corpus domains."]}
- (output_dir/"ls116_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+ (output_dir/"ls116_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8")
  return report
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("--database",type=Path,required=True);p.add_argument("--semcor-root",type=Path,required=True);p.add_argument("--output-dir",type=Path,required=True);a=p.parse_args()
