@@ -11,7 +11,7 @@ import yaml
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from Phase_LS1_16.evaluate_semcor import (
-    evaluate, load_semcor, split_document, validate_sentence, mcnemar, inventory_synset_id
+    evaluate, load_semcor, split_document, validate_sentence, mcnemar, inventory_synset_id, inventory_synset_ids
 )
 
 def doc_for(split):
@@ -35,6 +35,16 @@ class ContextualWSDTests(unittest.TestCase):
         self.assertEqual(inventory_synset_id("oewn-00048072-r"), "adv:00048072")
         with self.assertRaises(ValueError):
             inventory_synset_id("not-an-oewn-key")
+
+    def test_multi_synset_annotation_is_preserved_as_a_gold_set(self):
+        keys = "oewn-00029976-n;oewn-01025762-n"
+        self.assertEqual(
+            inventory_synset_ids(keys),
+            ("noun:00029976", "noun:01025762"),
+        )
+        item = sentence("process continues", ["process", "continue"], ["NN", "VBZ"], 0, keys)
+        rows = validate_sentence("fiction_general/doc.yaml", "s1", item)
+        self.assertEqual(rows[0]["gold_inventory_synset_ids"], ["noun:00029976", "noun:01025762"])
 
     def test_document_split_is_deterministic_and_complete(self):
         values={split_document("fiction_general/doc.yaml") for _ in range(5)}
@@ -85,7 +95,7 @@ class ContextualWSDTests(unittest.TestCase):
             self.assertTrue((root/"out"/"ls116_report.json").is_file())
 
     def test_mcnemar_identical_predictions(self):
-        rows=[{"mfs_prediction":"s1","lesk_prediction":"s1","gold_synset_id":"s1"}]
+        rows=[{"mfs_prediction":"s1","lesk_prediction":"s1","gold_synset_id":"s1","gold_inventory_synset_ids":["s1"]}]
         self.assertEqual(mcnemar(rows)["exact_two_sided_p"],1.0)
 
     def test_direct_script_help_from_unrelated_directory(self):
