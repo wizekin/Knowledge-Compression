@@ -7,7 +7,6 @@ import sqlite3
 import zipfile
 from pathlib import Path
 import re
-import yaml
 
 SOURCE_SHA256 = "8a53511788bc8c93192bb4abb27a9a0bc257cebe09bfece2a1f6b364d350fb20"
 SOURCE_URL = "https://github.com/globalwordnet/english-wordnet/releases/download/2026-edition/english-wordnet-2026.zip"
@@ -206,6 +205,7 @@ def build_database(
         alias_rows = []
         unmapped_lexical_senses = 0
         if synset_yaml_zip is not None:
+            import yaml
             aliases = {}
             database_synset_ids = {r[0] for r in conn.execute("SELECT synset_id FROM synsets")}
             filename_by_pos = {"n": "noun", "v": "verb", "a": "adj", "r": "adv"}
