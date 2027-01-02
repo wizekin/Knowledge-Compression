@@ -382,6 +382,6 @@ The relation graph supplies candidate typed structures for later mathematical or
 
 LS-1.15 joins the frozen LS-1.11 benchmark, unchanged LS-1.12 predictions (LS-1.2/1.3/1.5), and the pinned OEWN semantic graph from LS-1.14. For each held-out pair it inspects predicted synset identity, direct typed relation presence, and directed reachability within three recorded edges. It reports availability and source/POS strata while preserving prediction and input hashes. Graph features remain diagnostic: no new classifier, test-set tuning, label changes, or semantic-accuracy claim is introduced. OEWN paths are resource-internal navigation evidence, not independent gold semantics or transitive entailments. Production results remain pending until the workflow succeeds and its artifact is inspected.
 
-## Next lexical-semantic phase
+## LS-1.17 — Grammatical roles and argument structure
 
-LS-1.16 evaluates contextual single-occurrence WSD using a pinned SemCor reannotation aligned to OEWN. It is an inherited-label external reference benchmark, not a new machine-labelled primary benchmark. See [Phase LS-1.16](../Phase_LS1_16/README.md).
+LS-1.17 adds deterministic Penn-POS/local-order extraction of clause segments, predicate frames, candidate subjects and objects, passive patients, passive by-phrase agents, prepositional objects, and local modal/negation scope over the pinned SemCor snapshot. All role labels are explicitly heuristic candidates with rule provenance and source spans. This is a structural representation experiment, not a parser or semantic-role accuracy evaluation; no gold argument labels are available. Implementation and fixture tests are pending CI; production extraction is triggered after merge. See [Phase LS-1.17](../Phase_LS1_17/README.md).
