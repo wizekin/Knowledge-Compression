@@ -4,7 +4,7 @@
 Can the lexical-semantic pipeline represent local predicate–argument structure more explicitly while retaining uncertainty and traceable source spans?
 
 ## Scope
-A deterministic Penn-POS-guided candidate extractor over the pinned Global WordNet SemCor reannotation identifies clause segments, predicates, nearby nominal subjects and objects, candidate passive patients and by-phrase agents, prepositional objects, and local modal/negation scope. Every role records its generating rule and is marked as a heuristic candidate. It is not a dependency parser, semantic-role labeller, or learned model.
+A deterministic Penn-POS-guided candidate extractor over the pinned Global WordNet SemCor reannotation identifies clause segments, predicates, nearby nominal subjects and objects, copular nominal complements, candidate passive patients and by-phrase agents, prepositional objects, and local modal/negation scope. The production-output audit added guards for prepositions carrying anomalous verb tags and for common have/do/be auxiliary patterns. Every role records its generating rule and is marked as a heuristic candidate. It is not a dependency parser, semantic-role labeller, or learned model.
 
 ## Provenance and evaluation
 - Source: https://github.com/globalwordnet/semcor
