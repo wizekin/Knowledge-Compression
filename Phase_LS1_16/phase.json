@@ -2,7 +2,7 @@
   "phase_id": "LS-1.16",
   "title": "Context-sensitive word-sense evaluation",
   "phase": "LS-1.16",
-  "status": "Production evaluation invalidated by synset identifier mismatch; alignment repair pending validation.",
+  "status": "Production evaluation pending validation of synset-ID alignment and multi-key gold handling.",
   "implementation_entrypoint": "Phase_LS1_16/evaluate_semcor.py",
   "tests_dir": "Phase_LS1_16/tests",
   "requirements": ["PyYAML==6.0.2"],
