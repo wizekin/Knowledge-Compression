@@ -95,8 +95,9 @@ The `.github/workflows/auto-enable-pr-automerge.yml` workflow is the trusted aut
 - processes non-draft PRs targeting `main` when opened, reopened, synchronized, or marked ready;
 - scans all open non-draft PRs after every push to `main` and every 15 minutes, so a later base-branch update cannot leave an auto-merge request stranded;
 - uses the GitHub update-branch API to merge the current `main` into a stale PR branch;
-- waits for GitHub to recalculate the merge state, then enables native **Squash Auto-merge**;
+- waits for GitHub to recalculate the merge state and explicitly dispatches the repository-wide test workflow against the updated PR head;
+- waits for that test run to pass before enabling native **Squash Auto-merge**;
 - leaves conflicted PRs open without bypassing checks; and
 - never checks out or executes PR code.
 
-GitHub branch protection and required checks remain enabled. The repository setting **Allow auto-merge** must remain enabled. The repository Actions secret `PR_AUTOMATION_TOKEN` must contain a fine-grained personal access token with **Contents: read/write** and **Pull requests: read/write** permissions. This token is required because branch updates made with the default `GITHUB_TOKEN` do not trigger the follow-on pull-request workflow events needed to rerun required CI. The workflow fails with an explicit setup message if the secret is absent; it does not silently fall back to a token that would leave updated PRs untested.
+GitHub branch protection and required checks remain enabled. The repository setting **Allow auto-merge** must remain enabled. The workflow uses the default `GITHUB_TOKEN` with `contents: write`, `pull-requests: write`, and `actions: write`. GitHub suppresses follow-on workflow runs for most events caused by `GITHUB_TOKEN`, so after an automated branch update the workflow explicitly invokes `workflow_dispatch` for `repository-tests.yml`; this event is permitted and runs the required repository-wide check on the updated branch. No personal access token or per-PR manual action is required.
