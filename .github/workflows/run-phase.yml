@@ -80,6 +80,24 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install declared phase dependencies
+        if: steps.select.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          phase_dir="${{ steps.select.outputs.phase_dir }}"
+          python - "$phase_dir" <<'PY'
+          import json, pathlib, subprocess, sys
+          manifest = json.loads((pathlib.Path(sys.argv[1]) / "phase.json").read_text(encoding="utf-8"))
+          requirements = manifest.get("requirements", [])
+          if not isinstance(requirements, list) or not all(isinstance(item, str) and item for item in requirements):
+              raise SystemExit("phase requirements must be a list of non-empty package specifiers")
+          if requirements:
+              subprocess.run([sys.executable, "-m", "pip", "install", *requirements], check=True)
+          else:
+              print("No additional phase dependencies declared.")
+          PY
+
       - name: Validate phase manifest
         if: steps.select.outputs.skip != 'true'
         shell: bash
