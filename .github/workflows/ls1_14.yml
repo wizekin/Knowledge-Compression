@@ -1,0 +1,50 @@
+name: LS-1.14 — Typed semantic connections and retrieval
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ls1_14.yml"
+      - "Phase_LS1_14/**"
+      - "Phase_LS1/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ls1_14.yml"
+      - "Phase_LS1_14/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile LS-1.14
+        run: python -m py_compile Phase_LS1_14/build_semantic_network.py Phase_LS1_14/run_ls114.py
+      - name: Run LS-1.14 unit tests
+        run: python -m unittest discover -s Phase_LS1_14/tests -v
+
+  production-evaluation:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build pinned OEWN lexical database and LS-1.14 report
+        run: python Phase_LS1_14/run_ls114.py --output-dir Phase_LS1_14/output
+      - name: Upload LS-1.14 semantic network report
+        uses: actions/upload-artifact@v4
+        with:
+          name: LS-1.14-semantic-network-evaluation
+          path: Phase_LS1_14/output/
+          if-no-files-found: error
+          retention-days: 90
