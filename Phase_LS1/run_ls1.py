@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from build_lexicon import (SOURCE_SHA256, SOURCE_URL, SOURCE_RELEASE, SOURCE_YAML_SHA256, SOURCE_YAML_URL, build_database)
 from lexicon import Lexicon, tokenize
 
-MINIMUM_COUNTS = {"distinct_lemma_pos_entries": 130_000, "synsets": 100_000, "relations": 300_000}
+MINIMUM_COUNTS = {"distinct_lemma_pos_entries": 130_000, "synsets": 100_000, "relations": 300_000, "stable_oewn_synset_aliases": 100_000}
 
 
 def download_source(destination: Path, url: str = SOURCE_URL, expected_sha256: str = SOURCE_SHA256) -> None:
