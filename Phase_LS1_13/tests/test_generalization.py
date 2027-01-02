@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from Phase_LS1_13.build_generalization_report import (
-    build_slices, jaccard, read_predictions, stable_tail,
+    build_slices, jaccard, read_predictions, stable_tail, validate_prediction_rows,
 )
 
 
@@ -116,7 +116,7 @@ class GeneralizationSliceTests(unittest.TestCase):
         ]
         self.assertEqual(
             [r["id"] for r in stable_tail(values, largest=True, fraction=0.34)],
-            [r["id"] for r in stable_tail(values, largest=True, fraction=0.34)],
+            ["b"],
         )
 
 
