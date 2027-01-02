@@ -534,3 +534,11 @@ A fresh external acquisition/normalization run is required after the SPARQL Resu
 - The frozen test set contains 83,894 pairs: 82,856 DANTE and 1,038 Simple English Wiktionary. The rare-sense frequency proxy selected all 83,894; the polysemous-lemma slice contained zero rows. These two strata do not support rare/common or polysemy comparisons. Source outputs are per-source strata for zero-shot lexical methods, not training-based source-held-out transfer. Semantic-domain and grammatical-construction labels remain unavailable.
 - Overall LS-1.12-derived results in LS-1.13: LS-1.2 coverage 3.08%, selective accuracy 62.62%; LS-1.3 coverage 40.60%, selective accuracy 51.47%; LS-1.5 coverage 3.05%, selective accuracy 62.59%. With abstentions counted as wrong, all-instance accuracy was 1.93%, 20.89%, and 1.91%, respectively. The validation majority baselines achieved 50% overall accuracy at 100% coverage. These are source-sense equality task results, not broad semantic understanding.
 - LS-1.14 implementation adds exact lemma/POS resolution, ambiguity-preserving seed senses, typed OEWN pointer traversal up to three hops, deterministic output, and sampled exact-pointer conformance. Its production result is pending; structural conformance against the same OEWN graph is not independent semantic accuracy.
+
+
+## LS-1.14 production result — 2 January 2027
+
+- PR #39 merged automatically after LS-1.14 unit tests, repository-wide validation, and the required frozen hard-test archive passed. The LS-1.14 production workflow run 53276398411 completed successfully; artifact `LS-1.14-semantic-network-evaluation` ID 18457276629 was downloaded and inspected.
+- The pinned OEWN 2026 graph contains 107,535 synsets, 185,181 lexeme-sense links, 185,133 memberships and 337,692 typed relation edges across 24 relation types. Dangling relation targets: zero.
+- Deterministic sampled exact-pointer retrieval matched 1,500/1,500 edges (100%). This is structural conformance against the same resource, not independent semantic accuracy, contextual word-sense disambiguation, entailment, or factual truth.
+- Source archive SHA-256: `8a53511788bc8c93192bb4abb27a9a0bc257cebe09bfece2a1f6b364d350fb20`. Built SQLite database SHA-256: `2834d13249eeadaa0580904dbd6349f5b5d701bd2a23aa1d26d28494a012e4d9`.
