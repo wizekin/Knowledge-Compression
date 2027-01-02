@@ -36,6 +36,14 @@ def inventory_synset_id(oewn_key):
  offset,pos=match.groups()
  filename={"n":"noun","v":"verb","a":"adj","s":"adj","r":"adv"}[pos]
  return f"{filename}:{offset}"
+
+
+def inventory_synset_ids(oewn_keys):
+ """Return the complete normalized gold set for a possibly multi-key label."""
+ parts=[part.strip() for part in str(oewn_keys).split(";")]
+ if not parts or any(not part for part in parts): raise ValueError(f"malformed multi-key OEWN annotation: {oewn_keys!r}")
+ return tuple(sorted({inventory_synset_id(part) for part in parts}))
+
 def words(text): return [x.casefold().replace("’","'") for x in TOKEN_RE.findall(text)]
 def validate_sentence(doc_id,sentence_id,item):
  text=item.get("text"); tokens=item.get("tokens"); lemmas=item.get("lemmas"); poses=item.get("pos")
@@ -56,7 +64,7 @@ def validate_sentence(doc_id,sentence_id,item):
   if not lemma or pos is None: continue
   context=[normalize_lemma(str(x)) for j,x in enumerate(lemmas) if j!=index]
   context=[x for x in context if x and x not in STOP]
-  out.append({"document_id":doc_id,"sentence_id":sentence_id,"genre":doc_id.split("/",1)[0],"split":split_document(doc_id),"sentence":text,"target_index":index,"target_start":start,"target_end":end,"target_surface":text[start:end],"lemma":lemma,"pos":pos,"gold_synset_id":synset,"gold_inventory_synset_id":inventory_synset_id(synset),"context_tokens":context})
+  out.append({"document_id":doc_id,"sentence_id":sentence_id,"genre":doc_id.split("/",1)[0],"split":split_document(doc_id),"sentence":text,"target_index":index,"target_start":start,"target_end":end,"target_surface":text[start:end],"lemma":lemma,"pos":pos,"gold_synset_id":synset,"gold_inventory_synset_ids":list(inventory_synset_ids(synset)),"context_tokens":context})
  return out
 def load_semcor(root):
  files=sorted(root.rglob("*.yaml"))
@@ -87,20 +95,20 @@ def score(rows,inv,train_counts):
   key=(row["lemma"],row["pos"]); senses=inv.get(key,{})
   if not senses:excluded["lemma_pos_missing_from_oewn"]+=1;continue
   if len(senses)<2:excluded["unambiguous_in_oewn"]+=1;continue
-  gold_id=row["gold_inventory_synset_id"]
-  if gold_id not in senses:excluded["gold_synset_missing_from_oewn_inventory"]+=1;continue
+  gold_ids=set(row["gold_inventory_synset_ids"])
+  if not gold_ids.intersection(senses):excluded["gold_synset_missing_from_oewn_inventory"]+=1;continue
   counts=train_counts.get(key,Counter())
   ordered=sorted(senses,key=lambda sid:(-counts.get(sid,0),senses[sid]["sense_order"],sid))
   context=set(row["context_tokens"])
   lesk=sorted(senses,key=lambda sid:(-len(context.intersection(senses[sid]["gloss_tokens"])),-counts.get(sid,0),senses[sid]["sense_order"],sid))
-  evaluated.append({**row,"candidate_count":len(senses),"mfs_prediction":ordered[0],"lesk_prediction":lesk[0],"gold_seen_in_training":counts.get(gold_id,0)>0})
+  evaluated.append({**row,"candidate_count":len(senses),"mfs_prediction":ordered[0],"lesk_prediction":lesk[0],"gold_seen_in_training":any(counts.get(gold_id,0)>0 for gold_id in gold_ids)})
  def metric(field):
-  n=len(evaluated);k=sum(x[field]==x["gold_inventory_synset_id"] for x in evaluated)
+  n=len(evaluated);k=sum(x[field] in x["gold_inventory_synset_ids"] for x in evaluated)
   return {"instances":n,"correct":k,"accuracy":k/n if n else None,"wilson_95":wilson(k,n),"coverage":n/len(rows) if rows else 0.0}
- return {"input_instances":len(rows),"evaluated_ambiguous_instances":len(evaluated),"excluded":dict(sorted(excluded.items())),"gold_sense_seen_in_training":sum(x["gold_seen_in_training"] for x in evaluated),"gold_sense_unseen_in_training":sum(not x["gold_seen_in_training"] for x in evaluated),"mfs":metric("mfs_prediction"),"gloss_lesk":metric("lesk_prediction")},evaluated
+ return {"input_instances":len(rows),"evaluated_ambiguous_instances":len(evaluated),"multi_gold_instances":sum(len(x["gold_inventory_synset_ids"])>1 for x in evaluated),"excluded":dict(sorted(excluded.items())),"gold_sense_seen_in_training":sum(x["gold_seen_in_training"] for x in evaluated),"gold_sense_unseen_in_training":sum(not x["gold_seen_in_training"] for x in evaluated),"mfs":metric("mfs_prediction"),"gloss_lesk":metric("lesk_prediction")},evaluated
 def mcnemar(rows):
- a=sum(x["mfs_prediction"]==x.get("gold_inventory_synset_id",x["gold_synset_id"]) and x["lesk_prediction"]!=x.get("gold_inventory_synset_id",x["gold_synset_id"]) for x in rows)
- b=sum(x["mfs_prediction"]!=x.get("gold_inventory_synset_id",x["gold_synset_id"]) and x["lesk_prediction"]==x.get("gold_inventory_synset_id",x["gold_synset_id"]) for x in rows);n=a+b
+ a=sum(x["mfs_prediction"] in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) and x["lesk_prediction"] not in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) for x in rows)
+ b=sum(x["mfs_prediction"] not in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) and x["lesk_prediction"] in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) for x in rows);n=a+b
  p=1.0 if not n else min(1.0,2*sum(math.comb(n,k) for k in range(min(a,b)+1))/(2**n))
  return {"mfs_only_correct":a,"lesk_only_correct":b,"exact_two_sided_p":p}
 def evaluate(database,semcor_root,output_dir):
@@ -111,7 +119,11 @@ def evaluate(database,semcor_root,output_dir):
   if not metadata.get("resource","").startswith("Open English WordNet 2026"):raise ValueError("requires pinned Open English WordNet 2026 database")
   inv=inventory(db);counts=defaultdict(Counter)
   for r in rows:
-   if r["split"]=="train":counts[(r["lemma"],r["pos"])][r["gold_inventory_synset_id"]]+=1
+   if r["split"]=="train":
+    key=(r["lemma"],r["pos"]); available=[sid for sid in r["gold_inventory_synset_ids"] if sid in inv.get(key,{})]
+    if available:
+     weight=1.0/len(available)
+     for sid in available:counts[key][sid]+=weight
   train=[r for r in rows if r["split"]=="train"];dev=[r for r in rows if r["split"]=="validation"];test=[r for r in rows if r["split"]=="test"]
   test_report,scored=score(test,inv,counts)
   by_pos={p:score([r for r in test if r["pos"]==p],inv,counts)[0] for p in sorted({r["pos"] for r in test})}
