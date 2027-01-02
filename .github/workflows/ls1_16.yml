@@ -54,10 +54,11 @@ jobs:
         run: python Phase_LS1/run_ls1.py
       - name: Run contextual WSD evaluation
         run: |
+          mkdir -p ls116
           python Phase_LS1_16/evaluate_semcor.py \
             --database Phase_LS1/output/lexicon.sqlite \
             --semcor-root semcor/data \
-            --output-dir ls116
+            --output-dir ls116 2>&1 | tee ls116/evaluation.log
       - name: Upload LS-1.16 report
         if: always()
         uses: actions/upload-artifact@v4
