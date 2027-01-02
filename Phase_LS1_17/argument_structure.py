@@ -29,7 +29,7 @@ def analyze_sentence(text,spans,lemmas,penn_pos):
  ranges=clauses(w)
  for cid,(start,end) in enumerate(ranges):
   for i in range(start,end): clause_ids[i]=cid
-  verbs=[i for i in range(start,end) if tags[i] in VERB]
+  verbs=[i for i in range(start,end) if tags[i] in VERB and not ((lem[i] in AUX or w[i] in AUX) and any(tags[j]=="VBN" for j in range(i+1,min(end,i+3))))]
   for vi in verbs:
    prev=max((v for v in verbs if v<vi),default=start-1); nxt=min((v for v in verbs if v>vi),default=end)
    left=[i for i in range(prev+1,vi) if tags[i] in NOUN and w[i] not in DET]
