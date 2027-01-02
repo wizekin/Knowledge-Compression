@@ -1,0 +1,17 @@
+{
+  "format": "KC-LS116-SOURCE-REGISTRY",
+  "version": "1.0.0",
+  "sources": {
+    "SemCor-reannotated-OEWN": {
+      "title": "SemCor (reannotated)",
+      "repository": "https://github.com/globalwordnet/semcor",
+      "pinned_commit": "8512d600358e22e383a777d22872b42f4487bcaf",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Princeton WordNet and Open English Wordnet team",
+      "annotation_provenance": "Inherited upstream token-level sense annotations aligned to OEWN; no project annotation or adjudication.",
+      "role": "single-source external reference benchmark",
+      "limitations": "Derived from Brown Corpus; one source family; upstream labels are not machine-generated."
+    }
+  }
+}

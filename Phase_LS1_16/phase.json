@@ -1,0 +1,11 @@
+{
+  "phase_id": "LS-1.16",
+  "title": "Context-sensitive word-sense evaluation",
+  "phase": "LS-1.16",
+  "status": "Implementation and production evaluation pending.",
+  "implementation_entrypoint": "Phase_LS1_16/evaluate_semcor.py",
+  "tests_dir": "Phase_LS1_16/tests",
+  "run_command": [
+    "python -m unittest discover -s Phase_LS1_16/tests -v"
+  ]
+}

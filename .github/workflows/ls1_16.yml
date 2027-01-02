@@ -1,0 +1,67 @@
+name: LS-1.16 — Context-sensitive word-sense evaluation
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ls1_16.yml"
+      - "Phase_LS1_16/**"
+      - "Phase_LS1/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ls1_16.yml"
+      - "Phase_LS1_16/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install YAML parser
+        run: python -m pip install PyYAML==6.0.2
+      - name: Compile and test LS-1.16
+        run: |
+          python -m py_compile Phase_LS1_16/evaluate_semcor.py
+          python -m unittest discover -s Phase_LS1_16/tests -v
+
+  production-evaluation:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned YAML parser
+        run: python -m pip install PyYAML==6.0.2
+      - name: Acquire pinned SemCor snapshot
+        run: |
+          git init semcor
+          git -C semcor remote add origin https://github.com/globalwordnet/semcor.git
+          git -C semcor fetch --depth 1 origin 8512d600358e22e383a777d22872b42f4487bcaf
+          git -C semcor checkout --detach FETCH_HEAD
+          test "$(git -C semcor rev-parse HEAD)" = "8512d600358e22e383a777d22872b42f4487bcaf"
+      - name: Build pinned OEWN database
+        run: python Phase_LS1/run_ls1.py
+      - name: Run contextual WSD evaluation
+        run: |
+          python Phase_LS1_16/evaluate_semcor.py \
+            --database Phase_LS1/output/lexicon.sqlite \
+            --semcor-root semcor/data \
+            --output-dir ls116
+      - name: Upload LS-1.16 report
+        uses: actions/upload-artifact@v4
+        with:
+          name: LS-1.16-contextual-wsd-evaluation
+          path: ls116/
+          if-no-files-found: error
+          retention-days: 90
