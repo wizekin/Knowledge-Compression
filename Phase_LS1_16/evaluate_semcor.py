@@ -23,6 +23,19 @@ def split_document(document_id):
 def penn_to_oewn(pos):
  if not pos:return None
  return {"n":"n","v":"v","j":"a","r":"r"}.get(pos[0].casefold())
+
+
+def inventory_synset_id(oewn_key):
+ """Translate Global WordNet's oewn-offset-POS key to the local WNDB key.
+
+ The OEWN build stores synsets as <data-file>:<8-digit WordNet offset>,
+ not as Global WordNet's oewn-<offset>-<POS> identifier.
+ """
+ match=re.fullmatch(r"oewn-(\\d{8})-([navrs])",str(oewn_key))
+ if not match: raise ValueError(f"unsupported OEWN synset key: {oewn_key!r}")
+ offset,pos=match.groups()
+ filename={"n":"noun","v":"verb","a":"adj","s":"adj","r":"adv"}[pos]
+ return f"{filename}:{offset}"
 def words(text): return [x.casefold().replace("’","'") for x in TOKEN_RE.findall(text)]
 def validate_sentence(doc_id,sentence_id,item):
  text=item.get("text"); tokens=item.get("tokens"); lemmas=item.get("lemmas"); poses=item.get("pos")
@@ -43,7 +56,7 @@ def validate_sentence(doc_id,sentence_id,item):
   if not lemma or pos is None: continue
   context=[normalize_lemma(str(x)) for j,x in enumerate(lemmas) if j!=index]
   context=[x for x in context if x and x not in STOP]
-  out.append({"document_id":doc_id,"sentence_id":sentence_id,"genre":doc_id.split("/",1)[0],"split":split_document(doc_id),"sentence":text,"target_index":index,"target_start":start,"target_end":end,"target_surface":text[start:end],"lemma":lemma,"pos":pos,"gold_synset_id":synset,"context_tokens":context})
+  out.append({"document_id":doc_id,"sentence_id":sentence_id,"genre":doc_id.split("/",1)[0],"split":split_document(doc_id),"sentence":text,"target_index":index,"target_start":start,"target_end":end,"target_surface":text[start:end],"lemma":lemma,"pos":pos,"gold_synset_id":synset,"gold_inventory_synset_id":inventory_synset_id(synset),"context_tokens":context})
  return out
 def load_semcor(root):
  files=sorted(root.rglob("*.yaml"))
@@ -74,19 +87,20 @@ def score(rows,inv,train_counts):
   key=(row["lemma"],row["pos"]); senses=inv.get(key,{})
   if not senses:excluded["lemma_pos_missing_from_oewn"]+=1;continue
   if len(senses)<2:excluded["unambiguous_in_oewn"]+=1;continue
-  if row["gold_synset_id"] not in senses:excluded["gold_synset_missing_from_oewn_inventory"]+=1;continue
+  gold_id=row["gold_inventory_synset_id"]
+  if gold_id not in senses:excluded["gold_synset_missing_from_oewn_inventory"]+=1;continue
   counts=train_counts.get(key,Counter())
   ordered=sorted(senses,key=lambda sid:(-counts.get(sid,0),senses[sid]["sense_order"],sid))
   context=set(row["context_tokens"])
   lesk=sorted(senses,key=lambda sid:(-len(context.intersection(senses[sid]["gloss_tokens"])),-counts.get(sid,0),senses[sid]["sense_order"],sid))
-  evaluated.append({**row,"candidate_count":len(senses),"mfs_prediction":ordered[0],"lesk_prediction":lesk[0],"gold_seen_in_training":counts.get(row["gold_synset_id"],0)>0})
+  evaluated.append({**row,"candidate_count":len(senses),"mfs_prediction":ordered[0],"lesk_prediction":lesk[0],"gold_seen_in_training":counts.get(gold_id,0)>0})
  def metric(field):
-  n=len(evaluated);k=sum(x[field]==x["gold_synset_id"] for x in evaluated)
+  n=len(evaluated);k=sum(x[field]==x["gold_inventory_synset_id"] for x in evaluated)
   return {"instances":n,"correct":k,"accuracy":k/n if n else None,"wilson_95":wilson(k,n),"coverage":n/len(rows) if rows else 0.0}
  return {"input_instances":len(rows),"evaluated_ambiguous_instances":len(evaluated),"excluded":dict(sorted(excluded.items())),"gold_sense_seen_in_training":sum(x["gold_seen_in_training"] for x in evaluated),"gold_sense_unseen_in_training":sum(not x["gold_seen_in_training"] for x in evaluated),"mfs":metric("mfs_prediction"),"gloss_lesk":metric("lesk_prediction")},evaluated
 def mcnemar(rows):
- a=sum(x["mfs_prediction"]==x["gold_synset_id"] and x["lesk_prediction"]!=x["gold_synset_id"] for x in rows)
- b=sum(x["mfs_prediction"]!=x["gold_synset_id"] and x["lesk_prediction"]==x["gold_synset_id"] for x in rows);n=a+b
+ a=sum(x["mfs_prediction"]==x.get("gold_inventory_synset_id",x["gold_synset_id"]) and x["lesk_prediction"]!=x.get("gold_inventory_synset_id",x["gold_synset_id"]) for x in rows)
+ b=sum(x["mfs_prediction"]!=x.get("gold_inventory_synset_id",x["gold_synset_id"]) and x["lesk_prediction"]==x.get("gold_inventory_synset_id",x["gold_synset_id"]) for x in rows);n=a+b
  p=1.0 if not n else min(1.0,2*sum(math.comb(n,k) for k in range(min(a,b)+1))/(2**n))
  return {"mfs_only_correct":a,"lesk_only_correct":b,"exact_two_sided_p":p}
 def evaluate(database,semcor_root,output_dir):
@@ -97,12 +111,12 @@ def evaluate(database,semcor_root,output_dir):
   if not metadata.get("resource","").startswith("Open English WordNet 2026"):raise ValueError("requires pinned Open English WordNet 2026 database")
   inv=inventory(db);counts=defaultdict(Counter)
   for r in rows:
-   if r["split"]=="train":counts[(r["lemma"],r["pos"])][r["gold_synset_id"]]+=1
+   if r["split"]=="train":counts[(r["lemma"],r["pos"])][r["gold_inventory_synset_id"]]+=1
   train=[r for r in rows if r["split"]=="train"];dev=[r for r in rows if r["split"]=="validation"];test=[r for r in rows if r["split"]=="test"]
   test_report,scored=score(test,inv,counts)
   by_pos={p:score([r for r in test if r["pos"]==p],inv,counts)[0] for p in sorted({r["pos"] for r in test})}
   by_genre={g:score([r for r in test if r["genre"]==g],inv,counts)[0] for g in sorted({r["genre"] for r in test})}
-  report={"format":"KC-LS116-CONTEXTUAL-WSD","version":"1.0.0","status":"completed","source":source,
+  report={"format":"KC-LS116-CONTEXTUAL-WSD","version":"1.0.0","status":"completed" if test_report["evaluated_ambiguous_instances"]>0 else "invalid_zero_evaluation","source":source,
    "split":{"method":"SHA-256 document-level split; all sentences from a Brown document stay together","seed":SPLIT_SEED,"counts":{"train_annotations":len(train),"validation_annotations":len(dev),"test_annotations":len(test)},"documents_by_split":{s:len({r["document_id"] for r in rows if r["split"]==s}) for s in ("train","validation","test")}},
    "test":test_report,"by_pos":by_pos,"by_genre":by_genre,"paired_comparison":mcnemar(scored),
    "oewn":{"resource":metadata.get("resource"),"database_sha256":sha256_file(database),"inventory_lemma_pos_count":len(inv)},
@@ -114,4 +128,5 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("--database",type=Path,required=True);p.add_argument("--semcor-root",type=Path,required=True);p.add_argument("--output-dir",type=Path,required=True);a=p.parse_args()
  r=evaluate(a.database,a.semcor_root,a.output_dir)
  print(json.dumps({"status":r["status"],"source":{k:r["source"][k] for k in ("yaml_file_count","sentence_count","annotated_token_count","dataset_tree_sha256")},"split":r["split"],"test":r["test"]},indent=2))
+ if r["status"]!="completed": raise SystemExit("LS-1.16 invalid: no ambiguous test instances matched the OEWN inventory")
 if __name__=="__main__":main()
