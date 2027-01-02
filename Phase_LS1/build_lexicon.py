@@ -6,10 +6,15 @@ import json
 import sqlite3
 import zipfile
 from pathlib import Path
+import re
+import yaml
 
 SOURCE_SHA256 = "8a53511788bc8c93192bb4abb27a9a0bc257cebe09bfece2a1f6b364d350fb20"
 SOURCE_URL = "https://github.com/globalwordnet/english-wordnet/releases/download/2026-edition/english-wordnet-2026.zip"
 SOURCE_RELEASE = "Open English WordNet 2026 core (2026-edition)"
+SOURCE_YAML_SHA256 = "3b235f5ab39737a4cd9d6decf70369744ebaea66a674db823cc904cdaacf469a"
+SOURCE_YAML_URL = "https://github.com/globalwordnet/english-wordnet/releases/download/2026-edition/english-wordnet-2026-yaml.zip"
+SOURCE_YAML_RELEASE = "Open English WordNet 2026 YAML (2026-edition)"
 DATA_FILES = {"noun": "n", "verb": "v", "adj": "a", "adv": "r"}
 TARGET_FILE = {"n": "noun", "v": "verb", "a": "adj", "s": "adj", "r": "adv"}
 
@@ -70,22 +75,39 @@ def _create_schema(conn: sqlite3.Connection) -> None:
         ordinal INTEGER NOT NULL,
         PRIMARY KEY(pos, inflected, lemma)
     );
+    CREATE TABLE synset_aliases(
+        alias_id TEXT PRIMARY KEY, synset_id TEXT NOT NULL,
+        source_release TEXT NOT NULL
+    );
     """)
 
 
-def build_database(source_zip: str | Path, database_path: str | Path, expected_sha256: str = SOURCE_SHA256) -> dict:
+def build_database(
+    source_zip: str | Path,
+    database_path: str | Path,
+    expected_sha256: str = SOURCE_SHA256,
+    synset_yaml_zip: str | Path | None = None,
+    expected_yaml_sha256: str = SOURCE_YAML_SHA256,
+) -> dict:
     source_zip = Path(source_zip)
     database_path = Path(database_path)
     database_path.parent.mkdir(parents=True, exist_ok=True)
     archive_digest = sha256_file(source_zip)
     if archive_digest != expected_sha256:
         raise ValueError(f"OEWN archive SHA-256 mismatch: {archive_digest}")
+    yaml_digest = None
+    if synset_yaml_zip is not None:
+        synset_yaml_zip = Path(synset_yaml_zip)
+        yaml_digest = sha256_file(synset_yaml_zip)
+        if yaml_digest != expected_yaml_sha256:
+            raise ValueError(f"OEWN YAML archive SHA-256 mismatch: {yaml_digest}")
 
     if database_path.exists():
         database_path.unlink()
     conn = sqlite3.connect(database_path)
     try:
         _create_schema(conn)
+        index_offsets = {}
         with zipfile.ZipFile(source_zip) as archive:
             # Import synsets, members, and the complete typed pointer stream.
             for filename, pos in DATA_FILES.items():
@@ -137,6 +159,7 @@ def build_database(source_zip: str | Path, database_path: str | Path, expected_s
                     synset_count, pointer_count = int(fields[2]), int(fields[3])
                     offset_start = 6 + pointer_count
                     offsets = fields[offset_start:]
+                    index_offsets[(lemma, pos)] = offsets
                     if len(offsets) != synset_count:
                         raise ValueError(
                             f"Index offset count mismatch for {lemma}/{pos}: "
@@ -162,11 +185,68 @@ def build_database(source_zip: str | Path, database_path: str | Path, expected_s
                         )
                 conn.executemany("INSERT OR IGNORE INTO exceptions VALUES(?,?,?,?)", rows)
 
+        # WNDB offsets are storage addresses, not stable OEWN synset identifiers.
+        # Bridge stable IDs to the imported WNDB IDs through ordered lexical senses.
+        alias_rows = []
+        unmapped_lexical_senses = 0
+        if synset_yaml_zip is not None:
+            aliases = {}
+            database_synset_ids = {r[0] for r in conn.execute("SELECT synset_id FROM synsets")}
+            filename_by_pos = {"n": "noun", "v": "verb", "a": "adj", "r": "adv"}
+            with zipfile.ZipFile(synset_yaml_zip) as yaml_archive:
+                entry_members = sorted(
+                    name for name in yaml_archive.namelist()
+                    if Path(name).name.startswith("entries-") and Path(name).name.endswith(".yaml")
+                )
+                if not entry_members:
+                    raise ValueError("OEWN YAML archive contains no entries-*.yaml files")
+                for member in entry_members:
+                    payload = yaml.safe_load(yaml_archive.read(member))
+                    if not isinstance(payload, dict):
+                        raise ValueError(f"Malformed OEWN lexical-entry YAML: {member}")
+                    for lemma, pos_map in payload.items():
+                        if not isinstance(pos_map, dict):
+                            continue
+                        lemma_key = str(lemma).casefold().replace(" ", "_")
+                        for pos, props in pos_map.items():
+                            if pos not in filename_by_pos or not isinstance(props, dict):
+                                continue
+                            senses = props.get("sense") or []
+                            if not senses:
+                                continue
+                            offsets = index_offsets.get((lemma_key, pos))
+                            if offsets is None:
+                                unmapped_lexical_senses += len(senses)
+                                continue
+                            if len(offsets) != len(senses):
+                                raise ValueError(
+                                    f"OEWN YAML/WNDB sense-order mismatch for {lemma_key}/{pos}: "
+                                    f"{len(senses)} YAML senses vs {len(offsets)} WNDB offsets"
+                                )
+                            for sense, offset in zip(senses, offsets):
+                                stable_id = sense.get("synset") if isinstance(sense, dict) else None
+                                if not isinstance(stable_id, str) or not re.fullmatch(r"\d{8}-[navrs]", stable_id):
+                                    raise ValueError(f"Malformed OEWN synset ID for {lemma_key}/{pos}: {stable_id!r}")
+                                stable_pos = stable_id[-1]
+                                if (stable_pos == "s" and pos != "a") or (stable_pos != "s" and stable_pos != pos):
+                                    raise ValueError(f"OEWN synset POS mismatch for {lemma_key}/{pos}: {stable_id}")
+                                alias_id = f"oewn-{stable_id}"
+                                canonical_id = f"{filename_by_pos[pos]}:{offset}"
+                                if canonical_id not in database_synset_ids:
+                                    raise ValueError(f"OEWN alias points to missing WNDB synset: {alias_id} -> {canonical_id}")
+                                previous = aliases.get(alias_id)
+                                if previous is not None and previous != canonical_id:
+                                    raise ValueError(f"Conflicting WNDB targets for OEWN synset {alias_id}: {previous} vs {canonical_id}")
+                                aliases[alias_id] = canonical_id
+            alias_rows = [(alias, target, SOURCE_YAML_RELEASE) for alias, target in sorted(aliases.items())]
+            conn.executemany("INSERT INTO synset_aliases VALUES(?,?,?)", alias_rows)
+
         conn.executescript("""
         CREATE INDEX idx_lexemes_lookup ON lexemes(lemma, pos);
         CREATE INDEX idx_members_synset ON members(synset_id);
         CREATE INDEX idx_relations_source ON relations(source_synset_id);
         CREATE INDEX idx_exceptions_lookup ON exceptions(inflected, pos);
+        CREATE INDEX idx_synset_aliases_target ON synset_aliases(synset_id);
         """)
         counts = {
             "lemma_sense_links": conn.execute("SELECT COUNT(*) FROM lexemes").fetchone()[0],
@@ -183,6 +263,8 @@ def build_database(source_zip: str | Path, database_path: str | Path, expected_s
             WHERE s.synset_id IS NULL
         """).fetchone()[0]
         counts["dangling_relation_targets"] = dangling
+        counts["stable_oewn_synset_aliases"] = conn.execute("SELECT COUNT(*) FROM synset_aliases").fetchone()[0]
+        counts["unmapped_yaml_lexical_senses"] = unmapped_lexical_senses
         official_source = archive_digest == SOURCE_SHA256
         metadata = {
             "resource": SOURCE_RELEASE if official_source else "synthetic test fixture",
@@ -191,6 +273,9 @@ def build_database(source_zip: str | Path, database_path: str | Path, expected_s
             "license": "CC BY 4.0; underlying Princeton WordNet license also applies" if official_source else "not applicable to synthetic fixture",
             "format": "WordNet WNDB-compatible",
             "normalization": "Unicode NFKC + casefold; spaces mapped to underscores in source keys",
+            "synset_id_map_source": SOURCE_YAML_RELEASE if yaml_digest == SOURCE_YAML_SHA256 else ("synthetic or unpinned OEWN YAML" if yaml_digest else "not supplied"),
+            "synset_id_map_source_url": SOURCE_YAML_URL if yaml_digest else "",
+            "synset_id_map_sha256": yaml_digest or "",
         }
         metadata.update({f"count_{key}": str(value) for key, value in counts.items()})
         conn.executemany("INSERT INTO metadata(key,value) VALUES(?,?)", sorted(metadata.items()))
