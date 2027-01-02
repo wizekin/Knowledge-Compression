@@ -10,6 +10,12 @@ on:
     workflows: ["LS-1.12 — Primary benchmark evaluation"]
     types: [completed]
     branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ls1_13.yml"
+      - "Phase_LS1_13/**"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -30,7 +36,7 @@ jobs:
         run: python -m unittest discover -s Phase_LS1_13/tests -v
 
   production-evaluation:
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -40,32 +46,46 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Select successful LS-1.12 and LS-1.11 production runs
+        id: source-runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          UPSTREAM_LS112_RUN_ID: ${{ github.event.workflow_run.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "workflow_run" ]; then
+            ls112_run_id="${UPSTREAM_LS112_RUN_ID}"
+          else
+            ls112_run_id="$(gh run list --repo "${GH_REPO}" --workflow ls1_12.yml --branch main --event push --status success --limit 20 --json databaseId --jq '.[0].databaseId // empty')"
+          fi
+          ls111_run_id="$(gh run list --repo "${GH_REPO}" --workflow ls1_11.yml --branch main --event push --status success --limit 20 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -z "${ls112_run_id}" ] || [ -z "${ls111_run_id}" ]; then
+            echo "::error::Successful LS-1.12 and LS-1.11 production runs on main are both required."
+            exit 1
+          fi
+          ls112_conclusion="$(gh run view "${ls112_run_id}" --repo "${GH_REPO}" --json conclusion,headBranch,event --jq 'select(.conclusion == "success" and .headBranch == "main" and .event == "push") | .conclusion // empty')"
+          ls111_conclusion="$(gh run view "${ls111_run_id}" --repo "${GH_REPO}" --json conclusion,headBranch,event --jq 'select(.conclusion == "success" and .headBranch == "main" and .event == "push") | .conclusion // empty')"
+          if [ "${ls112_conclusion}" != "success" ] || [ "${ls111_conclusion}" != "success" ]; then
+            echo "::error::Selected source runs must be successful main-branch pushes."
+            exit 1
+          fi
+          echo "ls112_run_id=${ls112_run_id}" >> "${GITHUB_OUTPUT}"
+          echo "ls111_run_id=${ls111_run_id}" >> "${GITHUB_OUTPUT}"
       - name: Download successful LS-1.12 predictions
         uses: actions/download-artifact@v4
         with:
           name: LS-1.12-primary-evaluation
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ steps.source-runs.outputs.ls112_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ls112-artifact
-      - name: Select latest successful LS-1.11 benchmark run on main
-        id: source-run
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          source_run_id="$(gh run list --repo "${GH_REPO}" --workflow ls1_11.yml --branch main --event push --status success --limit 20 --json databaseId --jq '.[0].databaseId // empty')"
-          if [ -z "${source_run_id}" ]; then
-            echo "::error::No successful LS-1.11 production run on main."
-            exit 1
-          fi
-          echo "source_run_id=${source_run_id}" >> "${GITHUB_OUTPUT}"
       - name: Download frozen LS-1.11 benchmark
         uses: actions/download-artifact@v4
         with:
           name: LS-1.11-source-qualified-benchmark
-          run-id: ${{ steps.source-run.outputs.source_run_id }}
+          run-id: ${{ steps.source-runs.outputs.ls111_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ls111-artifact
       - name: Build source-held-out and lexical stress reports
