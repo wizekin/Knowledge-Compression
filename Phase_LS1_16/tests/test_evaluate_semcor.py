@@ -28,11 +28,11 @@ def sentence(text, lemmas, poses, target_index, synset):
     return {"text":text,"tokens":tokens,"lemmas":lemmas,"pos":poses,"oewn_key":[[target_index,synset]]}
 
 class ContextualWSDTests(unittest.TestCase):
-    def test_global_wordnet_keys_map_to_local_wndb_synset_ids(self):
-        self.assertEqual(inventory_synset_id("oewn-01610335-a"), "adj:01610335")
-        self.assertEqual(inventory_synset_id("oewn-01280536-s"), "adj:01280536")
-        self.assertEqual(inventory_synset_id("oewn-02626667-v"), "verb:02626667")
-        self.assertEqual(inventory_synset_id("oewn-00048072-r"), "adv:00048072")
+    def test_global_wordnet_keys_remain_stable_ids_until_alias_resolution(self):
+        self.assertEqual(inventory_synset_id("oewn-01610335-a"), "oewn-01610335-a")
+        self.assertEqual(inventory_synset_id("oewn-01280536-s"), "oewn-01280536-s")
+        self.assertEqual(inventory_synset_id("oewn-02626667-v"), "oewn-02626667-v")
+        self.assertEqual(inventory_synset_id("oewn-00048072-r"), "oewn-00048072-r")
         with self.assertRaises(ValueError):
             inventory_synset_id("not-an-oewn-key")
 
@@ -40,7 +40,7 @@ class ContextualWSDTests(unittest.TestCase):
         keys = "oewn-00029976-n;oewn-01025762-n"
         self.assertEqual(
             inventory_synset_ids(keys),
-            ("noun:00029976", "noun:01025762"),
+            ("oewn-00029976-n", "oewn-01025762-n"),
         )
         item = sentence("process continues", ["process", "continue"], ["NN", "VBZ"], 0, keys)
         rows = validate_sentence("fiction_general/doc.yaml", "s1", item)
@@ -80,10 +80,19 @@ class ContextualWSDTests(unittest.TestCase):
             ("shore","n"):{"noun:00000099":{}},
             ("river","v"):{"verb:00000003":{}},
         }
-        audit = audit_gold_alignment(rows, inv, {"noun:00000001","noun:00000002"})
+        for row in rows:
+            row["gold_synset_aliases"] = [row["gold_synset_id"].replace("oewn-", "oewn-")]
+        alias_map = {
+            "oewn-00000001-n": "noun:00000001",
+            "oewn-00000002-n": "noun:00000002",
+            "oewn-00000003-v": "verb:00000003",
+        }
+        audit = audit_gold_alignment(rows, inv, {"noun:00000001","noun:00000002"}, alias_map)
         self.assertEqual(audit["gold_id_found_anywhere_in_database"], 2)
         self.assertEqual(audit["gold_id_absent_from_database"], 1)
         self.assertEqual(audit["gold_id_found_but_not_associated_with_lemma_pos"], 1)
+        self.assertEqual(audit["gold_aliases_mapped"], 3)
+        self.assertEqual(audit["gold_aliases_unmapped"], 0)
         self.assertEqual(audit["by_pos"]["v"]["global_id_absent"], 1)
 
     def test_document_split_is_deterministic_and_complete(self):
@@ -121,11 +130,14 @@ class ContextualWSDTests(unittest.TestCase):
                 CREATE TABLE metadata(key TEXT,value TEXT);
                 CREATE TABLE synsets(synset_id TEXT PRIMARY KEY,pos TEXT,gloss TEXT);
                 CREATE TABLE lexemes(lemma TEXT,pos TEXT,sense_order INTEGER,synset_id TEXT);
+                CREATE TABLE synset_aliases(alias_id TEXT PRIMARY KEY,synset_id TEXT,source_release TEXT);
                 INSERT INTO metadata VALUES('resource','Open English WordNet 2026 core test fixture');
                 INSERT INTO synsets VALUES('noun:00000001','n','financial institution deposit money');
                 INSERT INTO synsets VALUES('noun:00000002','n','river edge shore land');
                 INSERT INTO lexemes VALUES('bank','n',1,'noun:00000001');
                 INSERT INTO lexemes VALUES('bank','n',2,'noun:00000002');
+                INSERT INTO synset_aliases VALUES('oewn-00000001-n','noun:00000001','fixture');
+                INSERT INTO synset_aliases VALUES('oewn-00000002-n','noun:00000002','fixture');
                 """)
             report=evaluate(dbpath,data,root/"out")
             self.assertEqual(report["status"],"completed")
