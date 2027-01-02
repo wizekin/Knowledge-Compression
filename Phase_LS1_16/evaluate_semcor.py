@@ -157,8 +157,8 @@ def mcnemar(rows):
  a=sum(x["mfs_prediction"] in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) and x["lesk_prediction"] not in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) for x in rows)
  b=sum(x["mfs_prediction"] not in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) and x["lesk_prediction"] in set(x.get("gold_inventory_synset_ids",[x["gold_synset_id"]])) for x in rows)
  n=a+b
- numerator=1 if not n else 2*sum(math.comb(n,k) for k in range(min(a,b)+1))
  denominator=1 if not n else 1<<n
+ numerator=1 if not n else min(denominator,2*sum(math.comb(n,k) for k in range(min(a,b)+1)))
  divisor=math.gcd(numerator,denominator)
  numerator//=divisor; denominator//=divisor
  log10_p=0.0 if not n else math.log10(numerator)-n*math.log10(2)
