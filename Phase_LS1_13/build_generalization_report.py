@@ -62,8 +62,8 @@ def build_slices(rows: list[dict], seed: str = "KC-LS113-stress-slices-v1") -> d
     lemma_senses: dict[tuple[str, str], set[str]] = defaultdict(set)
     for row in train:
         source, lemma = row["source"], str(row["lemma"]).casefold()
-        for sense in row["sense_ids"]:
-            sense_frequency[(source, lemma, str(sense))] += 1
+        for sense in set(map(str, row["sense_ids"])):
+            sense_frequency[(source, lemma, sense)] += 1
             lemma_senses[(source, lemma)].add(str(sense))
 
     enriched = []
@@ -175,16 +175,10 @@ def evaluate_slices(benchmark: Path, qualification_report: Path,
             "paired_exact_mcnemar": paired,
         }
 
-    domain_fields = all(
-        isinstance(row.get("domain_metadata"), dict)
-        and all(row["domain_metadata"].get(key) for key in
-                ("domain", "source", "license", "record_id"))
-        for row in test_rows
-    )
     report = {
         "format": FORMAT,
         "version": VERSION,
-        "status": "completed_with_domain_gap" if not domain_fields else "completed",
+        "status": "completed_with_domain_gap",
         "benchmark": {
             "filename": benchmark.name,
             "sha256": sha256_file(benchmark),
@@ -210,8 +204,8 @@ def evaluate_slices(benchmark: Path, qualification_report: Path,
             for name, ids in slice_membership.items()
         },
         "domain_evaluation": {
-            "status": "available" if domain_fields else "not_available",
-            "reason": None if domain_fields else (
+            "status": "not_available",
+            "reason": (
                 "LS-1.11 primary benchmark contains no licensed, source-attributed "
                 "domain metadata. POS and source family are not relabelled as semantic domains."
             ),
