@@ -24,7 +24,7 @@ The source annotations identify senses as `oewn-<8-digit-offset>-<POS>`. The loc
 
 All sentences from a Brown Corpus document remain in one split. A fixed SHA-256 hash of the document path and declared seed assigns documents to 80% train, 10% validation and 10% test. This split is deterministic and is not an official SemCor split. Test labels are never used to build training sense frequencies. Candidate senses and glosses come from the pinned OEWN database, not test annotations.
 
-Only ambiguous lemma/POS occurrences with a matching OEWN inventory and an in-inventory gold synset enter the primary accuracy denominator. Unambiguous and out-of-inventory counts are reported separately.
+Only ambiguous lemma/POS occurrences with a matching OEWN inventory and an in-inventory gold synset enter the primary accuracy denominator. Unambiguous and out-of-inventory counts are reported separately. The report also audits every test gold ID against the complete database synset table, distinguishing IDs absent globally from IDs present globally but not linked to the annotated lemma/POS. This is necessary because a non-zero matched count alone does not establish adequate inventory alignment.
 
 ## Methods and metrics
 
