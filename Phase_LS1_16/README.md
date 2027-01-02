@@ -47,26 +47,39 @@ python Phase_LS1_16/evaluate_semcor.py --database Phase_LS1/output/lexicon.sqlit
 
 The output maps a word occurrence and its sentence context to an OEWN synset, with candidate inventory and scoring evidence. These structured records may later be represented as mathematical paths for the natural-image carrier research. This phase does not encode images or claim visual reversibility.
 
-## Production results — 2 January 2027
+## Corrected production results — 2 January 2027
 
-Production Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/53288819786  
-Artifact: `LS-1.16-contextual-wsd-evaluation` (artifact ID `18461129843`).
+Corrected production Actions run: https://github.com/wizekin/Knowledge-Compression/actions/runs/53295429595  
+Artifact: `LS-1.16-contextual-wsd-evaluation` (artifact ID `18465302242`; SHA-256 `de8a77ca91fce7174f5f4ac790fc9528cfdf591a01c1f373aeb19a921629ed95`).
 
-The full-resource evaluation completed successfully using the pinned SemCor commit and the OEWN 2026 lexical database. The deterministic document-level split contains 174,904 training annotations across 278 documents, 28,356 validation annotations across 39 documents, and 26,311 test annotations across 35 documents. Test documents were held out from training.
+The corrected full-resource evaluation completed successfully on the pinned SemCor snapshot and OEWN 2026 database. The deterministic document-level split remains 174,904 training annotations across 278 documents, 28,356 reserved validation annotations across 39 documents, and 26,311 test annotations across 35 documents. Validation was not used for tuning or model selection.
 
 | Held-out test measure | Result |
 |---|---:|
 | Test annotations | 26,311 |
 | Ambiguous, in-inventory evaluated occurrences | 21,489 |
-| Coverage of test annotations | 81.67% |
+| Coverage of all test annotations | 81.67% |
 | MFS accuracy | 64.78% (13,920/21,489; Wilson 95% CI 64.14–65.41%) |
 | Gloss-Lesk accuracy | 52.34% (11,247/21,489; Wilson 95% CI 51.67–53.01%) |
 | Gold senses seen in training | 19,531 |
 | Gold senses unseen in training | 1,958 |
 
-The paired comparison recorded 3,698 MFS-only correct cases and 1,025 Lesk-only correct cases. The original floating-point McNemar field underflowed to 0.0; the follow-up evaluator repair now preserves the exact rational probability and its base-10 logarithm instead of reporting an underflowed zero. MFS is the stronger of these two baselines on this split; this is not evidence that a learned contextual model has been developed.
+MFS produced 3,698 correct predictions that Lesk missed; Lesk produced 1,025 correct predictions that MFS missed. The exact two-sided McNemar probability is retained as an exact rational in the report; its base-10 logarithm is -350.1763862348762. The ordinary floating-point value underflows and is therefore represented as `null` with `float_p_value_underflow=true`, not as a false literal zero. MFS is the stronger of these two deterministic baselines on this split; this does not establish a learned contextual model.
 
-The stable-ID alignment audit found all gold aliases mapped for 26,108/26,311 test annotations (99.23%); 203 annotations had at least one unmapped gold alias and were excluded. Seven annotations had a mapped gold synset absent from the OEWN inventory and six had no matching lemma/POS inventory. A further 16 annotations had at least one mapped gold ID not associated with the annotated lemma/POS; multi-gold alternatives and candidate matching are handled by the evaluator. The full report retains POS- and Brown-genre breakdowns, source hashes, exclusion counts, and the frequency of each unmapped source alias. The validation split is recorded for reproducibility but is not used by either fixed baseline.
+### Corrected gold-alignment audit
+
+| Audit outcome | Count |
+|---|---:|
+| Test annotations with every gold alias mapped | 26,108 |
+| Test annotations with at least one unmapped alias | 203 |
+| Gold aliases mapped / unmapped | 26,189 / 203 |
+| Gold IDs found somewhere in OEWN database | 26,108 |
+| Gold IDs confirmed absent from database | 0 |
+| Gold IDs unresolved because an alias was unmapped | 203 |
+| Gold IDs found globally but not associated with annotated lemma/POS | 16 |
+| Distinct unmapped source aliases | 85 |
+
+The 203 unresolved annotations are no longer misreported as database-absent IDs. The 16 global-ID/lemma-POS mismatches remain a separate diagnostic category. Seven test annotations had a mapped gold synset absent from the OEWN candidate inventory, and six had no matching lemma/POS inventory; these remain separately reported exclusions. POS-level counts and the frequency of each unmapped alias are retained in the JSON artifact.
 
 SemCor source tree SHA-256: `52b286a7d96cc64ea437b0a2d510fb557cb1cf1cbbc144d95983f3ae032b68ea`.  
 OEWN database SHA-256: `43af28d173ca974c4a7c5bee79e68a8bc3d103b48fbb6ddac91ab5e56e84ddf6`.  
