@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import sqlite3
 import tempfile
 import unittest
@@ -51,6 +53,17 @@ class IntegratedTests(unittest.TestCase):
         result = summarize([{"gold":True,"graph":{"available":False}}])
         self.assertEqual(result["graph_available"], 0)
         self.assertEqual(result["graph_availability"], 0.0)
+
+
+    def test_direct_script_execution_resolves_repository_imports(self):
+        script = Path(__file__).resolve().parents[1] / "evaluate_integrated.py"
+        with tempfile.TemporaryDirectory() as folder:
+            result = subprocess.run(
+                [sys.executable, str(script), "--help"],
+                cwd=folder, capture_output=True, text=True, timeout=30,
+            )
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        self.assertIn("--database", result.stdout)
 
 if __name__ == "__main__":
     unittest.main()
