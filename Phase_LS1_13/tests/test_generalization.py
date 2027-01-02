@@ -24,6 +24,9 @@ class GeneralizationSliceTests(unittest.TestCase):
             row("tr2", "train", False, ["s1", "s2"], "bank money", "river bank"),
             row("tr3", "train", True, ["s1", "s1"], "bank funds", "bank account"),
             row("tr4", "train", False, ["s2", "s3"], "river bank", "river shore"),
+            row("tr5", "train", True, ["s1", "s1"], "bank capital", "bank finance"),
+            row("tr6", "train", True, ["s1", "s1"], "bank funds", "bank assets"),
+            row("tr7", "train", True, ["s1", "s1"], "bank lender", "bank deposits"),
             row("te1", "test", False, ["s1", "s2"], "bank money", "bank money"),
             row("te2", "test", True, ["s2", "s2"], "river bank", "financial institution"),
             row("te3", "test", False, ["s2", "s3"], "river bank", "river shore"),
@@ -33,7 +36,7 @@ class GeneralizationSliceTests(unittest.TestCase):
         ]
 
     def test_jaccard_is_token_set_similarity(self):
-        self.assertAlmostEqual(jaccard("A bank, by the river", "bank near river"), 0.4)
+        self.assertAlmostEqual(jaccard("A bank, by the river", "bank near river"), 1 / 3)
         self.assertEqual(jaccard("", ""), 1.0)
 
     def test_slice_membership_is_deterministic_and_labels_unchanged(self):
