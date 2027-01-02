@@ -11,7 +11,7 @@ import yaml
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 from Phase_LS1_16.evaluate_semcor import (
-    evaluate, load_semcor, split_document, validate_sentence, mcnemar
+    evaluate, load_semcor, split_document, validate_sentence, mcnemar, inventory_synset_id
 )
 
 def doc_for(split):
@@ -28,20 +28,28 @@ def sentence(text, lemmas, poses, target_index, synset):
     return {"text":text,"tokens":tokens,"lemmas":lemmas,"pos":poses,"oewn_key":[[target_index,synset]]}
 
 class ContextualWSDTests(unittest.TestCase):
+    def test_global_wordnet_keys_map_to_local_wndb_synset_ids(self):
+        self.assertEqual(inventory_synset_id("oewn-01610335-a"), "adj:01610335")
+        self.assertEqual(inventory_synset_id("oewn-01280536-s"), "adj:01280536")
+        self.assertEqual(inventory_synset_id("oewn-02626667-v"), "verb:02626667")
+        self.assertEqual(inventory_synset_id("oewn-00048072-r"), "adv:00048072")
+        with self.assertRaises(ValueError):
+            inventory_synset_id("not-an-oewn-key")
+
     def test_document_split_is_deterministic_and_complete(self):
         values={split_document("fiction_general/doc.yaml") for _ in range(5)}
         self.assertEqual(len(values),1)
         self.assertIn(values.pop(),{"train","validation","test"})
 
     def test_penn_pos_and_context_exclusion(self):
-        item=sentence("river bank erodes","river bank erode".split(),["NN","NN","VBZ"],1,"oewn-0002-n")
+        item=sentence("river bank erodes","river bank erode".split(),["NN","NN","VBZ"],1,"oewn-00000002-n")
         rows=validate_sentence("fiction_general/doc.yaml","s1",item)
         self.assertEqual(rows[0]["pos"],"n")
         self.assertNotIn("bank",rows[0]["context_tokens"])
         self.assertEqual(rows[0]["target_surface"],"bank")
 
     def test_invalid_annotation_offset_fails_closed(self):
-        item={"text":"bank","tokens":[[0,99]],"lemmas":["bank"],"pos":["NN"],"oewn_key":[[0,"oewn-0001-n"]]}
+        item={"text":"bank","tokens":[[0,99]],"lemmas":["bank"],"pos":["NN"],"oewn_key":[[0,"oewn-00000001-n"]]}
         with self.assertRaises(ValueError):
             validate_sentence("fiction_general/doc.yaml","s1",item)
 
@@ -51,9 +59,9 @@ class ContextualWSDTests(unittest.TestCase):
             train_name=doc_for("train"); test_name=doc_for("test")
             train_sentences={}
             for i in range(3):
-                train_sentences[f"tr{i}"]=sentence("bank money deposit","bank money deposit".split(),["NN","NN","NN"],0,"oewn-0001-n")
-            train_sentences["tr3"]=sentence("river bank shore","river bank shore".split(),["NN","NN","NN"],1,"oewn-0002-n")
-            test_sentences={"te0":sentence("river bank shore","river bank shore".split(),["NN","NN","NN"],1,"oewn-0002-n")}
+                train_sentences[f"tr{i}"]=sentence("bank money deposit","bank money deposit".split(),["NN","NN","NN"],0,"oewn-00000001-n")
+            train_sentences["tr3"]=sentence("river bank shore","river bank shore".split(),["NN","NN","NN"],1,"oewn-00000002-n")
+            test_sentences={"te0":sentence("river bank shore","river bank shore".split(),["NN","NN","NN"],1,"oewn-00000002-n")}
             for name,docs in ((train_name,train_sentences),(test_name,test_sentences)):
                 payload={"_meta":{"text":{"type":"characters"},"tokens":{"type":"span","base":"text"},"lemmas":{"type":"seq","base":"tokens","data":"string"},"pos":{"type":"seq","base":"tokens","data":"string"},"oewn_key":{"type":"element","base":"tokens","data":"string"}},**docs}
                 (genre/name).write_text(yaml.safe_dump(payload,sort_keys=False),encoding="utf-8")
@@ -64,10 +72,10 @@ class ContextualWSDTests(unittest.TestCase):
                 CREATE TABLE synsets(synset_id TEXT PRIMARY KEY,pos TEXT,gloss TEXT);
                 CREATE TABLE lexemes(lemma TEXT,pos TEXT,sense_order INTEGER,synset_id TEXT);
                 INSERT INTO metadata VALUES('resource','Open English WordNet 2026 core test fixture');
-                INSERT INTO synsets VALUES('oewn-0001-n','n','financial institution deposit money');
-                INSERT INTO synsets VALUES('oewn-0002-n','n','river edge shore land');
-                INSERT INTO lexemes VALUES('bank','n',1,'oewn-0001-n');
-                INSERT INTO lexemes VALUES('bank','n',2,'oewn-0002-n');
+                INSERT INTO synsets VALUES('noun:00000001','n','financial institution deposit money');
+                INSERT INTO synsets VALUES('noun:00000002','n','river edge shore land');
+                INSERT INTO lexemes VALUES('bank','n',1,'noun:00000001');
+                INSERT INTO lexemes VALUES('bank','n',2,'noun:00000002');
                 """)
             report=evaluate(dbpath,data,root/"out")
             self.assertEqual(report["status"],"completed")

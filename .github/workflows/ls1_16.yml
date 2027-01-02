@@ -59,6 +59,7 @@ jobs:
             --semcor-root semcor/data \
             --output-dir ls116
       - name: Upload LS-1.16 report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: LS-1.16-contextual-wsd-evaluation
