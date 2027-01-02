@@ -16,7 +16,7 @@ Source: https://github.com/globalwordnet/semcor
 Pinned commit: 8512d600358e22e383a777d22872b42f4487bcaf  
 License: CC BY 4.0. Attribution to Princeton WordNet and the Open English Wordnet team is required.
 
-Labels are inherited upstream. This project creates no labels and performs no human annotation or adjudication. This is one source family and therefore a secondary external-reference evaluation, not a multi-source machine-labelled primary benchmark.
+Labels are inherited upstream. This project creates no labels and performs no human annotation or adjudication. This is one source family and therefore a secondary external-reference evaluation, not a multi-source machine-labelled primary benchmark.\n\nThe source annotations identify senses as `oewn-<8-digit-offset>-<POS>`. The local OEWN WNDB import uses `<data-file>:<offset>` keys (`noun:`, `verb:`, `adj:`, `adv:`). The evaluator explicitly converts between these identifiers, including adjective satellites (`-s` to `adj:`), before matching gold labels to candidates or counting training frequencies. It preserves the original source key alongside the normalized inventory key. A production run with zero matched ambiguous test instances is marked invalid and exits unsuccessfully.
 
 ## Split and leakage policy
 
